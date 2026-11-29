@@ -1,8 +1,6 @@
 {
-  "profile": "miracle6-hk",
-  "region": "cn-hongkong",
-  "instance": "i-j6c3bjaw8vp6z315yjvj",
-  "ip": "47.238.123.112",
+  "host": "iv-yf0ertlwcgnic5ccbrpn",
+  "ip": "150.5.139.95",
   "url": "https://daguanyuan.inspiralai.com",
   "dockerHost": "unix:///run/companion-docker/docker.sock",
   "directory": "/srv/daguanyuan",

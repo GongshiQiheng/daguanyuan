@@ -1,6 +1,6 @@
-# 当前网络入口 · 2026-11-01
+# 当前网络入口 · 2026-11-29
 
-正式域名 `daguanyuan.inspiralai.com` 解析到 `47.238.123.112`，运行于 `miracle6-hk` 账号的香港 ECS。原生 Caddy `swm-proxy` 提供 HTTPS，反代至 `127.0.0.1:13001`。应用、模型与 API 同源。Zeabur 项目及搬迁桥均已退役，无旧入口依赖。详细配置见 [DEPLOYMENT.md](DEPLOYMENT.md)。
+正式域名 `daguanyuan.inspiralai.com` 解析到火山引擎生产服务器。原生 Caddy `swm-proxy` 提供 HTTPS，反代至 `127.0.0.1:13001`。应用、模型与 API 同源。详细配置见 [DEPLOYMENT.md](DEPLOYMENT.md)。
 
 以下均为历史网络排查记录，不能作为当前实例、IP或操作步骤。
 ---
