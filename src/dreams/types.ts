@@ -22,8 +22,8 @@ export const referenceSetSchema = z.object({
   inputs: z.array(referenceInputSchema).max(3), fallbacks: z.array(z.string()), planned: z.array(referenceInputSchema.extend({sha256: hashSchema.optional()})).optional(),
 });
 const providerSettingsSchema = z.object({
-  protocol: z.enum(['dashscope', 'images']), size: z.string(), promptExtend: z.boolean(), enableThinking: z.boolean(), thinkingEffective: z.boolean().nullable(),
-  nativeParameters: z.boolean(), negativePromptTransport: z.enum(['parameters.negative_prompt', 'prompt-only']), referencesEnabled: z.boolean(),
+  protocol: z.enum(['dashscope', 'images', 'zlhub']), size: z.string(), promptExtend: z.boolean(), enableThinking: z.boolean(), thinkingEffective: z.boolean().nullable(),
+  nativeParameters: z.boolean(), negativePromptTransport: z.enum(['parameters.negative_prompt', 'negative_prompt', 'prompt-only']), referencesEnabled: z.boolean(),
   configuredSeed: z.number().int().min(0).max(2147483647).nullable(), quality: z.string().nullable(), outputFormat: z.string().nullable(),
 });
 export const dreamJobSchema = z.object({

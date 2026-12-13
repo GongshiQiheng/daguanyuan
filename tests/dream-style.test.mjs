@@ -9,6 +9,7 @@ import {negativePrompt, renderingSettings} from '../server/dream-style.mjs';
 import {loadDreamReferences, chooseReferences, materializeReferences, describeReferences} from '../server/dream-references.mjs';
 import {assignCard, storyCardNo, migrateDreamJobs} from '../server/dream-cards.mjs';
 import {createDreamApi} from '../server/dream-api.mjs';
+import {renderDream} from '../server/dream-provider.mjs';
 import {prepareScenePlan, scenePlanSettings, validScenePlan} from '../server/dream-scene-plan.mjs';
 import {dreamJobSchema} from '../src/dreams/types.ts';
 
@@ -27,6 +28,10 @@ async function serve(settings = env, root) {
   if (!root) {root = await mkdtemp(resolve(tmpdir(), 'garden-silk-test-')); roots.push(root);}
   const calls = [], plannerCalls = [];
   const request = vi.fn(async (url, options) => {
+    if (String(url).startsWith('https://daguanyuan.inspiralai.com/dream-')) {
+      if (settings.FAIL_REFERENCE) return new Response('changed');
+      return new Response(await readFile(resolve('public', new URL(url).pathname.slice(1))));
+    }
     if (options?.method === 'POST') {
       const payload = JSON.parse(options.body);
       if (String(url).endsWith('/chat/completions')) {
@@ -56,6 +61,12 @@ afterEach(async () => {
 });
 
 describe('Dream Silk style contract', () => {
+  it('does not send a new provider credential to a previously saved task endpoint', async () => {
+    const request = vi.fn();
+    const job = {providerTaskId: 'old-task-1234', providerEndpoint: 'https://old-provider.example/tasks/old-task-1234', resumeAvailable: true};
+    await expect(renderDream(job, {env: {IMAGE_API_KEY: 'new-provider-secret'}, endpoint: 'https://new-provider.example/v1/images/generations', request, signal: new AbortController().signal, save: vi.fn()})).rejects.toThrow('此任务属于先前的生图服务');
+    expect(request).not.toHaveBeenCalled(); expect(job.resumeAvailable).toBe(true);
+  });
   it('builds eight explicit sections without promoting wishes or other-book endings into facts', () => {
     const sections = makeDreamPromptSections(moment, catalog, places, chooseReferences(moment, registry));
     expect(sections.map(p => p.id)).toEqual(['style', 'literature', 'scene', 'characters', 'composition', 'mood', 'snapshot', 'exclusions']);
@@ -121,6 +132,23 @@ describe('Dream Silk style contract', () => {
     const {job: submitted} = await (await post(url)).json(); const job = await done(url, submitted.id);
     expect(calls[0].prompt).toContain(negativePrompt); expect(calls[0]).not.toHaveProperty('negative_prompt'); expect(calls[0]).not.toHaveProperty('seed');
     expect(job.seed).toBeNull(); expect(job.providerSettings.negativePromptTransport).toBe('prompt-only'); expect(job.referenceSet.inputs).toHaveLength(0);
+  });
+  it('sends verified public references and native parameters to ZLHub', async () => {
+    const {url, calls} = await serve({...env, IMAGE_PROTOCOL: 'zlhub', IMAGE_BASE_URL: 'https://api.zlhub.cn/v1', IMAGE_SEED: '0'});
+    const {job: submitted} = await (await post(url)).json(); const job = await done(url, submitted.id);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].image).toHaveLength(3);
+    for (const image of calls[0].image) expect(image).toMatch(/^https:\/\/daguanyuan\.inspiralai\.com\/dream-(?:style|characters|scenes)\/[a-z0-9-]+\.webp$/);
+    expect(calls[0]).toMatchObject({negative_prompt: negativePrompt, seed: 0, prompt_extend: false, enable_thinking: true});
+    expect(job.providerSettings).toMatchObject({protocol: 'zlhub', referencesEnabled: true, negativePromptTransport: 'negative_prompt'});
+    expect(job.submittedParameters.referenceCount).toBe(3);
+    expect(dreamJobSchema.parse(job).referenceSet.inputs).toHaveLength(3);
+  });
+  it('does not submit a paid ZLHub generation when a published reference differs', async () => {
+    const {url, calls} = await serve({...env, IMAGE_PROTOCOL: 'zlhub', IMAGE_BASE_URL: 'https://api.zlhub.cn/v1', FAIL_REFERENCE: true});
+    const {job} = await (await post(url)).json();
+    await vi.waitFor(async () => {const result = await (await fetch(url + '/jobs/' + job.id, {headers})).json(); expect(result.job.status).toBe('failed'); expect(result.job.error).toContain('公开参考图片');});
+    expect(calls).toHaveLength(0);
   });
   it('does not reuse an older render when style parameters change, and keeps the previous recipe intact', async () => {
     const first = await serve({...env, IMAGE_SEED: '13'}); const {job: a} = await (await post(first.url, {moment: opening})).json(); await done(first.url, a.id); await first.api.close();

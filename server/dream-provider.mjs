@@ -26,10 +26,11 @@ export async function renderDream(job, {env, endpoint, dashscope, publicRoot, ca
   const authorization = {Authorization: `Bearer ${env.IMAGE_API_KEY}`};
   if (!job.providerResult && !job.providerTaskId) {
     const settings = job.providerSettings;
+    const zlhub = env.IMAGE_PROTOCOL === 'zlhub';
     let payload = {model: job.model, prompt: job.prompt, n: 1, size: settings?.size || env.IMAGE_SIZE || '1536x1024'};
     if (settings?.quality || !settings && env.IMAGE_QUALITY) payload.quality = settings?.quality || env.IMAGE_QUALITY;
     if (settings?.outputFormat || !settings && env.IMAGE_OUTPUT_FORMAT) payload.output_format = settings?.outputFormat || env.IMAGE_OUTPUT_FORMAT;
-    if (dashscope) {
+    if (dashscope || zlhub) {
       const content = [];
       if (job.referenceSet) {
         const rendered = materializeReferences(job.referenceSet, references);
@@ -43,8 +44,20 @@ export async function renderDream(job, {env, endpoint, dashscope, publicRoot, ca
           } else job.prompt = job.prompt.replace(pattern, () => replacement);
           job.promptSha256 = digest(job.prompt);
         }
-        for (const image of rendered.images) content.push({image});
+        if (zlhub) {
+          const urls = [];
+          for (const input of rendered.set.inputs) {
+            const asset = references.assets.get(input.refId);
+            if (!asset || !/^dream-(?:style|characters|scenes)\/[a-z0-9-]+\.webp$/.test(asset.metadata.path)) throw new Error('参考图片未通过校验。');
+            const url = new URL('/' + asset.metadata.path, 'https://daguanyuan.inspiralai.com');
+            const response = await request(url.href, {method: 'GET', redirect: 'error', signal});
+            if (!response.ok || digest(await bounded(response, 10 * 1048576)) !== asset.metadata.sha256) throw new Error('公开参考图片与已审阅版本不一致，请联系管理员。');
+            urls.push(url.href);
+          }
+          if (urls.length) payload.image = urls;
+        } else for (const image of rendered.images) content.push({image});
       } else if (env.IMAGE_REFERENCE === 'true') {
+        if (zlhub) throw new Error('旧版参考画作任务需要原生图服务，请重新创建画作。');
         // A retried v5 job keeps its old single-reference recipe and old style.
         const art = catalog.nodes.find(n => n.id === job.moment.nodeId)?.art || (job.moment.cast[0] === 'daiyu' ? 'bamboo' : 'poetry');
         if (!/^[a-z-]+$/.test(art)) throw new Error('参考画作标识无效。');
@@ -61,11 +74,17 @@ export async function renderDream(job, {env, endpoint, dashscope, publicRoot, ca
         if (job.negativePrompt) parameters.negative_prompt = job.negativePrompt;
         if (Number.isInteger(job.seed)) parameters.seed = job.seed;
       }
-      payload = {model: job.model, input: {messages: [{role: 'user', content}]}, parameters};
+      if (dashscope) payload = {model: job.model, input: {messages: [{role: 'user', content}]}, parameters};
+      else if (settings?.nativeParameters) {
+        Object.assign(payload, {prompt_extend: settings.promptExtend, enable_thinking: settings.enableThinking});
+        if (job.negativePrompt) payload.negative_prompt = job.negativePrompt;
+        if (Number.isInteger(job.seed)) payload.seed = job.seed;
+      }
+      if (zlhub) payload.prompt = job.prompt;
     }
     job.providerPayloadSha256 = digest(JSON.stringify(payload));
     // Keep exact effective arguments without persisting the base64 references or key.
-    job.submittedParameters = dashscope ? payload.parameters : {n: payload.n, size: payload.size, ...(payload.quality ? {quality: payload.quality} : {}), ...(payload.output_format ? {output_format: payload.output_format} : {})};
+    job.submittedParameters = dashscope ? payload.parameters : {n: payload.n, size: payload.size, ...(payload.quality ? {quality: payload.quality} : {}), ...(payload.output_format ? {output_format: payload.output_format} : {}), ...(zlhub ? {referenceCount: payload.image?.length || 0, ...(payload.seed !== undefined ? {seed: payload.seed} : {}), ...(payload.negative_prompt ? {negative_prompt: payload.negative_prompt} : {}), ...(payload.prompt_extend !== undefined ? {prompt_extend: payload.prompt_extend, enable_thinking: payload.enable_thinking} : {})} : {})};
     await save(job);
     const response = await request(endpoint, {method: 'POST', headers: {...authorization, 'Content-Type': 'application/json', ...(dashscope ? {'X-DashScope-Async': 'enable'} : {})}, body: JSON.stringify(payload), signal});
     const result = await jsonResponse(response);

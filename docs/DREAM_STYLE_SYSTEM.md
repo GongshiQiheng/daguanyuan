@@ -12,11 +12,11 @@
 
 `server/dream-style.mjs` 内置完整 `negativePrompt`，排除摄影、3D、塑料皮肤、玻璃眼、现代仙侠、海报、轮廓光、HDR、bloom、强虚化、过度金饰和图中文字。当前 DashScope 异步接口通过 `parameters.negative_prompt` 传递；同样的排除约束也保留在第八段，供通用协议回退。
 
-根据 [Qwen 官方接口文档](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference)，原生参数为 `prompt_extend`、`enable_thinking`、`negative_prompt`、`seed`，输入支持最多三张参考图。`enable_thinking` 只有在 `prompt_extend=true` 时才生效。因此默认配置记录“请求 thinking=true，实际 thinking=false”，不会声称关闭扩写后仍在启用扩写思考。
+生图原生参数为 `prompt_extend`、`enable_thinking`、`negative_prompt`、`seed`，输入支持最多三张参考图。`enable_thinking` 只有在 `prompt_extend=true` 时才生效。因此默认配置记录“请求 thinking=true，实际 thinking=false”，不会声称关闭扩写后仍在启用扩写思考。
 
 | 环境变量 | 本轮默认与用途 |
 | --- | --- |
-| `IMAGE_PROTOCOL` | 当前服务保留 `dashscope`。 |
+| `IMAGE_PROTOCOL` | `dashscope` 为原生异步接口；`zlhub` 为同步 Images 接口。 |
 | `IMAGE_MODEL` | 保留 `qwen-image-3.0-pro`。 |
 | `IMAGE_BASE_URL` | 沿用现有 DashScope API 基础地址。 |
 | `IMAGE_API_KEY` | 仅服务端；现有私有 `.env`／生产环境继续使用。 |
@@ -31,7 +31,7 @@
 
 ## 三层参考与来源
 
-维护入口为 `config/dream.references.json`。运行 `npm run content:dream-refs` 整理默认图，审阅后由 `npm run data:build` 将 `data/canon/dreamReferences.json` 发布到 `public/data/`。构建校验源图、派生图、回溯目录、字节数和 SHA-256；浏览器运行时仅访问本站资源，服务器将图像字节送往用户指定的生图服务。
+维护入口为 `config/dream.references.json`。运行 `npm run content:dream-refs` 整理默认图，审阅后由 `npm run data:build` 将 `data/canon/dreamReferences.json` 发布到 `public/data/`。构建校验源图、派生图、回溯目录、字节数和 SHA-256。ZLHub 模式仅把已审阅文件的本站公开地址发送给服务商，提交前再次获取公开文件并核对哈希；不一致时终止请求。
 
 | 层 | 默认资源 | 职责与限制 |
 | --- | --- | --- |

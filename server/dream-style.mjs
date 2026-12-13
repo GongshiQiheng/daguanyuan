@@ -15,13 +15,14 @@ export function renderingSettings(env) {
   // Extension fields are opt-in by a known protocol; generic Images endpoints
   // get ordinary fields and the same exclusions in the positive prompt.
   const dashscope = env.IMAGE_PROTOCOL === 'dashscope';
-  const native = dashscope && envBoolean(env.IMAGE_NATIVE_PARAMETERS, true);
+  const zlhub = env.IMAGE_PROTOCOL === 'zlhub';
+  const native = (dashscope || zlhub) && envBoolean(env.IMAGE_NATIVE_PARAMETERS, true);
   const promptExtend = envBoolean(env.IMAGE_PROMPT_EXTEND, false), enableThinking = envBoolean(env.IMAGE_ENABLE_THINKING, true);
   const rawSeed = env.IMAGE_SEED?.trim();
   const configuredSeed = rawSeed && /^\d+$/.test(rawSeed) && Number(rawSeed) <= 2147483647 ? Number(rawSeed) : null;
-  return {protocol: dashscope ? 'dashscope' : 'images', size: env.IMAGE_SIZE || '1536x1024',
+  return {protocol: dashscope ? 'dashscope' : zlhub ? 'zlhub' : 'images', size: env.IMAGE_SIZE || '1536x1024',
     promptExtend, enableThinking, thinkingEffective: native ? promptExtend && enableThinking : null,
-    nativeParameters: native, negativePromptTransport: native ? 'parameters.negative_prompt' : 'prompt-only',
-    referencesEnabled: dashscope && envBoolean(env.IMAGE_REFERENCE, true), configuredSeed,
+    nativeParameters: native, negativePromptTransport: native ? (zlhub ? 'negative_prompt' : 'parameters.negative_prompt') : 'prompt-only',
+    referencesEnabled: (dashscope || zlhub) && envBoolean(env.IMAGE_REFERENCE, true), configuredSeed,
     quality: env.IMAGE_QUALITY || null, outputFormat: env.IMAGE_OUTPUT_FORMAT || null};
 }
