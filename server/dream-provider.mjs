@@ -82,6 +82,11 @@ export async function renderDream(job, {env, endpoint, dashscope, publicRoot, ca
     await save(job);
   }
   while (!job.providerResult && job.providerTaskId) {
+    // A saved task belongs to its original provider. Never send a replacement
+    // provider's credential to the URL recorded by an earlier deployment.
+    if (new URL(job.providerEndpoint).origin !== new URL(endpoint).origin) {
+      throw new Error('此任务属于先前的生图服务，请使用原服务完成查询。');
+    }
     const response = await request(job.providerEndpoint, {headers: authorization, signal: AbortSignal.any([signal, AbortSignal.timeout(45000)])});
     const result = await jsonResponse(response), status = result.output?.task_status;
     if (status === 'SUCCEEDED') {

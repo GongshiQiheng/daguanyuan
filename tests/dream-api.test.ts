@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {createDreamApi, checkedImageUrl} from '../server/dream-api.mjs';
+import {renderDream} from '../server/dream-provider.mjs';
 
 vi.mock('node:dns/promises', () => ({lookup: vi.fn(async () => [{address:'93.184.216.34', family:4}])}));
 const roots: string[] = [], servers: {server:Server; api:ReturnType<typeof createDreamApi>}[] = [];
@@ -30,6 +31,15 @@ const post=(url:string, body:unknown={moment}, extra={})=>fetch(url,{method:'POS
 async function waitJob(url:string,id:string,status='ready') {let job: {id:string;imageSha256:string;attempts:string[];resumeAvailable:boolean;status:string}|undefined;await vi.waitFor(async()=>{job=(await(await fetch(url+'/jobs/'+id,{headers})).json()).job;expect(job?.status).toBe(status);},{timeout:4000,interval:20});return job as {id:string;imageSha256:string;attempts:string[];resumeAvailable:boolean;status:string};}
 
 describe('private generated-story album',()=>{
+  it('does not send a new provider credential to a previously saved task endpoint',async()=>{
+    const request=vi.fn();
+    const job={providerTaskId:'old-task-1234',providerEndpoint:'https://old-provider.example/tasks/old-task-1234',resumeAvailable:true};
+    await expect(renderDream(job,{
+      env:{IMAGE_API_KEY:'new-provider-secret'},endpoint:'https://new-provider.example/v1/images/generations',
+      request,signal:new AbortController().signal,save:vi.fn(),
+    })).rejects.toThrow('此任务属于先前的生图服务');
+    expect(request).not.toHaveBeenCalled();expect(job.resumeAvailable).toBe(true);
+  });
   it('protects credentials, literary boundaries and origin before making any paid request',async()=>{
     const request=vi.fn();const {url}=await serve(settings,request as typeof fetch);
     const config=JSON.stringify(await(await fetch(url+'/config')).json());expect(config).not.toContain(settings.IMAGE_API_KEY);
