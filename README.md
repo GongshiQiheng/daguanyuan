@@ -6,6 +6,10 @@
 
 ![实际浏览器全园截图](.impeccable/review/desktop.png)
 
+## 三维与叙事设计（未上线）
+
+[人物与分镜互动册](docs/world/WORLD.html)提供 36 位候选演员、120 回选题及 3 场可切换视角的站位示意。HTML 下载后可离线查看，含剧透。另见[世界与演绎设计](docs/world/DESIGN.md)、[三维重建计划](docs/world/3D-PLAN.md)和[11 张现状截图及加载实测](docs/world/3D-REVIEW.html)。
+
 ## 本轮重建
 
 15 处景点使用一份连续的地形、水岸、道路和位置配置。本轮按用户《图文索引.html》P01/P02 成对总平面与鸟瞰重构中央省亲组群、绕水及两侧院落；核对门后翠嶂、沁芳桥亭、藕香榭跨水接岸和凸碧—凹晶的高低邻接。模型、水面、园图和导览共享几何配置，新增独立俯瞰操作。详见 [空间重构依据](docs/SPATIAL_RECONSTRUCTION.md)。
