@@ -1,19 +1,11 @@
 import {chapterName} from './chapter';
-import {fetchJson} from '../providers/fetchJson';
+export {fetchRepertory} from './catalogue';
 import type {Repertory, RepertoryBeat, RepertoryScene} from './data';
 import type {ReplayRequest} from './navigation';
 
 export const observationNames = {heard: '听闻', seen: '亲见', inferred: '推想', mistaken: '误信', unidentified: '未辨明'};
 export const locationNames = {explicit: '原著明记', residency_inference: '依居所推定', display_only: '借景', unmodeled: '未列入园图'};
 export const sourceNumber = (id: string) => Number(id.slice(id.lastIndexOf('p') + 1));
-
-let catalogue: Repertory | undefined;
-export async function fetchRepertory(signal?: AbortSignal) {
-  if (catalogue) return catalogue;
-  const result = await fetchJson<Repertory>(import.meta.env.BASE_URL + 'data/repertory.json', signal);
-  if (result.version !== 1 || result.reviewStatus !== 'source_checked' || result.sourceEdition !== 'wikisource-collated') throw Error('剧目与校本不符');
-  return catalogue = result;
-}
 
 export function allowedRepertory(data: Repertory, limit: number | null): Repertory {
   if (limit === null) return data;

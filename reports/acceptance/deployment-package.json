@@ -1,5 +1,5 @@
 {
-  "directory": ".deploy/reference-20261223-142304-261046",
+  "directory": ".deploy/reference-20261223-150237-533412",
   "contents": [
     "dist/",
     "server.mjs",
@@ -7,9 +7,9 @@
     "Dockerfile",
     "server/private-corpus/"
   ],
-  "rawBytes": 277360019,
-  "compressedBytes": 219230188,
-  "uploadDirectoryBytes": 227931612,
+  "rawBytes": 277361617,
+  "compressedBytes": 219232114,
+  "uploadDirectoryBytes": 227933538,
   "uploadDirectoryBudgetMiB": 256,
   "buildAssets": [],
   "precompressedExtensions": [
@@ -39,5 +39,5 @@
       "distribution": "private_server_only"
     }
   ],
-  "createdAt": "2026-12-23T14:23:08.397855+00:00"
+  "createdAt": "2026-12-23T15:02:41.499802+00:00"
 }

@@ -1,4 +1,5 @@
 import {leaveCourt,useCourt,type SiteSession} from './repertory/court';
+import {fetchRepertory} from './repertory/catalogue';
 import {selectOverview} from './loading/arrival';
 import {retryChunk} from './loading/retryChunk';
 import {CourtLinks} from './panels/CourtLinks';
@@ -23,9 +24,18 @@ import {BookOpen,Compass,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,ChevronLeft,Ch
 import {useGarden,relatedPlaces} from './state/store';
 import {LocalCanonProvider} from './providers/LocalCanonProvider';
 import type {CanonData,CanonEvent,Source} from './data/types';
-const CourtPerformance=retryChunk(()=>import('./panels/CourtPerformance'));
+const CourtPerformance=retryChunk(()=>{
+ // Only after choosing a performance. The scene owns retry and error UI.
+ void import('./scene/CourtCast').catch(()=>{});
+ return import('./panels/CourtPerformance');
+});
 function CourtEntry({session}:{session:SiteSession}){
  const [attempt,retry]=useState(0);
+ useEffect(()=>{
+   const task=new AbortController();
+   void fetchRepertory(task.signal).catch(()=>{});
+   return ()=>task.abort();
+ },[attempt]);
  return <CourtPerformance key={attempt} args={{session}} onFailure={()=>useCourt.setState({cast:undefined})}
    loading={<button className="scene-loading replay-loading" onClick={leaveCourt}>正在入园 · 返回院落</button>}
    fallback={<div className="scene-loading replay-loading" role="alert">

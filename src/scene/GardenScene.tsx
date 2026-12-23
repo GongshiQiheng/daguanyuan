@@ -354,10 +354,16 @@ function World({manifest}:{manifest:Manifest}){
  const complete=structureReady&&(!finish||finishStatus?.id===detailId&&finishStatus?.tier===tier);
  const nearReady=!!architecturalFocus||structureReady;
  const sceneryReady=overviewReady||nearReady;
- const enrich=stage>=2&&(!conserve||complete||!!architecturalFocus);
- const [enriched,retain]=useStableState(false);
- useEffect(()=>{if(enrich)retain(true)},[enrich]);
- const fineTrees=enrich||enriched;
+ // A visitor may go straight from the courtyard into a performance. Keep
+ // the light canopy during entry on slow links, without evicting loaded trees.
+ const [fineTrees,retain]=useStableState(false);
+ useEffect(()=>{
+  if(fineTrees||stage<2)return;
+  if(!conserve||architecturalFocus){retain(true);return}
+  if(!complete||acting)return;
+  const timer=setTimeout(()=>retain(true),2500);
+  return ()=>clearTimeout(timer);
+ },[fineTrees,stage,conserve,architecturalFocus,complete,acting,detailId]);
  const [groundRevision,setGroundRevision]=useStableState(0);
  const retryOverview=(error:Error)=>{
   if(zoneRetryKey(error,base)==='ground'){
