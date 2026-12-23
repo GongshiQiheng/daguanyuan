@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-23",
+  "method": "见 docs/PERFORMANCE.md。各阶段单独计时。首屏仅统计园林就绪前完成的子资源，不含 HTML。",
+  "productionMacSystemProxy": {
+    "cold": {
+      "fc3c212": [
+        {
+          "uiMs": 3215.2,
+          "gardenMs": 16978.3,
+          "subresourceTransferBytes": 2490886,
+          "overviewStartMs": 9042
+        },
+        {
+          "uiMs": 3207.2,
+          "gardenMs": 18545.5,
+          "subresourceTransferBytes": 2490886,
+          "overviewStartMs": 9763
+        },
+        {
+          "uiMs": 1424.9,
+          "gardenMs": 5908.9,
+          "subresourceTransferBytes": 2490886,
+          "overviewStartMs": 2830
+        }
+      ],
+      "7bdb08f": [
+        {
+          "uiMs": 1514.3,
+          "gardenMs": 2744.2,
+          "subresourceTransferBytes": 1307249,
+          "overviewStartMs": 1843
+        },
+        {
+          "uiMs": 754.5,
+          "gardenMs": 2525.4,
+          "subresourceTransferBytes": 1224303,
+          "overviewStartMs": 1355
+        },
+        {
+          "uiMs": 2481.2,
+          "gardenMs": 4451.9,
+          "subresourceTransferBytes": 1307249,
+          "overviewStartMs": 3072
+        }
+      ]
+    },
+    "journey": {
+      "7bdb08f": [
+        {
+          "uiMs": 852.5,
+          "gardenMs": 3660.5,
+          "subresourceTransferBytes": 1307249,
+          "overviewStartMs": 2378,
+          "tier": "high",
+          "courtCoreMs": 1713.8,
+          "courtDetailMs": 4311.2,
+          "playableMs": 5608.9,
+          "catalogueStartFromPlayMs": 1814.3,
+          "castModuleStartFromPlayMs": 3118.3
+        },
+        {
+          "uiMs": 1270,
+          "gardenMs": 4028,
+          "subresourceTransferBytes": 1307249,
+          "overviewStartMs": 2345,
+          "tier": "low",
+          "courtCoreMs": 2611.9,
+          "courtDetailMs": 6855.9,
+          "playableMs": 5451.9,
+          "catalogueStartFromPlayMs": 2102.6,
+          "castModuleStartFromPlayMs": 2821.6
+        },
+        {
+          "uiMs": 961.2,
+          "gardenMs": 2937.5,
+          "subresourceTransferBytes": 1307249,
+          "overviewStartMs": 1548,
+          "tier": "low",
+          "courtCoreMs": 2684.3,
+          "courtDetailMs": 5143.1,
+          "playableMs": 5892.8,
+          "catalogueStartFromPlayMs": 2812,
+          "castModuleStartFromPlayMs": 3176
+        }
+      ],
+      "25f1996": [
+        {
+          "uiMs": 3079.3,
+          "gardenMs": 4746.7,
+          "subresourceTransferBytes": 1309612,
+          "overviewStartMs": 3579,
+          "tier": "low",
+          "courtCoreMs": 1333,
+          "courtDetailMs": 2608.4,
+          "playableMs": 2209.1,
+          "catalogueStartFromPlayMs": 375.6,
+          "castModuleStartFromPlayMs": 79.6
+        },
+        {
+          "uiMs": 698.2,
+          "gardenMs": 2821.9,
+          "subresourceTransferBytes": 1309612,
+          "overviewStartMs": 1091,
+          "tier": "low",
+          "courtCoreMs": 1082.3,
+          "courtDetailMs": 2626.2,
+          "playableMs": 1809,
+          "catalogueStartFromPlayMs": 87.5,
+          "castModuleStartFromPlayMs": 58.5
+        },
+        {
+          "uiMs": 649.5,
+          "gardenMs": 2206.7,
+          "subresourceTransferBytes": 1309612,
+          "overviewStartMs": 1164,
+          "tier": "low",
+          "courtCoreMs": 3036,
+          "courtDetailMs": 4382.1,
+          "playableMs": 2065.6,
+          "catalogueStartFromPlayMs": 175.9,
+          "castModuleStartFromPlayMs": 74.9
+        }
+      ]
+    },
+    "warm7bdb08f": {
+      "uiMs": 235.3,
+      "gardenMs": 742.4,
+      "subresourceTransferBytes": 619,
+      "overviewStartMs": null
+    },
+    "warm25f1996": {
+      "uiMs": 573,
+      "gardenMs": 1171.8,
+      "subresourceTransferBytes": 17872,
+      "overviewStartMs": null,
+      "courtCoreMs": 542.5,
+      "courtDetailMs": 844.4,
+      "playableMs": 834,
+      "modelNetworkRequests": 0
+    }
+  },
+  "local": {
+    "cold1500Kbps180ms": {
+      "fc3c212": {
+        "uiMs": 2656.4,
+        "gardenMs": 15046.9,
+        "subresourceTransferBytes": 2474443,
+        "overviewStartMs": 7527
+      },
+      "7bdb08f": [
+        {
+          "uiMs": 2371.5,
+          "gardenMs": 10549.3,
+          "subresourceTransferBytes": 1290806,
+          "overviewStartMs": 6753
+        },
+        {
+          "uiMs": 2074.6,
+          "gardenMs": 7994.8,
+          "subresourceTransferBytes": 1290806,
+          "overviewStartMs": 4253
+        }
+      ]
+    },
+    "reuseOldOverview7bdb08f": {
+      "uiMs": 2091.2,
+      "gardenMs": 4665.7,
+      "subresourceTransferBytes": 671624,
+      "overviewStartMs": null
+    },
+    "journey4000Kbps150ms": {
+      "7bdb08f": {
+        "uiMs": 1055,
+        "gardenMs": 3563.9,
+        "subresourceTransferBytes": 1290806,
+        "overviewStartMs": 1946,
+        "tier": "high",
+        "courtCoreMs": 5223.7,
+        "courtDetailMs": 12937.1,
+        "playableMs": 7652.5,
+        "catalogueStartFromPlayMs": 1260.7,
+        "castModuleStartFromPlayMs": 2153.7
+      },
+      "25f1996": {
+        "uiMs": 1026.3,
+        "gardenMs": 3579.2,
+        "subresourceTransferBytes": 1293927,
+        "overviewStartMs": 1942,
+        "tier": "high",
+        "courtCoreMs": 5273,
+        "courtDetailMs": 13024.6,
+        "playableMs": 2586.1,
+        "catalogueStartFromPlayMs": 53.3,
+        "castModuleStartFromPlayMs": 48.3
+      }
+    }
+  }
+}
