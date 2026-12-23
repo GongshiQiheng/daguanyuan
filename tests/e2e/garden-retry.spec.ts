@@ -34,7 +34,7 @@ const detailed={architecture:true,landscape:true,distant:false};
 
 test('a missing shared ground mask recovers both layers through one retry',async({page})=>{
  let failed=true,attempts=0,overviews=0;
- page.on('request',r=>{if(new URL(r.url()).pathname==='/models/overview-fast.glb')overviews++;});
+ page.on('request',r=>{if(new URL(r.url()).pathname==='/models/overview-shell-fast.glb')overviews++;});
  await page.route(url=>url.pathname==='/textures/ground/garden-ground-zones-fast.webp',route=>{
   attempts++;
   return failed?route.fulfill({status:404}):route.continue();
@@ -81,7 +81,7 @@ test('leaving a pending court and returning starts a fresh load without a stale 
 
 test('a missing HDR leaves the garden navigable and retries the environment loader alone',async({page})=>{
  let failed=true,attempts=0,overviews=0;
- page.on('request',r=>{if(new URL(r.url()).pathname==='/models/overview-fast.glb')overviews++;});
+ page.on('request',r=>{if(new URL(r.url()).pathname==='/models/overview-shell-fast.glb')overviews++;});
  await page.route(url=>url.pathname==='/textures/forest_grove.hdr',route=>{
   attempts++;
   return failed?route.fulfill({status:404}):route.continue();

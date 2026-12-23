@@ -1,11 +1,12 @@
 import { eventSchema, type CanonData, type CanonEvent, type Place, type Source } from '../data/types';
 import {editionCatalogSchema} from '../data/editions';
 import {fetchJson} from './fetchJson';
+import {canonBundle,canonFiles} from './canonBundle';
 export class LocalCanonProvider {
  async load(signal?:AbortSignal):Promise<CanonData>{
-  const files=['places','characters','events','sources','routes','relations','editionCatalog'];
-  const values=await Promise.all([...files.map(n=>`data/${n}.json`),'scene-manifest.json'].map(p=>fetchJson(import.meta.env.BASE_URL+p,signal)));
-  const data=Object.fromEntries([...files,'manifest'].map((n,i)=>[n,values[i]])) as unknown as CanonData;
+  const read=<T>(path:string)=>fetchJson<T>(import.meta.env.BASE_URL+path,signal);
+  const data=canonBundle?await read<CanonData>(canonBundle.path):
+   Object.fromEntries(await Promise.all(Object.entries(canonFiles).map(async([key,path])=>[key,await read(path)]))) as CanonData;
   data.events=data.events.map(e=>eventSchema.parse(e));data.editionCatalog=editionCatalogSchema.parse(data.editionCatalog);return data;
  }
  // Use the latest cited passage for the whole paragraph, even for new

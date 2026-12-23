@@ -1,4 +1,3 @@
-import GardenHorizon from './GardenHorizon';
 import {useEffect,useMemo} from 'react';
 import {useFrame} from '@react-three/fiber';
 import {useGLTF} from '@react-three/drei';
@@ -50,5 +49,5 @@ export default function UrbanContext(){
     refresh(camera,shadows?world.getObjectByName('garden-sun'):undefined);
   });
   useEffect(()=>()=>{scene.traverse(object=>{if(object instanceof THREE.InstancedMesh)object.dispose()})},[scene]);
-  return <><GardenHorizon/><primitive object={scene}/></>;
+  return <primitive object={scene}/>;
 }

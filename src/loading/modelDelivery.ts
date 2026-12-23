@@ -110,3 +110,11 @@ useGLTF.preload([],import.meta.env.BASE_URL+'draco/',true,loader=>{
   courtLoads.track(loader);
 });
 export function deliveryLoader(){return sharedLoader}
+
+/** Start the local worker bootstrap alongside the GLB. */
+export function prepareDecoder(){
+  const decoder=sharedLoader?.dracoLoader as Decoder|null;
+  if(!decoder)return;
+  recoverDecoder(decoder);
+  decoder.preload();
+}

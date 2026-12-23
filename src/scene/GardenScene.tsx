@@ -13,6 +13,7 @@ import {useSimulation,useWorldHidden} from '../simulation/store';
 import {currentWorld} from '../simulation/world';
 import {lazy,Suspense,useCallback,useDeferredValue,useEffect,useMemo,useRef,useLayoutEffect,Component,type ReactNode} from 'react';
 import {detailModel,finishModel,prioritizeAsset} from '../loading/assetDelivery';
+import {firstGarden,gardenAccents,slowArrival} from '../loading/arrival';
 import {useLoadingStages} from '../loading/stages';
 import {Canvas,useFrame,useThree,type ThreeEvent} from '@react-three/fiber';
 import {CameraControls,Html,Line,useGLTF,useProgress,useTexture} from '@react-three/drei';
@@ -29,6 +30,8 @@ import Understory from './Understory';
 import SunwenPlanting from './SunwenPlanting';
 import SunwenArchitecture from './SunwenArchitecture';
 import UrbanContext from './UrbanContext';
+import GardenHorizon from './GardenHorizon';
+import {prepareDecoder} from '../loading/modelDelivery';
 import SunwenLandscape from './SunwenLandscape';
 import {finishMaterials} from './materials';
 import {batchOverview,distantSurfaceVisible,eventPlaceId} from './batchOverview';
@@ -58,8 +61,27 @@ class ModelBoundary extends Component<BoundaryProps,{error:Error|null}>{
 const StudyDetail=lazy(()=>import('./StudyDetail'));
 const WinterLodge=lazy(()=>import('./WinterLodge'));
 const QujingRockery=lazy(()=>import('./QujingRockery'));
-function Overview({manifest,detailId,complete,onReady}:{manifest:Manifest;detailId:string|null;complete:boolean;onReady:(ready:boolean)=>void}){
- const gltf=useGLTF(base+manifest.overview),[light,soil,zones]=useTexture(groundResources(/-low|-fast/.test(manifest.overview)));const scene=useMemo(()=>{soil.colorSpace=THREE.SRGBColorSpace;const clone=gltf.scene.clone(true);finishMaterials(clone,light,soil,zones);return batchOverview(clone)},[gltf,manifest.overview,light,soil,zones]);
+let arrivalPath:string|undefined;
+export function preloadGarden(path:string){
+ if(arrivalPath)return;
+ arrivalPath=path;
+ useGLTF.preload(base+path);
+ prepareDecoder();
+ useTexture.preload(groundResources(true));
+}
+
+function Accents({onReady}:{onReady:(scene:THREE.Group)=>void}){
+ const model=useGLTF(base+gardenAccents);
+ useLayoutEffect(()=>onReady(model.scene),[model.scene,onReady]);
+ return null;
+}
+function Overview({manifest,detailId,complete,onReady,accents}:{manifest:Manifest;detailId:string|null;complete:boolean;onReady:(ready:boolean)=>void;accents:THREE.Group|null}){
+ const gltf=useGLTF(base+manifest.overview),[light,soil,zones]=useTexture(groundResources(/-low|-fast/.test(manifest.overview)));const scene=useMemo(()=>{soil.colorSpace=THREE.SRGBColorSpace;const clone=gltf.scene.clone(true);
+ // Rebuild one set of batches when the disjoint detail layer arrives.
+ // Keep the current shell visible during the entire fetch and decode.
+ if(accents)clone.add(accents.clone(true));
+ finishMaterials(clone,light,soil,zones);
+ return batchOverview(clone)},[gltf,manifest.overview,light,soil,zones,accents]);
  const compactRock=useGarden(s=>s.qualityLevel==='low');
  const releases=useRef(new Map<THREE.Object3D,ReturnType<typeof setTimeout>>());
  useEffect(()=>{
@@ -324,10 +346,18 @@ function World({manifest}:{manifest:Manifest}){
   return()=>clearTimeout(timer);
  },[currentPlace,core,finish,nearId]);
  const place=currentPlace?.id===settledId?currentPlace:undefined;
- const modelManifest=useMemo(()=>({...manifest,overview:'models/overview-fast.glb'}),[manifest]);
+ const modelManifest=useMemo(()=>({...manifest,overview:arrivalPath??firstGarden}),[manifest]);
+ const [accents,setAccents]=useStableState<THREE.Group|null>(null);
+ const split=modelManifest.overview===firstGarden;
+ const [conserve]=useStableState(slowArrival);
  const structureReady=!!place&&detailId===place.id&&detailStatus?.tier===tier;
  const complete=structureReady&&(!finish||finishStatus?.id===detailId&&finishStatus?.tier===tier);
  const nearReady=!!architecturalFocus||structureReady;
+ const sceneryReady=overviewReady||nearReady;
+ const enrich=stage>=2&&(!conserve||complete||!!architecturalFocus);
+ const [enriched,retain]=useStableState(false);
+ useEffect(()=>{if(enrich)retain(true)},[enrich]);
+ const fineTrees=enrich||enriched;
  const [groundRevision,setGroundRevision]=useStableState(0);
  const retryOverview=(error:Error)=>{
   if(zoneRetryKey(error,base)==='ground'){
@@ -349,20 +379,21 @@ function World({manifest}:{manifest:Manifest}){
   canvas.dataset.detailReady=complete?detailId:'';
   canvas.dataset.detailTier=structureReady?tier:'';
  }},[gl,detailId,structureReady,complete,tier]);
- useEffect(()=>{gl.shadowMap.autoUpdate=false;gl.shadowMap.needsUpdate=true;invalidate()},[gl,invalidate,selected,quality,detailId,loaded,hotspot,complete]);
- return <><Atmosphere environment={stage>=2}/>
- <ModelBoundary label="园林分区" sharedGround resetKey={groundRevision+':'+nearId} onRetry={retryZone} fallback={<>
+ useEffect(()=>{gl.shadowMap.autoUpdate=false;gl.shadowMap.needsUpdate=true;invalidate()},[gl,invalidate,selected,quality,detailId,loaded,hotspot,complete,accents]);
+ return <><GardenHorizon/><Atmosphere environment={stage>=2}/>
+ <ModelBoundary onRetry={retryOverview}><Suspense fallback={null}><Overview manifest={modelManifest} detailId={detailId} complete={complete} onReady={setOverviewReady} accents={accents}/></Suspense></ModelBoundary>
+ {sceneryReady&&<ModelBoundary label="园林分区" sharedGround resetKey={groundRevision+':'+nearId} onRetry={retryZone} fallback={<>
   <ModelBoundary><Suspense fallback={null}><SunwenArchitecture fast/></Suspense></ModelBoundary>
   <ModelBoundary><Suspense fallback={null}><SunwenLandscape fast/></Suspense></ModelBoundary>
  </>}>
   <Suspense fallback={null}><SunwenArchitecture placeId={nearId} fast={!nearReady} detailed={stage>=3&&nearReady}/></Suspense>
   <Suspense fallback={null}><SunwenLandscape placeId={nearId} fast={!nearReady} detailed={stage>=3&&nearReady}/></Suspense>
- </ModelBoundary>
- <ModelBoundary label="园外街坊" onRetry={()=>useGLTF.clear(base+'models/urban-context.glb')}><Suspense fallback={null}><UrbanContext/>{nearReady&&nearId==='daguanyuan_gate'&&<Suspense fallback={null}><GateDetails manifest={manifest} low={quality==='low'}/></Suspense>}</Suspense></ModelBoundary>
- <ModelBoundary onRetry={retryOverview}><Suspense fallback={null}><Overview manifest={modelManifest} detailId={detailId} complete={complete} onReady={setOverviewReady}/></Suspense></ModelBoundary>
+ </ModelBoundary>}
+ {sceneryReady&&<ModelBoundary label="园外街坊" onRetry={()=>useGLTF.clear(base+'models/urban-context.glb')}><Suspense fallback={null}><UrbanContext/>{nearReady&&nearId==='daguanyuan_gate'&&<Suspense fallback={null}><GateDetails manifest={manifest} low={quality==='low'}/></Suspense>}</Suspense></ModelBoundary>}
+ {split&&overviewReady&&<ModelBoundary label="全园" onRetry={()=>useGLTF.clear(base+gardenAccents)}><Suspense fallback={null}><Accents onReady={setAccents}/></Suspense></ModelBoundary>}
  {place&&core&&<DetailSlot key={place.id} place={place} requestedURL={base+core} onReady={setDetailId}/>}
  {place&&structureReady&&finish&&<DetailSlot key={finish} place={place} requestedURL={base+finish} finish onReady={setFinishId}/>}
- <ModelBoundary label="树影" onRetry={()=>{for(const suffix of ['', '-low', '-fast'])useTexture.clear(base+`textures/vegetation/canopy-atlas${suffix}.webp`);for(const name of ['scholar-tree','ginkgo','chinese-pine','shrub','willow','crabapple','white-blossom','red-maple'])useGLTF.clear(base+'models/vegetation/'+name+'.glb')}}><Suspense fallback={null}><LivingTrees season={season} manifest={manifest} coarse={stage<2} suspendNear={!!selected&&!structureReady}/></Suspense></ModelBoundary>
+ <ModelBoundary label="树影" onRetry={()=>{for(const suffix of ['', '-low', '-fast'])useTexture.clear(base+`textures/vegetation/canopy-atlas${suffix}.webp`);for(const name of ['scholar-tree','ginkgo','chinese-pine','shrub','willow','crabapple','white-blossom','red-maple'])useGLTF.clear(base+'models/vegetation/'+name+'.glb')}}><Suspense fallback={null}><LivingTrees season={season} manifest={manifest} coarse={!fineTrees} suspendNear={!!selected&&!structureReady}/></Suspense></ModelBoundary>
  {nearReady&&<ModelBoundary label="岸边草木" onRetry={()=>useGLTF.clear(base+'models/vegetation/ground-cover.glb')}><Suspense fallback={null}><GroundCover manifest={manifest}/></Suspense></ModelBoundary>}
  {nearReady&&<ModelBoundary label="竹下草木" onRetry={()=>useGLTF.clear([0,1].map(i=>base+`models/vegetation/fern-${i}.glb`))}><Suspense fallback={null}><Understory manifest={manifest}/></Suspense></ModelBoundary>}
  {nearReady&&<ModelBoundary label="庭院花木" onRetry={()=>useGLTF.clear(['iris','peony','lotus','chrysanthemum','orchid'].map(name=>base+`models/vegetation/${name}.glb`))}><Suspense fallback={null}><SunwenPlanting season={season} manifest={manifest}/></Suspense></ModelBoundary>}
@@ -397,7 +428,7 @@ function useSceneInsets(panelOpen:boolean,simulationOpen:boolean){
  },[panelOpen,simulationOpen]);
  return insets;
 }
-function Loading(){const {active}=useProgress();const loaded=useGarden(s=>s.loaded);const onSite=useCourt(s=>!!s.session);return active&&!onSite?<div className="scene-loading" role="status"><span className="live-dot"/>{loaded?'正在补齐园景细节':'园景正在后台展开'}<small>阅读、推演与切换页面均可继续</small></div>:null}
+function Loading(){const {active}=useProgress();const loaded=useGarden(s=>s.loaded);const onSite=useCourt(s=>!!s.session);return active&&!onSite?<div className="scene-loading" role="status"><span className="live-dot"/>{loaded?'正在补齐园景细节':'园景正在后台展开'}{!loaded&&<small>阅读、推演与切换页面均可继续</small>}</div>:null}
 function ContextHealth({onLost,onRestore}:{onLost:()=>void;onRestore:()=>void}){
  const {gl}=useThree();
  useLayoutEffect(()=>{

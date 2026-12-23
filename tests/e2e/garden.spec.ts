@@ -46,7 +46,7 @@ test('published scene, real canvas picking, literary links, all tours, settings 
 test('mobile bottom drawer and usable controls',async({page})=>{await page.setViewportSize({width:390,height:844});await ready(page);await expect(page.locator('.index')).toHaveClass(/closed/);await page.getByRole('button',{name:'展开索引',exact:true}).click();await page.locator('.place-row').filter({hasText:'潇湘馆'}).click();await expect(page.locator('.detail-panel')).toBeVisible();await expect(page.locator('.canvas-wrap')).toHaveAttribute('data-detail-ready','xiaoxiangguan');await shot(page,'reports/browser/garden-streaming/08-mobile.png');const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));expect(dimensions.scroll).toBe(dimensions.width);await page.getByRole('button',{name:'关闭详情',exact:true}).click();await page.getByRole('button',{name:'开始游园',exact:true}).click();await page.getByRole('button',{name:'暂停',exact:true}).click();await page.getByRole('button',{name:'退出导览',exact:true}).click()});
 test('model failure exposes retry and recovers',async({page})=>{
  let fail=true,attempts=0;
- await page.route(url=>url.pathname==='/models/overview-fast.glb',route=>{
+ await page.route(url=>url.pathname==='/models/overview-shell-fast.glb',route=>{
   attempts++;
   return fail?route.fulfill({status:503,body:'temporarily unavailable'}):route.continue();
  });

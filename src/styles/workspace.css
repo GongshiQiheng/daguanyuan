@@ -234,3 +234,13 @@
 .daily-dock button{font-size:13px;display:inline-flex;gap:5px;align-items:center;justify-content:center;min-height:42px;min-width:42px;padding:0 11px;color:inherit}
 .daily-dock button:hover{color:var(--accent)}
 @media(max-width:600px){.bottom-area.daily-active{bottom:max(12px,env(safe-area-inset-bottom));right:12px}}
+
+/* Keep the loading notice clear of the map and the bottom tour controls. */
+.garden-main .scene-loading:not(.replay-loading){left:50%;transform:translateX(-50%);width:max-content;bottom:100px;text-align:center}
+@media(max-width:760px){
+ .garden-main .scene-loading:not(.replay-loading){bottom:auto;top:37%;max-width:calc(100% - 32px)}
+}
+.garden-main .canvas-wrap[data-scene-ready="true"] .scene-loading{top:86px;right:24px;left:auto;bottom:auto;transform:none;padding:6px 10px;font-size:11px}
+@media(max-width:760px){
+ .garden-main .canvas-wrap[data-scene-ready="true"] .scene-loading{top:70px;right:12px}
+}

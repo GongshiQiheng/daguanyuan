@@ -1,9 +1,10 @@
 import {abortReason,throwIfAborted} from './abort';
+import {canonBundle} from '../providers/canonBundle';
 import delivery from '../../config/runtime-delivery.json';
 
 type Entry = {bytes:number;sha256:string};
 export const assetRevision=delivery.revision;
-const entries:Record<string,Entry>=delivery.entries;
+const entries:Record<string,Entry>=canonBundle?{...delivery.entries,[canonBundle.path]:canonBundle}:delivery.entries;
 /** Only route to a packed court when this delivery revision contains it. */
 export function detailModel(path:string) {
  const packed=path.replace(/^(models\/places(?:-low)?\/)(xiaoxiangguan|daguanlou)\.glb$/, '$1fast/$2.glb');
@@ -69,7 +70,7 @@ export class DownloadQueue{
    },0);
   };
  }
- enqueue(path:string,run:()=>Promise<Response>,signal?:AbortSignal,shared=false){
+ enqueue(path:string,run:()=>Promise<Response>,signal?:AbortSignal,shared=false,cached?:Promise<Response|null>){
   return new Promise<Response>((resolve,reject)=>{
    if(signal?.aborted){reject(abortReason(signal));return;}
    // FileLoader coalesces callbacks by URL until the first promise settles.
@@ -86,6 +87,15 @@ export class DownloadQueue{
    };
    signal?.addEventListener('abort',cancel,{once:true});
    this.jobs.push(job);this.pump();
+   // Serve a verified disk hit even when every network slot is busy. If this
+   // job has since started, run() owns the same lookup and response stream.
+   if(cached&&this.jobs.includes(job))void cached.then(hit=>{
+    if(!hit||job.leaving)return;
+    const i=this.jobs.indexOf(job);
+    if(i<0)return;
+    this.jobs.splice(i,1);
+    job.resolve(hit);
+   });
   });
  }
  private rank(path:string){return path.includes('-fast.glb')?0:priorities.has(path)||this.stageUsers.has(path)?1:path.startsWith('data/')||path==='scene-manifest.json'||path.startsWith('draco/')||path.startsWith('textures/characters-shared/')||path.startsWith('models/characters-stream/')&&path.endsWith('-low.glb')?2:path.startsWith('textures/')?3:4;}
@@ -143,6 +153,13 @@ export class PublicAssetCache{
   }
   this.indexed=true;
  }
+ async has(url:string){
+  try{
+   const cache=await this.open();
+   // Match only this exact content revision, without opening the model body.
+   return !!cache&&(await cache.keys(url)).some(key=>key.url===url);
+  }catch{return false;}
+ }
  async get(url:string){
   const cache=await this.open();
   try{
@@ -168,20 +185,56 @@ export class PublicAssetCache{
  }
  async remove(url:string){try{await (await this.open())?.delete(url);this.metadata.delete(url);}catch{/* Best effort. */}}
 }
-export async function readAsset(request:Request,entry:Entry,fetcher:typeof fetch,cache:PublicAssetCache,timeoutMs=90000):Promise<Response>{
+/** The reviewed size is for decoded bytes, unlike the compressed Content-Length.
+ * Keep one bounded buffer and allow a slow connection to finish while it makes progress. */
+async function readBody(response:Response,bytes:number,signal:AbortSignal,progress:()=>void){
+ throwIfAborted(signal);
+ progress();
+ if(!response.body?.getReader)return response.arrayBuffer();
+ const buffer=new Uint8Array(bytes);
+ const reader=response.body.getReader();
+ const cancel=()=>{void reader.cancel(abortReason(signal)).catch(()=>{});};
+ signal.addEventListener('abort',cancel,{once:true});
+ try{
+  let offset=0;
+  while(true){
+   const {done,value}=await reader.read();
+   throwIfAborted(signal);
+   if(done)break;
+   if(!value.byteLength)continue;
+   if(value.byteLength>bytes-offset){
+    void reader.cancel().catch(()=>{});
+    throw Error('Asset version/length mismatch');
+   }
+   buffer.set(value,offset);
+   offset+=value.byteLength;
+   progress();
+  }
+  if(offset!==bytes)throw Error('Asset version/length mismatch');
+  return buffer.buffer;
+ }finally{
+  signal.removeEventListener('abort',cancel);
+  reader.releaseLock();
+ }
+}
+export async function readAsset(request:Request,entry:Entry,fetcher:typeof fetch,cache:PublicAssetCache,timeoutMs=90000,lookup?:Promise<Response|null>):Promise<Response>{
  const mark=(phase:string)=>{if(import.meta.env.MODE==='test'&&typeof window!=='undefined'){const w=window as any;w.__gardenFetchPhases??={};w.__gardenFetchPhases[new URL(request.url).pathname]={phase,at:performance.now()};}};
  mark('cache');
  throwIfAborted(request.signal);
- const cached=await cache.get(request.url);
+ const cached=await (lookup??cache.get(request.url));
  throwIfAborted(request.signal);
  if(cached){mark('cached');return cached;}
  for(let attempt=0;attempt<3;attempt++){
   throwIfAborted(request.signal);const controller=new AbortController(),abort=()=>controller.abort(abortReason(request.signal));
-  request.signal.addEventListener('abort',abort,{once:true});const deadline=setTimeout(()=>controller.abort(new DOMException('资源下载超时','TimeoutError')),timeoutMs);
+  request.signal.addEventListener('abort',abort,{once:true});
+  const timeout=()=>controller.abort(new DOMException('资源下载超时','TimeoutError'));
+  let deadline=setTimeout(timeout,timeoutMs);
+  const progress=()=>{clearTimeout(deadline);deadline=setTimeout(timeout,timeoutMs);};
   try{
    mark('headers');const response=await fetcher(new Request(request,{signal:controller.signal}));
    if(!response.ok){if(![408,429,500,502,503,504].includes(response.status))return response;throw Error('Temporary asset response '+response.status);}
-   mark('body');const body=await response.arrayBuffer();throwIfAborted(controller.signal);mark('hash');
+   mark('body');const body=await readBody(response,entry.bytes,controller.signal,progress);
+   clearTimeout(deadline);throwIfAborted(controller.signal);mark('hash');
    // Detect stale CDN bodies or HTML fallbacks before they poison the decoder/cache.
    if(body.byteLength!==entry.bytes)throw Error('Asset version/length mismatch');
    if(globalThis.crypto?.subtle){const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',body))].map(b=>b.toString(16).padStart(2,'0')).join('');if(hash!==entry.sha256)throw Error('Asset integrity mismatch');}
@@ -205,6 +258,19 @@ export async function readAsset(request:Request,entry:Entry,fetcher:typeof fetch
  throw Error('资源未载入');
 }
 let deliveryQueue:DownloadQueue|undefined;
+let deliveryCache:PublicAssetCache|undefined;
+/** The queue already owns retries and the network idle timer for these GETs. */
+export function isManagedAsset(url:string){
+ if(!deliveryQueue||typeof location==='undefined')return false;
+ const base=new URL(import.meta.env.BASE_URL,location.href),u=new URL(url,location.href);
+ return u.origin===base.origin&&u.pathname.startsWith(base.pathname)&&Object.hasOwn(entries,u.pathname.slice(base.pathname.length));
+}
+export async function cachedAssetAvailable(path:string){
+ try{
+  if(!deliveryCache||!isManagedAsset(path))return false;
+  return await deliveryCache.has(versionAsset(path));
+ }catch{return false;}
+}
 export function reserveStageModel(url:string){
  if(!deliveryQueue||typeof location==='undefined')return;
  const base=new URL(import.meta.env.BASE_URL,location.href),model=new URL(url,location.href);
@@ -217,6 +283,11 @@ export function installAssetDelivery(){
  const connection=(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string}}).connection;
  const queue=new DownloadQueue(connection?.saveData||/2g|3g/.test(connection?.effectiveType??'')?2:3);
  deliveryQueue=queue;
+ deliveryCache=cache;
+ const enqueue=(path:string,request:Request,shared=false)=>{
+  const lookup=cache.get(request.url);
+  return queue.enqueue(path,()=>readAsset(request,entries[path],raw,cache,undefined,lookup),request.signal,shared,lookup);
+ };
  const inFlight=new Map<string,Promise<Response>>();
  if(import.meta.env.MODE==='test')(window as any).__gardenDownloads=()=>queue.snapshot();
  window.fetch=(input,init)=>{
@@ -240,7 +311,7 @@ export function installAssetDelivery(){
      controller.signal.addEventListener('abort',()=>inFlight.delete(versioned.url),{once:true});
     }
     const job=controller?new Request(versioned,{signal:controller.signal}):versioned;
-    work=queue.enqueue(path,()=>readAsset(job,entries[path],raw,cache),job.signal,true);
+    work=enqueue(path,job,true);
     inFlight.set(versioned.url,work);
     void work.finally(()=>{
      if(inFlight.get(versioned.url)===work)inFlight.delete(versioned.url);
@@ -250,6 +321,6 @@ export function installAssetDelivery(){
    }
    return work.then(response=>response.clone());
   }
-  return queue.enqueue(path,()=>readAsset(versioned,entries[path],raw,cache),request.signal);
+  return enqueue(path,versioned);
  };
 }

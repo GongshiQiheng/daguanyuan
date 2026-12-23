@@ -2,10 +2,10 @@
   "source": "public/textures/vegetation/canopy-atlas.webp",
   "sourceSha256": "85e10a85fd505bcbedac51c1425daa1bbeeb14d46951d9e5cdb94ae2cff2a62c",
   "sourceLicenseEvidence": "public/textures/vegetation/canopy-atlas.webp.json",
-  "sha256": "4f1f011170772ddb4cedc80b8a4def688d6d7543a7cd8d0621353d25909d85bf",
-  "tile": 128,
+  "sha256": "2c1ff5562c03fd85785bdf786b7873f83805abdc97d0766fd7c7c5cdb920ab61",
+  "tile": 96,
   "columns": 5,
   "rows": 8,
   "origin": "Project-authored local tree renders, downsampled for the opening view. See source atlas for all cameras and per-tile provenance.",
-  "method": "Lanczos3 downsample to 128px tiles; WebP quality 84, alpha 82"
+  "method": "Lanczos3 downsample to 96px tiles; WebP quality 76, alpha 72"
 }

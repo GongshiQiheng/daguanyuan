@@ -153,13 +153,13 @@ const atlas='public/textures/vegetation/canopy-atlas.webp';
 const preview='public/textures/vegetation/canopy-atlas-fast.webp';
 const origin=JSON.parse(readFileSync(atlas+'.json'));
 if(hash(readFileSync(atlas))!==origin.sha256)throw Error('Tree atlas source changed');
-const thumbnail=await sharp(atlas).resize(128*origin.columns,128*origin.rows).webp({quality:84,alphaQuality:82,effort:5}).toBuffer();
+const thumbnail=await sharp(atlas).resize(96*origin.columns,96*origin.rows).webp({quality:76,alphaQuality:72,effort:5}).toBuffer();
 outputs.set(preview,thumbnail);
 outputs.set(preview+'.json',JSON.stringify({
  source:atlas,sourceSha256:origin.sha256,sourceLicenseEvidence:atlas+'.json',
- sha256:hash(thumbnail),tile:128,columns:origin.columns,rows:origin.rows,
+ sha256:hash(thumbnail),tile:96,columns:origin.columns,rows:origin.rows,
  origin:'Project-authored local tree renders, downsampled for the opening view. See source atlas for all cameras and per-tile provenance.',
- method:'Lanczos3 downsample to 128px tiles; WebP quality 84, alpha 82'
+ method:'Lanczos3 downsample to 96px tiles; WebP quality 76, alpha 72'
 },null,2)+'\n');
 const initial=reports.filter(r=>r.target.endsWith('-fast.glb')).reduce((n,r)=>n+r.brotliBytes,0);
 if(initial>1400000)throw Error('First-view geometry over 1.4MB Brotli: '+initial);
@@ -198,3 +198,4 @@ mkdirSync(dirname(report),{recursive:true});
 writeFileSync(report,JSON.stringify({interpretation:'Runtime LOD and sector delivery only. No new literary or architectural evidence.',manifestSha256:hash(readFileSync('public/scene-manifest.json')),brotliQuality:8,initial,models:reports,textures:textureReports},null,2)+'\n');
 
 await import('./prepare_fast_courts.mjs');
+await import('./prepare_overview.mjs');

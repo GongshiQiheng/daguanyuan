@@ -1,0 +1,57 @@
+{
+  "source": "public/models/overview-fast.glb",
+  "files": {
+    "shell": "public/models/overview-shell-fast.glb",
+    "accents": "public/models/overview-fast-accents.glb"
+  },
+  "sourceSha256": "b349034c9da529f9966d45464b87dc71ed678aa5a9fbe02f1e5ccfec55a9f76e",
+  "sourceBrotliBytes": 950754,
+  "parts": {
+    "shell": {
+      "sha256": "e9e7f50e0f1ee2d73928afe59065a36f01cbe0f4d3ac423dd7fbc421ad3c4117",
+      "bytes": 566024,
+      "brotliBytes": 338839,
+      "triangles": 165641,
+      "blocks": 159,
+      "places": [
+        "aojingxiguan",
+        "daguanlou",
+        "daguanyuan_gate",
+        "daoxiangcun",
+        "dicuiting",
+        "hengwuyuan",
+        "longcuian",
+        "luxuean",
+        "nuanxiangwu",
+        "ouxiangxie",
+        "qiushuangzhai",
+        "qujingtongyou",
+        "tubishanzhuang",
+        "xiaoxiangguan",
+        "yihongyuan"
+      ]
+    },
+    "accents": {
+      "sha256": "e3aa5f516e15dc80853cfe211ec57606c0603d0c93fee4bb964fcf9c59367877",
+      "bytes": 846372,
+      "brotliBytes": 616528,
+      "triangles": 82948,
+      "blocks": 181,
+      "places": [
+        "aojingxiguan",
+        "daguanyuan_gate",
+        "daoxiangcun",
+        "dicuiting",
+        "hengwuyuan",
+        "longcuian",
+        "luxuean",
+        "nuanxiangwu",
+        "ouxiangxie",
+        "qiushuangzhai",
+        "tubishanzhuang",
+        "xiaoxiangguan",
+        "yihongyuan"
+      ]
+    }
+  }
+}

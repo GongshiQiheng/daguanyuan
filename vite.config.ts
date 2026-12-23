@@ -1,5 +1,6 @@
 import {defineConfig,loadEnv,type Plugin} from 'vite';
 import react from '@vitejs/plugin-react';
+import {canonBundlePlugin} from './scripts/canonBundle';
 import {createSimulationApi} from './server/simulation-api.mjs';
 import {createDreamApi} from './server/dream-api.mjs';
 // Walk static imports only: reading a point on the map should never
@@ -25,12 +26,13 @@ const entryBudget:Plugin={
  },
 };
 
-export default defineConfig(({mode}) => {
+export default defineConfig(({mode,command}) => {
+ const canon=command==='build'&&mode==='production'&&canonBundlePlugin(process.cwd());
  const env=loadEnv(mode,process.cwd(),'');
  const attach=(server:import('vite').ViteDevServer|import('vite').PreviewServer)=>{
   const handler=createSimulationApi(env,fetch,{corpusRoot:'public/data/corpus'}),dreams=createDreamApi(env);
   server.middlewares.use((req,res,next)=>{void dreams(req,res).then(handled=>handled||handler(req,res)).then(handled=>{if(!handled)next()}).catch(next)});
   server.httpServer?.once('close',()=>dreams.close());
  };
- return {base:'./',plugins:[react(),entryBudget,{name:'garden-simulation-api',configureServer:attach,configurePreviewServer:attach}],build:{manifest:true,chunkSizeWarningLimit:1200},server:{host:'127.0.0.1'}};
+ return {base:'./',plugins:[react(),entryBudget,canon,{name:'garden-simulation-api',configureServer:attach,configurePreviewServer:attach}],build:{manifest:true,chunkSizeWarningLimit:1200},server:{host:'127.0.0.1'}};
 });

@@ -33,7 +33,9 @@ test('touch phone on throttled 4G loads the small overview and mobile courtyard'
  await page.waitForFunction(()=>(window as any).__gardenLoading.stage===3);
  await page.waitForLoadState('networkidle');
  const settled=await capture(page);
- for(const name of ['overview','sunwen-architecture','sunwen-landscape']){
+ expect(requests).toContain('/models/overview-fast-accents.glb');
+ expect(requests).not.toContain('/models/overview-fast.glb');
+ for(const name of ['overview-shell','sunwen-architecture','sunwen-landscape']){
   expect(requests).toContain('/models/'+name+'-fast.glb');
  }
  expect(requests.filter(r=>/^\/models\/(places(?:-\w+)?|sunwen-fast|characters(?:-stream)?)\//.test(r))).toEqual([]);
