@@ -1,6 +1,6 @@
 # 火山引擎 · 当前部署
 
-正式入口为 **https://daguanyuan.inspiralai.com/**。2026-11-29 已在域名解析结果、直连 HTTPS 和 SSH 三处核实火山引擎生产实例。
+正式入口为 **https://daguanyuan.inspiralai.com/**。2026-12-23 已核对域名解析、直连 HTTPS 与 SSH 主机名。
 
 | 项目 | 当前配置 |
 | --- | --- |
@@ -14,7 +14,11 @@
 
 18项旧站配置迁入，平台端口引用 `${WEB_PORT}` 改为容器固定3000。应用以UID1000运行，根文件系统只读，限制内存768MiB、CPU 1核，自动重启并检查 `/healthz`。私有癸酉108回正文保留在镜像的服务器目录，公共请求404；公开模型、贴图、三版本目录均由本站提供。
 
-当前应用镜像：`daguanyuan:ui-clean-20261110`（2026-11-10 推演界面精简与IF阅读区域修正）；上一可用镜像 `daguanyuan:wide-view-20261110`。
+当前镜像为 `daguanyuan:fc3c212`，对应[园中看戏与三维升级](world/UPGRADE.md)。切换前实机运行的 `daguanyuan:zlhub-6d7c19a` 已保留，可原地回退。回退应用时沿用现有画册和密钥，避免用旧备份覆盖新画作。
+
+2026-12-23 在隔离容器核对 1,043 项公开资源及 108 回私有正文后，仅更新 `garden` 服务。切换前确认无排队或生成中的画作，备份在服务器项目目录的 `backups/before-fc3c212/`。切换后 5 份画册记录及对应图片共 10 个文件的 SHA-256 全部一致。运行配置与原容器一致。Compose 会提示旧的 `WEB_PORT` 占位符未设置，容器内已核实有效端口为 3000。
+
+上线后运行 `scripts/verify_deployment.py`，容器健康，44 份 HTTPS 文件与本地构建一致，旧入口及私有路径均返回 404。实测访问口令有效、匿名访问被拒绝、临时画册身份看不到已有画作。经生产网关检查潇湘馆细节模型，Brotli、gzip 和未压缩响应的解码哈希相同，携带匹配 ETag 的请求返回 304。公网剧目数据包含 120 回、233 场、371 镜。加载时间仍以[本地测量条件](world/UPGRADE.md#加载与复访)为准，公网链路速度会影响实际体验。
 
 ## 发布与回退
 
@@ -28,11 +32,11 @@
 
 当前 runtime 是 `companion-docker`，Docker socket 为 `unix:///run/companion-docker/docker.sock`；默认 Docker/containerd 保持禁用，禁止全局清理。大观园端口已并入正式 Compose，不再依赖 `/srv/migration-staging/daguanyuan.override.yaml`。原生 HTTPS 网关入口为 `/srv/swm-app/current/deploy/Caddyfile`，大观园站点位于 `/etc/caddy/migrated-projects.caddy`。只更新本项目站点，保留其他项目及全部 import。
 
-发布后执行 `conda run -n daguanyuan python scripts/verify_deployment.py --ssh-target <已配置的SSH别名>`。如 SSH 使用独立配置文件，追加 `--ssh-config <配置文件路径>`。核验需要本次构建的 `dist/`。上传 tar 时使用 `COPYFILE_DISABLE=1 tar -czf ...`，避免打包 macOS 的 `._*` 元数据。
+发布后执行 `conda run -n daguanyuan python scripts/verify_deployment.py --ssh-target <已配置的SSH别名>`。如 SSH 使用独立配置文件，追加 `--ssh-config <配置文件路径>`。核验需要本次构建的 `dist/`。上传 tar 时使用 `COPYFILE_DISABLE=1 tar --no-xattrs -czf ...`，避免打包 macOS 的 `._*` 元数据。
 
 ## 旧网址与本机存档
 
-2026-10-28 用户明确无需继续保留旧入口。核对旧卷中的3幅画作及3份元数据与阿里云副本 SHA-256 全部一致、新站健康后，已删除 Zeabur 香港旧项目 `daguanyuan-rumeng`（`6ac7c8653913920b91cae35c`）。正式入口仍为 https://daguanyuan.inspiralai.com/ ，业务、模型调用和新增画册均在阿里云完成。搬迁桥源码及网页已删除，历史可由Git提交 `6218726` 追溯，旧网址不再提供服务。
+2026-10-28 用户明确无需继续保留旧入口。核对旧卷中的3幅画作及3份元数据与阿里云副本 SHA-256 全部一致、新站健康后，已删除 Zeabur 香港旧项目 `daguanyuan-rumeng`（`6ac7c8653913920b91cae35c`）。正式入口仍为 https://daguanyuan.inspiralai.com/ ，当时业务、模型调用和新增画册迁入阿里云，现由火山引擎实例承载。搬迁桥源码及网页已删除，历史可由Git提交 `6218726` 追溯，旧网址不再提供服务。
 
 故事及IF存档仍留在用户浏览器，不在服务器，更换域名不会自动共享浏览器存储。此前搬迁桥通过固定双域名与窗口身份验证转移本机存档、访问口令、画册身份和画作，遇到新站不同存档时拒绝覆盖；旧入口删除后，该跨域导入入口已停用。此次没有清除任何用户浏览器的本机存储。三维缓存可在新站重新生成。
 
