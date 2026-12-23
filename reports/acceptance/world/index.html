@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>大观园 · 园中看戏｜三维实录与改造对照</title>
+<link rel="stylesheet" href="world.css">
+<script src="world.js" defer></script>
+</head>
+<body>
+<div class="top">
+<header class="page">
+  <a class="brand" href="#screen"><span aria-hidden="true">梦</span>大观园<span>入梦</span></a>
+  <nav aria-label="本页"><a href="#screen">看戏</a><a href="#cast">人物</a><a href="#compare">今昔</a><a href="#measure">实测</a></nav>
+</header>
+</div>
+<main>
+  <div class="theatre">
+    <section class="page" id="screen" aria-labelledby="filmTitle">
+      <div class="opening">
+        <div><h1 id="filmTitle">园中看戏</h1><p id="intro">从省亲夜的满园灯火，到中秋的半席与一声笛。</p></div>
+        <div class="choice" aria-label="选择短片" role="group" id="films">
+          <button data-film="garden" aria-pressed="true">园中看戏<small>01′20″</small></button>
+          <button data-film="morning" aria-pressed="false">潇湘晨读<small>00′22″</small></button>
+        </div>
+      </div>
+      <div class="program">
+        <div class="screen">
+          <video playsinline controls aria-label="园中看戏" preload="none" width="1600" height="900"
+            poster="gallery/lead.webp" src="garden.mp4" aria-describedby="soundNote">请直接打开下方视频文件。</video>
+          <button class="start" aria-label="播放园中看戏"></button>
+        </div>
+        <div class="reel">
+          <div class="reel-title"><span id="edition">原著选演</span><span id="summary">八处园景 · 十七镜</span></div>
+          <div id="chapters" role="group" aria-label="按场次播放"></div>
+        </div>
+      </div>
+      <div class="footline"><p id="soundNote">浏览器三维画面实录，配环境声和动作音效，无人物配音。选演含剧透。</p><span><a href="garden.mp4">打开园中看戏 ↗</a><a href="morning.mp4">打开潇湘晨读 ↗</a></span></div>
+      <details class="transcript"><summary>展开分镜文字与声音提示</summary><ol id="script"></ol></details>
+    </section>
+  </div>
+  <section class="page spread" id="cast" aria-labelledby="cast-title">
+    <div class="eyebrow">人物谱 <span>壹</span></div>
+    <div class="section-head">
+      <div><h2 id="cast-title">十人试妆</h2><p>从百位能入画的人物中选出十位。点图可放大，左右键可换人。</p></div>
+      <div class="choice" role="group" id="dress" aria-label="选择人物取景">
+        <button data-mode="front" aria-pressed="true">正面</button>
+        <button data-mode="blue" aria-pressed="false">侧转</button>
+        <button data-mode="robe" aria-pressed="false">衣饰</button>
+        <button data-mode="whole" aria-pressed="false">全身</button>
+      </div>
+    </div>
+    <div id="portraits" class="portraits"></div>
+    <p class="note">取自本地人物谱。宝黛钗凤为精细模型，其余六人使用常规模型。侧转选用“含愁”表情，衣饰和全身选用“浅笑”。</p>
+    <div class="linkline"><a href="../../characters/silk/portraits.jpg">百人图册 ↗</a><a href="../../characters/silk/periods.jpg">分期衣冠 ↗</a><a href="../../../docs/CHARACTERS.md">模型、素材与授权 ↗</a></div>
+  </section>
+  <section class="page spread" id="compare" aria-labelledby="compare-title">
+    <div class="eyebrow">重建对照 <span>贰</span></div>
+    <div class="section-head">
+      <div><h2 id="compare-title">镜中今昔</h2><p id="pairCaption"></p></div>
+      <div id="choosePair" class="choice" role="group" aria-label="选择对照对象"></div>
+    </div>
+    <div class="pair" id="pair">
+      <figure><figcaption>改造前 <span>12 月 13 日</span></figcaption><button class="compareImage" aria-label="放大改造前画面"><img id="before" alt=""></button></figure>
+      <figure><figcaption>改造后 <span>12 月 23 日</span></figcaption><button class="compareImage" aria-label="放大改造后画面"><img id="after" alt=""></button></figure>
+    </div>
+    <p class="note" id="method"></p>
+    <div class="linkline"><a href="../../../docs/world/3D-REVIEW.html">改造前 11 张截图 ↗</a><a href="../../../docs/SUNWEN_STYLE.md">园景与艺术取舍 ↗</a></div>
+  </section>
+  <section class="page spread" id="narrative" aria-labelledby="narrative-title">
+    <div class="eyebrow">镜头与原文 <span>叁</span></div>
+    <h2 id="narrative-title">谁在场，谁知情</h2>
+    <p>从原文划线处进入一镜，也能沿一方手帕、一位人物或一座院落追看。点下图可跳到短片中的片段。</p>
+    <div class="examples">
+      <article><button data-cut="1"><img loading="lazy" width="1600" height="900" src="gallery/door.webp" alt="播放黛玉在怡红院外叫门"></button><h3><span>二十六回</span>门里没听清</h3><p>晴雯没辨出门外是谁。黛玉听见了笑声，却不知道院里的缘故。镜头可以换边，门要到下一回才开。</p></article>
+      <article><button data-cut="3"><img loading="lazy" width="1600" height="900" src="gallery/chase.webp" alt="播放宝钗在滴翠亭外停扇"></button><h3><span>二十七回</span>蝶影到窗前</h3><p>扇子随蝶影停下来，亭内的声音才贴近。宝钗后来喊出黛玉的名字，镜头仍让观众看清窗外没有黛玉。</p></article>
+      <article><button data-cut="7"><img loading="lazy" width="1600" height="900" src="gallery/picture.webp" alt="播放暖香坞揭开画上薄纱"></button><h3><span>四十八回</span>揭纱认画</h3><p>先看惜春的画只成了三分，再顺着香菱的手看画中人物。画是场内道具，画里的人与屋里的人分开记录。</p></article>
+    </div>
+    <p class="note">短片摘取部分动作。项目中 120 回全文可读，后四十回标为程高续回。233 场、371 镜重点落在 266 个正文段落，全书共 2,371 段。51 场、111 镜可在 15 处园景中就地看。</p>
+    <div class="linkline"><a href="../repertory/CHAPTER_COVERAGE.md">逐回选段 ↗</a><a href="../repertory/MOTIFS.md">物件与意象 ↗</a><a href="../repertory/SOURCE_REVIEW.md">原文依据 ↗</a></div>
+  </section>
+  <section class="page spread" id="measure" aria-labelledby="measure-title">
+    <div class="eyebrow">本地验收 <span>肆</span></div>
+    <h2 id="measure-title">入园与换景</h2>
+    <p>下行 10 Mbps、延迟 100 毫秒，浏览器未降低处理器速度。手机列用 390 × 844 视口模拟，桌面为 1470 × 753。</p>
+    <div class="measure">
+      <table>
+        <caption>桌面与手机视口的载入数据</caption>
+        <thead><tr><th>观察项</th><th>原桌面</th><th>新桌面</th><th>新手机</th></tr></thead>
+        <tbody>
+          <tr><th>冷启动总览</th><td>4.80、5.12 秒</td><td>3.20 秒</td><td>3.22 秒</td></tr>
+          <tr><th>首屏传输</th><td>4.03 MB</td><td>2.47 MB</td><td>2.47 MB</td></tr>
+          <tr><th>停留首页</th><td>10.38 MB</td><td>4.43 MB</td><td>3.18 MB</td></tr>
+          <tr><th>初进潇湘馆新增</th><td>12.70 MB</td><td>4.59 MB</td><td>4.21 MB</td></tr>
+          <tr><th>热刷新</th><td>约 1.49 秒</td><td>1.04 秒</td><td>1.05 秒</td></tr>
+        </tbody>
+      </table>
+      <div class="memo">
+        <h3>连游三轮，复用贴图</h3>
+        <p>连续游过 15 处景点三轮，桌面精细画质下，128 张共享贴图的解码总次数从 851 降至 383。活跃图片的像素内存峰值估算从 69.5 降至 44.5 MiB。</p>
+        <p>该项对比本轮贴图复用改动前后两版。只按每像素四字节折算，不含显存副本和多级纹理。</p>
+      </div>
+    </div>
+    <p class="note">最终交付包冷、热启动各取三次中位数，首页停留 30 秒和首次选院各取一轮。传输统计同源子资源。旧手机停留首页为 8.54 MB。线上和真机尚未测量。</p>
+    <div class="linkline"><a href="../../../docs/world/UPGRADE.md">完整升级记录 ↗</a><a href="measurements.json">测量明细 ↗</a></div>
+  </section>
+</main>
+<footer><div class="page"><span>大观园 · 入梦　/　本地验收</span><a href="#screen">回到片首 ↑</a></div></footer>
+<dialog id="full" aria-labelledby="full-label">
+  <div class="modal-head"><strong id="full-label"></strong><button id="close" aria-label="关闭大图">关闭　×</button></div>
+  <img alt="" id="large">
+  <div class="modal-foot"><button id="prev">← 上一张</button><span id="count"></span><button id="next">下一张 →</button></div>
+</dialog>
+</body>
+</html>

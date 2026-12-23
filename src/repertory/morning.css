@@ -1,0 +1,34 @@
+.morning-study{display:flex;flex-direction:column;flex:1;min-height:0;background:#162b2b;color:#f8edd5}
+.morning-study>header{display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 6px max(22px,env(safe-area-inset-left))}
+.morning-study h2,.morning-caption{font:normal 21px/1.5 "Songti SC","STSong","Noto Serif SC",serif;letter-spacing:.1em}
+.morning-study>header small{font-size:12px;color:var(--gilt);letter-spacing:.1em}
+.morning-spacer{flex:1}
+.morning-stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.morning-study>footer{padding:10px max(20px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));width:min(980px,100%);align-self:center}
+.morning-study .morning-caption{font-size:16px;text-align:center;letter-spacing:.075em}
+.morning-choices,.morning-choices>*{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.morning-choices{margin-top:3px}
+.morning-choices button,.morning-choices select{min-height:36px;padding:4px 12px;font-size:14px;color:#d1dacf}
+.morning-choices button[aria-current],.morning-study button[aria-pressed=true]{color:var(--gilt);background:#f3d6a714}
+.morning-choices button[aria-current]{box-shadow:inset 0 -1px var(--gilt)}
+@media(max-width:620px){
+  .morning-study>header{gap:4px;padding-inline:14px 6px}
+  .morning-study h2{font-size:17px;margin-right:5px}
+  .morning-study>header small{letter-spacing:0}
+  .morning-study>footer{padding-inline:14px}
+  .morning-study .morning-caption{font-size:14px;letter-spacing:0}
+  .morning-study .track-line{margin-top:4px}
+  .morning-choices{flex-direction:column;gap:0}
+  .morning-choices>*{gap:2px;width:100%;justify-content:space-around}
+  .morning-choices button,.morning-choices select{padding-inline:8px;min-width:70px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .morning-study>header{position:absolute;top:0;left:0;right:0;z-index:2;padding-block:0;background:linear-gradient(#081812ad,transparent)}
+  .morning-study h2{font-size:16px}
+  .morning-study>footer{display:flex;flex-direction:column;padding-block:0}
+  .morning-study .morning-caption{font-size:13px;letter-spacing:0;padding-top:3px}
+  .morning-choices{flex-direction:row;gap:4px;margin:0}
+  .morning-choices>*{width:auto;gap:1px}
+  .morning-choices :is(button,select){font-size:12px;padding:0 5px;min-width:0;min-height:31px}
+  .morning-study .go-play{height:32px;width:32px}
+}

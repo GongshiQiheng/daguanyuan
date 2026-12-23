@@ -1,0 +1,886 @@
+角色ID	角色	场次ID	场名	拍次	依据段落ID	布景	常规模式	紧凑模式	动作	造型ID	焦点段落ID	起点（含）	终点（不含）
+baoyu	贾宝玉	original80.003.first-meeting	初见问玉	crown	collated-003-p0019	estate	出镜	出镜	walk	baoyu-formal	collated-003-p0019	71	173
+baoyu	贾宝玉	original80.003.first-meeting	初见问玉	return	collated-003-p0019	estate	出镜	出镜	walk	baoyu-home	collated-003-p0019	318	449
+baoyu	贾宝玉	original80.003.first-meeting	初见问玉	familiar	collated-003-p0022	estate	出镜	出镜	talk	baoyu-home	collated-003-p0022	149	237
+baoyu	贾宝玉	original80.003.first-meeting	初见问玉	ask-jade	collated-003-p0022	estate	出镜	出镜	talk	baoyu-home	collated-003-p0022	490	558
+baoyu	贾宝玉	original80.003.first-meeting	初见问玉	throw-jade	collated-003-p0022	estate	出镜	出镜	gesture	baoyu-home	collated-003-p0022	558	636
+baoyu	贾宝玉	original80.003.first-meeting	初见问玉	soothe	collated-003-p0022	estate	出镜	出镜	listen	baoyu-home	collated-003-p0022	838	897
+baoyu	贾宝玉	original80.003.quarters	碧纱橱内外	assign	collated-003-p0023	screenroom	出镜	出镜	talk	baoyu-home	collated-003-p0023	14	76
+baoyu	贾宝玉	original80.003.quarters	碧纱橱内外	curtain	collated-003-p0024 collated-003-p0025	screenroom	出镜	出镜	wait	baoyu-home	collated-003-p0024	159	206
+baoyu	贾宝玉	original80.005.revisit	薄命司开橱	moment	collated-005-p0016 collated-005-p0020 collated-005-p0022	hall	出镜	出镜	read	baoyu	collated-005-p0022	276	343
+baoyu	贾宝玉	original80.005.leaves	云雾与花影	moment	collated-005-p0022 collated-005-p0023 collated-005-p0024 collated-005-p0025 collated-005-p0026	hall	出镜	出镜	read	baoyu	collated-005-p0024	0	32
+baoyu	贾宝玉	original80.005.song	一曲两相看	moment	collated-005-p0056 collated-005-p0057 collated-005-p0058 collated-005-p0059 collated-005-p0060 collated-005-p0061 collated-005-p0062	vision	出镜	出镜	read	baoyu	collated-005-p0060	0	16
+baoyu	贾宝玉	original80.007.revisit	最后两枝宫花	moment	collated-007-p0014	court	出镜	出镜	gesture	baoyu-home	collated-007-p0014	108	195
+baoyu	贾宝玉	original80.007.school	灯下约同窗	moment	collated-007-p0018 collated-007-p0020	estate	出镜	出镜	talk	baoyu-formal	collated-007-p0020	294	346
+baoyu	贾宝玉	original80.008.revisit	金锁对玉	moment	collated-008-p0006	plain	出镜	出镜	observe	baoyu	collated-008-p0006	65	99
+baoyu	贾宝玉	original80.009.quarrel	家塾起争执	moment	collated-009-p0005 collated-009-p0006	school	出镜	出镜	stand	baoyu	collated-009-p0006	268	311
+baoyu	贾宝玉	original80.013.advice	耳边荐人	moment	collated-013-p0015 collated-013-p0016	estate	出镜	出镜	talk	baoyu	collated-013-p0015	153	181
+baoyu	贾宝玉	original80.013.tally	对牌交手	moment	collated-013-p0017 collated-013-p0018	court	出镜	出镜	gesture	baoyu	collated-013-p0018	0	112
+baoyu	贾宝玉	original80.015.revisit	轿前赠珠	moment	collated-015-p0001 collated-015-p0003	sedan	出镜	出镜	turn	baoyu	collated-015-p0003	0	60
+baoyu	贾宝玉	original80.017.naming-path	曲径题额	moment	collated-017-p0004	rockery	出镜	出镜	talk	baoyu	collated-017-p0004	237	263
+baoyu	贾宝玉	original80.017.revisit	桥亭题沁芳	moment	collated-017-p0005	bridge	出镜	出镜	talk	baoyu	collated-017-p0005	456	486
+baoyu	贾宝玉	original80.018.guide	火树照园门	lead	collated-018-p0016	threshold	出镜	出镜	turn	baoyu	collated-018-p0016	24	46
+baoyu	贾宝玉	original80.018.guide	火树照园门	lights	collated-018-p0016	threshold	出镜	出镜	walk	baoyu	collated-018-p0016	46	62
+baoyu	贾宝玉	original80.019.revisit	耗子偷香芋	moment	collated-019-p0024 collated-019-p0025 collated-019-p0026	green	出镜	出镜	talk	baoyu	collated-019-p0025	709	789
+baoyu	贾宝玉	original80.020.revisit	镜匣前的笑语	moment	collated-020-p0005	chamber	出镜	出镜	gesture	baoyu	collated-020-p0005	127	209
+baoyu	贾宝玉	original80.023.moving-in	分居各院	choose	collated-023-p0009	estate	出镜	出镜	listen	baoyu	collated-023-p0009	505	585
+baoyu	贾宝玉	original80.023.moving-in	分居各院	agree	collated-023-p0009	estate	出镜	出镜	gesture	baoyu	collated-023-p0009	585	634
+baoyu	贾宝玉	original80.023.moving-in	分居各院	moment	collated-023-p0010	estate	出镜	出镜	turn	baoyu	collated-023-p0010	0	112
+baoyu	贾宝玉	original80.023.read-west	落花掩书	read	collated-023-p0022	peach	出镜	出镜	read	baoyu	collated-023-p0022	0	98
+baoyu	贾宝玉	original80.023.read-west	落花掩书	petals	collated-023-p0022	peach	出镜	出镜	walk	baoyu	collated-023-p0022	98	154
+baoyu	贾宝玉	original80.023.read-west	落花掩书	arrive	collated-023-p0023	peach	出镜	出镜	turn	baoyu	collated-023-p0023	0	72
+baoyu	贾宝玉	original80.023.read-west	落花掩书	share	collated-023-p0024	peach	出镜	出镜	wait	baoyu	collated-023-p0024	147	234
+baoyu	贾宝玉	original80.023.read-west	落花掩书	tease	collated-023-p0025	peach	出镜	出镜	talk	baoyu	collated-023-p0025	29	124
+baoyu	贾宝玉	original80.023.read-west	落花掩书	leave	collated-023-p0026	peach	出镜	出镜	leave	baoyu	collated-023-p0026	106	131
+baoyu	贾宝玉	original80.024.serve	后门来接茶	moment	collated-024-p0021 collated-024-p0022 collated-024-p0024	chamber	出镜	出镜	turn	baoyu	collated-024-p0022	0	65
+baoyu	贾宝玉	original80.025.lamp	灯下假失手	moment	collated-025-p0004 collated-025-p0005	plain	出镜	出镜	turn	baoyu	collated-025-p0005	83	111
+baoyu	贾宝玉	original80.027.farewell	门开之后	part	collated-027-p0001	gate	出镜	出镜	stand	baoyu	collated-027-p0001	0	97
+baoyu	贾宝玉	original80.027.burial	隔坡闻吟	carry	collated-027-p0017	peach	出镜	出镜	walk	baoyu	collated-027-p0017	134	182
+baoyu	贾宝玉	original80.027.burial	隔坡闻吟	stop	collated-027-p0017	peach	出镜	出镜	listen	baoyu	collated-027-p0017	182	255
+baoyu	贾宝玉	original80.027.burial	隔坡闻吟	verse	collated-027-p0018 collated-027-p0019	peach	出镜	出镜	observe	baoyu	collated-027-p0018	349	381
+baoyu	贾宝玉	original80.028.exchange	廊下换汗巾	pendant	collated-028-p0030	bridge	出镜	出镜	gesture	baoyu	collated-028-p0030	174	238
+baoyu	贾宝玉	original80.028.exchange	廊下换汗巾	sashes	collated-028-p0030	bridge	出镜	出镜	gesture	baoyu	collated-028-p0030	353	417
+baoyu	贾宝玉	original80.028.missing-pendant	扇上少了玉玦	notice	collated-028-p0031	chamber	出镜	出镜	listen	baoyu	collated-028-p0031	47	150
+baoyu	贾宝玉	original80.029.revisit	剪断玉穗	rescue	collated-029-p0017 collated-029-p0018	study	出镜	出镜	turn	baoyu	collated-029-p0017	169	236
+baoyu	贾宝玉	original80.029.revisit	剪断玉穗	cut	collated-029-p0019	study	出镜	转述	wait	baoyu	collated-029-p0019	0	86
+baoyu	贾宝玉	original80.030.dismissal	凉榻旁的低语	wave-away	collated-030-p0009 collated-030-p0010	plain	出镜	出镜	talk	baoyu	collated-030-p0010	50	129
+baoyu	贾宝玉	original80.030.dismissal	凉榻旁的低语	whisper	collated-030-p0010	plain	出镜	出镜	talk	baoyu	collated-030-p0010	142	181
+baoyu	贾宝玉	original80.030.revisit	隔篱画蔷	trace	collated-030-p0012	roses	出镜	出镜	observe	baoyu	collated-030-p0012	85	184
+baoyu	贾宝玉	original80.030.revisit	隔篱画蔷	palm	collated-030-p0012	roses	出镜	出镜	gesture	baoyu	collated-030-p0012	468	550
+baoyu	贾宝玉	original80.030.revisit	隔篱画蔷	rain	collated-030-p0013	roses	出镜	出镜	talk	baoyu	collated-030-p0013	109	224
+baoyu	贾宝玉	original80.031.revisit	凉榻撕扇	tear	collated-031-p0006	chamber	出镜	出镜	gesture	baoyu	collated-031-p0006	811	869
+baoyu	贾宝玉	original80.031.revisit	凉榻撕扇	another	collated-031-p0006	chamber	出镜	出镜	gesture	baoyu	collated-031-p0006	869	933
+baoyu	贾宝玉	original80.031.revisit	凉榻撕扇	gather	collated-031-p0006	chamber	出镜	出镜	talk	baoyu	collated-031-p0006	1112	1145
+baoyu	贾宝玉	original80.032.confidant	人前一句知己	advice	collated-032-p0002	chamber	出镜	出镜	talk	baoyu	collated-032-p0002	891	1010
+baoyu	贾宝玉	original80.032.confidant	人前一句知己	assure	collated-032-p0003	rockery	出镜	出镜	talk	baoyu	collated-032-p0003	335	375
+baoyu	贾宝玉	original80.032.revisit	扇到人已去	moment	collated-032-p0003 collated-032-p0004	rockery	出镜	出镜	talk	baoyu	collated-032-p0004	101	165
+baoyu	贾宝玉	original80.033.distracted	屏门前撞个满怀	dazed	collated-033-p0001	court	出镜	出镜	wait	baoyu	collated-033-p0001	377	405
+baoyu	贾宝玉	original80.033.summons	汗巾露了底	moment	collated-033-p0002 collated-033-p0003	court	出镜	出镜	listen	baoyu	collated-033-p0003	284	339
+baoyu	贾宝玉	original80.034.entrusted	送帕前的疑问	moment	collated-034-p0006 collated-034-p0007	rest	出镜	出镜	gesture	baoyu	collated-034-p0007	123	166
+baoyu	贾宝玉	original80.035.revisit	汤碗一倾	moment	collated-035-p0011	rest	出镜	出镜	talk	baoyu	collated-035-p0011	424	483
+baoyu	贾宝玉	original80.036.revisit	雀笼里的戏台	rise	collated-036-p0009 collated-036-p0010	plain	出镜	出镜	observe	baoyu	collated-036-p0010	179	242
+baoyu	贾宝玉	original80.037.invitations	两封帖子	moment	collated-037-p0002 collated-037-p0003 collated-037-p0004 collated-037-p0005 collated-037-p0006	bridge	出镜	出镜	read	baoyu	collated-037-p0006	34	71
+baoyu	贾宝玉	original80.037.poetry-club	一炷香开社	gather	collated-037-p0006 collated-037-p0007	hall	出镜	出镜	walk	baoyu	collated-037-p0007	176	226
+baoyu	贾宝玉	original80.037.poetry-club	一炷香开社	timer	collated-037-p0011	hall	出镜	出镜	walk	baoyu	collated-037-p0011	45	130
+baoyu	贾宝玉	original80.037.poetry-club	一炷香开社	transcribe	collated-037-p0011	hall	出镜	出镜	observe	baoyu	collated-037-p0011	206	243
+baoyu	贾宝玉	original80.037.poetry-club	一炷香开社	first-drafts	collated-037-p0011 collated-037-p0012 collated-037-p0013 collated-037-p0014 collated-037-p0015 collated-037-p0016 collated-037-p0017	hall	出镜	出镜	write	baoyu	collated-037-p0011	274	331
+baoyu	贾宝玉	original80.037.poetry-club	一炷香开社	finish	collated-037-p0018	hall	出镜	出镜	wait	baoyu	collated-037-p0018	0	58
+baoyu	贾宝玉	original80.037.poetry-club	一炷香开社	judge	collated-037-p0019 collated-037-p0020 collated-037-p0021 collated-037-p0022 collated-037-p0023 collated-037-p0024	hall	出镜	转述	listen	baoyu	collated-037-p0024	13	83
+baoyu	贾宝玉	original80.037.revisit	湘云补和	moment	collated-037-p0029 collated-037-p0030 collated-037-p0031 collated-037-p0032 collated-037-p0033	hall	出镜	出镜	talk	baoyu	collated-037-p0029	165	270
+baoyu	贾宝玉	original80.038.chrysanthemum	菊诗三甲	moment	collated-038-p0044	bridge	出镜	出镜	gesture	baoyu	collated-038-p0044	43	121
+baoyu	贾宝玉	original80.039.revisit	雪地抽柴人	story	collated-039-p0007	estate	出镜	出镜	listen	baoyu	collated-039-p0007	389	494
+baoyu	贾宝玉	original80.039.revisit	雪地抽柴人	aside	collated-039-p0009	estate	出镜	出镜	talk	baoyu	collated-039-p0009	0	77
+baoyu	贾宝玉	original80.039.revisit	雪地抽柴人	coins	collated-039-p0010	court	出镜	出镜	gesture	baoyu	collated-039-p0010	0	63
+baoyu	贾宝玉	original80.039.revisit	雪地抽柴人	moment	collated-039-p0010	court	出镜	出镜	listen	baoyu	collated-039-p0010	316	346
+baoyu	贾宝玉	original80.040.granny-banquet	笑声慢一拍	laugh	collated-040-p0007	hall	出镜	出镜	turn	baoyu	collated-040-p0007	150	278
+baoyu	贾宝玉	original80.041.revisit	茶盏的去向	moment	collated-041-p0005 collated-041-p0006 collated-041-p0007	temple	出镜	出镜	listen	baoyu	collated-041-p0007	267	306
+baoyu	贾宝玉	original80.043.revisit	井台无名祭	moment	collated-043-p0012 collated-043-p0013	well	出镜	出镜	gesture	baoyu	collated-043-p0013	7	98
+baoyu	贾宝玉	original80.044.revisit	平儿理妆	moment	collated-044-p0009	chamber	出镜	出镜	gesture	baoyu	collated-044-p0009	548	589
+baoyu	贾宝玉	original80.045.revisit	隔掌看气色	moment	collated-045-p0010 collated-045-p0012	study	出镜	出镜	observe	baoyu	collated-045-p0012	91	153
+baoyu	贾宝玉	original80.048.learn-poetry	香菱学诗	review	collated-048-p0011	study	出镜	出镜	listen	baoyu	collated-048-p0011	119	186
+baoyu	贾宝玉	original80.049.snow-gathering	踏雪议社	moment	collated-049-p0015	snow	出镜	出镜	walk	baoyu	collated-049-p0015	71	148
+baoyu	贾宝玉	original80.049.revisit	雪地烤鹿肉	moment	collated-049-p0019 collated-049-p0020	snow	出镜	出镜	stand	baoyu	collated-049-p0020	34	92
+baoyu	贾宝玉	original80.050.plum	冒雪携梅	moment	collated-050-p0092 collated-050-p0093	snow	出镜	出镜	walk	baoyu	collated-050-p0093	0	35
+baoyu	贾宝玉	original80.050.brazier	酒杯与手炉	moment	collated-050-p0104	snow	出镜	转述	talk	baoyu	collated-050-p0104	138	207
+baoyu	贾宝玉	original80.050.snow-hill	雪坡抱梅	moment	collated-050-p0114	snow	出镜	出镜	stand	baoyu	collated-050-p0114	51	90
+baoyu	贾宝玉	original80.051.revisit	红幔诊脉	moment	collated-051-p0032	rest	出镜	出镜	wait	baoyu	collated-051-p0032	85	141
+baoyu	贾宝玉	original80.052.revisit	病补雀金裘	inspect	collated-052-p0018	rest	出镜	出镜	gesture	baoyu	collated-052-p0018	394	487
+baoyu	贾宝玉	original80.052.revisit	病补雀金裘	thread	collated-052-p0018	rest	出镜	出镜	observe	baoyu	collated-052-p0018	547	620
+baoyu	贾宝玉	original80.052.revisit	病补雀金裘	stitch	collated-052-p0018	rest	出镜	出镜	observe	baoyu	collated-052-p0018	675	800
+baoyu	贾宝玉	original80.052.revisit	病补雀金裘	finish	collated-052-p0018	rest	出镜	出镜	observe	baoyu	collated-052-p0018	917	990
+baoyu	贾宝玉	original80.053.revisit	宗祠献爵	moment	collated-053-p0011 collated-053-p0017	court	出镜	转述	stand	baoyu	collated-053-p0017	29	81
+baoyu	贾宝玉	original80.057.revisit	紫鹃试玉	test	collated-057-p0004 collated-057-p0005	peach	出镜	出镜	sit	baoyu	collated-057-p0005	797	875
+baoyu	贾宝玉	original80.057.revisit	紫鹃试玉	fetch	collated-057-p0005 collated-057-p0006	peach	出镜	出镜	sit	baoyu	collated-057-p0006	0	32
+baoyu	贾宝玉	original80.057.explanation	枕畔说破	moment	collated-057-p0014	rest	出镜	出镜	listen	baoyu	collated-057-p0014	140	189
+baoyu	贾宝玉	original80.058.revisit	山石后纸灰	moment	collated-058-p0009	rockery	出镜	出镜	talk	baoyu	collated-058-p0009	75	139
+baoyu	贾宝玉	original80.061.revisit	平儿伸三指	moment	collated-061-p0007	chamber	出镜	出镜	listen	baoyu	collated-061-p0007	705	750
+baoyu	贾宝玉	original80.062.skirt	斗草污裙	moment	collated-062-p0027	trellis	出镜	出镜	turn	baoyu	collated-062-p0027	1507	1557
+baoyu	贾宝玉	original80.063.flower-lots	牡丹花签	draw	collated-063-p0004	chamber	出镜	出镜	observe	baoyu	collated-063-p0004	411	492
+baoyu	贾宝玉	original80.063.flower-lots	牡丹花签	sing	collated-063-p0006 collated-063-p0008	chamber	出镜	出镜	read	baoyu	collated-063-p0006	62	113
+baoyu	贾宝玉	original80.063.flower-lots	牡丹花签	return	collated-063-p0008	chamber	出镜	出镜	observe	baoyu	collated-063-p0008	3	57
+baoyu	贾宝玉	original80.064.revisit	为五美题名	moment	collated-064-p0005 collated-064-p0006 collated-064-p0007 collated-064-p0008 collated-064-p0009 collated-064-p0010 collated-064-p0011 collated-064-p0012 collated-064-p0013 collated-064-p0014 collated-064-p0015 collated-064-p0016 collated-064-p0017	study	出镜	出镜	write	baoyu	collated-064-p0017	0	54
+baoyu	贾宝玉	original80.066.promise-question	许亲后问底细	ask	collated-066-p0007	rockery	出镜	出镜	listen	baoyu	collated-066-p0007	0	84
+baoyu	贾宝玉	original80.066.promise-question	许亲后问底细	doubt	collated-066-p0007	rockery	出镜	出镜	talk	baoyu	collated-066-p0007	305	366
+baoyu	贾宝玉	original80.067.revisit	土物惹乡愁	moment	collated-067-p0007	study	出镜	出镜	turn	baoyu	collated-067-p0007	56	125
+baoyu	贾宝玉	original80.074.search-chest	晴雯倒箱	arrive	collated-074-p0007	chamber	出镜	出镜	turn	baoyu	collated-074-p0007	430	492
+baoyu	贾宝玉	original80.077.expulsion	只许带贴身衣	moment	collated-077-p0004	chamber	出镜	出镜	observe	baoyu	collated-077-p0004	807	839
+baoyu	贾宝玉	original80.077.revisit	半碗苦茶	moment	collated-077-p0006	cottage	出镜	出镜	gesture	baoyu	collated-077-p0006	232	273
+baoyu	贾宝玉	original80.078.flower-spirit	花神从何来	which	collated-078-p0005	stream	出镜	出镜	talk	baoyu	collated-078-p0005	738	808
+baoyu	贾宝玉	original80.078.flower-spirit	花神从何来	moment	collated-078-p0005	stream	出镜	出镜	listen	baoyu	collated-078-p0005	931	950
+baoyu	贾宝玉	original80.078.flower-spirit	花神从何来	point	collated-078-p0005	stream	出镜	出镜	gesture	baoyu	collated-078-p0005	950	1011
+baoyu	贾宝玉	original80.078.requiem	月下祭晴雯	hang	collated-078-p0024	stream	出镜	出镜	gesture	baoyu	collated-078-p0024	571	689
+baoyu	贾宝玉	original80.078.requiem	月下祭晴雯	offerings	collated-078-p0025	stream	出镜	出镜	talk	baoyu	collated-078-p0025	0	82
+baoyu	贾宝玉	original80.078.requiem	月下祭晴雯	recite	collated-078-p0026 collated-078-p0027	stream	出镜	出镜	talk	baoyu	collated-078-p0026	700	748
+baoyu	贾宝玉	original80.078.revisit	芙蓉花中影	libation	collated-078-p0028	stream	出镜	出镜	gesture	baoyu	collated-078-p0028	0	27
+baoyu	贾宝玉	original80.078.revisit	芙蓉花中影	moment	collated-078-p0028	stream	出镜	出镜	turn	baoyu	collated-078-p0028	27	90
+baoyu	贾宝玉	original80.079.revisit	花影里改诗	reveal	collated-079-p0001	stream	出镜	出镜	turn	baoyu	collated-079-p0001	0	71
+baoyu	贾宝玉	original80.079.revisit	花影里改诗	moment	collated-079-p0001	stream	出镜	出镜	listen	baoyu	collated-079-p0001	261	298
+baoyu	贾宝玉	original80.079.match	亲事已定	linger	collated-079-p0002	bridge	出镜	出镜	walk	baoyu	collated-079-p0002	392	472
+baoyu	贾宝玉	original80.079.match	亲事已定	chess	collated-079-p0002 collated-079-p0003	bridge	出镜	出镜	observe	baoyu	collated-079-p0003	32	64
+baoyu	贾宝玉	cheng120.081.revisit	隔山惊钓	moment	collated-081-p0004	bridge	出镜	出镜	walk	baoyu	collated-081-p0004	203	260
+baoyu	贾宝玉	cheng120.081.revisit	隔山惊钓	repay	collated-081-p0004	bridge	出镜	出镜	talk	baoyu	collated-081-p0004	293	359
+baoyu	贾宝玉	cheng120.081.revisit	隔山惊钓	catch	collated-081-p0004	bridge	出镜	出镜	observe	baoyu	collated-081-p0004	530	609
+baoyu	贾宝玉	cheng120.084.revisit	饭后问文	moment	collated-084-p0004 collated-084-p0005	court	出镜	出镜	gesture	baoyu	collated-084-p0005	266	324
+baoyu	贾宝玉	cheng120.086.revisit	天书原是琴谱	moment	collated-086-p0013	study	出镜	出镜	read	baoyu	collated-086-p0013	762	852
+baoyu	贾宝玉	cheng120.087.revisit	竹外断弦	moment	collated-087-p0011 collated-087-p0019	bamboo	出镜	出镜	listen	baoyu	collated-087-p0019	59	85
+baoyu	贾宝玉	cheng120.089.revisit	旧裘新寒	moment	collated-089-p0003	court	出镜	出镜	observe	baoyu	collated-089-p0003	267	312
+baoyu	贾宝玉	cheng120.091.revisit	檐外鸦声	moment	collated-091-p0010 collated-091-p0011	study	出镜	出镜	sit	baoyu	collated-091-p0011	1031	1085
+baoyu	贾宝玉	cheng120.092.school-leave	明儿还上学么	ask	collated-092-p0001	chamber	出镜	出镜	talk	baoyu	collated-092-p0001	513	572
+baoyu	贾宝玉	cheng120.092.school-leave	明儿还上学么	study	collated-092-p0001	chamber	出镜	出镜	listen	baoyu	collated-092-p0001	612	696
+baoyu	贾宝玉	cheng120.092.school-leave	明儿还上学么	rest	collated-092-p0001	chamber	出镜	出镜	turn	baoyu	collated-092-p0001	696	784
+baoyu	贾宝玉	cheng120.092.school-leave	明儿还上学么	tease	collated-092-p0001	chamber	出镜	出镜	observe	baoyu	collated-092-p0001	901	962
+baoyu	贾宝玉	cheng120.092.school-leave	明儿还上学么	word	collated-092-p0002	chamber	出镜	出镜	listen	baoyu	collated-092-p0002	0	92
+baoyu	贾宝玉	cheng120.092.school-leave	明儿还上学么	joy	collated-092-p0002	chamber	出镜	出镜	talk	baoyu	collated-092-p0002	92	139
+baoyu	贾宝玉	cheng120.092.revisit	巧姐报书目	moment	collated-092-p0002	estate	出镜	出镜	talk	baoyu	collated-092-p0002	642	680
+baoyu	贾宝玉	cheng120.094.revisit	炕桌空了	moment	collated-094-p0006 collated-094-p0015	chamber	出镜	出镜	talk	baoyu	collated-094-p0015	153	212
+baoyu	贾宝玉	cheng120.097.veil	灯下揭盖头	escort	collated-097-p0019	wedding	出镜	出镜	observe	baoyu	collated-097-p0019	45	105
+baoyu	贾宝玉	cheng120.097.veil	灯下揭盖头	unveil	collated-097-p0020	wedding	出镜	出镜	observe	baoyu	collated-097-p0020	90	169
+baoyu	贾宝玉	cheng120.098.last-words	追问临终语	moment	collated-098-p0013 collated-098-p0014	study	出镜	出镜	sit	baoyu	collated-098-p0014	123	235
+baoyu	贾宝玉	cheng120.100.revisit	数尽园中人	moment	collated-100-p0005 collated-100-p0007	chamber	出镜	出镜	talk	baoyu	collated-100-p0007	707	767
+baoyu	贾宝玉	cheng120.102.departure	临行再劝	moment	collated-102-p0002	threshold	出镜	出镜	listen	baoyu	collated-102-p0002	25	86
+baoyu	贾宝玉	cheng120.108.revisit	空馆听哭	moment	collated-108-p0007 collated-108-p0008	bamboo	出镜	出镜	listen	baoyu	collated-108-p0008	170	230
+baoyu	贾宝玉	cheng120.109.revisit	月白绵袄	moment	collated-109-p0007	rest	出镜	出镜	gesture	baoyu	collated-109-p0007	693	757
+baoyu	贾宝玉	cheng120.110.revisit	榻前点名	moment	collated-110-p0001	rest	出镜	出镜	stand	baoyu	collated-110-p0001	189	244
+baoyu	贾宝玉	cheng120.111.loss	连夜料理	grief	collated-111-p0003 collated-111-p0004	estate	出镜	出镜	wait	baoyu	collated-111-p0004	73	114
+baoyu	贾宝玉	cheng120.114.revisit	劝哭的人	moment	collated-114-p0003	plain	出镜	出镜	gesture	baoyu	collated-114-p0003	120	163
+baoyu	贾宝玉	cheng120.115.revisit	对面非知己	moment	collated-115-p0005 collated-115-p0006 collated-115-p0007	court	出镜	出镜	listen	baoyu	collated-115-p0007	848	940
+baoyu	贾宝玉	cheng120.115.reflection	同貌不同心	moment	collated-115-p0009	chamber	出镜	出镜	sit	baoyu	collated-115-p0009	77	132
+baoyu	贾宝玉	cheng120.116.revisit	幻境招手	moment	collated-116-p0002 collated-116-p0004 collated-116-p0006	vision	出镜	出镜	walk	baoyu	collated-116-p0006	30	106
+baoyu	贾宝玉	cheng120.117.revisit	两人护玉	moment	collated-117-p0002	wall	出镜	出镜	turn	baoyu	collated-117-p0002	480	563
+baoyu	贾宝玉	cheng120.117.take-jade	玉留下了	moment	collated-117-p0002	chamber	出镜	出镜	talk	baoyu	collated-117-p0002	957	1055
+baoyu	贾宝玉	cheng120.118.revisit	收书疑语	moment	collated-118-p0015	chamber	出镜	出镜	talk	baoyu	collated-118-p0015	0	81
+baoyu	贾宝玉	cheng120.120.revisit	雪中四拜	bows	collated-120-p0003	boat	出镜	出镜	gesture	baoyu-snow	collated-120-p0003	96	183
+baoyu	贾宝玉	cheng120.120.revisit	雪中四拜	recognize	collated-120-p0003	boat	出镜	出镜	stand	baoyu-snow	collated-120-p0003	183	236
+daiyu	林黛玉	original80.003.arrival	西角门换轿夫	curtain	collated-003-p0005	sedan	出镜	出镜	sit	daiyu-early	collated-003-p0005	225	292
+daiyu	林黛玉	original80.003.arrival	西角门换轿夫	porters	collated-003-p0005	threshold	出镜	出镜	walk	daiyu-early	collated-003-p0005	292	333
+daiyu	林黛玉	original80.003.revisit	凤姐先声	laughter	collated-003-p0006 collated-003-p0007 collated-003-p0009	estate	出镜	出镜	turn	daiyu-early	collated-003-p0009	0	70
+daiyu	林黛玉	original80.003.revisit	凤姐先声	enter	collated-003-p0009	estate	出镜	出镜	turn	daiyu-early	collated-003-p0009	253	346
+daiyu	林黛玉	original80.003.revisit	凤姐先声	tears	collated-003-p0009	estate	出镜	出镜	listen	daiyu-early	collated-003-p0009	470	549
+daiyu	林黛玉	original80.003.revisit	凤姐先声	smile	collated-003-p0009	estate	出镜	出镜	listen	daiyu-early	collated-003-p0009	549	611
+daiyu	林黛玉	original80.003.first-meeting	初见问玉	crown	collated-003-p0019	estate	出镜	出镜	observe	daiyu-early	collated-003-p0019	71	173
+daiyu	林黛玉	original80.003.first-meeting	初见问玉	return	collated-003-p0019	estate	出镜	出镜	observe	daiyu-early	collated-003-p0019	318	449
+daiyu	林黛玉	original80.003.first-meeting	初见问玉	familiar	collated-003-p0022	estate	出镜	出镜	listen	daiyu-early	collated-003-p0022	149	237
+daiyu	林黛玉	original80.003.first-meeting	初见问玉	ask-jade	collated-003-p0022	estate	出镜	出镜	talk	daiyu-early	collated-003-p0022	490	558
+daiyu	林黛玉	original80.003.first-meeting	初见问玉	throw-jade	collated-003-p0022	estate	出镜	出镜	turn	daiyu-early	collated-003-p0022	558	636
+daiyu	林黛玉	original80.003.first-meeting	初见问玉	soothe	collated-003-p0022	estate	出镜	出镜	observe	daiyu-early	collated-003-p0022	838	897
+daiyu	林黛玉	original80.003.quarters	碧纱橱内外	assign	collated-003-p0023	screenroom	出镜	出镜	listen	daiyu-early	collated-003-p0023	14	76
+daiyu	林黛玉	original80.007.revisit	最后两枝宫花	moment	collated-007-p0014	court	出镜	出镜	talk	daiyu-early	collated-007-p0014	108	195
+daiyu	林黛玉	original80.019.revisit	耗子偷香芋	moment	collated-019-p0024 collated-019-p0025 collated-019-p0026	green	出镜	出镜	turn	daiyu	collated-019-p0025	709	789
+daiyu	林黛玉	original80.023.moving-in	分居各院	choose	collated-023-p0009	estate	出镜	出镜	talk	daiyu	collated-023-p0009	505	585
+daiyu	林黛玉	original80.023.moving-in	分居各院	agree	collated-023-p0009	estate	出镜	出镜	listen	daiyu	collated-023-p0009	585	634
+daiyu	林黛玉	original80.023.moving-in	分居各院	moment	collated-023-p0010	estate	出镜	出镜	turn	daiyu	collated-023-p0010	0	112
+daiyu	林黛玉	original80.023.read-west	落花掩书	arrive	collated-023-p0023	peach	出镜	出镜	talk	daiyu	collated-023-p0023	0	72
+daiyu	林黛玉	original80.023.read-west	落花掩书	share	collated-023-p0024	peach	出镜	出镜	read	daiyu	collated-023-p0024	147	234
+daiyu	林黛玉	original80.023.read-west	落花掩书	tease	collated-023-p0025	peach	出镜	出镜	turn	daiyu	collated-023-p0025	29	124
+daiyu	林黛玉	original80.023.read-west	落花掩书	leave	collated-023-p0026	peach	出镜	出镜	wait	daiyu	collated-023-p0026	106	131
+daiyu	林黛玉	original80.023.opera	墙外听曲	hear	collated-023-p0027	wall	出镜	出镜	listen	daiyu	collated-023-p0027	28	76
+daiyu	林黛玉	original80.023.opera	墙外听曲	sit	collated-023-p0027	wall	出镜	出镜	sit	daiyu	collated-023-p0027	264	366
+daiyu	林黛玉	original80.023.opera	墙外听曲	tap	collated-023-p0027	wall	出镜	出镜	turn	daiyu	collated-023-p0027	470	503
+daiyu	林黛玉	original80.024.companion	回头是香菱	moment	collated-024-p0001	wall	出镜	出镜	turn	daiyu	collated-024-p0001	46	70
+daiyu	林黛玉	original80.025.revisit	门外听消息	moment	collated-025-p0026	plain	出镜	出镜	talk	daiyu	collated-025-p0026	279	331
+daiyu	林黛玉	original80.026.closed-door	门里没听清	call-1	collated-026-p0021	gate	出镜	出镜	talk	daiyu	collated-026-p0021	69	109
+daiyu	林黛玉	original80.026.closed-door	门里没听清	reply-2	collated-026-p0021	gate	出镜	出镜	wait	daiyu	collated-026-p0021	181	221
+daiyu	林黛玉	original80.026.closed-door	门里没听清	laughter	collated-026-p0021	gate	出镜	出镜	listen	daiyu	collated-026-p0021	333	406
+daiyu	林黛玉	original80.027.farewell	门开之后	part	collated-027-p0001	gate	出镜	出镜	wait	daiyu	collated-027-p0001	0	97
+daiyu	林黛玉	original80.028.revisit	隔坡花落	moment	collated-028-p0001 collated-028-p0002	peach	出镜	出镜	turn	daiyu	collated-028-p0002	0	60
+daiyu	林黛玉	original80.029.revisit	剪断玉穗	rescue	collated-029-p0017 collated-029-p0018	study	出镜	出镜	listen	daiyu	collated-029-p0017	169	236
+daiyu	林黛玉	original80.029.revisit	剪断玉穗	cut	collated-029-p0019	study	出镜	出镜	gesture	daiyu	collated-029-p0019	0	86
+daiyu	林黛玉	original80.032.confidant	人前一句知己	overhear	collated-032-p0002	wall	出镜	出镜	listen	daiyu	collated-032-p0002	1435	1533
+daiyu	林黛玉	original80.032.confidant	人前一句知己	assure	collated-032-p0003	rockery	出镜	出镜	gesture	daiyu	collated-032-p0003	335	375
+daiyu	林黛玉	original80.034.revisit	两方旧帕	deliver	collated-034-p0008	study	出镜	出镜	listen	daiyu	collated-034-p0008	180	265
+daiyu	林黛玉	original80.034.revisit	两方旧帕	inscribe	collated-034-p0009 collated-034-p0010 collated-034-p0011 collated-034-p0012 collated-034-p0013 collated-034-p0014	study	出镜	出镜	write	daiyu	collated-034-p0009	133	197
+daiyu	林黛玉	original80.037.poetry-club	一炷香开社	gather	collated-037-p0006 collated-037-p0007	hall	出镜	转述	talk	daiyu	collated-037-p0007	176	226
+daiyu	林黛玉	original80.037.poetry-club	一炷香开社	timer	collated-037-p0011	hall	出镜	出镜	observe	daiyu	collated-037-p0011	45	130
+daiyu	林黛玉	original80.037.poetry-club	一炷香开社	finish	collated-037-p0018	hall	出镜	出镜	write	daiyu	collated-037-p0018	0	58
+daiyu	林黛玉	original80.037.poetry-club	一炷香开社	judge	collated-037-p0019 collated-037-p0020 collated-037-p0021 collated-037-p0022 collated-037-p0023 collated-037-p0024	hall	出镜	出镜	listen	daiyu	collated-037-p0024	13	83
+daiyu	林黛玉	original80.038.chrysanthemum	菊诗三甲	moment	collated-038-p0044	bridge	出镜	出镜	listen	daiyu	collated-038-p0044	43	121
+daiyu	林黛玉	original80.040.visit-bamboo	竹径入书房	books	collated-040-p0004	study	出镜	出镜	stand	daiyu	collated-040-p0004	394	440
+daiyu	林黛玉	original80.040.visit-bamboo	竹径入书房	name	collated-040-p0004	study	出镜	出镜	stand	daiyu	collated-040-p0004	440	502
+daiyu	林黛玉	original80.040.granny-banquet	笑声慢一拍	laugh	collated-040-p0007	hall	出镜	出镜	sit	daiyu	collated-040-p0007	150	278
+daiyu	林黛玉	original80.045.swallows	一碗燕窝粥	suggest	collated-045-p0008	study	出镜	出镜	listen	daiyu	collated-045-p0008	318	363
+daiyu	林黛玉	original80.045.swallows	一碗燕窝粥	confide	collated-045-p0009	study	出镜	出镜	talk	daiyu	collated-045-p0009	0	77
+daiyu	林黛玉	original80.045.revisit	隔掌看气色	moment	collated-045-p0010 collated-045-p0012	study	出镜	出镜	sit	daiyu	collated-045-p0012	91	153
+daiyu	林黛玉	original80.045.delivery	雨夜送燕窝	night	collated-045-p0015	study	出镜	出镜	talk	daiyu	collated-045-p0015	0	71
+daiyu	林黛玉	original80.048.learn-poetry	香菱学诗	ask	collated-048-p0009	study	出镜	出镜	listen	daiyu	collated-048-p0009	61	131
+daiyu	林黛玉	original80.048.learn-poetry	香菱学诗	teach	collated-048-p0009	study	出镜	出镜	talk	daiyu	collated-048-p0009	677	750
+daiyu	林黛玉	original80.048.learn-poetry	香菱学诗	return	collated-048-p0010	study	出镜	出镜	listen	daiyu	collated-048-p0010	375	491
+daiyu	林黛玉	original80.048.learn-poetry	香菱学诗	review	collated-048-p0011	study	出镜	出镜	read	daiyu	collated-048-p0011	119	186
+daiyu	林黛玉	original80.049.invitation	第三稿获邀	moment	collated-049-p0001 collated-049-p0002 collated-049-p0003	bridge	出镜	出镜	read	daiyu	collated-049-p0003	0	50
+daiyu	林黛玉	original80.049.snow-gathering	踏雪议社	moment	collated-049-p0015	snow	出镜	出镜	walk	daiyu-winter	collated-049-p0015	71	148
+daiyu	林黛玉	original80.050.quick-verse	三人抢联	moment	collated-050-p0067 collated-050-p0068 collated-050-p0069 collated-050-p0070 collated-050-p0071 collated-050-p0072 collated-050-p0073 collated-050-p0074	snow	出镜	出镜	talk	daiyu	collated-050-p0067	0	31
+daiyu	林黛玉	original80.050.brazier	酒杯与手炉	moment	collated-050-p0104	snow	出镜	出镜	write	daiyu	collated-050-p0104	138	207
+daiyu	林黛玉	original80.059.revisit	柳条编花篮	moment	collated-059-p0005 collated-059-p0006	study	出镜	出镜	observe	daiyu	collated-059-p0006	45	88
+daiyu	林黛玉	original80.064.revisit	为五美题名	moment	collated-064-p0005 collated-064-p0006 collated-064-p0007 collated-064-p0008 collated-064-p0009 collated-064-p0010 collated-064-p0011 collated-064-p0012 collated-064-p0013 collated-064-p0014 collated-064-p0015 collated-064-p0016 collated-064-p0017	study	出镜	出镜	listen	daiyu	collated-064-p0017	0	54
+daiyu	林黛玉	original80.067.revisit	土物惹乡愁	moment	collated-067-p0007	study	出镜	出镜	sit	daiyu	collated-067-p0007	56	125
+daiyu	林黛玉	original80.070.peach-club	桃花换社名	moment	collated-070-p0005 collated-070-p0008	plain	出镜	出镜	talk	daiyu	collated-070-p0008	24	69
+daiyu	林黛玉	original80.070.revisit	风筝断线	moment	collated-070-p0027 collated-070-p0028	peach	出镜	出镜	wait	daiyu	collated-070-p0028	227	293
+daiyu	林黛玉	original80.074.search-bamboo	旧物免疑	spare	collated-074-p0008	study	出镜	出镜	sit	daiyu	collated-074-p0008	97	166
+daiyu	林黛玉	original80.076.moon-poem	鹤影花魂	water	collated-076-p0048	stream	出镜	出镜	gesture	daiyu	collated-076-p0048	73	113
+daiyu	林黛玉	original80.076.moon-poem	鹤影花魂	crane	collated-076-p0048 collated-076-p0049	stream	出镜	出镜	turn	daiyu	collated-076-p0049	6	12
+daiyu	林黛玉	original80.076.moon-poem	鹤影花魂	verse	collated-076-p0050 collated-076-p0051 collated-076-p0052	stream	出镜	出镜	talk	daiyu	collated-076-p0051	0	6
+daiyu	林黛玉	original80.076.miaoyu-arrives	石后第三人	voice	collated-076-p0053	stream	出镜	出镜	turn	daiyu	collated-076-p0053	0	79
+daiyu	林黛玉	original80.076.miaoyu-arrives	石后第三人	appear	collated-076-p0053	stream	出镜	出镜	observe	daiyu	collated-076-p0053	79	112
+daiyu	林黛玉	original80.076.miaoyu-arrives	石后第三人	invite	collated-076-p0053	stream	出镜	出镜	listen	daiyu	collated-076-p0053	259	289
+daiyu	林黛玉	original80.076.tea	庵中续诗	copy	collated-076-p0054	temple	出镜	出镜	talk	daiyu	collated-076-p0054	235	264
+daiyu	林黛玉	original80.076.tea	庵中续诗	write	collated-076-p0054	temple	出镜	出镜	observe	daiyu	collated-076-p0054	503	555
+daiyu	林黛玉	original80.076.tea	庵中续诗	pass	collated-076-p0054 collated-076-p0055	temple	出镜	出镜	read	daiyu	collated-076-p0055	108	120
+daiyu	林黛玉	original80.079.revisit	花影里改诗	reveal	collated-079-p0001	stream	出镜	出镜	walk	daiyu	collated-079-p0001	0	71
+daiyu	林黛玉	original80.079.revisit	花影里改诗	moment	collated-079-p0001	stream	出镜	出镜	talk	daiyu	collated-079-p0001	261	298
+daiyu	林黛玉	cheng120.082.revisit	梦醒湿枕	moment	collated-082-p0008 collated-082-p0009	green	出镜	出镜	turn	daiyu	collated-082-p0009	0	32
+daiyu	林黛玉	cheng120.086.revisit	天书原是琴谱	moment	collated-086-p0013	study	出镜	出镜	gesture	daiyu	collated-086-p0013	762	852
+daiyu	林黛玉	cheng120.091.revisit	檐外鸦声	moment	collated-091-p0010 collated-091-p0011	study	出镜	出镜	talk	daiyu	collated-091-p0011	1031	1085
+daiyu	林黛玉	cheng120.096.revisit	偏角问婚	moment	collated-096-p0007	peach	出镜	出镜	listen	daiyu	collated-096-p0007	493	563
+daiyu	林黛玉	cheng120.097.revisit	一绢一稿	old-cloth	collated-097-p0013	green	出镜	出镜	sit	daiyu	collated-097-p0013	193	270
+daiyu	林黛玉	cheng120.097.revisit	一绢一稿	burn-cloth	collated-097-p0014	green	出镜	出镜	sit	daiyu	collated-097-p0014	116	188
+daiyu	林黛玉	cheng120.097.revisit	一绢一稿	burn-pages	collated-097-p0014	green	出镜	出镜	sit	daiyu	collated-097-p0014	226	300
+daiyu	林黛玉	cheng120.097.revisit	一绢一稿	remains	collated-097-p0014	green	出镜	出镜	sit	daiyu	collated-097-p0014	300	380
+daiyu	林黛玉	cheng120.098.revisit	未尽的一声	moment	collated-098-p0007 collated-098-p0008 collated-098-p0009	green	出镜	出镜	talk	daiyu	collated-098-p0008	116	159
+baochai	薛宝钗	original80.004.relatives	亲眷来投	moment	collated-004-p0015 collated-004-p0016 collated-004-p0017 collated-004-p0018	estate	出镜	转述	stand	baochai	collated-004-p0017	55	142
+baochai	薛宝钗	original80.008.revisit	金锁对玉	moment	collated-008-p0006	plain	出镜	出镜	gesture	baochai	collated-008-p0006	65	99
+baochai	薛宝钗	original80.025.revisit	门外听消息	moment	collated-025-p0026	plain	出镜	出镜	turn	baochai	collated-025-p0026	279	331
+baochai	薛宝钗	original80.027.farewell	门开之后	part	collated-027-p0001	gate	出镜	出镜	leave	baochai	collated-027-p0001	0	97
+baochai	薛宝钗	original80.027.butterflies	蝶影到窗前	chase	collated-027-p0004	pavilion	出镜	出镜	walk	baochai	collated-027-p0004	39	127
+baochai	薛宝钗	original80.027.butterflies	蝶影到窗前	hear	collated-027-p0005	pavilion	出镜	出镜	listen	baochai	collated-027-p0005	0	81
+baochai	薛宝钗	original80.027.butterflies	蝶影到窗前	pretend	collated-027-p0006	pavilion	出镜	出镜	talk	baochai	collated-027-p0006	163	251
+baochai	薛宝钗	original80.032.well-news	话没说完	tidings	collated-032-p0005 collated-032-p0007	rockery	出镜	出镜	leave	baochai	collated-032-p0007	0	60
+baochai	薛宝钗	original80.032.consolation	两套新衣	account	collated-032-p0008	plain	出镜	出镜	sit	baochai	collated-032-p0008	172	249
+baochai	薛宝钗	original80.032.consolation	两套新衣	offer-clothes	collated-032-p0008	plain	出镜	出镜	leave	baochai	collated-032-p0008	631	693
+baochai	薛宝钗	original80.037.poetry-club	一炷香开社	gather	collated-037-p0006 collated-037-p0007	hall	出镜	转述	talk	baochai	collated-037-p0007	176	226
+baochai	薛宝钗	original80.037.poetry-club	一炷香开社	rhyme	collated-037-p0010	hall	出镜	出镜	talk	baochai	collated-037-p0010	365	422
+baochai	薛宝钗	original80.037.poetry-club	一炷香开社	transcribe	collated-037-p0011	hall	出镜	出镜	write	baochai	collated-037-p0011	206	243
+baochai	薛宝钗	original80.037.poetry-club	一炷香开社	first-drafts	collated-037-p0011 collated-037-p0012 collated-037-p0013 collated-037-p0014 collated-037-p0015 collated-037-p0016 collated-037-p0017	hall	出镜	出镜	wait	baochai	collated-037-p0011	274	331
+baochai	薛宝钗	original80.037.poetry-club	一炷香开社	judge	collated-037-p0019 collated-037-p0020 collated-037-p0021 collated-037-p0022 collated-037-p0023 collated-037-p0024	hall	出镜	出镜	listen	baochai	collated-037-p0024	13	83
+baochai	薛宝钗	original80.037.plan-chrysanthemum	夜定菊题	moment	collated-037-p0034 collated-037-p0035	plain	出镜	出镜	talk	baochai	collated-037-p0035	561	622
+baochai	薛宝钗	original80.045.swallows	一碗燕窝粥	suggest	collated-045-p0008	study	出镜	出镜	talk	baochai	collated-045-p0008	318	363
+baochai	薛宝钗	original80.045.swallows	一碗燕窝粥	confide	collated-045-p0009	study	出镜	出镜	listen	baochai	collated-045-p0009	0	77
+baochai	薛宝钗	original80.048.dream-verse	梦中得八句	moment	collated-048-p0020	plain	出镜	出镜	listen	baochai	collated-048-p0020	105	135
+baochai	薛宝钗	original80.049.invitation	第三稿获邀	moment	collated-049-p0001 collated-049-p0002 collated-049-p0003	bridge	出镜	出镜	observe	baochai	collated-049-p0003	0	50
+baochai	薛宝钗	original80.050.snow-poem	北风先起句	roster	collated-050-p0001	snow	出镜	出镜	write	baochai-winter	collated-050-p0001	50	116
+baochai	薛宝钗	original80.050.snow-poem	北风先起句	line	collated-050-p0001 collated-050-p0002	snow	出镜	出镜	listen	baochai-winter	collated-050-p0001	180	228
+baochai	薛宝钗	original80.063.flower-lots	牡丹花签	draw	collated-063-p0004	chamber	出镜	出镜	gesture	baochai	collated-063-p0004	411	492
+baochai	薛宝钗	original80.063.flower-lots	牡丹花签	sing	collated-063-p0006 collated-063-p0008	chamber	出镜	出镜	listen	baochai	collated-063-p0006	62	113
+baochai	薛宝钗	original80.063.flower-lots	牡丹花签	return	collated-063-p0008	chamber	出镜	出镜	turn	baochai	collated-063-p0008	3	57
+baochai	薛宝钗	original80.064.revisit	为五美题名	moment	collated-064-p0005 collated-064-p0006 collated-064-p0007 collated-064-p0008 collated-064-p0009 collated-064-p0010 collated-064-p0011 collated-064-p0012 collated-064-p0013 collated-064-p0014 collated-064-p0015 collated-064-p0016 collated-064-p0017	study	出镜	出镜	talk	baochai	collated-064-p0017	0	54
+baochai	薛宝钗	original80.080.shelter	香菱求留下	keep-her	collated-080-p0005	plain	出镜	出镜	talk	baochai	collated-080-p0005	1392	1461
+baochai	薛宝钗	original80.080.shelter	香菱求留下	consent	collated-080-p0005	plain	出镜	出镜	observe	baochai	collated-080-p0005	1528	1592
+baochai	薛宝钗	cheng120.097.veil	灯下揭盖头	unveil	collated-097-p0020	wedding	出镜	出镜	sit	baochai	collated-097-p0020	90	169
+baochai	薛宝钗	cheng120.100.revisit	数尽园中人	moment	collated-100-p0005 collated-100-p0007	chamber	出镜	出镜	gesture	baochai	collated-100-p0007	707	767
+baochai	薛宝钗	cheng120.103.soup	追问两碗汤	moment	collated-103-p0007 collated-103-p0010	green	出镜	出镜	talk	baochai	collated-103-p0010	230	350
+baochai	薛宝钗	cheng120.114.revisit	劝哭的人	moment	collated-114-p0003	plain	出镜	出镜	walk	baochai	collated-114-p0003	120	163
+baochai	薛宝钗	cheng120.115.reflection	同貌不同心	moment	collated-115-p0009	chamber	出镜	出镜	talk	baochai	collated-115-p0009	77	132
+baochai	薛宝钗	cheng120.117.take-jade	玉留下了	moment	collated-117-p0002	chamber	出镜	出镜	gesture	baochai	collated-117-p0002	957	1055
+baochai	薛宝钗	cheng120.118.revisit	收书疑语	moment	collated-118-p0015	chamber	出镜	出镜	listen	baochai	collated-118-p0015	0	81
+wangxifeng	王熙凤	original80.003.revisit	凤姐先声	enter	collated-003-p0009	estate	出镜	出镜	walk	wangxifeng	collated-003-p0009	253	346
+wangxifeng	王熙凤	original80.003.revisit	凤姐先声	tears	collated-003-p0009	estate	出镜	出镜	gesture	wangxifeng	collated-003-p0009	470	549
+wangxifeng	王熙凤	original80.003.revisit	凤姐先声	smile	collated-003-p0009	estate	出镜	出镜	talk	wangxifeng	collated-003-p0009	549	611
+wangxifeng	王熙凤	original80.006.gift	二十两与一吊钱	moment	collated-006-p0021 collated-006-p0022 collated-006-p0023	estate	出镜	出镜	talk	wangxifeng	collated-006-p0021	195	239
+wangxifeng	王熙凤	original80.011.revisit	假山后相逢	moment	collated-011-p0013	rockery	出镜	出镜	turn	wangxifeng	collated-011-p0013	20	50
+wangxifeng	王熙凤	original80.013.revisit	四响惊梦	moment	collated-013-p0002 collated-013-p0003 collated-013-p0004 collated-013-p0005 collated-013-p0006	rest	出镜	出镜	listen	wangxifeng	collated-013-p0006	0	41
+wangxifeng	王熙凤	original80.013.tally	对牌交手	moment	collated-013-p0017 collated-013-p0018	court	出镜	出镜	talk	wangxifeng	collated-013-p0018	0	112
+wangxifeng	王熙凤	original80.014.revisit	凤姐掷帖	moment	collated-014-p0008 collated-014-p0009	court	出镜	出镜	gesture	wangxifeng	collated-014-p0009	33	82
+wangxifeng	王熙凤	original80.021.revisit	枕套里的一缕发	moment	collated-021-p0018 collated-021-p0019	estate	出镜	出镜	talk	wangxifeng	collated-021-p0018	41	80
+wangxifeng	王熙凤	original80.027.messenger	传话显伶俐	moment	collated-027-p0010 collated-027-p0011 collated-027-p0012 collated-027-p0013	plain	出镜	出镜	talk	wangxifeng	collated-027-p0011	39	85
+wangxifeng	王熙凤	original80.033.revisit	春凳抬来	moment	collated-033-p0008	estate	出镜	出镜	talk	wangxifeng	collated-033-p0008	106	181
+wangxifeng	王熙凤	original80.040.window-gauze	明日换窗纱	gauze	collated-040-p0005	study	出镜	出镜	listen	wangxifeng	collated-040-p0005	341	382
+wangxifeng	王熙凤	original80.040.granny-banquet	笑声慢一拍	plan	collated-040-p0006	hall	出镜	出镜	talk	wangxifeng	collated-040-p0006	269	352
+wangxifeng	王熙凤	original80.040.granny-banquet	笑声慢一拍	egg	collated-040-p0007	hall	出镜	出镜	stand	wangxifeng	collated-040-p0007	491	592
+wangxifeng	王熙凤	original80.040.granny-banquet	笑声慢一拍	explain	collated-040-p0008	hall	出镜	出镜	sit	wangxifeng	collated-040-p0008	104	189
+wangxifeng	王熙凤	original80.040.plain-room	雪洞般的房间	moment	collated-040-p0013	plain	出镜	出镜	listen	wangxifeng	collated-040-p0013	98	145
+wangxifeng	王熙凤	original80.042.revisit	七夕取名	moment	collated-042-p0003	estate	出镜	出镜	talk	wangxifeng	collated-042-p0003	240	279
+wangxifeng	王熙凤	original80.050.snow-poem	北风先起句	roster	collated-050-p0001	snow	出镜	出镜	talk	wangxifeng	collated-050-p0001	50	116
+wangxifeng	王熙凤	original80.050.snow-poem	北风先起句	line	collated-050-p0001 collated-050-p0002	snow	出镜	出镜	talk	wangxifeng	collated-050-p0001	180	228
+wangxifeng	王熙凤	original80.050.urge	贾母催画	enter	collated-050-p0113	plain	出镜	出镜	talk	wangxifeng	collated-050-p0113	213	294
+wangxifeng	王熙凤	original80.050.snow-hill	雪坡抱梅	moment	collated-050-p0114	snow	出镜	转述	stand	wangxifeng	collated-050-p0114	51	90
+wangxifeng	王熙凤	original80.054.revisit	席间驳书	moment	collated-054-p0007 collated-054-p0008	estate	出镜	出镜	gesture	wangxifeng	collated-054-p0007	662	689
+wangxifeng	王熙凤	original80.067.questioning	门里追问	moment	collated-067-p0016 collated-067-p0017	chamber	出镜	出镜	talk	wangxifeng	collated-067-p0016	125	168
+wangxifeng	王熙凤	original80.068.revisit	宁府问罪	moment	collated-068-p0011	court	出镜	出镜	talk	wangxifeng	collated-068-p0011	291	311
+wangxifeng	王熙凤	original80.074.pouch	袖中掷香袋	moment	collated-074-p0004	estate	出镜	出镜	gesture	wangxifeng	collated-074-p0004	196	260
+wangxifeng	王熙凤	original80.074.search-chest	晴雯倒箱	arrive	collated-074-p0007	chamber	出镜	出镜	walk	wangxifeng	collated-074-p0007	430	492
+wangxifeng	王熙凤	original80.074.search-chest	晴雯倒箱	open	collated-074-p0007	chamber	出镜	出镜	sit	wangxifeng	collated-074-p0007	578	675
+wangxifeng	王熙凤	original80.074.search-bamboo	旧物免疑	spare	collated-074-p0008	study	出镜	出镜	talk	wangxifeng	collated-074-p0008	97	166
+wangxifeng	王熙凤	original80.074.search-bamboo	旧物免疑	search	collated-074-p0008	study	出镜	出镜	talk	wangxifeng	collated-074-p0008	204	268
+wangxifeng	王熙凤	original80.074.tanchun-protest	秉烛待检	challenge	collated-074-p0009	hall	出镜	出镜	talk	wangxifeng	collated-074-p0009	125	227
+wangxifeng	王熙凤	original80.074.tanchun-protest	秉烛待检	defend	collated-074-p0009	hall	出镜	出镜	listen	wangxifeng	collated-074-p0009	456	530
+wangxifeng	王熙凤	original80.074.tanchun-protest	秉烛待检	protest	collated-074-p0009	hall	出镜	出镜	observe	wangxifeng	collated-074-p0009	897	1000
+wangxifeng	王熙凤	original80.074.search-ruhua	入画的箱子	moment	collated-074-p0009 collated-074-p0010	chamber	出镜	出镜	observe	wangxifeng	collated-074-p0010	112	157
+wangxifeng	王熙凤	original80.074.search-siqi	司棋的红帖	moment	collated-074-p0010	chamber	出镜	出镜	read	wangxifeng	collated-074-p0010	1279	1308
+wangxifeng	王熙凤	cheng120.095.revisit	红绸辨玉	moment	collated-095-p0014 collated-095-p0015	estate	出镜	出镜	gesture	wangxifeng	collated-095-p0015	85	131
+wangxifeng	王熙凤	cheng120.096.switch	两番耳语	idea	collated-096-p0006	estate	出镜	出镜	talk	wangxifeng	collated-096-p0006	198	275
+wangxifeng	王熙凤	cheng120.096.switch	两番耳语	whisper	collated-096-p0006	estate	出镜	出镜	gesture	wangxifeng	collated-096-p0006	389	462
+wangxifeng	王熙凤	cheng120.101.revisit	月下认旧人	moment	collated-101-p0001 collated-101-p0002	rockery	出镜	出镜	turn	wangxifeng	collated-101-p0002	396	443
+wangxifeng	王熙凤	cheng120.110.revisit	榻前点名	moment	collated-110-p0001	rest	出镜	转述	walk	wangxifeng	collated-110-p0001	189	244
+wangxifeng	王熙凤	cheng120.110.mourning	鸳鸯有一事相求	plea	collated-110-p0001 collated-110-p0002	plain	出镜	出镜	listen	wangxifeng	collated-110-p0002	486	530
+wangxifeng	王熙凤	cheng120.113.revisit	病榻问蝈蝈	moment	collated-113-p0005	rest	出镜	出镜	gesture	wangxifeng	collated-113-p0005	141	196
+wangxifeng	王熙凤	cheng120.113.entrust	病中托付巧姐	bedside	collated-113-p0007	rest	出镜	出镜	talk	wangxifeng	collated-113-p0007	171	234
+wangxifeng	王熙凤	cheng120.113.entrust	病中托付巧姐	bracelet	collated-113-p0007	rest	出镜	出镜	gesture	wangxifeng	collated-113-p0007	256	296
+wangxifeng	王熙凤	cheng120.113.entrust	病中托付巧姐	decline	collated-113-p0007	rest	出镜	出镜	listen	wangxifeng	collated-113-p0007	296	353
+wangxifeng	王熙凤	cheng120.113.entrust	病中托付巧姐	trust	collated-113-p0007	rest	出镜	出镜	talk	wangxifeng	collated-113-p0007	371	427
+wangxifeng	王熙凤	cheng120.113.entrust	病中托付巧姐	answer	collated-113-p0007	rest	出镜	出镜	listen	wangxifeng	collated-113-p0007	427	477
+qingwen	晴雯	original80.020.revisit	镜匣前的笑语	moment	collated-020-p0005	chamber	出镜	出镜	walk	qingwen	collated-020-p0005	127	209
+qingwen	晴雯	original80.026.closed-door	门里没听清	call-2	collated-026-p0021	gate	出镜	出镜	listen	qingwen	collated-026-p0021	109	181
+qingwen	晴雯	original80.031.revisit	凉榻撕扇	tear	collated-031-p0006	chamber	出镜	出镜	gesture	qingwen	collated-031-p0006	811	869
+qingwen	晴雯	original80.031.revisit	凉榻撕扇	another	collated-031-p0006	chamber	出镜	出镜	turn	qingwen	collated-031-p0006	869	933
+qingwen	晴雯	original80.031.revisit	凉榻撕扇	gather	collated-031-p0006	chamber	出镜	出镜	sit	qingwen	collated-031-p0006	1112	1145
+qingwen	晴雯	original80.034.entrusted	送帕前的疑问	moment	collated-034-p0006 collated-034-p0007	rest	出镜	出镜	listen	qingwen	collated-034-p0007	123	166
+qingwen	晴雯	original80.034.railing	栏上晾帕	moment	collated-034-p0008	bamboo	出镜	出镜	walk	qingwen	collated-034-p0008	17	49
+qingwen	晴雯	original80.034.revisit	两方旧帕	deliver	collated-034-p0008	study	出镜	出镜	talk	qingwen	collated-034-p0008	180	265
+qingwen	晴雯	original80.051.revisit	红幔诊脉	moment	collated-051-p0032	rest	出镜	出镜	gesture	qingwen	collated-051-p0032	85	141
+qingwen	晴雯	original80.052.revisit	病补雀金裘	inspect	collated-052-p0018	rest	出镜	出镜	observe	qingwen	collated-052-p0018	394	487
+qingwen	晴雯	original80.052.revisit	病补雀金裘	thread	collated-052-p0018	rest	出镜	出镜	sit	qingwen	collated-052-p0018	547	620
+qingwen	晴雯	original80.052.revisit	病补雀金裘	stitch	collated-052-p0018	rest	出镜	出镜	gesture	qingwen	collated-052-p0018	675	800
+qingwen	晴雯	original80.052.revisit	病补雀金裘	finish	collated-052-p0018	rest	出镜	出镜	gesture	qingwen	collated-052-p0018	917	990
+qingwen	晴雯	original80.057.revisit	紫鹃试玉	fetch	collated-057-p0005 collated-057-p0006	peach	出镜	出镜	walk	qingwen	collated-057-p0006	0	32
+qingwen	晴雯	original80.074.search-chest	晴雯倒箱	empty	collated-074-p0007	chamber	出镜	出镜	gesture	qingwen	collated-074-p0007	675	757
+qingwen	晴雯	original80.077.revisit	半碗苦茶	moment	collated-077-p0006	cottage	出镜	出镜	sit	qingwen	collated-077-p0006	232	273
+xiren	袭人	original80.003.quarters	碧纱橱内外	curtain	collated-003-p0024 collated-003-p0025	screenroom	出镜	出镜	stand	xiren	collated-003-p0024	159	206
+xiren	袭人	original80.023.read-west	落花掩书	leave	collated-023-p0026	peach	出镜	出镜	walk	xiren	collated-023-p0026	106	131
+xiren	袭人	original80.027.farewell	门开之后	part	collated-027-p0001	gate	出镜	转述	stand	xiren	collated-027-p0001	0	97
+xiren	袭人	original80.028.missing-pendant	扇上少了玉玦	notice	collated-028-p0031	chamber	出镜	出镜	talk	xiren	collated-028-p0031	47	150
+xiren	袭人	original80.029.revisit	剪断玉穗	rescue	collated-029-p0017 collated-029-p0018	study	出镜	出镜	gesture	xiren	collated-029-p0017	169	236
+xiren	袭人	original80.029.revisit	剪断玉穗	cut	collated-029-p0019	study	出镜	出镜	turn	xiren	collated-029-p0019	0	86
+xiren	袭人	original80.032.confidant	人前一句知己	advice	collated-032-p0002	chamber	出镜	出镜	talk	xiren	collated-032-p0002	891	1010
+xiren	袭人	original80.032.revisit	扇到人已去	moment	collated-032-p0003 collated-032-p0004	rockery	出镜	出镜	listen	xiren	collated-032-p0004	101	165
+xiren	袭人	original80.032.well-news	话没说完	tidings	collated-032-p0005 collated-032-p0007	rockery	出镜	出镜	turn	xiren	collated-032-p0007	0	60
+xiren	袭人	original80.033.second-gate	二门问焙茗	ask-page	collated-033-p0010	threshold	出镜	出镜	listen	xiren	collated-033-p0010	115	160
+xiren	袭人	original80.037.haitang-gifts	海棠送到	moment	collated-037-p0025	chamber	出镜	出镜	gesture	xiren	collated-037-p0025	73	154
+xiren	袭人	original80.041.granny-sleep	醉卧床帐	moment	collated-041-p0010 collated-041-p0011 collated-041-p0012	rest	出镜	出镜	talk	xiren	collated-041-p0010	851	911
+xiren	袭人	original80.061.revisit	平儿伸三指	moment	collated-061-p0007	chamber	出镜	出镜	observe	xiren	collated-061-p0007	705	750
+xiren	袭人	original80.062.skirt	斗草污裙	moment	collated-062-p0027	trellis	出镜	出镜	gesture	xiren	collated-062-p0027	1507	1557
+xiren	袭人	original80.074.search-chest	晴雯倒箱	open	collated-074-p0007	chamber	出镜	出镜	gesture	xiren	collated-074-p0007	578	675
+xiren	袭人	original80.074.search-chest	晴雯倒箱	empty	collated-074-p0007	chamber	出镜	出镜	turn	xiren	collated-074-p0007	675	757
+xiren	袭人	cheng120.092.school-leave	明儿还上学么	ask	collated-092-p0001	chamber	出镜	出镜	listen	xiren	collated-092-p0001	513	572
+xiren	袭人	cheng120.092.school-leave	明儿还上学么	study	collated-092-p0001	chamber	出镜	出镜	talk	xiren	collated-092-p0001	612	696
+xiren	袭人	cheng120.092.school-leave	明儿还上学么	rest	collated-092-p0001	chamber	出镜	出镜	listen	xiren	collated-092-p0001	696	784
+xiren	袭人	cheng120.092.school-leave	明儿还上学么	tease	collated-092-p0001	chamber	出镜	出镜	turn	xiren	collated-092-p0001	901	962
+xiren	袭人	cheng120.092.school-leave	明儿还上学么	word	collated-092-p0002	chamber	出镜	出镜	turn	xiren	collated-092-p0002	0	92
+xiren	袭人	cheng120.092.school-leave	明儿还上学么	joy	collated-092-p0002	chamber	出镜	出镜	listen	xiren	collated-092-p0002	92	139
+xiren	袭人	cheng120.094.revisit	炕桌空了	moment	collated-094-p0006 collated-094-p0015	chamber	出镜	出镜	turn	xiren	collated-094-p0015	153	212
+xiren	袭人	cheng120.100.revisit	数尽园中人	moment	collated-100-p0005 collated-100-p0007	chamber	出镜	出镜	talk	xiren	collated-100-p0007	707	767
+xiren	袭人	cheng120.108.revisit	空馆听哭	moment	collated-108-p0007 collated-108-p0008	bamboo	出镜	出镜	talk	xiren	collated-108-p0008	170	230
+xiren	袭人	cheng120.111.loss	连夜料理	grief	collated-111-p0003 collated-111-p0004	estate	出镜	出镜	talk	xiren	collated-111-p0004	73	114
+xiren	袭人	cheng120.117.revisit	两人护玉	moment	collated-117-p0002	wall	出镜	出镜	gesture	xiren	collated-117-p0002	480	563
+xiren	袭人	cheng120.117.take-jade	玉留下了	moment	collated-117-p0002	chamber	出镜	出镜	gesture	xiren	collated-117-p0002	957	1055
+zijuan	紫鹃	original80.029.revisit	剪断玉穗	cut	collated-029-p0019	study	出镜	出镜	turn	zijuan	collated-029-p0019	0	86
+zijuan	紫鹃	original80.040.visit-bamboo	竹径入书房	books	collated-040-p0004	study	出镜	出镜	gesture	zijuan	collated-040-p0004	394	440
+zijuan	紫鹃	original80.048.learn-poetry	香菱学诗	teach	collated-048-p0009	study	出镜	出镜	walk	zijuan	collated-048-p0009	677	750
+zijuan	紫鹃	original80.057.revisit	紫鹃试玉	test	collated-057-p0004 collated-057-p0005	peach	出镜	出镜	talk	zijuan	collated-057-p0005	797	875
+zijuan	紫鹃	original80.057.revisit	紫鹃试玉	fetch	collated-057-p0005 collated-057-p0006	peach	出镜	出镜	leave	zijuan	collated-057-p0006	0	32
+zijuan	紫鹃	original80.057.explanation	枕畔说破	moment	collated-057-p0014	rest	出镜	出镜	talk	zijuan	collated-057-p0014	140	189
+zijuan	紫鹃	original80.059.revisit	柳条编花篮	moment	collated-059-p0005 collated-059-p0006	study	出镜	出镜	gesture	zijuan	collated-059-p0006	45	88
+zijuan	紫鹃	original80.067.revisit	土物惹乡愁	moment	collated-067-p0007	study	出镜	出镜	gesture	zijuan	collated-067-p0007	56	125
+zijuan	紫鹃	original80.070.revisit	风筝断线	moment	collated-070-p0027 collated-070-p0028	peach	出镜	出镜	gesture	zijuan	collated-070-p0028	227	293
+zijuan	紫鹃	original80.074.search-bamboo	旧物免疑	search	collated-074-p0008	study	出镜	出镜	talk	zijuan	collated-074-p0008	204	268
+zijuan	紫鹃	original80.076.tea	庵中续诗	find	collated-076-p0054	temple	出镜	出镜	walk	zijuan	collated-076-p0054	60	137
+zijuan	紫鹃	cheng120.097.revisit	一绢一稿	old-cloth	collated-097-p0013	green	出镜	出镜	talk	zijuan	collated-097-p0013	193	270
+zijuan	紫鹃	cheng120.097.revisit	一绢一稿	burn-cloth	collated-097-p0014	green	出镜	出镜	gesture	zijuan	collated-097-p0014	116	188
+zijuan	紫鹃	cheng120.097.revisit	一绢一稿	burn-pages	collated-097-p0014	green	出镜	出镜	gesture	zijuan	collated-097-p0014	226	300
+zijuan	紫鹃	cheng120.097.revisit	一绢一稿	remains	collated-097-p0014	green	出镜	出镜	gesture	zijuan	collated-097-p0014	300	380
+zijuan	紫鹃	cheng120.098.revisit	未尽的一声	moment	collated-098-p0007 collated-098-p0008 collated-098-p0009	green	出镜	出镜	gesture	zijuan	collated-098-p0008	116	159
+zijuan	紫鹃	cheng120.098.last-words	追问临终语	moment	collated-098-p0013 collated-098-p0014	study	出镜	出镜	talk	zijuan	collated-098-p0014	123	235
+zijuan	紫鹃	cheng120.117.revisit	两人护玉	moment	collated-117-p0002	wall	出镜	出镜	walk	zijuan	collated-117-p0002	480	563
+xiangling	香菱	original80.007.forgotten	记不起的故乡	box	collated-007-p0007	plain	出镜	出镜	gesture	xiangling-early	collated-007-p0007	133	194
+xiangling	香菱	original80.007.forgotten	记不起的故乡	compare	collated-007-p0008	threshold	出镜	出镜	walk	xiangling-early	collated-007-p0008	88	173
+xiangling	香菱	original80.007.forgotten	记不起的故乡	forget	collated-007-p0008	threshold	出镜	出镜	turn	xiangling-early	collated-007-p0008	205	237
+xiangling	香菱	original80.024.companion	回头是香菱	moment	collated-024-p0001	wall	出镜	出镜	gesture	xiangling	collated-024-p0001	46	70
+xiangling	香菱	original80.048.learn-poetry	香菱学诗	ask	collated-048-p0009	study	出镜	出镜	talk	xiangling	collated-048-p0009	61	131
+xiangling	香菱	original80.048.learn-poetry	香菱学诗	teach	collated-048-p0009	study	出镜	出镜	observe	xiangling	collated-048-p0009	677	750
+xiangling	香菱	original80.048.learn-poetry	香菱学诗	return	collated-048-p0010	study	出镜	出镜	talk	xiangling	collated-048-p0010	375	491
+xiangling	香菱	original80.048.learn-poetry	香菱学诗	review	collated-048-p0011	study	出镜	出镜	observe	xiangling	collated-048-p0011	119	186
+xiangling	香菱	original80.048.rhyme	窗内窗外说韵	pace	collated-048-p0014 collated-048-p0016 collated-048-p0017 collated-048-p0018	bamboo	出镜	出镜	walk	xiangling	collated-048-p0018	59	128
+xiangling	香菱	original80.048.rhyme	窗内窗外说韵	window	collated-048-p0018	bamboo	出镜	出镜	listen	xiangling	collated-048-p0018	128	149
+xiangling	香菱	original80.048.rhyme	窗内窗外说韵	mishear	collated-048-p0018	bamboo	出镜	出镜	talk	xiangling	collated-048-p0018	149	186
+xiangling	香菱	original80.048.picture	揭纱认画	uncover	collated-048-p0019	plain	出镜	出镜	gesture	xiangling	collated-048-p0019	0	69
+xiangling	香菱	original80.048.picture	揭纱认画	recognize	collated-048-p0019	plain	出镜	出镜	talk	xiangling	collated-048-p0019	69	105
+xiangling	香菱	original80.048.picture	揭纱认画	tease	collated-048-p0019	plain	出镜	出镜	turn	xiangling	collated-048-p0019	105	136
+xiangling	香菱	original80.049.invitation	第三稿获邀	moment	collated-049-p0001 collated-049-p0002 collated-049-p0003	bridge	出镜	出镜	gesture	xiangling	collated-049-p0003	0	50
+xiangling	香菱	original80.062.skirt	斗草污裙	moment	collated-062-p0027	trellis	出镜	出镜	observe	xiangling	collated-062-p0027	1507	1557
+xiangling	香菱	original80.079.hometown	再问家乡	moment	collated-079-p0006	plain	出镜	出镜	listen	xiangling	collated-079-p0006	960	1031
+xiangling	香菱	original80.080.rename	香菱改名	moment	collated-080-p0001	plain	出镜	出镜	listen	xiangling	collated-080-p0001	568	629
+xiangling	香菱	original80.080.shelter	香菱求留下	consent	collated-080-p0005	plain	出镜	出镜	talk	xiangling	collated-080-p0005	1528	1592
+xiangling	香菱	cheng120.103.soup	追问两碗汤	moment	collated-103-p0007 collated-103-p0010	green	出镜	出镜	sit	xiangling	collated-103-p0010	230	350
+tanchun	贾探春	original80.037.poetry-club	一炷香开社	gather	collated-037-p0006 collated-037-p0007	hall	出镜	出镜	talk	tanchun	collated-037-p0007	176	226
+tanchun	贾探春	original80.037.poetry-club	一炷香开社	timer	collated-037-p0011	hall	出镜	出镜	write	tanchun	collated-037-p0011	45	130
+tanchun	贾探春	original80.048.learn-poetry	香菱学诗	review	collated-048-p0011	study	出镜	转述	listen	tanchun	collated-048-p0011	119	186
+tanchun	贾探春	original80.048.rhyme	窗内窗外说韵	window	collated-048-p0018	bamboo	出镜	出镜	talk	tanchun	collated-048-p0018	128	149
+tanchun	贾探春	original80.048.picture	揭纱认画	uncover	collated-048-p0019	plain	出镜	出镜	observe	tanchun	collated-048-p0019	0	69
+tanchun	贾探春	original80.048.picture	揭纱认画	recognize	collated-048-p0019	plain	出镜	出镜	listen	tanchun	collated-048-p0019	69	105
+tanchun	贾探春	original80.048.picture	揭纱认画	tease	collated-048-p0019	plain	出镜	出镜	talk	tanchun	collated-048-p0019	105	136
+tanchun	贾探春	original80.050.plum	冒雪携梅	moment	collated-050-p0092 collated-050-p0093	snow	出镜	出镜	gesture	tanchun	collated-050-p0093	0	35
+tanchun	贾探春	original80.055.revisit	旧账定赏银	moment	collated-055-p0006 collated-055-p0007	court	出镜	出镜	read	tanchun	collated-055-p0007	107	144
+tanchun	贾探春	original80.055.allowance	母女争例	moment	collated-055-p0008	court	出镜	出镜	talk	tanchun	collated-055-p0008	843	896
+tanchun	贾探春	original80.056.revisit	竹林分给谁	moment	collated-056-p0005 collated-056-p0006	court	出镜	出镜	observe	tanchun	collated-056-p0006	71	123
+tanchun	贾探春	original80.074.tanchun-protest	秉烛待检	wait	collated-074-p0009	hall	出镜	出镜	wait	tanchun	collated-074-p0009	0	51
+tanchun	贾探春	original80.074.tanchun-protest	秉烛待检	challenge	collated-074-p0009	hall	出镜	出镜	gesture	tanchun	collated-074-p0009	125	227
+tanchun	贾探春	original80.074.tanchun-protest	秉烛待检	defend	collated-074-p0009	hall	出镜	出镜	talk	tanchun	collated-074-p0009	456	530
+tanchun	贾探春	original80.074.tanchun-protest	秉烛待检	protest	collated-074-p0009	hall	出镜	出镜	turn	tanchun	collated-074-p0009	897	1000
+tanchun	贾探春	cheng120.081.revisit	隔山惊钓	float	collated-081-p0004	bridge	出镜	出镜	talk	tanchun	collated-081-p0004	93	132
+tanchun	贾探春	cheng120.081.revisit	隔山惊钓	moment	collated-081-p0004	bridge	出镜	出镜	observe	tanchun	collated-081-p0004	203	260
+tanchun	贾探春	cheng120.081.revisit	隔山惊钓	repay	collated-081-p0004	bridge	出镜	出镜	talk	tanchun	collated-081-p0004	293	359
+tanchun	贾探春	cheng120.081.revisit	隔山惊钓	catch	collated-081-p0004	bridge	出镜	出镜	gesture	tanchun	collated-081-p0004	530	609
+tanchun	贾探春	cheng120.098.revisit	未尽的一声	moment	collated-098-p0007 collated-098-p0008 collated-098-p0009	green	出镜	转述	listen	tanchun	collated-098-p0008	116	159
+tanchun	贾探春	cheng120.098.last-words	追问临终语	moment	collated-098-p0013 collated-098-p0014	study	出镜	出镜	talk	tanchun	collated-098-p0014	123	235
+tanchun	贾探春	cheng120.102.departure	临行再劝	moment	collated-102-p0002	threshold	出镜	出镜	leave	tanchun	collated-102-p0002	25	86
+tanchun	贾探春	cheng120.119.news	报喜不见人	moment	collated-119-p0014	estate	出镜	出镜	talk	tanchun	collated-119-p0014	60	121
+xiangyun	史湘云	original80.032.confidant	人前一句知己	advice	collated-032-p0002	chamber	出镜	出镜	talk	xiangyun	collated-032-p0002	891	1010
+xiangyun	史湘云	original80.037.revisit	湘云补和	moment	collated-037-p0029 collated-037-p0030 collated-037-p0031 collated-037-p0032 collated-037-p0033	hall	出镜	出镜	write	xiangyun	collated-037-p0029	165	270
+xiangyun	史湘云	original80.037.plan-chrysanthemum	夜定菊题	moment	collated-037-p0034 collated-037-p0035	plain	出镜	出镜	listen	xiangyun	collated-037-p0035	561	622
+xiangyun	史湘云	original80.038.crab-feast	水榭开宴	moment	collated-038-p0001 collated-038-p0002	bridge	出镜	出镜	talk	xiangyun	collated-038-p0002	77	122
+xiangyun	史湘云	original80.040.granny-banquet	笑声慢一拍	pause	collated-040-p0007	hall	出镜	出镜	sit	xiangyun	collated-040-p0007	68	125
+xiangyun	史湘云	original80.040.granny-banquet	笑声慢一拍	laugh	collated-040-p0007	hall	出镜	出镜	sit	xiangyun	collated-040-p0007	150	278
+xiangyun	史湘云	original80.049.revisit	雪地烤鹿肉	moment	collated-049-p0019 collated-049-p0020	snow	出镜	出镜	talk	xiangyun-winter	collated-049-p0020	34	92
+xiangyun	史湘云	original80.050.quick-verse	三人抢联	moment	collated-050-p0067 collated-050-p0068 collated-050-p0069 collated-050-p0070 collated-050-p0071 collated-050-p0072 collated-050-p0073 collated-050-p0074	snow	出镜	出镜	talk	xiangyun-winter	collated-050-p0067	0	31
+xiangyun	史湘云	original80.050.plum	冒雪携梅	moment	collated-050-p0092 collated-050-p0093	snow	出镜	出镜	talk	xiangyun-winter	collated-050-p0093	0	35
+xiangyun	史湘云	original80.050.brazier	酒杯与手炉	moment	collated-050-p0104	snow	出镜	出镜	gesture	xiangyun-winter	collated-050-p0104	138	207
+xiangyun	史湘云	original80.062.revisit	醉眠芍药间	moment	collated-062-p0022	peonies	出镜	出镜	sit	xiangyun	collated-062-p0022	69	169
+xiangyun	史湘云	original80.063.flower-lots	牡丹花签	return	collated-063-p0008	chamber	出镜	出镜	gesture	xiangyun	collated-063-p0008	3	57
+xiangyun	史湘云	original80.070.peach-club	桃花换社名	moment	collated-070-p0005 collated-070-p0008	plain	出镜	出镜	stand	xiangyun	collated-070-p0008	24	69
+xiangyun	史湘云	original80.076.moon-poem	鹤影花魂	water	collated-076-p0048	stream	出镜	出镜	observe	xiangyun	collated-076-p0048	73	113
+xiangyun	史湘云	original80.076.moon-poem	鹤影花魂	crane	collated-076-p0048 collated-076-p0049	stream	出镜	出镜	talk	xiangyun	collated-076-p0049	6	12
+xiangyun	史湘云	original80.076.moon-poem	鹤影花魂	verse	collated-076-p0050 collated-076-p0051 collated-076-p0052	stream	出镜	出镜	listen	xiangyun	collated-076-p0051	0	6
+xiangyun	史湘云	original80.076.miaoyu-arrives	石后第三人	voice	collated-076-p0053	stream	出镜	出镜	turn	xiangyun	collated-076-p0053	0	79
+xiangyun	史湘云	original80.076.miaoyu-arrives	石后第三人	appear	collated-076-p0053	stream	出镜	出镜	observe	xiangyun	collated-076-p0053	79	112
+xiangyun	史湘云	original80.076.miaoyu-arrives	石后第三人	invite	collated-076-p0053	stream	出镜	出镜	listen	xiangyun	collated-076-p0053	259	289
+xiangyun	史湘云	original80.076.tea	庵中续诗	copy	collated-076-p0054	temple	出镜	出镜	talk	xiangyun	collated-076-p0054	235	264
+xiangyun	史湘云	original80.076.tea	庵中续诗	write	collated-076-p0054	temple	出镜	出镜	observe	xiangyun	collated-076-p0054	503	555
+xiangyun	史湘云	original80.076.tea	庵中续诗	pass	collated-076-p0054 collated-076-p0055	temple	出镜	出镜	read	xiangyun	collated-076-p0055	108	120
+xiaohong	小红	original80.024.serve	后门来接茶	moment	collated-024-p0021 collated-024-p0022 collated-024-p0024	chamber	出镜	出镜	gesture	xiaohong	collated-024-p0022	0	65
+xiaohong	小红	original80.027.butterflies	蝶影到窗前	open	collated-027-p0005 collated-027-p0006	pavilion	出镜	出镜	turn	xiaohong	collated-027-p0005	320	391
+xiaohong	小红	original80.027.butterflies	蝶影到窗前	pretend	collated-027-p0006	pavilion	出镜	出镜	listen	xiaohong	collated-027-p0006	163	251
+xiaohong	小红	original80.027.butterflies	蝶影到窗前	believe	collated-027-p0007	pavilion	出镜	出镜	talk	xiaohong	collated-027-p0007	0	52
+xiaohong	小红	original80.027.visitors	亭上收声	moment	collated-027-p0007	pavilion	出镜	出镜	turn	xiaohong	collated-027-p0007	158	200
+xiaohong	小红	original80.027.messenger	传话显伶俐	moment	collated-027-p0010 collated-027-p0011 collated-027-p0012 collated-027-p0013	plain	出镜	出镜	talk	xiaohong	collated-027-p0011	39	85
+xiaohong	小红	cheng120.101.revisit	月下认旧人	moment	collated-101-p0001 collated-101-p0002	rockery	出镜	出镜	gesture	xiaohong	collated-101-p0002	396	443
+zhuier	坠儿	original80.026.handkerchief	袖里的另一方帕	moment	collated-026-p0009	rockery	出镜	出镜	listen	zhuier	collated-026-p0009	352	411
+zhuier	坠儿	original80.027.butterflies	蝶影到窗前	open	collated-027-p0005 collated-027-p0006	pavilion	出镜	出镜	gesture	zhuier	collated-027-p0005	320	391
+zhuier	坠儿	original80.027.butterflies	蝶影到窗前	pretend	collated-027-p0006	pavilion	出镜	出镜	observe	zhuier	collated-027-p0006	163	251
+zhuier	坠儿	original80.027.butterflies	蝶影到窗前	believe	collated-027-p0007	pavilion	出镜	出镜	listen	zhuier	collated-027-p0007	0	52
+zhuier	坠儿	original80.027.visitors	亭上收声	moment	collated-027-p0007	pavilion	出镜	出镜	turn	zhuier	collated-027-p0007	158	200
+jiamu	贾母	original80.003.revisit	凤姐先声	laughter	collated-003-p0006 collated-003-p0007 collated-003-p0009	estate	出镜	出镜	sit	jiamu	collated-003-p0009	0	70
+jiamu	贾母	original80.003.revisit	凤姐先声	enter	collated-003-p0009	estate	出镜	出镜	talk	jiamu	collated-003-p0009	253	346
+jiamu	贾母	original80.003.revisit	凤姐先声	tears	collated-003-p0009	estate	出镜	出镜	sit	jiamu	collated-003-p0009	470	549
+jiamu	贾母	original80.003.revisit	凤姐先声	smile	collated-003-p0009	estate	出镜	出镜	talk	jiamu	collated-003-p0009	549	611
+jiamu	贾母	original80.003.first-meeting	初见问玉	crown	collated-003-p0019	estate	出镜	出镜	talk	jiamu	collated-003-p0019	71	173
+jiamu	贾母	original80.003.first-meeting	初见问玉	return	collated-003-p0019	estate	出镜	出镜	sit	jiamu	collated-003-p0019	318	449
+jiamu	贾母	original80.003.first-meeting	初见问玉	familiar	collated-003-p0022	estate	出镜	出镜	talk	jiamu	collated-003-p0022	149	237
+jiamu	贾母	original80.003.first-meeting	初见问玉	ask-jade	collated-003-p0022	estate	出镜	出镜	sit	jiamu	collated-003-p0022	490	558
+jiamu	贾母	original80.003.first-meeting	初见问玉	throw-jade	collated-003-p0022	estate	出镜	出镜	gesture	jiamu	collated-003-p0022	558	636
+jiamu	贾母	original80.003.first-meeting	初见问玉	soothe	collated-003-p0022	estate	出镜	出镜	talk	jiamu	collated-003-p0022	838	897
+jiamu	贾母	original80.003.quarters	碧纱橱内外	assign	collated-003-p0023	screenroom	出镜	出镜	talk	jiamu	collated-003-p0023	14	76
+jiamu	贾母	original80.005.rest	梅宴请缨	moment	collated-005-p0005 collated-005-p0006	court	出镜	出镜	talk	jiamu	collated-005-p0006	27	71
+jiamu	贾母	original80.018.revisit	省亲无言	moment	collated-018-p0015	estate	出镜	出镜	stand	jiamu	collated-018-p0015	49	103
+jiamu	贾母	original80.022.revisit	灯谜里的忧心	moment	collated-022-p0035	estate	出镜	出镜	sit	jiamu	collated-022-p0035	89	119
+jiamu	贾母	original80.023.moving-in	分居各院	moment	collated-023-p0010	estate	出镜	出镜	listen	jiamu	collated-023-p0010	0	112
+jiamu	贾母	original80.033.intercede	一句话与一顿板子	rebuke	collated-033-p0007	court	出镜	出镜	talk	jiamu	collated-033-p0007	922	994
+jiamu	贾母	original80.033.revisit	春凳抬来	moment	collated-033-p0008	estate	出镜	出镜	stand	jiamu	collated-033-p0008	106	181
+jiamu	贾母	original80.038.crab-feast	水榭开宴	moment	collated-038-p0001 collated-038-p0002	bridge	出镜	出镜	observe	jiamu	collated-038-p0002	77	122
+jiamu	贾母	original80.039.revisit	雪地抽柴人	story	collated-039-p0007	estate	出镜	出镜	listen	jiamu	collated-039-p0007	389	494
+jiamu	贾母	original80.040.painting	想要一幅园图	moment	collated-040-p0003	bridge	出镜	出镜	gesture	jiamu	collated-040-p0003	159	236
+jiamu	贾母	original80.040.visit-bamboo	竹径入书房	slip	collated-040-p0004	moss	出镜	出镜	observe	jiamu	collated-040-p0004	148	210
+jiamu	贾母	original80.040.visit-bamboo	竹径入书房	name	collated-040-p0004	study	出镜	出镜	gesture	jiamu	collated-040-p0004	440	502
+jiamu	贾母	original80.040.window-gauze	明日换窗纱	gauze	collated-040-p0005	study	出镜	出镜	talk	jiamu	collated-040-p0005	341	382
+jiamu	贾母	original80.040.granny-banquet	笑声慢一拍	pause	collated-040-p0007	hall	出镜	出镜	sit	jiamu	collated-040-p0007	68	125
+jiamu	贾母	original80.040.granny-banquet	笑声慢一拍	laugh	collated-040-p0007	hall	出镜	转述	sit	jiamu	collated-040-p0007	150	278
+jiamu	贾母	original80.040.granny-banquet	笑声慢一拍	egg	collated-040-p0007	hall	出镜	出镜	talk	jiamu	collated-040-p0007	491	592
+jiamu	贾母	original80.040.plain-room	雪洞般的房间	moment	collated-040-p0013	plain	出镜	出镜	talk	jiamu	collated-040-p0013	98	145
+jiamu	贾母	original80.046.revisit	鸳鸯断发	moment	collated-046-p0015	estate	出镜	出镜	observe	jiamu	collated-046-p0015	363	416
+jiamu	贾母	original80.050.urge	贾母催画	ask	collated-050-p0113	plain	出镜	出镜	talk	jiamu	collated-050-p0113	157	213
+jiamu	贾母	original80.050.urge	贾母催画	enter	collated-050-p0113	plain	出镜	出镜	talk	jiamu	collated-050-p0113	213	294
+jiamu	贾母	original80.050.snow-hill	雪坡抱梅	moment	collated-050-p0114	snow	出镜	出镜	observe	jiamu	collated-050-p0114	51	90
+jiamu	贾母	original80.054.revisit	席间驳书	moment	collated-054-p0007 collated-054-p0008	estate	出镜	出镜	talk	jiamu	collated-054-p0007	662	689
+jiamu	贾母	original80.075.rice	一碗添饭	moment	collated-075-p0003	estate	出镜	出镜	talk	jiamu	collated-075-p0003	1608	1702
+jiamu	贾母	original80.075.round	团圆只坐半壁	half	collated-075-p0008	bridge	出镜	出镜	sit	jiamu	collated-075-p0008	365	441
+jiamu	贾母	original80.075.round	团圆只坐半壁	call	collated-075-p0008	bridge	出镜	出镜	sit	jiamu	collated-075-p0008	510	580
+jiamu	贾母	original80.075.round	团圆只坐半壁	sprig	collated-075-p0008	bridge	出镜	出镜	sit	jiamu	collated-075-p0008	608	667
+jiamu	贾母	original80.076.flute	桂花阴里两遍笛	request	collated-076-p0001	bridge	出镜	出镜	sit	jiamu	collated-076-p0001	486	564
+jiamu	贾母	original80.076.flute	桂花阴里两遍笛	listen	collated-076-p0002	bridge	出镜	出镜	sit	jiamu	collated-076-p0002	23	114
+jiamu	贾母	original80.076.flute	桂花阴里两遍笛	slower	collated-076-p0002	bridge	出镜	出镜	sit	jiamu	collated-076-p0002	176	253
+jiamu	贾母	original80.076.flute	桂花阴里两遍笛	tears	collated-076-p0002	bridge	出镜	出镜	sit	jiamu	collated-076-p0002	518	601
+jiamu	贾母	original80.079.match	亲事已定	moment	collated-079-p0002	estate	出镜	出镜	talk	jiamu	collated-079-p0002	156	299
+jiamu	贾母	cheng120.083.revisit	宫门止步	moment	collated-083-p0010 collated-083-p0013	threshold	出镜	出镜	walk	jiamu	collated-083-p0013	115	179
+jiamu	贾母	cheng120.088.revisit	夸到贾兰	moment	collated-088-p0003	estate	出镜	出镜	talk	jiamu	collated-088-p0003	38	82
+jiamu	贾母	cheng120.092.revisit	巧姐报书目	moment	collated-092-p0002	estate	出镜	出镜	sit	jiamu	collated-092-p0002	642	680
+jiamu	贾母	cheng120.095.revisit	红绸辨玉	moment	collated-095-p0014 collated-095-p0015	estate	出镜	出镜	observe	jiamu	collated-095-p0015	85	131
+jiamu	贾母	cheng120.096.switch	两番耳语	idea	collated-096-p0006	estate	出镜	出镜	talk	jiamu	collated-096-p0006	198	275
+jiamu	贾母	cheng120.096.switch	两番耳语	whisper	collated-096-p0006	estate	出镜	出镜	listen	jiamu	collated-096-p0006	389	462
+jiamu	贾母	cheng120.106.revisit	拄杖出庭	moment	collated-106-p0006	wall	出镜	出镜	walk	jiamu	collated-106-p0006	75	194
+jiamu	贾母	cheng120.107.revisit	开箱分家底	moment	collated-107-p0004	estate	出镜	出镜	talk	jiamu	collated-107-p0004	127	251
+jiamu	贾母	cheng120.110.revisit	榻前点名	moment	collated-110-p0001	rest	出镜	出镜	gesture	jiamu	collated-110-p0001	189	244
+wangfuren	王夫人	original80.004.relatives	亲眷来投	moment	collated-004-p0015 collated-004-p0016 collated-004-p0017 collated-004-p0018	estate	出镜	出镜	walk	wangfuren	collated-004-p0017	55	142
+wangfuren	王夫人	original80.018.revisit	省亲无言	moment	collated-018-p0015	estate	出镜	出镜	stand	wangfuren	collated-018-p0015	49	103
+wangfuren	王夫人	original80.025.lamp	灯下假失手	moment	collated-025-p0004 collated-025-p0005	plain	出镜	出镜	talk	wangfuren	collated-025-p0005	83	111
+wangfuren	王夫人	original80.030.dismissal	凉榻旁的低语	send-away	collated-030-p0010 collated-030-p0011	plain	出镜	出镜	talk	wangfuren	collated-030-p0011	36	60
+wangfuren	王夫人	original80.032.consolation	两套新衣	account	collated-032-p0008	plain	出镜	出镜	sit	wangfuren	collated-032-p0008	172	249
+wangfuren	王夫人	original80.032.consolation	两套新衣	offer-clothes	collated-032-p0008	plain	出镜	出镜	sit	wangfuren	collated-032-p0008	631	693
+wangfuren	王夫人	original80.033.revisit	春凳抬来	moment	collated-033-p0008	estate	出镜	出镜	stand	wangfuren	collated-033-p0008	106	181
+wangfuren	王夫人	original80.046.revisit	鸳鸯断发	moment	collated-046-p0015	estate	出镜	出镜	stand	wangfuren	collated-046-p0015	363	416
+wangfuren	王夫人	original80.074.pouch	袖中掷香袋	moment	collated-074-p0004	estate	出镜	出镜	gesture	wangfuren	collated-074-p0004	196	260
+wangfuren	王夫人	original80.075.rice	一碗添饭	moment	collated-075-p0003	estate	出镜	出镜	talk	wangfuren	collated-075-p0003	1608	1702
+wangfuren	王夫人	original80.076.flute	桂花阴里两遍笛	request	collated-076-p0001	bridge	出镜	出镜	sit	wangfuren	collated-076-p0001	486	564
+wangfuren	王夫人	original80.076.flute	桂花阴里两遍笛	listen	collated-076-p0002	bridge	出镜	出镜	sit	wangfuren	collated-076-p0002	23	114
+wangfuren	王夫人	original80.076.flute	桂花阴里两遍笛	slower	collated-076-p0002	bridge	出镜	出镜	sit	wangfuren	collated-076-p0002	176	253
+wangfuren	王夫人	original80.076.flute	桂花阴里两遍笛	tears	collated-076-p0002	bridge	出镜	出镜	sit	wangfuren	collated-076-p0002	518	601
+wangfuren	王夫人	original80.077.expulsion	只许带贴身衣	moment	collated-077-p0004	chamber	出镜	出镜	talk	wangfuren	collated-077-p0004	807	839
+wangfuren	王夫人	original80.080.grievance	归来诉苦	moment	collated-080-p0008	estate	出镜	出镜	listen	wangfuren	collated-080-p0008	33	103
+wangfuren	王夫人	cheng120.095.revisit	红绸辨玉	moment	collated-095-p0014 collated-095-p0015	estate	出镜	转述	observe	wangfuren	collated-095-p0015	85	131
+wangfuren	王夫人	cheng120.096.switch	两番耳语	idea	collated-096-p0006	estate	出镜	出镜	listen	wangfuren	collated-096-p0006	198	275
+wangfuren	王夫人	cheng120.096.switch	两番耳语	whisper	collated-096-p0006	estate	出镜	出镜	listen	wangfuren	collated-096-p0006	389	462
+wangfuren	王夫人	cheng120.119.news	报喜不见人	moment	collated-119-p0014	estate	出镜	出镜	turn	wangfuren	collated-119-p0014	60	121
+liulaolao	刘姥姥	original80.006.into-town	天未明先动身	moment	collated-006-p0005 collated-006-p0007 collated-006-p0008	cottage	出镜	出镜	talk	liulaolao	collated-006-p0008	0	62
+liulaolao	刘姥姥	original80.006.into-town	天未明先动身	dust	collated-006-p0008	threshold	出镜	出镜	gesture	liulaolao	collated-006-p0008	62	129
+liulaolao	刘姥姥	original80.006.into-town	天未明先动身	corner	collated-006-p0008	threshold	出镜	出镜	turn	liulaolao	collated-006-p0008	295	352
+liulaolao	刘姥姥	original80.006.revisit	隔帘听钟	moment	collated-006-p0010 collated-006-p0012 collated-006-p0013 collated-006-p0015	estate	出镜	出镜	observe	liulaolao	collated-006-p0013	93	123
+liulaolao	刘姥姥	original80.006.gift	二十两与一吊钱	moment	collated-006-p0021 collated-006-p0022 collated-006-p0023	estate	出镜	出镜	listen	liulaolao	collated-006-p0021	195	239
+liulaolao	刘姥姥	original80.039.harvest	瓜果再登门	moment	collated-039-p0004	court	出镜	出镜	talk	liulaolao	collated-039-p0004	28	92
+liulaolao	刘姥姥	original80.039.revisit	雪地抽柴人	story	collated-039-p0007	estate	出镜	出镜	talk	liulaolao	collated-039-p0007	389	494
+liulaolao	刘姥姥	original80.039.revisit	雪地抽柴人	aside	collated-039-p0009	estate	出镜	出镜	talk	liulaolao	collated-039-p0009	0	77
+liulaolao	刘姥姥	original80.040.tower	大观楼下	careful	collated-040-p0002	threshold	出镜	出镜	listen	liulaolao	collated-040-p0002	233	312
+liulaolao	刘姥姥	original80.040.tower	大观楼下	invite	collated-040-p0002	threshold	出镜	出镜	listen	liulaolao	collated-040-p0002	312	334
+liulaolao	刘姥姥	original80.040.tower	大观楼下	hand	collated-040-p0002	threshold	出镜	出镜	turn	liulaolao	collated-040-p0002	334	357
+liulaolao	刘姥姥	original80.040.painting	想要一幅园图	moment	collated-040-p0003	bridge	出镜	出镜	walk	liulaolao	collated-040-p0003	159	236
+liulaolao	刘姥姥	original80.040.visit-bamboo	竹径入书房	slip	collated-040-p0004	moss	出镜	出镜	walk	liulaolao	collated-040-p0004	148	210
+liulaolao	刘姥姥	original80.040.visit-bamboo	竹径入书房	books	collated-040-p0004	study	出镜	出镜	observe	liulaolao	collated-040-p0004	394	440
+liulaolao	刘姥姥	original80.040.visit-bamboo	竹径入书房	name	collated-040-p0004	study	出镜	出镜	turn	liulaolao	collated-040-p0004	440	502
+liulaolao	刘姥姥	original80.040.granny-banquet	笑声慢一拍	whisper	collated-040-p0006	hall	出镜	出镜	listen	liulaolao	collated-040-p0006	480	539
+liulaolao	刘姥姥	original80.040.granny-banquet	笑声慢一拍	pause	collated-040-p0007	hall	出镜	出镜	talk	liulaolao	collated-040-p0007	68	125
+liulaolao	刘姥姥	original80.040.granny-banquet	笑声慢一拍	egg	collated-040-p0007	hall	出镜	出镜	observe	liulaolao	collated-040-p0007	491	592
+liulaolao	刘姥姥	original80.040.granny-banquet	笑声慢一拍	explain	collated-040-p0008	hall	出镜	出镜	talk	liulaolao	collated-040-p0008	104	189
+liulaolao	刘姥姥	original80.041.granny-sleep	醉卧床帐	moment	collated-041-p0010 collated-041-p0011 collated-041-p0012	rest	出镜	出镜	sit	liulaolao	collated-041-p0010	851	911
+liulaolao	刘姥姥	original80.042.revisit	七夕取名	moment	collated-042-p0003	estate	出镜	出镜	talk	liulaolao	collated-042-p0003	240	279
+liulaolao	刘姥姥	cheng120.113.revisit	病榻问蝈蝈	moment	collated-113-p0005	rest	出镜	出镜	listen	liulaolao	collated-113-p0005	141	196
+liulaolao	刘姥姥	cheng120.113.entrust	病中托付巧姐	bedside	collated-113-p0007	rest	出镜	出镜	sit	liulaolao	collated-113-p0007	171	234
+liulaolao	刘姥姥	cheng120.113.entrust	病中托付巧姐	bracelet	collated-113-p0007	rest	出镜	出镜	listen	liulaolao	collated-113-p0007	256	296
+liulaolao	刘姥姥	cheng120.113.entrust	病中托付巧姐	decline	collated-113-p0007	rest	出镜	出镜	talk	liulaolao	collated-113-p0007	296	353
+liulaolao	刘姥姥	cheng120.113.entrust	病中托付巧姐	trust	collated-113-p0007	rest	出镜	出镜	listen	liulaolao	collated-113-p0007	371	427
+liulaolao	刘姥姥	cheng120.113.entrust	病中托付巧姐	answer	collated-113-p0007	rest	出镜	出镜	talk	liulaolao	collated-113-p0007	427	477
+liulaolao	刘姥姥	cheng120.119.revisit	后门换装	moment	collated-119-p0008 collated-119-p0017	wall	出镜	出镜	leave	liulaolao	collated-119-p0008	915	955
+yuanyang	鸳鸯	original80.040.granny-banquet	笑声慢一拍	plan	collated-040-p0006	hall	出镜	出镜	talk	yuanyang	collated-040-p0006	269	352
+yuanyang	鸳鸯	original80.040.granny-banquet	笑声慢一拍	whisper	collated-040-p0006	hall	出镜	出镜	talk	yuanyang	collated-040-p0006	480	539
+yuanyang	鸳鸯	original80.040.granny-banquet	笑声慢一拍	explain	collated-040-p0008	hall	出镜	出镜	listen	yuanyang	collated-040-p0008	104	189
+yuanyang	鸳鸯	original80.040.plain-room	雪洞般的房间	moment	collated-040-p0013	plain	出镜	出镜	listen	yuanyang	collated-040-p0013	98	145
+yuanyang	鸳鸯	original80.046.revisit	鸳鸯断发	moment	collated-046-p0015	estate	出镜	出镜	gesture	yuanyang	collated-046-p0015	363	416
+yuanyang	鸳鸯	original80.071.revisit	桂影下的秘密	moment	collated-071-p0012	wall	出镜	出镜	turn	yuanyang	collated-071-p0012	577	618
+yuanyang	鸳鸯	original80.072.revisit	借当难开口	moment	collated-072-p0003	estate	出镜	出镜	leave	yuanyang	collated-072-p0003	898	964
+yuanyang	鸳鸯	original80.075.rice	一碗添饭	moment	collated-075-p0003	estate	出镜	出镜	talk	yuanyang	collated-075-p0003	1608	1702
+yuanyang	鸳鸯	cheng120.095.revisit	红绸辨玉	moment	collated-095-p0014 collated-095-p0015	estate	出镜	转述	gesture	yuanyang	collated-095-p0015	85	131
+yuanyang	鸳鸯	cheng120.107.revisit	开箱分家底	moment	collated-107-p0004	estate	出镜	出镜	gesture	yuanyang	collated-107-p0004	127	251
+yuanyang	鸳鸯	cheng120.110.mourning	鸳鸯有一事相求	plea	collated-110-p0001 collated-110-p0002	plain	出镜	出镜	talk	yuanyang	collated-110-p0002	486	530
+yuanyang	鸳鸯	cheng120.116.revisit	幻境招手	moment	collated-116-p0002 collated-116-p0004 collated-116-p0006	vision	出镜	出镜	gesture	yuanyang	collated-116-p0006	30	106
+liwan	李纨	original80.027.messenger	传话显伶俐	moment	collated-027-p0010 collated-027-p0011 collated-027-p0012 collated-027-p0013	plain	出镜	出镜	listen	liwan	collated-027-p0011	39	85
+liwan	李纨	original80.037.poetry-club	一炷香开社	gather	collated-037-p0006 collated-037-p0007	hall	出镜	出镜	walk	liwan	collated-037-p0007	176	226
+liwan	李纨	original80.037.poetry-club	一炷香开社	roles	collated-037-p0008 collated-037-p0009 collated-037-p0010	hall	出镜	出镜	talk	liwan	collated-037-p0010	33	89
+liwan	李纨	original80.037.poetry-club	一炷香开社	first-drafts	collated-037-p0011 collated-037-p0012 collated-037-p0013 collated-037-p0014 collated-037-p0015 collated-037-p0016 collated-037-p0017	hall	出镜	出镜	read	liwan	collated-037-p0011	274	331
+liwan	李纨	original80.037.poetry-club	一炷香开社	finish	collated-037-p0018	hall	出镜	出镜	observe	liwan	collated-037-p0018	0	58
+liwan	李纨	original80.037.poetry-club	一炷香开社	judge	collated-037-p0019 collated-037-p0020 collated-037-p0021 collated-037-p0022 collated-037-p0023 collated-037-p0024	hall	出镜	出镜	talk	liwan	collated-037-p0024	13	83
+liwan	李纨	original80.037.revisit	湘云补和	moment	collated-037-p0029 collated-037-p0030 collated-037-p0031 collated-037-p0032 collated-037-p0033	hall	出镜	出镜	listen	liwan	collated-037-p0029	165	270
+liwan	李纨	original80.038.chrysanthemum	菊诗三甲	moment	collated-038-p0044	bridge	出镜	出镜	talk	liwan	collated-038-p0044	43	121
+liwan	李纨	original80.040.tower	大观楼下	careful	collated-040-p0002	threshold	出镜	出镜	talk	liwan	collated-040-p0002	233	312
+liwan	李纨	original80.040.tower	大观楼下	invite	collated-040-p0002	threshold	出镜	出镜	talk	liwan	collated-040-p0002	312	334
+liwan	李纨	original80.040.tower	大观楼下	hand	collated-040-p0002	threshold	出镜	出镜	observe	liwan	collated-040-p0002	334	357
+liwan	李纨	original80.040.granny-banquet	笑声慢一拍	plan	collated-040-p0006	hall	出镜	出镜	listen	liwan	collated-040-p0006	269	352
+liwan	李纨	original80.050.snow-poem	北风先起句	roster	collated-050-p0001	snow	出镜	出镜	listen	liwan	collated-050-p0001	50	116
+liwan	李纨	original80.050.snow-poem	北风先起句	line	collated-050-p0001 collated-050-p0002	snow	出镜	出镜	listen	liwan	collated-050-p0001	180	228
+liwan	李纨	original80.050.snow-poem	北风先起句	continue	collated-050-p0001 collated-050-p0002 collated-050-p0003 collated-050-p0004	snow	出镜	出镜	write	liwan	collated-050-p0001	296	322
+liwan	李纨	original80.055.revisit	旧账定赏银	moment	collated-055-p0006 collated-055-p0007	court	出镜	出镜	observe	liwan	collated-055-p0007	107	144
+liwan	李纨	original80.055.allowance	母女争例	moment	collated-055-p0008	court	出镜	出镜	gesture	liwan	collated-055-p0008	843	896
+liwan	李纨	original80.056.revisit	竹林分给谁	moment	collated-056-p0005 collated-056-p0006	court	出镜	出镜	talk	liwan	collated-056-p0006	71	123
+liwan	李纨	original80.070.peach-club	桃花换社名	moment	collated-070-p0005 collated-070-p0008	plain	出镜	出镜	read	liwan	collated-070-p0008	24	69
+liwan	李纨	cheng120.088.revisit	夸到贾兰	moment	collated-088-p0003	estate	出镜	出镜	observe	liwan	collated-088-p0003	38	82
+liwan	李纨	cheng120.098.revisit	未尽的一声	moment	collated-098-p0007 collated-098-p0008 collated-098-p0009	green	出镜	出镜	listen	liwan	collated-098-p0008	116	159
+liwan	李纨	cheng120.110.revisit	榻前点名	moment	collated-110-p0001	rest	出镜	转述	gesture	liwan	collated-110-p0001	189	244
+liwan	李纨	cheng120.119.news	报喜不见人	moment	collated-119-p0014	estate	出镜	出镜	listen	liwan	collated-119-p0014	60	121
+yingchun	贾迎春	original80.037.poetry-club	一炷香开社	gather	collated-037-p0006 collated-037-p0007	hall	出镜	转述	talk	yingchun	collated-037-p0007	176	226
+yingchun	贾迎春	original80.037.poetry-club	一炷香开社	roles	collated-037-p0008 collated-037-p0009 collated-037-p0010	hall	出镜	出镜	listen	yingchun	collated-037-p0010	33	89
+yingchun	贾迎春	original80.037.poetry-club	一炷香开社	rhyme	collated-037-p0010	hall	出镜	出镜	gesture	yingchun	collated-037-p0010	365	422
+yingchun	贾迎春	original80.073.revisit	匣中少金凤	moment	collated-073-p0006	plain	出镜	出镜	listen	yingchun	collated-073-p0006	1695	1770
+yingchun	贾迎春	original80.077.goodbye	临行求一言	moment	collated-077-p0003	plain	出镜	出镜	listen	yingchun	collated-077-p0003	808	876
+yingchun	贾迎春	original80.080.grievance	归来诉苦	moment	collated-080-p0008	estate	出镜	出镜	talk	yingchun	collated-080-p0008	33	103
+yingchun	贾迎春	original80.080.revisit	迎春暂归	moment	collated-080-p0008	plain	出镜	出镜	leave	yingchun	collated-080-p0008	721	769
+xichun	贾惜春	original80.025.revisit	门外听消息	moment	collated-025-p0026	plain	出镜	出镜	listen	xichun	collated-025-p0026	279	331
+xichun	贾惜春	original80.037.poetry-club	一炷香开社	gather	collated-037-p0006 collated-037-p0007	hall	出镜	转述	listen	xichun	collated-037-p0007	176	226
+xichun	贾惜春	original80.037.poetry-club	一炷香开社	roles	collated-037-p0008 collated-037-p0009 collated-037-p0010	hall	出镜	出镜	listen	xichun	collated-037-p0010	33	89
+xichun	贾惜春	original80.040.painting	想要一幅园图	moment	collated-040-p0003	bridge	出镜	出镜	stand	xichun	collated-040-p0003	159	236
+xichun	贾惜春	original80.048.picture	揭纱认画	uncover	collated-048-p0019	plain	出镜	出镜	gesture	xichun	collated-048-p0019	0	69
+xichun	贾惜春	original80.048.picture	揭纱认画	recognize	collated-048-p0019	plain	出镜	出镜	observe	xichun	collated-048-p0019	69	105
+xichun	贾惜春	original80.048.picture	揭纱认画	tease	collated-048-p0019	plain	出镜	出镜	listen	xichun	collated-048-p0019	105	136
+xichun	贾惜春	original80.050.urge	贾母催画	ask	collated-050-p0113	plain	出镜	出镜	talk	xichun	collated-050-p0113	157	213
+xichun	贾惜春	original80.050.urge	贾母催画	enter	collated-050-p0113	plain	出镜	出镜	listen	xichun	collated-050-p0113	213	294
+xichun	贾惜春	original80.074.search-ruhua	入画的箱子	moment	collated-074-p0009 collated-074-p0010	chamber	出镜	出镜	listen	xichun	collated-074-p0010	112	157
+xichun	贾惜春	original80.074.confirmation	翌日再验	moment	collated-074-p0011	chamber	出镜	出镜	talk	xichun	collated-074-p0011	89	125
+miaoyu	妙玉	original80.041.revisit	茶盏的去向	moment	collated-041-p0005 collated-041-p0006 collated-041-p0007	temple	出镜	出镜	talk	miaoyu	collated-041-p0007	267	306
+miaoyu	妙玉	original80.076.miaoyu-arrives	石后第三人	appear	collated-076-p0053	stream	出镜	出镜	walk	miaoyu	collated-076-p0053	79	112
+miaoyu	妙玉	original80.076.miaoyu-arrives	石后第三人	invite	collated-076-p0053	stream	出镜	出镜	talk	miaoyu	collated-076-p0053	259	289
+miaoyu	妙玉	original80.076.tea	庵中续诗	find	collated-076-p0054	temple	出镜	出镜	stand	miaoyu	collated-076-p0054	60	137
+miaoyu	妙玉	original80.076.tea	庵中续诗	copy	collated-076-p0054	temple	出镜	出镜	write	miaoyu	collated-076-p0054	235	264
+miaoyu	妙玉	original80.076.tea	庵中续诗	write	collated-076-p0054	temple	出镜	出镜	write	miaoyu	collated-076-p0054	503	555
+miaoyu	妙玉	original80.076.tea	庵中续诗	pass	collated-076-p0054 collated-076-p0055	temple	出镜	出镜	gesture	miaoyu	collated-076-p0055	108	120
+miaoyu	妙玉	cheng120.087.revisit	竹外断弦	moment	collated-087-p0011 collated-087-p0019	bamboo	出镜	出镜	leave	miaoyu	collated-087-p0019	59	85
+miaoyu	妙玉	cheng120.111.revisit	腰门争执	moment	collated-111-p0007	gate	出镜	出镜	turn	miaoyu	collated-111-p0007	343	370
+pinger	平儿	original80.006.revisit	隔帘听钟	moment	collated-006-p0010 collated-006-p0012 collated-006-p0013 collated-006-p0015	estate	出镜	出镜	stand	pinger	collated-006-p0013	93	123
+pinger	平儿	original80.006.gift	二十两与一吊钱	moment	collated-006-p0021 collated-006-p0022 collated-006-p0023	estate	出镜	出镜	gesture	pinger	collated-006-p0021	195	239
+pinger	平儿	original80.021.revisit	枕套里的一缕发	moment	collated-021-p0018 collated-021-p0019	estate	出镜	出镜	stand	pinger	collated-021-p0018	41	80
+pinger	平儿	original80.039.harvest	瓜果再登门	moment	collated-039-p0004	court	出镜	出镜	listen	pinger	collated-039-p0004	28	92
+pinger	平儿	original80.044.revisit	平儿理妆	moment	collated-044-p0009	chamber	出镜	出镜	observe	pinger	collated-044-p0009	548	589
+pinger	平儿	original80.049.revisit	雪地烤鹿肉	moment	collated-049-p0019 collated-049-p0020	snow	出镜	出镜	gesture	pinger	collated-049-p0020	34	92
+pinger	平儿	original80.056.revisit	竹林分给谁	moment	collated-056-p0005 collated-056-p0006	court	出镜	出镜	gesture	pinger	collated-056-p0006	71	123
+pinger	平儿	original80.061.revisit	平儿伸三指	moment	collated-061-p0007	chamber	出镜	出镜	gesture	pinger	collated-061-p0007	705	750
+pinger	平儿	original80.069.revisit	平儿夜探病	moment	collated-069-p0009	green	出镜	出镜	talk	pinger	collated-069-p0009	0	45
+pinger	平儿	cheng120.090.revisit	两度送衣	moment	collated-090-p0007 collated-090-p0008	plain	出镜	出镜	talk	pinger	collated-090-p0008	302	378
+pinger	平儿	cheng120.114.revisit	劝哭的人	moment	collated-114-p0003	plain	出镜	转述	walk	pinger	collated-114-p0003	120	163
+pinger	平儿	cheng120.119.revisit	后门换装	moment	collated-119-p0008 collated-119-p0017	wall	出镜	出镜	walk	pinger	collated-119-p0008	915	955
+jiazheng	贾政	original80.015.revisit	轿前赠珠	moment	collated-015-p0001 collated-015-p0003	sedan	出镜	出镜	stand	jiazheng	collated-015-p0003	0	60
+jiazheng	贾政	original80.016.revisit	寿宴停戏	moment	collated-016-p0003 collated-016-p0004	estate	出镜	出镜	listen	jiazheng	collated-016-p0003	124	197
+jiazheng	贾政	original80.017.naming-path	曲径题额	moment	collated-017-p0004	rockery	出镜	出镜	listen	jiazheng	collated-017-p0004	237	263
+jiazheng	贾政	original80.017.revisit	桥亭题沁芳	moment	collated-017-p0005	bridge	出镜	出镜	listen	jiazheng	collated-017-p0005	456	486
+jiazheng	贾政	original80.022.revisit	灯谜里的忧心	moment	collated-022-p0035	estate	出镜	出镜	read	jiazheng	collated-022-p0035	89	119
+jiazheng	贾政	original80.033.distracted	屏门前撞个满怀	dazed	collated-033-p0001	court	出镜	出镜	talk	jiazheng	collated-033-p0001	377	405
+jiazheng	贾政	original80.033.summons	汗巾露了底	moment	collated-033-p0002 collated-033-p0003	court	出镜	出镜	observe	jiazheng	collated-033-p0003	284	339
+jiazheng	贾政	original80.033.accusation	屏退小厮	halt	collated-033-p0004	threshold	出镜	出镜	talk	jiazheng	collated-033-p0004	81	141
+jiazheng	贾政	original80.033.accusation	屏退小厮	aside-charge	collated-033-p0004 collated-033-p0005	threshold	出镜	出镜	turn	jiazheng	collated-033-p0004	419	447
+jiazheng	贾政	original80.033.intercede	一句话与一顿板子	stop-blow	collated-033-p0006 collated-033-p0007	scholar	出镜	出镜	sit	jiazheng	collated-033-p0007	446	471
+jiazheng	贾政	original80.075.round	团圆只坐半壁	half	collated-075-p0008	bridge	出镜	出镜	sit	jiazheng	collated-075-p0008	365	441
+jiazheng	贾政	original80.075.round	团圆只坐半壁	call	collated-075-p0008	bridge	出镜	出镜	sit	jiazheng	collated-075-p0008	510	580
+jiazheng	贾政	original80.075.round	团圆只坐半壁	sprig	collated-075-p0008	bridge	出镜	出镜	sit	jiazheng	collated-075-p0008	608	667
+jiazheng	贾政	cheng120.083.revisit	宫门止步	moment	collated-083-p0010 collated-083-p0013	threshold	出镜	出镜	stand	jiazheng	collated-083-p0013	115	179
+jiazheng	贾政	cheng120.084.revisit	饭后问文	moment	collated-084-p0004 collated-084-p0005	court	出镜	出镜	sit	jiazheng	collated-084-p0005	266	324
+jiazheng	贾政	cheng120.093.revisit	门前白纸	moment	collated-093-p0010	wall	出镜	出镜	read	jiazheng	collated-093-p0010	201	269
+jiazheng	贾政	cheng120.099.trust	门里的主意	moment	collated-099-p0005 collated-099-p0006	scholar	出镜	出镜	leave	jiazheng	collated-099-p0006	0	52
+jiazheng	贾政	cheng120.105.revisit	席未散人先空	moment	collated-105-p0001	estate	出镜	出镜	stand	jiazheng	collated-105-p0001	572	641
+jiazheng	贾政	cheng120.107.revisit	开箱分家底	moment	collated-107-p0004	estate	出镜	转述	listen	jiazheng	collated-107-p0004	127	251
+jiazheng	贾政	cheng120.111.loss	连夜料理	arrangements	collated-111-p0004	estate	出镜	出镜	talk	jiazheng	collated-111-p0004	337	391
+jiazheng	贾政	cheng120.120.revisit	雪中四拜	letter	collated-120-p0003	boat	出镜	出镜	write	jiazheng	collated-120-p0003	55	96
+jiazheng	贾政	cheng120.120.revisit	雪中四拜	bows	collated-120-p0003	boat	出镜	出镜	walk	jiazheng	collated-120-p0003	96	183
+jiazheng	贾政	cheng120.120.revisit	雪中四拜	recognize	collated-120-p0003	boat	出镜	出镜	talk	jiazheng	collated-120-p0003	183	236
+jiazheng	贾政	cheng120.120.snowfield	转坡空雪野	moment	collated-120-p0003 collated-120-p0005	shore	出镜	出镜	turn	jiazheng	collated-120-p0005	112	146
+wangshanbaojia	王善保家的	original80.074.search-chest	晴雯倒箱	arrive	collated-074-p0007	chamber	出镜	出镜	walk	wangshanbaojia	collated-074-p0007	430	492
+wangshanbaojia	王善保家的	original80.074.search-chest	晴雯倒箱	open	collated-074-p0007	chamber	出镜	出镜	observe	wangshanbaojia	collated-074-p0007	578	675
+wangshanbaojia	王善保家的	original80.074.search-chest	晴雯倒箱	empty	collated-074-p0007	chamber	出镜	出镜	observe	wangshanbaojia	collated-074-p0007	675	757
+wangshanbaojia	王善保家的	original80.074.search-bamboo	旧物免疑	search	collated-074-p0008	study	出镜	出镜	gesture	wangshanbaojia	collated-074-p0008	204	268
+wangshanbaojia	王善保家的	original80.074.tanchun-protest	秉烛待检	protest	collated-074-p0009	hall	出镜	出镜	walk	wangshanbaojia	collated-074-p0009	897	1000
+wangshanbaojia	王善保家的	original80.074.search-siqi	司棋的红帖	moment	collated-074-p0010	chamber	出镜	转述	stand	wangshanbaojia	collated-074-p0010	1279	1308
+xueyima	薛姨妈	original80.004.relatives	亲眷来投	moment	collated-004-p0015 collated-004-p0016 collated-004-p0017 collated-004-p0018	estate	出镜	出镜	walk	xueyima	collated-004-p0017	55	142
+xueyima	薛姨妈	original80.007.forgotten	记不起的故乡	box	collated-007-p0007	plain	出镜	出镜	talk	xueyima	collated-007-p0007	133	194
+xueyima	薛姨妈	original80.040.window-gauze	明日换窗纱	gauze	collated-040-p0005	study	出镜	出镜	observe	xueyima	collated-040-p0005	341	382
+xueyima	薛姨妈	original80.080.shelter	香菱求留下	keep-her	collated-080-p0005	plain	出镜	出镜	listen	xueyima	collated-080-p0005	1392	1461
+xueyima	薛姨妈	original80.080.shelter	香菱求留下	consent	collated-080-p0005	plain	出镜	出镜	listen	xueyima	collated-080-p0005	1528	1592
+xueyima	薛姨妈	cheng120.085.revisit	席间急报	moment	collated-085-p0016 collated-085-p0017	estate	出镜	出镜	leave	xueyima	collated-085-p0017	75	130
+xueyima	薛姨妈	cheng120.103.companion	带病去作伴	recall	collated-103-p0003	plain	出镜	出镜	talk	xueyima	collated-103-p0003	336	370
+xueyima	薛姨妈	cheng120.103.companion	带病去作伴	suspicion	collated-103-p0003	plain	出镜	出镜	talk	xueyima	collated-103-p0003	644	705
+yuanchun	贾元春	original80.018.revisit	省亲无言	moment	collated-018-p0015	estate	出镜	出镜	gesture	yuanchun	collated-018-p0015	49	103
+yuanchun	贾元春	original80.018.guide	火树照园门	lead	collated-018-p0016	threshold	出镜	出镜	gesture	yuanchun	collated-018-p0016	24	46
+yuanchun	贾元春	original80.018.guide	火树照园门	lights	collated-018-p0016	threshold	出镜	出镜	observe	yuanchun	collated-018-p0016	46	62
+qiaojie	巧姐	cheng120.092.revisit	巧姐报书目	moment	collated-092-p0002	estate	出镜	出镜	talk	qiaojie	collated-092-p0002	642	680
+qiaojie	巧姐	cheng120.113.revisit	病榻问蝈蝈	moment	collated-113-p0005	rest	出镜	出镜	talk	qiaojie	collated-113-p0005	141	196
+qiaojie	巧姐	cheng120.119.revisit	后门换装	moment	collated-119-p0008 collated-119-p0017	wall	出镜	出镜	leave	qiaojie	collated-119-p0008	915	955
+qinkeqing	秦可卿	original80.005.rest	梅宴请缨	moment	collated-005-p0005 collated-005-p0006	court	出镜	出镜	gesture	qinkeqing	collated-005-p0006	27	71
+qinkeqing	秦可卿	original80.010.revisit	诊脉前的沉默	moment	collated-010-p0007 collated-010-p0010	rest	出镜	出镜	wait	qinkeqing	collated-010-p0010	428	469
+qinkeqing	秦可卿	original80.013.revisit	四响惊梦	moment	collated-013-p0002 collated-013-p0003 collated-013-p0004 collated-013-p0005 collated-013-p0006	rest	出镜	出镜	talk	qinkeqing	collated-013-p0006	0	41
+jialian	贾琏	original80.021.revisit	枕套里的一缕发	moment	collated-021-p0018 collated-021-p0019	estate	出镜	出镜	gesture	jialian	collated-021-p0018	41	80
+jialian	贾琏	original80.053.revisit	宗祠献爵	moment	collated-053-p0011 collated-053-p0017	court	出镜	转述	gesture	jialian	collated-053-p0017	29	81
+jialian	贾琏	original80.065.ceremony	五更素轿	moment	collated-065-p0001	sedan	出镜	出镜	walk	jialian-ceremony	collated-065-p0001	109	175
+jialian	贾琏	original80.066.swords	剑分鸳鸯	moment	collated-066-p0002 collated-066-p0004 collated-066-p0005	plain	出镜	出镜	gesture	jialian	collated-066-p0005	194	305
+jialian	贾琏	original80.066.return-gift	定礼归还	moment	collated-066-p0007	plain	出镜	出镜	turn	jialian	collated-066-p0007	934	983
+jialian	贾琏	original80.069.grief	梨香院恸哭	moment	collated-069-p0011	plain	出镜	出镜	talk	jialian	collated-069-p0011	249	348
+jialian	贾琏	original80.072.revisit	借当难开口	moment	collated-072-p0003	estate	出镜	出镜	talk	jialian	collated-072-p0003	898	964
+jialian	贾琏	cheng120.095.revisit	红绸辨玉	moment	collated-095-p0014 collated-095-p0015	estate	出镜	出镜	talk	jialian	collated-095-p0015	85	131
+jialian	贾琏	cheng120.103.companion	带病去作伴	recall	collated-103-p0003	plain	出镜	出镜	sit	jialian	collated-103-p0003	336	370
+jialian	贾琏	cheng120.103.companion	带病去作伴	suspicion	collated-103-p0003	plain	出镜	出镜	sit	jialian	collated-103-p0003	644	705
+jialian	贾琏	cheng120.111.loss	连夜料理	arrangements	collated-111-p0004	estate	出镜	出镜	leave	jialian	collated-111-p0004	337	391
+jialian	贾琏	cheng120.114.revisit	劝哭的人	moment	collated-114-p0003	plain	出镜	出镜	stand	jialian	collated-114-p0003	120	163
+jiahuan	贾环	original80.025.lamp	灯下假失手	moment	collated-025-p0004 collated-025-p0005	plain	出镜	出镜	gesture	jiahuan	collated-025-p0005	83	111
+jiahuan	贾环	original80.033.accusation	屏退小厮	halt	collated-033-p0004	threshold	出镜	出镜	stand	jiahuan	collated-033-p0004	81	141
+jiahuan	贾环	original80.060.revisit	纸包换了粉	moment	collated-060-p0005 collated-060-p0006	chamber	出镜	出镜	gesture	jiahuan	collated-060-p0006	124	162
+jiahuan	贾环	cheng120.088.revisit	夸到贾兰	moment	collated-088-p0003	estate	出镜	转述	stand	jiahuan	collated-088-p0003	38	82
+jiahuan	贾环	cheng120.115.revisit	对面非知己	moment	collated-115-p0005 collated-115-p0006 collated-115-p0007	court	出镜	出镜	sit	jiahuan	collated-115-p0007	848	940
+zhaoyiniang	赵姨娘	original80.025.lamp	灯下假失手	moment	collated-025-p0004 collated-025-p0005	plain	出镜	转述	stand	zhaoyiniang	collated-025-p0005	83	111
+zhaoyiniang	赵姨娘	original80.055.allowance	母女争例	moment	collated-055-p0008	court	出镜	出镜	talk	zhaoyiniang	collated-055-p0008	843	896
+jiayun	贾芸	original80.024.revisit	醉客借银	moment	collated-024-p0009 collated-024-p0010 collated-024-p0011	threshold	出镜	出镜	wait	jiayun	collated-024-p0011	263	352
+jiayun	贾芸	original80.026.handkerchief	袖里的另一方帕	moment	collated-026-p0009	rockery	出镜	出镜	gesture	jiayun	collated-026-p0009	352	411
+jiazhen	贾珍	original80.013.advice	耳边荐人	moment	collated-013-p0015 collated-013-p0016	estate	出镜	出镜	listen	jiazhen	collated-013-p0015	153	181
+jiazhen	贾珍	original80.013.tally	对牌交手	moment	collated-013-p0017 collated-013-p0018	court	出镜	出镜	gesture	jiazhen	collated-013-p0018	0	112
+jiazhen	贾珍	original80.053.revisit	宗祠献爵	moment	collated-053-p0011 collated-053-p0017	court	出镜	出镜	gesture	jiazhen	collated-053-p0017	29	81
+jiazhen	贾珍	original80.075.revisit	墙下一声长叹	moment	collated-075-p0007	court	出镜	出镜	turn	jiazhen	collated-075-p0007	198	258
+jiazhen	贾珍	cheng120.107.revisit	开箱分家底	moment	collated-107-p0004	estate	出镜	转述	listen	jiazhen	collated-107-p0004	127	251
+youshi	尤氏	original80.068.revisit	宁府问罪	moment	collated-068-p0011	court	出镜	出镜	listen	youshi	collated-068-p0011	291	311
+youshi	尤氏	original80.074.confirmation	翌日再验	moment	collated-074-p0011	chamber	出镜	出镜	talk	youshi	collated-074-p0011	89	125
+youshi	尤氏	original80.075.rice	一碗添饭	moment	collated-075-p0003	estate	出镜	转述	sit	youshi	collated-075-p0003	1608	1702
+youshi	尤氏	original80.075.revisit	墙下一声长叹	moment	collated-075-p0007	court	出镜	出镜	listen	youshi	collated-075-p0007	198	258
+youshi	尤氏	original80.076.flute	桂花阴里两遍笛	request	collated-076-p0001	bridge	出镜	出镜	sit	youshi	collated-076-p0001	486	564
+youshi	尤氏	original80.076.flute	桂花阴里两遍笛	listen	collated-076-p0002	bridge	出镜	出镜	sit	youshi	collated-076-p0002	23	114
+youshi	尤氏	original80.076.flute	桂花阴里两遍笛	slower	collated-076-p0002	bridge	出镜	出镜	sit	youshi	collated-076-p0002	176	253
+youshi	尤氏	original80.076.flute	桂花阴里两遍笛	tears	collated-076-p0002	bridge	出镜	出镜	sit	youshi	collated-076-p0002	518	601
+xuepan	薛蟠	original80.004.relatives	亲眷来投	moment	collated-004-p0015 collated-004-p0016 collated-004-p0017 collated-004-p0018	estate	出镜	出镜	stand	xuepan	collated-004-p0017	55	142
+xuepan	薛蟠	original80.047.revisit	桥上错身	moment	collated-047-p0012 collated-047-p0013	crossing	出镜	出镜	turn	xuepan	collated-047-p0013	38	134
+baoqin	薛宝琴	original80.050.quick-verse	三人抢联	moment	collated-050-p0067 collated-050-p0068 collated-050-p0069 collated-050-p0070 collated-050-p0071 collated-050-p0072 collated-050-p0073 collated-050-p0074	snow	出镜	出镜	talk	baoqin-winter	collated-050-p0067	0	31
+baoqin	薛宝琴	original80.050.brazier	酒杯与手炉	moment	collated-050-p0104	snow	出镜	出镜	stand	baoqin-winter	collated-050-p0104	138	207
+baoqin	薛宝琴	original80.050.snow-hill	雪坡抱梅	moment	collated-050-p0114	snow	出镜	出镜	wait	baoqin-winter	collated-050-p0114	51	90
+baoqin	薛宝琴	cheng120.085.revisit	席间急报	moment	collated-085-p0016 collated-085-p0017	estate	出镜	出镜	leave	baoqin	collated-085-p0017	75	130
+siqi	司棋	original80.027.visitors	亭上收声	moment	collated-027-p0007	pavilion	出镜	转述	walk	siqi	collated-027-p0007	158	200
+siqi	司棋	original80.071.revisit	桂影下的秘密	moment	collated-071-p0012	wall	出镜	出镜	gesture	siqi	collated-071-p0012	577	618
+siqi	司棋	original80.074.search-siqi	司棋的红帖	moment	collated-074-p0010	chamber	出镜	出镜	wait	siqi	collated-074-p0010	1279	1308
+siqi	司棋	original80.077.goodbye	临行求一言	moment	collated-077-p0003	plain	出镜	出镜	talk	siqi	collated-077-p0003	808	876
+zhouruijia	周瑞家的	original80.006.revisit	隔帘听钟	moment	collated-006-p0010 collated-006-p0012 collated-006-p0013 collated-006-p0015	estate	出镜	转述	walk	zhouruijia	collated-006-p0013	93	123
+zhouruijia	周瑞家的	original80.006.gift	二十两与一吊钱	moment	collated-006-p0021 collated-006-p0022 collated-006-p0023	estate	出镜	转述	gesture	zhouruijia	collated-006-p0021	195	239
+zhouruijia	周瑞家的	original80.007.forgotten	记不起的故乡	box	collated-007-p0007	plain	出镜	出镜	listen	zhouruijia	collated-007-p0007	133	194
+zhouruijia	周瑞家的	original80.007.forgotten	记不起的故乡	confirm	collated-007-p0008	threshold	出镜	出镜	talk	zhouruijia	collated-007-p0008	0	88
+zhouruijia	周瑞家的	original80.007.forgotten	记不起的故乡	compare	collated-007-p0008	threshold	出镜	出镜	gesture	zhouruijia	collated-007-p0008	88	173
+zhouruijia	周瑞家的	original80.007.forgotten	记不起的故乡	forget	collated-007-p0008	threshold	出镜	出镜	talk	zhouruijia	collated-007-p0008	205	237
+zhouruijia	周瑞家的	original80.007.revisit	最后两枝宫花	moment	collated-007-p0014	court	出镜	出镜	wait	zhouruijia	collated-007-p0014	108	195
+zhouruijia	周瑞家的	original80.039.harvest	瓜果再登门	moment	collated-039-p0004	court	出镜	转述	stand	zhouruijia	collated-039-p0004	28	92
+zhouruijia	周瑞家的	original80.074.search-siqi	司棋的红帖	moment	collated-074-p0010	chamber	出镜	出镜	gesture	zhouruijia	collated-074-p0010	1279	1308
+zhouruijia	周瑞家的	original80.077.goodbye	临行求一言	moment	collated-077-p0003	plain	出镜	出镜	wait	zhouruijia	collated-077-p0003	808	876
+daishu	待书	original80.037.poetry-club	一炷香开社	timer	collated-037-p0011	hall	出镜	转述	stand	daishu	collated-037-p0011	45	130
+daishu	待书	original80.074.tanchun-protest	秉烛待检	wait	collated-074-p0009	hall	出镜	出镜	stand	daishu	collated-074-p0009	0	51
+daishu	待书	original80.074.tanchun-protest	秉烛待检	defend	collated-074-p0009	hall	出镜	出镜	stand	daishu	collated-074-p0009	456	530
+daishu	待书	cheng120.081.revisit	隔山惊钓	catch	collated-081-p0004	bridge	出镜	出镜	wait	daishu	collated-081-p0004	530	609
+cuilv	翠缕	original80.076.tea	庵中续诗	find	collated-076-p0054	temple	出镜	出镜	walk	cuilv	collated-076-p0054	60	137
+sheyue	麝月	original80.020.revisit	镜匣前的笑语	moment	collated-020-p0005	chamber	出镜	出镜	sit	sheyue	collated-020-p0005	127	209
+sheyue	麝月	original80.031.revisit	凉榻撕扇	another	collated-031-p0006	chamber	出镜	出镜	talk	sheyue	collated-031-p0006	869	933
+sheyue	麝月	original80.052.revisit	病补雀金裘	inspect	collated-052-p0018	rest	出镜	出镜	talk	sheyue	collated-052-p0018	394	487
+sheyue	麝月	original80.052.revisit	病补雀金裘	thread	collated-052-p0018	rest	出镜	出镜	gesture	sheyue	collated-052-p0018	547	620
+sheyue	麝月	original80.052.revisit	病补雀金裘	stitch	collated-052-p0018	rest	出镜	出镜	observe	sheyue	collated-052-p0018	675	800
+sheyue	麝月	original80.052.revisit	病补雀金裘	finish	collated-052-p0018	rest	出镜	出镜	talk	sheyue	collated-052-p0018	917	990
+sheyue	麝月	original80.060.revisit	纸包换了粉	moment	collated-060-p0005 collated-060-p0006	chamber	出镜	出镜	talk	sheyue	collated-060-p0006	124	162
+sheyue	麝月	cheng120.092.school-leave	明儿还上学么	rest	collated-092-p0001	chamber	出镜	出镜	talk	sheyue	collated-092-p0001	696	784
+sheyue	麝月	cheng120.092.school-leave	明儿还上学么	tease	collated-092-p0001	chamber	出镜	出镜	talk	sheyue	collated-092-p0001	901	962
+sheyue	麝月	cheng120.094.revisit	炕桌空了	moment	collated-094-p0006 collated-094-p0015	chamber	出镜	出镜	listen	sheyue	collated-094-p0015	153	212
+sheyue	麝月	cheng120.118.revisit	收书疑语	moment	collated-118-p0015	chamber	出镜	出镜	gesture	sheyue	collated-118-p0015	0	81
+jiahui	佳蕙	original80.031.revisit	凉榻撕扇	gather	collated-031-p0006	chamber	出镜	出镜	gesture	jiahui	collated-031-p0006	1112	1145
+mingyan	茗烟	original80.009.quarrel	家塾起争执	moment	collated-009-p0005 collated-009-p0006	school	出镜	出镜	talk	mingyan	collated-009-p0006	268	311
+mingyan	茗烟	original80.033.second-gate	二门问焙茗	ask-page	collated-033-p0010	threshold	出镜	出镜	talk	mingyan	collated-033-p0010	115	160
+mingyan	茗烟	original80.039.revisit	雪地抽柴人	coins	collated-039-p0010	court	出镜	出镜	leave	mingyan	collated-039-p0010	0	63
+mingyan	茗烟	original80.039.revisit	雪地抽柴人	moment	collated-039-p0010	court	出镜	出镜	talk	mingyan	collated-039-p0010	316	346
+mingyan	茗烟	original80.043.revisit	井台无名祭	moment	collated-043-p0012 collated-043-p0013	well	出镜	出镜	talk	mingyan	collated-043-p0013	7	98
+mingyan	茗烟	cheng120.084.revisit	饭后问文	moment	collated-084-p0004 collated-084-p0005	court	出镜	出镜	walk	mingyan	collated-084-p0005	266	324
+mingyan	茗烟	cheng120.089.revisit	旧裘新寒	moment	collated-089-p0003	court	出镜	出镜	gesture	mingyan	collated-089-p0003	267	312
+zhenshiyin	甄士隐	original80.001.dream-jade	梦中识玉	moment	collated-001-p0012 collated-001-p0013 collated-001-p0014	vision	出镜	出镜	read	zhenshiyin	collated-001-p0014	230	273
+zhenshiyin	甄士隐	original80.001.midautumn	中秋赠盘缠	invite	collated-001-p0025	scholar	出镜	出镜	talk	zhenshiyin	collated-001-p0025	185	252
+zhenshiyin	甄士隐	original80.001.midautumn	中秋赠盘缠	gift	collated-001-p0027	scholar	出镜	出镜	gesture	zhenshiyin	collated-001-p0027	246	336
+zhenshiyin	甄士隐	original80.001.revisit	灯市空门槛	moment	collated-001-p0027	threshold	出镜	出镜	talk	zhenshiyin	collated-001-p0027	514	575
+zhenshiyin	甄士隐	original80.001.revisit	灯市空门槛	no-news	collated-001-p0027	threshold	出镜	出镜	observe	zhenshiyin	collated-001-p0027	612	650
+zhenshiyin	甄士隐	cheng120.103.revisit	断碑识故人	moment	collated-103-p0012 collated-103-p0013	moss	出镜	出镜	talk	zhenshiyin-dao	collated-103-p0013	0	78
+jiayucun	贾雨村	original80.001.midautumn	中秋赠盘缠	invite	collated-001-p0025	scholar	出镜	出镜	listen	jiayucun	collated-001-p0025	185	252
+jiayucun	贾雨村	original80.001.midautumn	中秋赠盘缠	gift	collated-001-p0027	scholar	出镜	出镜	talk	jiayucun	collated-001-p0027	246	336
+jiayucun	贾雨村	original80.002.revisit	村肆话两府	moment	collated-002-p0011 collated-002-p0012	tavern	出镜	出镜	listen	jiayucun	collated-002-p0011	35	105
+jiayucun	贾雨村	original80.004.revisit	一眼停签	moment	collated-004-p0006 collated-004-p0007	court	出镜	出镜	observe	jiayucun	collated-004-p0006	74	103
+jiayucun	贾雨村	original80.004.lost-name	隐去的身世	moment	collated-004-p0010 collated-004-p0011 collated-004-p0012	scholar	出镜	出镜	listen	jiayucun	collated-004-p0010	449	472
+jiayucun	贾雨村	original80.004.verdict	结案后两封信	moment	collated-004-p0014	scholar	出镜	出镜	write	jiayucun	collated-004-p0014	63	145
+jiayucun	贾雨村	cheng120.103.revisit	断碑识故人	moment	collated-103-p0012 collated-103-p0013	moss	出镜	出镜	observe	jiayucun	collated-103-p0013	0	78
+lengzixing	冷子兴	original80.002.revisit	村肆话两府	moment	collated-002-p0011 collated-002-p0012	tavern	出镜	出镜	talk	lengzixing	collated-002-p0011	35	105
+lingguan	龄官	original80.030.revisit	隔篱画蔷	trace	collated-030-p0012	roses	出镜	出镜	write	lingguan	collated-030-p0012	85	184
+lingguan	龄官	original80.030.revisit	隔篱画蔷	palm	collated-030-p0012	roses	出镜	出镜	write	lingguan	collated-030-p0012	468	550
+lingguan	龄官	original80.030.revisit	隔篱画蔷	rain	collated-030-p0013	roses	出镜	出镜	turn	lingguan	collated-030-p0013	109	224
+lingguan	龄官	original80.036.revisit	雀笼里的戏台	rise	collated-036-p0009 collated-036-p0010	plain	出镜	出镜	talk	lingguan	collated-036-p0010	179	242
+jiaqiang	贾蔷	original80.036.revisit	雀笼里的戏台	rise	collated-036-p0009 collated-036-p0010	plain	出镜	出镜	gesture	jiaqiang	collated-036-p0010	179	242
+jiaqiang	贾蔷	original80.036.revisit	雀笼里的戏台	release	collated-036-p0010	plain	出镜	出镜	gesture	jiaqiang	collated-036-p0010	420	480
+liuxianglian	柳湘莲	original80.047.revisit	桥上错身	moment	collated-047-p0012 collated-047-p0013	crossing	出镜	出镜	wait	liuxianglian	collated-047-p0013	38	134
+liuxianglian	柳湘莲	original80.066.promise-question	许亲后问底细	ask	collated-066-p0007	rockery	出镜	出镜	talk	liuxianglian	collated-066-p0007	0	84
+liuxianglian	柳湘莲	original80.066.promise-question	许亲后问底细	doubt	collated-066-p0007	rockery	出镜	出镜	listen	liuxianglian	collated-066-p0007	305	366
+liuxianglian	柳湘莲	original80.066.return-gift	定礼归还	moment	collated-066-p0007	plain	出镜	出镜	stand	liuxianglian	collated-066-p0007	934	983
+liuxianglian	柳湘莲	original80.066.revisit	新房醒作破庙	dream	collated-066-p0008	plain	出镜	出镜	listen	liuxianglian	collated-066-p0008	80	146
+liuxianglian	柳湘莲	original80.066.revisit	新房醒作破庙	moment	collated-066-p0008	temple	出镜	出镜	observe	liuxianglian	collated-066-p0008	266	314
+liuxianglian	柳湘莲	original80.066.revisit	新房醒作破庙	salute	collated-066-p0008	temple	出镜	出镜	gesture	liuxianglian	collated-066-p0008	314	370
+youerjie	尤二姐	original80.064.offer	婚事传到耳边	moment	collated-064-p0030	plain	出镜	出镜	listen	youerjie	collated-064-p0030	502	629
+youerjie	尤二姐	original80.065.ceremony	五更素轿	moment	collated-065-p0001	sedan	出镜	出镜	walk	youerjie-ceremony	collated-065-p0001	109	175
+youerjie	尤二姐	original80.065.revisit	姊妹问玫瑰	moment	collated-065-p0007	plain	出镜	出镜	listen	youerjie	collated-065-p0007	1726	1776
+youerjie	尤二姐	original80.069.revisit	平儿夜探病	moment	collated-069-p0009	green	出镜	出镜	gesture	youerjie	collated-069-p0009	0	45
+yousanjie	尤三姐	original80.065.revisit	姊妹问玫瑰	moment	collated-065-p0007	plain	出镜	出镜	listen	yousanjie	collated-065-p0007	1726	1776
+yousanjie	尤三姐	original80.066.swords	剑分鸳鸯	moment	collated-066-p0002 collated-066-p0004 collated-066-p0005	plain	出镜	出镜	observe	yousanjie	collated-066-p0005	194	305
+yousanjie	尤三姐	original80.066.return-gift	定礼归还	moment	collated-066-p0007	plain	出镜	出镜	walk	yousanjie	collated-066-p0007	934	983
+jiashe	贾赦	original80.016.revisit	寿宴停戏	moment	collated-016-p0003 collated-016-p0004	estate	出镜	出镜	listen	jiashe	collated-016-p0003	124	197
+jiashe	贾赦	original80.075.round	团圆只坐半壁	half	collated-075-p0008	bridge	出镜	出镜	sit	jiashe	collated-075-p0008	365	441
+jiashe	贾赦	original80.075.round	团圆只坐半壁	call	collated-075-p0008	bridge	出镜	出镜	sit	jiashe	collated-075-p0008	510	580
+jiashe	贾赦	original80.075.round	团圆只坐半壁	sprig	collated-075-p0008	bridge	出镜	出镜	sit	jiashe	collated-075-p0008	608	667
+jiashe	贾赦	cheng120.083.revisit	宫门止步	moment	collated-083-p0010 collated-083-p0013	threshold	出镜	出镜	stand	jiashe	collated-083-p0013	115	179
+jiashe	贾赦	cheng120.102.revisit	林中一闪	moment	collated-102-p0006	rockery	出镜	出镜	turn	jiashe	collated-102-p0006	537	582
+jiashe	贾赦	cheng120.105.revisit	席未散人先空	moment	collated-105-p0001	estate	出镜	出镜	stand	jiashe	collated-105-p0001	572	641
+jiashe	贾赦	cheng120.107.revisit	开箱分家底	moment	collated-107-p0004	estate	出镜	出镜	listen	jiashe	collated-107-p0004	127	251
+lishier	李十儿	cheng120.099.revisit	门房坐大	moment	collated-099-p0003	threshold	出镜	出镜	sit	lishier	collated-099-p0003	760	806
+lishier	李十儿	cheng120.099.trust	门里的主意	moment	collated-099-p0005 collated-099-p0006	scholar	出镜	出镜	talk	lishier	collated-099-p0006	0	52
+hupo	琥珀	original80.040.visit-bamboo	竹径入书房	slip	collated-040-p0004	moss	出镜	出镜	talk	hupo	collated-040-p0004	148	210
+hupo	琥珀	cheng120.106.revisit	拄杖出庭	moment	collated-106-p0006	wall	出镜	出镜	gesture	hupo	collated-106-p0006	75	194
+qinzhong	秦钟	original80.007.school	灯下约同窗	moment	collated-007-p0018 collated-007-p0020	estate	出镜	出镜	listen	qinzhong	collated-007-p0020	294	346
+qinzhong	秦钟	original80.009.quarrel	家塾起争执	moment	collated-009-p0005 collated-009-p0006	school	出镜	转述	stand	qinzhong	collated-009-p0006	268	311
+menzi	门子	original80.004.revisit	一眼停签	moment	collated-004-p0006 collated-004-p0007	court	出镜	出镜	gesture	menzi	collated-004-p0006	74	103
+menzi	门子	original80.004.lost-name	隐去的身世	moment	collated-004-p0010 collated-004-p0011 collated-004-p0012	scholar	出镜	出镜	talk	menzi	collated-004-p0010	449	472
+yinger	莺儿	original80.008.revisit	金锁对玉	moment	collated-008-p0006	plain	出镜	出镜	talk	yinger	collated-008-p0006	65	99
+yinger	莺儿	original80.059.revisit	柳条编花篮	moment	collated-059-p0005 collated-059-p0006	study	出镜	出镜	talk	yinger	collated-059-p0006	45	88
+yinger	莺儿	cheng120.097.veil	灯下揭盖头	unveil	collated-097-p0020	wedding	出镜	出镜	walk	yinger	collated-097-p0020	90	169
+yinger	莺儿	cheng120.118.revisit	收书疑语	moment	collated-118-p0015	chamber	出镜	转述	gesture	yinger	collated-118-p0015	0	81
+zhangyoushi	张友士	original80.010.revisit	诊脉前的沉默	moment	collated-010-p0007 collated-010-p0010	rest	出镜	出镜	sit	zhangyoushi	collated-010-p0010	428	469
+jiarong	贾蓉	original80.010.revisit	诊脉前的沉默	moment	collated-010-p0007 collated-010-p0010	rest	出镜	出镜	wait	jiarong	collated-010-p0010	428	469
+jiarong	贾蓉	original80.068.revisit	宁府问罪	moment	collated-068-p0011	court	出镜	出镜	stand	jiarong	collated-068-p0011	291	311
+jiarong	贾蓉	original80.069.grief	梨香院恸哭	moment	collated-069-p0011	plain	出镜	出镜	gesture	jiarong	collated-069-p0011	249	348
+jiarui	贾瑞	original80.011.revisit	假山后相逢	moment	collated-011-p0013	rockery	出镜	出镜	walk	jiarui	collated-011-p0013	20	50
+jiarui	贾瑞	original80.012.revisit	风月鉴翻面	moment	collated-012-p0010 collated-012-p0011	rest	出镜	出镜	observe	jiarui	collated-012-p0011	29	90
+shuirong	水溶	original80.015.revisit	轿前赠珠	moment	collated-015-p0001 collated-015-p0003	sedan	出镜	出镜	gesture	shuirong	collated-015-p0003	0	60
+yuchuan	玉钏	original80.030.dismissal	凉榻旁的低语	send-away	collated-030-p0010 collated-030-p0011	plain	出镜	出镜	listen	yuchuan	collated-030-p0011	36	60
+yuchuan	玉钏	original80.035.revisit	汤碗一倾	moment	collated-035-p0011	rest	出镜	出镜	turn	yuchuan	collated-035-p0011	424	483
+nier	倪二	original80.024.revisit	醉客借银	moment	collated-024-p0009 collated-024-p0010 collated-024-p0011	threshold	出镜	出镜	gesture	nier	collated-024-p0011	263	352
+nier	倪二	cheng120.104.revisit	街心挡轿	moment	collated-104-p0002	sedan	出镜	出镜	talk	nier	collated-104-p0002	240	280
+xueyan	雪雁	original80.070.revisit	风筝断线	moment	collated-070-p0027 collated-070-p0028	peach	出镜	出镜	stand	xueyan	collated-070-p0028	227	293
+xueyan	雪雁	cheng120.097.revisit	一绢一稿	old-cloth	collated-097-p0013	green	出镜	出镜	gesture	xueyan	collated-097-p0013	193	270
+xueyan	雪雁	cheng120.097.revisit	一绢一稿	remains	collated-097-p0014	green	出镜	出镜	gesture	xueyan	collated-097-p0014	300	380
+xueyan	雪雁	cheng120.097.veil	灯下揭盖头	escort	collated-097-p0019	wedding	出镜	出镜	walk	xueyan	collated-097-p0019	45	105
+jinchuan	金钏	original80.007.forgotten	记不起的故乡	confirm	collated-007-p0008	threshold	出镜	出镜	talk	jinchuan	collated-007-p0008	0	88
+jinchuan	金钏	original80.007.forgotten	记不起的故乡	compare	collated-007-p0008	threshold	出镜	出镜	talk	jinchuan	collated-007-p0008	88	173
+jinchuan	金钏	original80.007.forgotten	记不起的故乡	forget	collated-007-p0008	threshold	出镜	出镜	listen	jinchuan	collated-007-p0008	205	237
+jinchuan	金钏	original80.030.dismissal	凉榻旁的低语	wave-away	collated-030-p0009 collated-030-p0010	plain	出镜	出镜	sit	jinchuan	collated-030-p0010	50	129
+jinchuan	金钏	original80.030.dismissal	凉榻旁的低语	whisper	collated-030-p0010	plain	出镜	出镜	sit	jinchuan	collated-030-p0010	142	181
+qiguan	琪官	original80.028.exchange	廊下换汗巾	pendant	collated-028-p0030	bridge	出镜	出镜	observe	qiguan	collated-028-p0030	174	238
+qiguan	琪官	original80.028.exchange	廊下换汗巾	sashes	collated-028-p0030	bridge	出镜	出镜	gesture	qiguan	collated-028-p0030	353	417
+liuwuer	柳五儿	cheng120.109.revisit	月白绵袄	moment	collated-109-p0007	rest	出镜	出镜	turn	liuwuer	collated-109-p0007	693	757
+jialan	贾兰	original80.009.revisit	学堂飞砚	moment	collated-009-p0006 collated-009-p0007	school	出镜	出镜	gesture	jialan	collated-009-p0006	311	368
+jialan	贾兰	cheng120.088.revisit	夸到贾兰	moment	collated-088-p0003	estate	出镜	出镜	stand	jialan	collated-088-p0003	38	82
+jialan	贾兰	cheng120.110.revisit	榻前点名	moment	collated-110-p0001	rest	出镜	出镜	walk	jialan	collated-110-p0001	189	244
+jialan	贾兰	cheng120.115.revisit	对面非知己	moment	collated-115-p0005 collated-115-p0006 collated-115-p0007	court	出镜	转述	sit	jialan	collated-115-p0007	848	940
+jiajun	贾菌	original80.009.revisit	学堂飞砚	moment	collated-009-p0006 collated-009-p0007	school	出镜	出镜	gesture	jiajun	collated-009-p0006	311	368
+jinrong	金荣	original80.009.quarrel	家塾起争执	moment	collated-009-p0005 collated-009-p0006	school	出镜	出镜	turn	jinrong	collated-009-p0006	268	311
+xiagui	夏金桂	original80.079.hometown	再问家乡	moment	collated-079-p0006	plain	出镜	出镜	talk	xiagui	collated-079-p0006	960	1031
+xiagui	夏金桂	original80.080.rename	香菱改名	moment	collated-080-p0001	plain	出镜	出镜	talk	xiagui	collated-080-p0001	568	629
+jinghuan	警幻仙姑	original80.005.revisit	薄命司开橱	moment	collated-005-p0016 collated-005-p0020 collated-005-p0022	hall	出镜	出镜	stand	jinghuan	collated-005-p0022	276	343
+jinghuan	警幻仙姑	original80.005.song	一曲两相看	moment	collated-005-p0056 collated-005-p0057 collated-005-p0058 collated-005-p0059 collated-005-p0060 collated-005-p0061 collated-005-p0062	vision	出镜	出镜	gesture	jinghuan	collated-005-p0060	0	16
+huoqi	霍启	original80.001.revisit	灯市空门槛	moment	collated-001-p0027	threshold	出镜	出镜	wait	huoqi	collated-001-p0027	514	575
+baner	板儿	original80.006.into-town	天未明先动身	moment	collated-006-p0005 collated-006-p0007 collated-006-p0008	cottage	出镜	出镜	listen	baner	collated-006-p0008	0	62
+baner	板儿	original80.006.into-town	天未明先动身	dust	collated-006-p0008	threshold	出镜	出镜	wait	baner	collated-006-p0008	62	129
+baner	板儿	original80.006.into-town	天未明先动身	corner	collated-006-p0008	threshold	出镜	出镜	wait	baner	collated-006-p0008	295	352
+baner	板儿	original80.006.revisit	隔帘听钟	moment	collated-006-p0010 collated-006-p0012 collated-006-p0013 collated-006-p0015	estate	出镜	出镜	wait	baner	collated-006-p0013	93	123
+baner	板儿	original80.039.harvest	瓜果再登门	moment	collated-039-p0004	court	出镜	出镜	stand	baner	collated-039-p0004	28	92
+baner	板儿	original80.040.tower	大观楼下	careful	collated-040-p0002	threshold	出镜	出镜	listen	baner	collated-040-p0002	233	312
+baner	板儿	original80.040.tower	大观楼下	invite	collated-040-p0002	threshold	出镜	出镜	listen	baner	collated-040-p0002	312	334
+baner	板儿	original80.040.tower	大观楼下	hand	collated-040-p0002	threshold	出镜	出镜	walk	baner	collated-040-p0002	334	357
+caiming	彩明	original80.014.revisit	凤姐掷帖	moment	collated-014-p0008 collated-014-p0009	court	出镜	出镜	read	caiming	collated-014-p0009	33	82
+xiashouzhong	夏守忠	original80.016.revisit	寿宴停戏	moment	collated-016-p0003 collated-016-p0004	estate	出镜	出镜	talk	xiashouzhong	collated-016-p0003	124	197
+wenguan	文官	original80.027.visitors	亭上收声	moment	collated-027-p0007	pavilion	出镜	出镜	walk	wenguan	collated-027-p0007	158	200
+changshi	忠顺府长史官	original80.033.summons	汗巾露了底	moment	collated-033-p0002 collated-033-p0003	court	出镜	出镜	talk	changshi	collated-033-p0003	284	339
+chunxian	春纤	original80.034.railing	栏上晾帕	moment	collated-034-p0008	bamboo	出镜	出镜	gesture	chunxian	collated-034-p0008	17	49
+jiajing	贾敬	original80.053.revisit	宗祠献爵	moment	collated-053-p0011 collated-053-p0017	court	出镜	出镜	stand	jiajing	collated-053-p0017	29	81
+jiacong	贾琮	original80.053.revisit	宗祠献爵	moment	collated-053-p0011 collated-053-p0017	court	出镜	出镜	gesture	jiacong	collated-053-p0017	29	81
+wuxindengjia	吴新登家的	original80.055.revisit	旧账定赏银	moment	collated-055-p0006 collated-055-p0007	court	出镜	出镜	wait	wuxindengjia	collated-055-p0007	107	144
+ouguan	藕官	original80.058.revisit	山石后纸灰	moment	collated-058-p0009	rockery	出镜	出镜	wait	ouguan	collated-058-p0009	75	139
+fangguan	芳官	original80.060.revisit	纸包换了粉	moment	collated-060-p0005 collated-060-p0006	chamber	出镜	出镜	gesture	fangguan	collated-060-p0006	124	162
+youlaoniang	尤老娘	original80.064.offer	婚事传到耳边	moment	collated-064-p0030	plain	出镜	出镜	talk	youlaoniang	collated-064-p0030	502	629
+youlaoniang	尤老娘	original80.065.ceremony	五更素轿	moment	collated-065-p0001	sedan	出镜	出镜	observe	youlaoniang	collated-065-p0001	109	175
+xinger	兴儿	original80.065.revisit	姊妹问玫瑰	moment	collated-065-p0007	plain	出镜	出镜	talk	xinger	collated-065-p0007	1726	1776
+xinger	兴儿	original80.067.questioning	门里追问	moment	collated-067-p0016 collated-067-p0017	chamber	出镜	出镜	listen	xinger	collated-067-p0016	125	168
+wangr	旺儿	original80.067.questioning	门里追问	moment	collated-067-p0016 collated-067-p0017	chamber	出镜	出镜	stand	wangr	collated-067-p0016	125	168
+xiuju	绣桔	original80.073.revisit	匣中少金凤	moment	collated-073-p0006	plain	出镜	出镜	talk	xiuju	collated-073-p0006	1695	1770
+ruhua	入画	original80.074.search-ruhua	入画的箱子	moment	collated-074-p0009 collated-074-p0010	chamber	出镜	出镜	talk	ruhua	collated-074-p0010	112	157
+ruhua	入画	original80.074.confirmation	翌日再验	moment	collated-074-p0011	chamber	出镜	出镜	gesture	ruhua	collated-074-p0011	89	125
+liwen	李纹	cheng120.081.revisit	隔山惊钓	float	collated-081-p0004	bridge	出镜	出镜	talk	liwen	collated-081-p0004	93	132
+liwen	李纹	cheng120.081.revisit	隔山惊钓	moment	collated-081-p0004	bridge	出镜	转述	observe	liwen	collated-081-p0004	203	260
+liqi	李绮	cheng120.081.revisit	隔山惊钓	float	collated-081-p0004	bridge	出镜	出镜	observe	liqi	collated-081-p0004	93	132
+liqi	李绮	cheng120.081.revisit	隔山惊钓	moment	collated-081-p0004	bridge	出镜	转述	observe	liqi	collated-081-p0004	203	260
+xingxiuyan	邢岫烟	cheng120.081.revisit	隔山惊钓	float	collated-081-p0004	bridge	出镜	转述	observe	xingxiuyan	collated-081-p0004	93	132
+xingxiuyan	邢岫烟	cheng120.081.revisit	隔山惊钓	moment	collated-081-p0004	bridge	出镜	出镜	observe	xingxiuyan	collated-081-p0004	203	260
+xingxiuyan	邢岫烟	cheng120.090.revisit	两度送衣	moment	collated-090-p0007 collated-090-p0008	plain	出镜	出镜	talk	xingxiuyan	collated-090-p0008	302	378
+jiadairu	贾代儒	cheng120.089.revisit	旧裘新寒	moment	collated-089-p0003	court	出镜	出镜	observe	jiadairu	collated-089-p0003	267	312
+fenger	丰儿	cheng120.090.revisit	两度送衣	moment	collated-090-p0007 collated-090-p0008	plain	出镜	出镜	stand	fenger	collated-090-p0008	302	378
+fenger	丰儿	cheng120.101.revisit	月下认旧人	moment	collated-101-p0001 collated-101-p0002	rockery	出镜	出镜	walk	fenger	collated-101-p0002	396	443
+shadajie	傻大姐	cheng120.096.revisit	偏角问婚	moment	collated-096-p0007	peach	出镜	出镜	talk	shadajie	collated-096-p0007	493	563
+xiping	西平郡王	cheng120.105.revisit	席未散人先空	moment	collated-105-p0001	estate	出镜	出镜	talk	xiping	collated-105-p0001	572	641
+qiuwen	秋纹	cheng120.108.revisit	空馆听哭	moment	collated-108-p0007 collated-108-p0008	bamboo	出镜	出镜	walk	qiuwen	collated-108-p0008	170	230
+qiuwen	秋纹	cheng120.118.revisit	收书疑语	moment	collated-118-p0015	chamber	出镜	转述	walk	qiuwen	collated-118-p0015	0	81
+baoyong	包勇	cheng120.111.revisit	腰门争执	moment	collated-111-p0007	gate	出镜	出镜	stand	baoyong	collated-111-p0007	343	370
+daopo	道婆	cheng120.111.revisit	腰门争执	moment	collated-111-p0007	gate	出镜	出镜	gesture	daopo	collated-111-p0007	343	370
+zhenbaoyu	甄宝玉	cheng120.115.revisit	对面非知己	moment	collated-115-p0005 collated-115-p0006 collated-115-p0007	court	出镜	出镜	talk	zhenbaoyu	collated-115-p0007	848	940
+nuni	栊翠庵女尼	cheng120.112.revisit	清晨空静室	moment	collated-112-p0013	cell	出镜	出镜	observe	nuni	collated-112-p0013	135	229

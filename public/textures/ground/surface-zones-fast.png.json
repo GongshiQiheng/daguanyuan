@@ -1,0 +1,15 @@
+{
+  "source": "public/textures/ground/surface-zones.png",
+  "sourceSha256": "ce38a6691194b01151f1fcea89c43443b88d3ec1b0a9dd7aacffbd6ef5cc9769",
+  "sourceLicenseEvidence": "public/textures/ground/surface-zones.png.json",
+  "target": "public/textures/ground/surface-zones-fast.png",
+  "sha256": "bd83b18d59915f513470ef64966b3b9f115214837345702255aa0566c8e06fe4",
+  "sourceBytes": 91158,
+  "bytes": 64122,
+  "width": 768,
+  "height": 768,
+  "channels": 4,
+  "rawPixelSha256": "63069aa8ec92f63beb75fc57014b9f186ada8b7d70aa805e564862fed8ccbeb0",
+  "origin": "Blender/Python geometry-derived scalar masks",
+  "method": "PNG, level 9, adaptive filtering, no palette"
+}

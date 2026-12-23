@@ -1,0 +1,183 @@
+{
+  "commit": "91da355384dea580cf62bd2313ad0655ba344f20",
+  "baseline": {
+    "deliveredBytes": 4430757,
+    "triangles": 218627,
+    "primitives": 186,
+    "sharedMaps": 15,
+    "textureRGBA8NoMips": 48562176,
+    "files": [
+      {
+        "file": "public/models/characters-stream/baoyu-low.glb",
+        "bytes": 399400,
+        "sha256": "2b6187a0d1d3d008e7c40708d45855beb4773d50a583cda60e019cf4ab4c04d6"
+      },
+      {
+        "file": "public/models/characters-stream/daiyu-low.glb",
+        "bytes": 597268,
+        "sha256": "aaaee625bc813af6645d704d406bdeb23f9c5f91cdb11823f514f8810c71d51e"
+      },
+      {
+        "file": "public/models/characters-stream/baochai-low.glb",
+        "bytes": 591028,
+        "sha256": "a802f10e52bcbf4cd7017adb7c8fa73c411874faf759ef381f19f345a72e8033"
+      },
+      {
+        "file": "public/models/characters-stream/wangxifeng-low.glb",
+        "bytes": 589420,
+        "sha256": "08f928e7ed0d4f1b24827657cc2ff515b214229f410c40d676e367a263ca264a"
+      },
+      {
+        "file": "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "bytes": 852,
+        "sha256": "b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313"
+      },
+      {
+        "file": "public/textures/characters-shared/458f04019a7f079a03be976ab00b7d8ce253114314ba324d1190a7e8461ccedc.webp",
+        "bytes": 86484,
+        "sha256": "458f04019a7f079a03be976ab00b7d8ce253114314ba324d1190a7e8461ccedc"
+      },
+      {
+        "file": "public/textures/characters-shared/9940f7d0b1b223709a19b05156ba6f6e9e4dbdbced02d7574f4d51d72c58967b.png",
+        "bytes": 89619,
+        "sha256": "9940f7d0b1b223709a19b05156ba6f6e9e4dbdbced02d7574f4d51d72c58967b"
+      },
+      {
+        "file": "public/textures/characters-shared/69f0ebdfae3859e71773fd14cfb92d33b0adec7d66c4754b6be59b0bc3752731.png",
+        "bytes": 70232,
+        "sha256": "69f0ebdfae3859e71773fd14cfb92d33b0adec7d66c4754b6be59b0bc3752731"
+      },
+      {
+        "file": "public/textures/characters-shared/4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35.png",
+        "bytes": 91600,
+        "sha256": "4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35"
+      },
+      {
+        "file": "public/textures/characters-shared/307d23658eb5382756b4eae261a3d2453e766b57aceb02f52ac6f6cd6f0938f8.webp",
+        "bytes": 82520,
+        "sha256": "307d23658eb5382756b4eae261a3d2453e766b57aceb02f52ac6f6cd6f0938f8"
+      },
+      {
+        "file": "public/textures/characters-shared/5cee4ae4a0108bbfec0920c2f14ab36fe109ff7295062caa45a6cb59e7794577.webp",
+        "bytes": 512434,
+        "sha256": "5cee4ae4a0108bbfec0920c2f14ab36fe109ff7295062caa45a6cb59e7794577"
+      },
+      {
+        "file": "public/textures/characters-shared/2fee5a86f1d0e08a3f5d7ee19434bb263006016f63f816cad8d7e83074bda223.webp",
+        "bytes": 19836,
+        "sha256": "2fee5a86f1d0e08a3f5d7ee19434bb263006016f63f816cad8d7e83074bda223"
+      },
+      {
+        "file": "public/textures/characters-shared/392a9922b9b5ed78152dc0bb3339814c04019bd385dc06d9e52ff31335b3a9f1.webp",
+        "bytes": 81340,
+        "sha256": "392a9922b9b5ed78152dc0bb3339814c04019bd385dc06d9e52ff31335b3a9f1"
+      },
+      {
+        "file": "public/textures/characters-shared/344e3a04c4f4ecbbd3bf3d68600edd478dae91eb3f5b86340c7a5fa60cfb38d7.webp",
+        "bytes": 586088,
+        "sha256": "344e3a04c4f4ecbbd3bf3d68600edd478dae91eb3f5b86340c7a5fa60cfb38d7"
+      },
+      {
+        "file": "public/textures/characters-shared/289282e6bf125579c610eb1c44c3b44d248c775d25e13f91b9e66b5234846c02.webp",
+        "bytes": 189784,
+        "sha256": "289282e6bf125579c610eb1c44c3b44d248c775d25e13f91b9e66b5234846c02"
+      },
+      {
+        "file": "public/textures/characters-shared/9f8ba6ec563ec6e491f5d9d372e3753d0caa0a490f99981abcda8feec4323b97.webp",
+        "bytes": 85996,
+        "sha256": "9f8ba6ec563ec6e491f5d9d372e3753d0caa0a490f99981abcda8feec4323b97"
+      },
+      {
+        "file": "public/textures/characters-shared/f2b86099ab1a448863734e43bc8e6892ed2ce7db10d20008fc0bddcb9d3446d3.webp",
+        "bytes": 199780,
+        "sha256": "f2b86099ab1a448863734e43bc8e6892ed2ce7db10d20008fc0bddcb9d3446d3"
+      },
+      {
+        "file": "public/textures/characters-shared/831e763beef08a1e1d5cf27490ed15c46fa3ab9f8a2c465ee1ac49e2b5082be9.webp",
+        "bytes": 71036,
+        "sha256": "831e763beef08a1e1d5cf27490ed15c46fa3ab9f8a2c465ee1ac49e2b5082be9"
+      },
+      {
+        "file": "public/textures/characters-shared/ed48b5df71414cee96dc8b4927cbfc5bbb37ab7b6525821074cb7d6ba0b7f699.webp",
+        "bytes": 86040,
+        "sha256": "ed48b5df71414cee96dc8b4927cbfc5bbb37ab7b6525821074cb7d6ba0b7f699"
+      }
+    ]
+  },
+  "current": {
+    "deliveredBytes": 2278289,
+    "triangles": 204922,
+    "primitives": 95,
+    "sharedMaps": 8,
+    "textureRGBA8NoMips": 6619136,
+    "files": [
+      {
+        "file": "public/models/characters-stream/baoyu-low.glb",
+        "bytes": 451224,
+        "sha256": "bfa27ff9e07c5fef550fda883ed6090a8462580af6a307bd79e8059032de5d34"
+      },
+      {
+        "file": "public/models/characters-stream/daiyu-low.glb",
+        "bytes": 533396,
+        "sha256": "5c3a9928e32159a0b00f52cd4b914bffd42223970cf16d4d402a8582078336bf"
+      },
+      {
+        "file": "public/models/characters-stream/baochai-low.glb",
+        "bytes": 526264,
+        "sha256": "6f35ad540d17bcb3ae5302f0820695cbe72eb29edd21c57dbd399b5d78c2a2dc"
+      },
+      {
+        "file": "public/models/characters-stream/wangxifeng-low.glb",
+        "bytes": 532740,
+        "sha256": "c61030c15428fd80514e5568fc5f3ff2fd83538f617e7667a3757cd7af6d3129"
+      },
+      {
+        "file": "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "bytes": 852,
+        "sha256": "b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313"
+      },
+      {
+        "file": "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png",
+        "bytes": 64155,
+        "sha256": "a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625"
+      },
+      {
+        "file": "public/textures/characters-shared/f73cab2fc39b551493a6e29df81d4a92cff9aafec54f357f9112ac756668e2f1.webp",
+        "bytes": 28992,
+        "sha256": "f73cab2fc39b551493a6e29df81d4a92cff9aafec54f357f9112ac756668e2f1"
+      },
+      {
+        "file": "public/textures/characters-shared/b41b0a4c03431fd33fc129b611fa287f12632f79111a65f6dce6bbeb14552b83.webp",
+        "bytes": 34340,
+        "sha256": "b41b0a4c03431fd33fc129b611fa287f12632f79111a65f6dce6bbeb14552b83"
+      },
+      {
+        "file": "public/textures/characters-shared/5cfd7c6d2a50a26cd449a41b2146b7a00bb4462c375c96d86728ccb50851c410.webp",
+        "bytes": 30640,
+        "sha256": "5cfd7c6d2a50a26cd449a41b2146b7a00bb4462c375c96d86728ccb50851c410"
+      },
+      {
+        "file": "public/textures/characters-shared/1ada47f83893f782bbe31abbe259e661edf7b13e61ba84474a3f45f15139fb28.webp",
+        "bytes": 39912,
+        "sha256": "1ada47f83893f782bbe31abbe259e661edf7b13e61ba84474a3f45f15139fb28"
+      },
+      {
+        "file": "public/textures/characters-shared/56bdb6456f83c016fe87e73fd49880846e0af10099872b75eaba0c63c45461f0.webp",
+        "bytes": 23596,
+        "sha256": "56bdb6456f83c016fe87e73fd49880846e0af10099872b75eaba0c63c45461f0"
+      },
+      {
+        "file": "public/textures/characters-shared/a85568e6b83ad26c4af3bcde08c302d073c6a7abdbf87a1c9bd0f95e4ee91bc8.webp",
+        "bytes": 12178,
+        "sha256": "a85568e6b83ad26c4af3bcde08c302d073c6a7abdbf87a1c9bd0f95e4ee91bc8"
+      }
+    ]
+  },
+  "reduction": {
+    "deliveredBytes": 0.4858014104587546,
+    "triangles": 0.06268667639404102,
+    "primitives": 0.489247311827957,
+    "sharedMaps": 0.4666666666666667,
+    "textureRGBA8NoMips": 0.8636977058029689
+  }
+}

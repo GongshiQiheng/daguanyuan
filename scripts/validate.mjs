@@ -3,6 +3,11 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {z} from 'zod';
 import {editionCatalogSchema, editionIds} from '../src/data/editions.ts';
+import {ensembleCards} from './ensemble-cards.mjs';
+import {validateEnsemble80} from './validate-ensemble80.mjs';
+import {validateVariations} from './validate-repertory-variations.mjs';
+import {validateMorning,validateRepertory} from './validate-repertory.mjs';
+import {validateRepertoryMotifs} from './validate-repertory-motifs.mjs';
 import {verifyCorpus, publishCorpus} from './corpus.mjs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const corpusFiles=new Set(verifyCorpus().map(p=>'public/data/corpus/'+p));
@@ -12,6 +17,41 @@ const names=['places','characters','events','sources','relations','routes'];cons
 const refs=z.array(z.string()).min(1);const ids=z.string().min(1);const ch=z.number().int().min(1).max(120);
 const schemas={places:z.object({id:ids,name:ids,aliases:z.array(z.string()),description:ids,sourceRefs:refs,spatialInterpretation:z.literal('interpretive')}),characters:z.object({id:ids,name:ids,shortBio:ids,sourceRefs:refs,introductionChapter:ch,residencies:z.array(z.object({placeId:ids,fromChapter:ch,toChapter:ch.nullable(),sourceRefs:refs}))}),events:z.object({id:ids,title:ids,chapter:ch,summary:ids,characterIds:z.array(ids).min(1),canonicalPlaceId:ids.nullable(),displayPlaceId:ids.nullable(),locationCertainty:z.enum(['explicit','display_only','residency_inference']),sourceRefs:refs,contentType:z.literal('canonical'),reviewStatus:z.literal('source_checked')}),sources:z.object({id:ids,title:ids,url:z.url(),rawSha256:z.string().length(64),normalizedTextSha256:z.string().length(64),paragraphIndex:z.number().int().min(0),evidenceExcerpt:ids,chapter:ch,reviewStatus:z.literal('source_checked')}),routes:z.object({id:ids,title:ids,orderedStops:z.array(ids).min(2),eventIds:refs,pathNodeIds:z.array(ids).min(2),routeType:z.literal('interpretive'),sourceRefs:refs}),relations:z.object({fromId:ids,toId:ids,relationType:ids,sourceRefs:refs})};
 const checks=[];const assert=(value,message)=>{if(!value)throw Error(message);checks.push(message)};
+validateMorning();
+const repertory=validateRepertory();
+const repertoryOutput='public/data/repertory.json';
+const motifData=read('data/canon/repertory-motifs.json');
+const motifReport=validateRepertoryMotifs(motifData);
+assert(motifReport.motifs>=12&&motifReport.nodes>=67,'object trails and original text offsets');
+const book=read('data/canon/repertory.json'),fiction=read('data/canon/repertory-variations.json');
+const {shots:gardenShots,programs:gardenPrograms}=z.strictObject({
+ reviewStatus:z.literal('staging_checked'),kind:z.literal('interpretive'),
+ programs:z.record(ids,ids.max(12)),
+ shots:z.array(z.strictObject({sceneId:ids,beatId:ids,label:ids.max(12),chapter:ch,placeId:ids})).min(1)
+}).parse(read('data/canon/garden-shots.json'));
+assert(new Set(gardenShots.map(s=>s.sceneId+'/'+s.beatId)).size===gardenShots.length,'distinct garden shots');
+for(const shot of gardenShots){
+ const scene=book.scenes.find(s=>s.id===shot.sceneId);
+ assert(scene?.certainty==='explicit'&&scene.placeId===shot.placeId&&scene.chapter===shot.chapter&&
+  scene.beats.some(b=>b.id===shot.beatId&&b.actors.length>0&&b.highlight),'original garden shot '+shot.sceneId+'/'+shot.beatId);
+}
+for(const id of new Set([...Object.keys(gardenPrograms),...gardenShots.map(s=>s.sceneId)])){
+ const group=gardenShots.filter(s=>s.sceneId===id);
+ const scene=book.scenes.find(s=>s.id===id);
+ assert(group.length>0&&Boolean(gardenPrograms[id])===(group.length>1),'named sequences only for joined shots '+id);
+ const start=scene.beats.findIndex(b=>b.id===group[0].beatId);
+ assert(group.every((s,i)=>scene.beats[start+i]?.id===s.beatId),'contiguous garden sequence '+id);
+}
+const ensembleReport=validateEnsemble80();
+assert(ensembleReport.people===20,'reviewed end-of-chapter 80 identities');
+const cardModule=ensembleCards(readFileSync('data/canon/ensemble80.json','utf8'),book);
+const cardPath='server/ensemble-cards.mjs';
+if(!process.argv.includes('--publish'))assert(readFileSync(cardPath,'utf8')===cardModule,'continuation cards match the chapter 80 review');
+const choices=validateVariations(fiction,book);
+assert(choices.forks===3&&choices.alternatives===6&&choices.beats===18,'independent staged variations');
+const repertoryBody=JSON.stringify({...book,motifs:motifData.motifs,fiction});
+assert(repertory.scenes>=213&&repertory.characters>=112,'checked public repertory');
+if(!process.argv.includes('--publish'))assert(readFileSync(repertoryOutput,'utf8')===repertoryBody,'published repertory matches canon');
 const editions=editionCatalogSchema.parse(read('data/canon/editionCatalog.json'));
 assert(new Set(editions.editions.map(e=>e.id)).size===3&&editionIds.every(id=>editions.editions.some(e=>e.id===id)),'three separate literary editions');
 assert(new Set(editions.nodes.map(n=>n.id)).size===editions.nodes.length,'unique story nodes');
@@ -88,7 +128,31 @@ assert(cast.generator==='blender/build_simulation_characters.py'&&hash(cast.gene
 for(const dependency of cast.generatorDependencies)assert(hash(dependency.path)===dependency.sha256,'anatomy adapter source hash');
 assert(cast.files.length===12&&new Set(cast.files.map(f=>f.path)).size===12,'four detailed characters, four lighter characters and four matching portraits');
 for(const item of cast.files)assert(hash(item.path)===item.sha256&&statSync(item.path).size===item.bytes,'character derivative hash '+item.path);
-for(const id of castIds)for(const detail of ['high','low']){
+const supporting=read('public/textures/characters/extras.json'),supportDesign=read('config/character-extras.json');
+const extraIds=Object.keys(supportDesign.characters);
+assert(supporting.configuration==='config/character-extras.json'&&supporting.basis===supportDesign.basis&&supporting.generator===cast.generator&&hash(supporting.generator)===supporting.generatorSha256&&hash(supporting.configuration)===supporting.configurationSha256,'supporting cast generator and config hashes');
+assert(supporting.externalAssets.length===2&&supporting.externalAssets.every(a=>a.license==='CC0-1.0'&&cast.externalAssets.some(x=>x.provenance===a.provenance&&x.sha256===a.sha256)),'supporting cast provenance and licenses');
+for(const dep of supporting.generatorDependencies)assert(hash(dep.path)===dep.sha256,'costume input hash '+dep.path);
+const indexed=read('data/canon/repertory.json').characters.filter(c=>c.modelId);
+const allCast=[...castIds,...extraIds];
+const portraits=read('reports/characters/silk/character-portraits.json');
+assert(portraits.revision===castDesign.revision&&portraits.width===144&&portraits.height===144&&portraits.files.length===allCast.length,'cast thumbnail edition');
+assert(portraits.files.reduce((n,file)=>n+file.bytes,0)===portraits.totalBytes&&portraits.totalBytes<4450*allCast.length,'cast thumbnail size');
+for(const id of allCast){
+ const item=portraits.files.find(f=>f.agent===id);
+ assert(item?.source==='public/textures/characters/'+id+'.png'&&hash(item.source)===item.sourceSha256&&item.path==='public/models/characters-stream/portraits/'+id+'.webp','portrait source '+id);
+ const manifest=castIds.includes(id)?cast:supporting;
+ assert(item.manifest==='public/textures/characters/'+(castIds.includes(id)?'manifest':'extras')+'.json'&&item.assetIds.length&&item.assetIds.every(asset=>manifest.externalAssets.some(r=>r.assetId===asset)),'portrait attribution '+id);
+ assert(hash(item.path)===item.sha256&&statSync(item.path).size===item.bytes,'portrait digest '+id);
+}
+assert(indexed.length===allCast.length&&extraIds.length===96&&allCast.every(id=>indexed.some(c=>c.id===id&&c.modelId===id)),'reviewed role mapping');
+assert(supporting.files.length===2*extraIds.length&&new Set(supporting.files.map(f=>f.path)).size===supporting.files.length,'supporting models and portraits');
+for(const item of supporting.files)assert(extraIds.includes(item.agent)&&hash(item.path)===item.sha256&&statSync(item.path).size===item.bytes,'character derivative hash '+item.path);
+for(const id of allCast){
+ const files=castIds.includes(id)?cast.files:supporting.files;
+ for(const path of [`public/textures/characters/${id}.png`,`public/models/characters/${id}-low.glb`])assert(files.some(f=>f.path===path&&f.agent===id),'role derivative '+path);
+}
+for(const id of allCast)for(const detail of castIds.includes(id)?['high','low']:['low']){
  const model='public/models/characters/'+id+(detail==='low'?'-low':'')+'.glb';
  const figure=glbJSON(model),joints=['body','skirt','head','eyes','leftArm','rightArm','leftForearm','rightForearm','leftLeg','rightLeg','book','brush'];
  for(const part of joints)assert(figure.nodes.filter(n=>n.name===id+'_'+part).length===1,'unique articulated joint '+id+' '+detail+' '+part);
@@ -99,17 +163,53 @@ for(const id of castIds)for(const detail of ['high','low']){
  assert(figure.extensionsUsed.includes('KHR_draco_mesh_compression'),'compressed character delivery '+id+' '+detail);
  for(const part of ['face','leftHand','rightHand']){const node=figure.nodes.find(n=>n.name===id+'_'+part),mesh=node&&figure.meshes[node.mesh],names=mesh?.extras?.targetNames??[];assert(part==='face'?names.includes('blink')&&names.includes('speak'):names.includes('grasp'),'anatomical expressions '+id+' '+detail+' '+part)}
 }
+const periods=read('public/textures/characters/periods.json');
+const variants=Object.keys(supportDesign.periodVariants);
+assert(variants.length>=6&&periods.files.length===variants.length&&periods.configuration===supporting.configuration&&periods.configurationSha256===supporting.configurationSha256&&periods.generatorSha256===cast.generatorSha256,'costume period pipeline');
+for(const dep of periods.generatorDependencies)assert(hash(dep.path)===dep.sha256,'period input hash '+dep.path);
+for(const key of variants){
+ const spec=supportDesign.periodVariants[key],entry=periods.files.find(f=>f.variant===key);
+ const file='public/models/characters/'+key+'-low.glb';
+ assert(entry&&entry.agent===spec.agent&&allCast.includes(entry.agent)&&!allCast.includes(key)&&entry.path===file&&entry.heightM===spec.heightM&&entry.chapters.join()===spec.chapters.join(),'costume actor identity '+key);
+ assert(hash(file)===entry.sha256&&statSync(file).size===entry.bytes&&entry.bytes<castDesign.geometryBudget.low.bytes,'costume source '+key);
+ assert(entry.assetIds.length>0&&entry.assetIds.every(id=>periods.externalAssets.some(x=>x.assetId===id&&cast.externalAssets.some(a=>a.assetId===id&&a.sha256===x.sha256&&a.license===x.license))),'period licensing '+key);
+ assert(entry.sourceTexts.length===entry.chapters.length&&entry.sourceTexts.every(t=>entry.chapters.includes(t.chapter)&&t.path==='data/canon/corpus/chapters/'+String(t.chapter).padStart(3,'0')+'.txt'&&hash(t.path)===t.sha256),'reviewed source chapter '+key);
+ const figure=glbJSON(file);
+ assert(figure.nodes.some(n=>n.extras?.periodVariant===key&&n.extras.periodHeightM===entry.heightM)&&figure.nodes.some(n=>n.name===entry.agent+'_face'),'authored period rig '+key);
+}
+if(!process.argv.includes('--publish')){
+ const delivery=read('reports/characters/silk/character-delivery.json');
+ const sourceFiles=[...cast.files,...supporting.files,...periods.files].filter(f=>f.path.endsWith('.glb'));
+ const targets=new Set(delivery.models.map(m=>m.target));
+ assert(sourceFiles.length===delivery.models.length&&targets.size===sourceFiles.length,'complete stream inventory');
+ assert(delivery.sharedMaps.reduce((n,a)=>n+a.bytes,0)===delivery.uniqueMapBytes,'shared texture accounting');
+ for(const map of delivery.sharedMaps)assert(map.file.startsWith('public/textures/characters-shared/'+map.sha256+'.')&&hash(map.file)===map.sha256&&statSync(map.file).size===map.bytes,'shared map integrity '+map.file);
+ for(const item of sourceFiles){
+  const model=delivery.models.find(f=>f.source===item.path);
+  assert(model?.sourceSha256===item.sha256&&model.unchangedGeometryMorphsAndSkinBytes===true&&model.target===item.path.replace('/characters/','/characters-stream/'),'stream matches source '+item.path);
+  assert(hash(model.target)===model.sha256&&statSync(model.target).size===model.geometryBytes&&model.maps.every(path=>delivery.sharedMaps.some(m=>m.file===path)),'stream geometry and textures '+item.path);
+ }
+}
 const overview=glbJSON('public/models/overview.glb');
 const low=glbJSON('public/models/overview-low.glb');
 for(const p of m.places)assert(low.nodes.some(n=>n.extras?.placeId===p.id),'low overview place '+p.id);
 for(const p of m.places){const mobile=glbJSON('public/'+p.mobileModel);assert(mobile.nodes.some(n=>n.extras?.placeId===p.id),'mobile partition place '+p.id);assert(p.hotspots.every(h=>mobile.nodes.some(n=>n.extras?.hotspotId===h.id)),'mobile partition hotspots '+p.id);assert(mobile.extensionsUsed?.includes('KHR_draco_mesh_compression'),'mobile partition compressed '+p.id)}
 for(const p of d.places)for(const f of p.features??[])assert(f.sourceRefs.every(id=>sources.has(id)),'architectural feature sources '+p.id);
 for(const p of m.places){assert(overview.nodes.some(n=>n.extras?.placeId===p.id),'overview extras '+p.id);const part=glbJSON('public/'+p.model);assert(part.nodes.some(n=>n.extras?.placeId===p.id),'partition extras '+p.id);for(const h of p.hotspots){const node=part.nodes.find(n=>n.extras?.hotspotId===h.id);assert(!!node,'hotspot exported '+h.id);assert(h.position.every((v,i)=>Math.abs(v-(node.translation?.[i]??0))<.001),'hotspot coordinate conversion '+h.id)}const root=part.nodes.find(n=>n.extras?.entityType==='place');assert(!root.translation||root.translation.every(v=>v===0),'partition origin identity '+p.id)}
+const playhouses=read('config/playhouses.json');
+assert(playhouses.interpretation==='staged'&&playhouses.version===1,'dramatic sets independent of garden locations');
+for(const [file,digest] of Object.entries(playhouses.inputs))assert(hash(file)===digest,'set input hash '+file);
+for(const [id,set] of Object.entries(playhouses.sets)){
+ const file='public/models/playhouses/'+id+'.glb',gltf=glbJSON(file);
+ assert(id===set.id&&hash(file)===set.sha256&&statSync(file).size===set.bytes,'set derivative '+id);
+ assert((set.reference===null||places.has(set.reference))&&gltf.nodes.some(n=>n.name==='set'&&n.extras?.interpretation==='staged'),'staged interpretation '+id);
+ assert(Object.keys(set.hinges).every(n=>gltf.nodes.some(o=>o.name===n))&&gltf.extensionsUsed.includes('KHR_draco_mesh_compression'),'set mechanics and compression '+id);
+}
 const assets=read('assets/manifest.json');for(const a of assets.filter(a=>a.status==='approved')){assert(existsSync(a.licenseEvidencePath),'license '+a.assetId);assert(hash(a.sourceFile)===a.sourceSha256,'asset hash '+a.assetId);for(const dep of a.dependencies??[])assert(hash(dep.file)===dep.sha256,'asset dependency '+dep.file)}
 for(const a of assets.filter(a=>a.status==='approved'))for(const [i,file]of (a.derivativeFiles??[]).entries())assert(hash(file)===a.derivativeSha256[i],'derivative hash '+file);
 assert(hash('public/licenses/openstory/LICENSE.txt')===hash('third_party/openstory/LICENSE'),'OpenStory license matches reviewed source');
 const walk=p=>readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(p+'/'+e.name):[p+'/'+e.name]);
-assert(walk('public').filter(f=>!corpusFiles.has(f)).every(f=>/^(public\/licenses\/openstory\/LICENSE\.txt|public\/models\/.*\.glb|public\/data\/(places|characters|events|sources|routes|relations|editionCatalog|comicArt|dreamReferences)\.json|public\/(scene-manifest|architecture-scenes|urban-context|asset-index)\.json|public\/textures\/.*\.(jpg|png|webp|hdr|json)|public\/comics\/[a-z0-9-]+\.webp(?:\.json)?|public\/dream-(style|characters|scenes)\/[a-z0-9-]+\.webp(?:\.json)?|public\/art\/[a-z0-9-]+\.(webp|json|webp\.json)|public\/draco\/(draco_decoder.js|draco_decoder.wasm|draco_wasm_wrapper.js|LICENSE|AUTHORS))$/.test(f)),'public file allowlist');
+assert(walk('public').filter(f=>!corpusFiles.has(f)).every(f=>/^(public\/licenses\/openstory\/LICENSE\.txt|public\/models\/.*\.glb|public\/models\/characters-stream\/portraits\/[a-z0-9]+\.webp|public\/data\/(places|characters|events|sources|routes|relations|editionCatalog|comicArt|dreamReferences|repertory)\.json|public\/(scene-manifest|architecture-scenes|urban-context|asset-index)\.json|public\/textures\/.*\.(jpg|png|webp|hdr|json)|public\/comics\/[a-z0-9-]+\.webp(?:\.json)?|public\/dream-(style|characters|scenes)\/[a-z0-9-]+\.webp(?:\.json)?|public\/art\/[a-z0-9-]+\.(webp|json|webp\.json)|public\/draco\/(draco_decoder.js|draco_decoder.wasm|draco_wasm_wrapper.js|LICENSE|AUTHORS))$/.test(f)),'public file allowlist');
 for(const f of walk('public').filter(f=>/^public\/dream-/.test(f)))assert(dreamRefs.refs.some(r=>'public/'+r.path===f.replace(/\.json$/,'')),'no unreviewed dream reference '+f);
 for(const result of read('reports/acceptance/model-optimization.json')){
  assert(hash(result.file)===result.sha256,'optimized model hash '+result.file);
@@ -117,5 +217,5 @@ for(const result of read('reports/acceptance/model-optimization.json')){
 }
 const art=read('public/art/manifest.json');assert(art.length===15,'15 approved visual references');for(const image of art){assert(image.placeId===null||places.has(image.placeId),'image links to a real destination '+image.id);assert(hash('public/'+image.url)===image.sha256,'published reference hash '+image.id);assert(image.kind==='historical-painting'&&image.artist==='孙温'&&image.repositoryCommit==='9e9352d51a5f4a7006f77946ee8ace29d427a937','Sun Wen source provenance '+image.id);assert(hash(image.sourceFile)===image.sourceSha256,'original plate hash '+image.id);assert(hash('public/'+image.thumbnail)===image.thumbnailSha256,'reference thumbnail hash '+image.id)}
 assert(!existsSync('public/data/raw')&&!existsSync('public/data/pending'),'private raw and pending excluded');
-if(process.argv.includes('--publish')){publishCorpus();for(const a of comicArt)for(const f of a.derivatives)write(f.file+'.json',JSON.stringify({prompt:a.prompt,origin:a.generator,sha256:f.sha256}));for(const ref of dreamRefs.refs)write('public/'+ref.path+'.json',JSON.stringify(ref));for(const name of ['editionCatalog','comicArt','dreamReferences'])write(`public/data/${name}.json`,JSON.stringify(read(`data/canon/${name}.json`)));mkdirSync('public/data',{recursive:true});for(const n of names)write(`public/data/${n}.json`,JSON.stringify(d[n]));}
+if(process.argv.includes('--publish')){publishCorpus();write(repertoryOutput,repertoryBody);write(cardPath,cardModule);for(const a of comicArt)for(const f of a.derivatives)write(f.file+'.json',JSON.stringify({prompt:a.prompt,origin:a.generator,sha256:f.sha256}));for(const ref of dreamRefs.refs)write('public/'+ref.path+'.json',JSON.stringify(ref));for(const name of ['editionCatalog','comicArt','dreamReferences'])write(`public/data/${name}.json`,JSON.stringify(read(`data/canon/${name}.json`)));mkdirSync('public/data',{recursive:true});for(const n of names)write(`public/data/${n}.json`,JSON.stringify(d[n]));}
 const allGLB=walk('public/models').filter(f=>f.endsWith('.glb'));const report={timestamp:new Date().toISOString(),passed:checks.length,checks,modelBytes:allGLB.reduce((sum,f)=>sum+statSync(f).size,0),overviewBytes:statSync('public/models/overview.glb').size,counts:Object.fromEntries(names.map(n=>[n,d[n].length]))};write('reports/acceptance/integrity.json',JSON.stringify(report,null,2));console.log('PASS',checks.length,'integrity checks.',report.counts);

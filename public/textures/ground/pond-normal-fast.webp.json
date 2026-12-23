@@ -1,0 +1,15 @@
+{
+  "source": "public/textures/ground/pond-normal.png",
+  "sourceSha256": "e074f358936501eb66c7576b0896d2fdcde233927bbb5dabd4fa8eca90b879ec",
+  "sourceLicenseEvidence": "public/textures/ground/pond-normal.png.json",
+  "target": "public/textures/ground/pond-normal-fast.webp",
+  "sha256": "47929b94f0b7f3c6dcef3407a73fc92f8e25db6e0e4fbaffa2eb0f44fc2b4afa",
+  "sourceBytes": 150785,
+  "bytes": 57176,
+  "width": 256,
+  "height": 256,
+  "channels": 3,
+  "rawPixelSha256": "1aa08862eee6b9b910d46e9b4b9f376f8ed05072da6747dd7139c97ad9cd9d1c",
+  "origin": "Original deterministic Fourier capillary-wave normal field, authored as a physical shading input.",
+  "method": "Lossless WebP, effort 6"
+}

@@ -1,0 +1,1269 @@
+{
+  "method": "Cold Brotli 8 body bytes. Source includes original unique external images. Row bytesBr and triangles sum both parts. Each GLB embeds only its own required image bytes.",
+  "selection": {
+    "xiaoxiangguan": [
+      "botanical_bamboo",
+      "botanical_stem"
+    ],
+    "daguanlou": [
+      "botanical_bamboo",
+      "botanical_stem",
+      "goldtile",
+      "goldtiledark",
+      "goldtilelight"
+    ],
+    "reason": "Hand-selected material boundaries. Keep walls, roof shells, structure, ground and hotspots in the base. Defer the dense bamboo and stems in both courts and only the applied tile detail on Daguanlou. Check the upper goldroof shell independently at 0.25 m intervals."
+  },
+  "precision": "Before split: selective Draco 16/9/12 with exact positions, UVs and oriented faces, normal error <0.5 degrees. Other streams unchanged. Split: byte copies only. Both decodedSha256 values cover the same mesh nodes, world matrices, material bindings, all attribute arrays and ordered indices.",
+  "courts": [
+    {
+      "file": "public/models/places/xiaoxiangguan.glb",
+      "sourceSha256": "55203be7e838cbfb2a5e7b6b780df020fe47f0e2f45b3195b516f0c47e312273",
+      "sourceBytes": 3273472,
+      "target": "public/models/places/fast/xiaoxiangguan.glb",
+      "sha256": "cf031a5d4594b8ea90525f9e9cf57cb5b38d38fc166fcb531e4af21c28385dc2",
+      "unsplit": {
+        "sha256": "eee79b83cfc7ca143ce1bd7ccb329fd3cc2cb35b1b987f4d8d46f0b170f0991d",
+        "bytes": 3713884,
+        "bytesBr": 3204250,
+        "decodedSha256": "b5016a0fccccbfdba7d64251f9e2073c7cff6b910fad1fbad8d1d00fbb438629"
+      },
+      "parts": [
+        {
+          "layer": "base",
+          "target": "public/models/places/fast/xiaoxiangguan.glb",
+          "sha256": "cf031a5d4594b8ea90525f9e9cf57cb5b38d38fc166fcb531e4af21c28385dc2",
+          "bytes": 1427480,
+          "bytesBr": 1171518,
+          "triangles": 181998,
+          "materials": [
+            "plaster",
+            "wood",
+            "screen",
+            "bankstone",
+            "bookcloth",
+            "bookcover",
+            "ceramic",
+            "cutstone",
+            "darkwood",
+            "floorwood",
+            "bamboo",
+            "bark",
+            "botanical_banana",
+            "botanical_litter",
+            "botanical_petal",
+            "leaf",
+            "leafdark",
+            "furniture",
+            "gold",
+            "ink",
+            "ivory",
+            "lantern",
+            "latticewood",
+            "paper",
+            "paving",
+            "roof",
+            "silk",
+            "stone",
+            "tile",
+            "tiledark",
+            "tilelight",
+            "water"
+          ],
+          "maps": [
+            {
+              "file": "public/textures/shared/6b4bfdc5ddc06afec044bfff927ce76372cda6d647a049a6ce02eaefb925364c.jpg",
+              "sha256": "6b4bfdc5ddc06afec044bfff927ce76372cda6d647a049a6ce02eaefb925364c",
+              "bytes": 5456,
+              "view": 1
+            },
+            {
+              "file": "public/textures/shared/0b63c587aa5f008f365e41b4267e3df239d7c1a357689aecf151e2694ad1f0af.jpg",
+              "sha256": "0b63c587aa5f008f365e41b4267e3df239d7c1a357689aecf151e2694ad1f0af",
+              "bytes": 6047,
+              "view": 3
+            },
+            {
+              "file": "public/textures/shared/6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9.jpg",
+              "sha256": "6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9",
+              "bytes": 4713,
+              "view": 4
+            },
+            {
+              "file": "public/textures/shared/14fa3e3ef537284b55057cdc22b8395f1a264ed9abed38c3dce61b908f14b7a9.jpg",
+              "sha256": "14fa3e3ef537284b55057cdc22b8395f1a264ed9abed38c3dce61b908f14b7a9",
+              "bytes": 2340,
+              "view": 6
+            },
+            {
+              "file": "public/textures/shared/4b7a311852342b4c925b1306cba37c8101f45a08b768211dc300b0aa3cea3eae.jpg",
+              "sha256": "4b7a311852342b4c925b1306cba37c8101f45a08b768211dc300b0aa3cea3eae",
+              "bytes": 13397,
+              "view": 9
+            },
+            {
+              "file": "public/textures/shared/38f583024302e27658c5a4f6d9f1c89b4cc8c6a7e66c0605c7665df9cc1313be.jpg",
+              "sha256": "38f583024302e27658c5a4f6d9f1c89b4cc8c6a7e66c0605c7665df9cc1313be",
+              "bytes": 27954,
+              "view": 10
+            },
+            {
+              "file": "public/textures/shared/9edcc07ccfd0c9b754e9db2ab9c9199b45994bee7deb8d3df12c2edf6f732703.jpg",
+              "sha256": "9edcc07ccfd0c9b754e9db2ab9c9199b45994bee7deb8d3df12c2edf6f732703",
+              "bytes": 10262,
+              "view": 15
+            },
+            {
+              "file": "public/textures/shared/44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330.jpg",
+              "sha256": "44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330",
+              "bytes": 11240,
+              "view": 16
+            },
+            {
+              "file": "public/textures/shared/a0d2d6d79a4124a3a8153a1587120b3c562dd423f43fbd9ae7a9aef7f7093a64.jpg",
+              "sha256": "a0d2d6d79a4124a3a8153a1587120b3c562dd423f43fbd9ae7a9aef7f7093a64",
+              "bytes": 3334,
+              "view": 18
+            },
+            {
+              "file": "public/textures/shared/58d5c2d6e5f2aaafb1cb15239e9e5fb4a576a9e80895a5863e1bd8be4908f4c7.jpg",
+              "sha256": "58d5c2d6e5f2aaafb1cb15239e9e5fb4a576a9e80895a5863e1bd8be4908f4c7",
+              "bytes": 14711,
+              "view": 20
+            },
+            {
+              "file": "public/textures/shared/84f9b6efccb2dfb7619f2e9ab67c36578ec0f14358168c8179ec65f320b363e5.jpg",
+              "sha256": "84f9b6efccb2dfb7619f2e9ab67c36578ec0f14358168c8179ec65f320b363e5",
+              "bytes": 4922,
+              "view": 21
+            },
+            {
+              "file": "public/textures/shared/1e2914b650e1d684d13874db026583c304fcb70f8845edf8d15da7514868dcb5.jpg",
+              "sha256": "1e2914b650e1d684d13874db026583c304fcb70f8845edf8d15da7514868dcb5",
+              "bytes": 1858,
+              "view": 23
+            },
+            {
+              "file": "public/textures/shared/5329b7290087c6b1117fd2c5a77f693553796a55d940de53d55920f54d33e2af.jpg",
+              "sha256": "5329b7290087c6b1117fd2c5a77f693553796a55d940de53d55920f54d33e2af",
+              "bytes": 1744,
+              "view": 25
+            },
+            {
+              "file": "public/textures/shared/a7ba847389063b027ff5314a9db90f7f92840c8b59c5de2510b327172837f34d.jpg",
+              "sha256": "a7ba847389063b027ff5314a9db90f7f92840c8b59c5de2510b327172837f34d",
+              "bytes": 10213,
+              "view": 27
+            },
+            {
+              "file": "public/textures/shared/fadc5a0d5584f2607e8113ff9ed34e5c440a783119638c33ca819001b66e49f5.jpg",
+              "sha256": "fadc5a0d5584f2607e8113ff9ed34e5c440a783119638c33ca819001b66e49f5",
+              "bytes": 6883,
+              "view": 28
+            },
+            {
+              "file": "public/textures/shared/accba4d255c5f3aa4c0d51058cd5b5e8e2310c9a5cf3684879442ebe34b64fac.jpg",
+              "sha256": "accba4d255c5f3aa4c0d51058cd5b5e8e2310c9a5cf3684879442ebe34b64fac",
+              "bytes": 6671,
+              "view": 30
+            },
+            {
+              "file": "public/textures/shared/e1cfff96b60499f1ebdd2a979394b4ba4bd9f2346938d92e153643a726ccd4a3.jpg",
+              "sha256": "e1cfff96b60499f1ebdd2a979394b4ba4bd9f2346938d92e153643a726ccd4a3",
+              "bytes": 7138,
+              "view": 32
+            },
+            {
+              "file": "public/textures/shared/ac7dfc88d2f270a5a823212b0ebc9d76b49c0fd2ecb4d5c47356b160fcbbf34e.jpg",
+              "sha256": "ac7dfc88d2f270a5a823212b0ebc9d76b49c0fd2ecb4d5c47356b160fcbbf34e",
+              "bytes": 1685,
+              "view": 34
+            },
+            {
+              "file": "public/textures/shared/c65a0228e0367ad687b8e65b9735c41625c2ac9f805bbddbfa048f331ec7e8ff.jpg",
+              "sha256": "c65a0228e0367ad687b8e65b9735c41625c2ac9f805bbddbfa048f331ec7e8ff",
+              "bytes": 1571,
+              "view": 36
+            },
+            {
+              "file": "public/textures/shared/99509b772fd605882713cdbed1413e99cb278b03548aad3cc801c676ba38f4ca.jpg",
+              "sha256": "99509b772fd605882713cdbed1413e99cb278b03548aad3cc801c676ba38f4ca",
+              "bytes": 10689,
+              "view": 38
+            },
+            {
+              "file": "public/textures/shared/d842713a6b3fada97bb70350b1e085dcd30cce45835a84887404332a2bf94104.jpg",
+              "sha256": "d842713a6b3fada97bb70350b1e085dcd30cce45835a84887404332a2bf94104",
+              "bytes": 5488,
+              "view": 39
+            },
+            {
+              "file": "public/textures/shared/fd0cc7dd24a4a3cd609a10ec97117c9f6de5b196d9b9d4662efdf5d6abc57d13.jpg",
+              "sha256": "fd0cc7dd24a4a3cd609a10ec97117c9f6de5b196d9b9d4662efdf5d6abc57d13",
+              "bytes": 1838,
+              "view": 41
+            },
+            {
+              "file": "public/textures/shared/7846421b10fbf6450d06011ecac9b3068080537ad8a377cb1bdf93eb9fff2ac4.jpg",
+              "sha256": "7846421b10fbf6450d06011ecac9b3068080537ad8a377cb1bdf93eb9fff2ac4",
+              "bytes": 2400,
+              "view": 44
+            },
+            {
+              "file": "public/textures/shared/581f439106209d436e9f03db0b2b33d50a97a1b93c75dc5843bc685b775bbbee.jpg",
+              "sha256": "581f439106209d436e9f03db0b2b33d50a97a1b93c75dc5843bc685b775bbbee",
+              "bytes": 5544,
+              "view": 47
+            },
+            {
+              "file": "public/textures/shared/2a14e77efe6687eaabb2c82016e330c221b833982edea32cc04e8581528ac2a3.jpg",
+              "sha256": "2a14e77efe6687eaabb2c82016e330c221b833982edea32cc04e8581528ac2a3",
+              "bytes": 2412,
+              "view": 49
+            },
+            {
+              "file": "public/textures/shared/44365b85412aae15e99129db1e86cc0aa1efda940e0b1d4cc2f5eb2e84e80a19.jpg",
+              "sha256": "44365b85412aae15e99129db1e86cc0aa1efda940e0b1d4cc2f5eb2e84e80a19",
+              "bytes": 8247,
+              "view": 51
+            },
+            {
+              "file": "public/textures/shared/4ddbcc676e0de1c574396a9d500e061e7e7bce2fc0983ec9f64c407d3922492c.jpg",
+              "sha256": "4ddbcc676e0de1c574396a9d500e061e7e7bce2fc0983ec9f64c407d3922492c",
+              "bytes": 4136,
+              "view": 54
+            },
+            {
+              "file": "public/textures/shared/22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872.jpg",
+              "sha256": "22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872",
+              "bytes": 10683,
+              "view": 55
+            },
+            {
+              "file": "public/textures/shared/f185e47bffa8d0a4dc25dcbe364db2eae77c580f800a3a8d5def32599780dd3e.jpg",
+              "sha256": "f185e47bffa8d0a4dc25dcbe364db2eae77c580f800a3a8d5def32599780dd3e",
+              "bytes": 1979,
+              "view": 57
+            },
+            {
+              "file": "public/textures/shared/7775a42d323fdd6faf03b48e9aec9b89430f5d858a9b41dee0bd3559332d5916.jpg",
+              "sha256": "7775a42d323fdd6faf03b48e9aec9b89430f5d858a9b41dee0bd3559332d5916",
+              "bytes": 9120,
+              "view": 59
+            },
+            {
+              "file": "public/textures/shared/bfa072f3d2fed770cd671931de45f75d03ac48ce820ccd5477a2c05c9b80d30a.jpg",
+              "sha256": "bfa072f3d2fed770cd671931de45f75d03ac48ce820ccd5477a2c05c9b80d30a",
+              "bytes": 4673,
+              "view": 61
+            },
+            {
+              "file": "public/textures/shared/876399e0e99ee7cec319e7eb9141856083f6a64e30a6e22e9f4bed90c4dba3d9.jpg",
+              "sha256": "876399e0e99ee7cec319e7eb9141856083f6a64e30a6e22e9f4bed90c4dba3d9",
+              "bytes": 2791,
+              "view": 63
+            },
+            {
+              "file": "public/textures/shared/e20a09d8487880fdeab3ea6095ecf132a6bbb39f70488def868adb419250d459.jpg",
+              "sha256": "e20a09d8487880fdeab3ea6095ecf132a6bbb39f70488def868adb419250d459",
+              "bytes": 6019,
+              "view": 65
+            },
+            {
+              "file": "public/textures/shared/3c670ee842afe88c0dd378b6a7d7323615c7afc6f5825fcc2327a71267b3bb8b.jpg",
+              "sha256": "3c670ee842afe88c0dd378b6a7d7323615c7afc6f5825fcc2327a71267b3bb8b",
+              "bytes": 1843,
+              "view": 67
+            }
+          ]
+        },
+        {
+          "layer": "finish",
+          "target": "public/models/places/fast/xiaoxiangguan-finish.glb",
+          "sha256": "8ea9c0e9a85f77fd7d3ca12f068fc99a7179f64d525129f774fb381cf8b88839",
+          "bytes": 2286916,
+          "bytesBr": 2028761,
+          "triangles": 398752,
+          "materials": [
+            "botanical_bamboo",
+            "botanical_stem"
+          ],
+          "maps": [
+            {
+              "file": "public/textures/shared/401b533b7e7a7db3a1247909aa38ac9d070a536543143b6c0c25f478c7a2b00d.jpg",
+              "sha256": "401b533b7e7a7db3a1247909aa38ac9d070a536543143b6c0c25f478c7a2b00d",
+              "bytes": 9290,
+              "view": 1
+            },
+            {
+              "file": "public/textures/shared/db137d2601dd484caca9a15126461ea5aff905f804c948f9667e31ec6403ef99.jpg",
+              "sha256": "db137d2601dd484caca9a15126461ea5aff905f804c948f9667e31ec6403ef99",
+              "bytes": 2117,
+              "view": 2
+            },
+            {
+              "file": "public/textures/shared/383fc3f68c44ebd735b33b2b71dca931fc8443bd342319353a5de079e47cfffa.jpg",
+              "sha256": "383fc3f68c44ebd735b33b2b71dca931fc8443bd342319353a5de079e47cfffa",
+              "bytes": 9491,
+              "view": 4
+            }
+          ]
+        }
+      ],
+      "bytesBr": 3200279,
+      "splitOverheadBr": -3971,
+      "triangles": 580750,
+      "decodedSha256": "b5016a0fccccbfdba7d64251f9e2073c7cff6b910fad1fbad8d1d00fbb438629",
+      "adjusted": [
+        {
+          "role": "botanical_bamboo",
+          "src": 1182225,
+          "dst": 1128703,
+          "dracoSha256": "e0abfed29d7077715183cf51c17fc606219a3e79848d60d1cbf7ecc028657b0b",
+          "maxPosition": 0,
+          "maxUV": 0,
+          "maxNormalDegrees": 0.32668394124532685
+        }
+      ]
+    },
+    {
+      "file": "public/models/places/daguanlou.glb",
+      "sourceSha256": "5e6ed00ce505b85411451129b0565606ab8055b102ee612c333d34ee6e3f656f",
+      "sourceBytes": 5120930,
+      "target": "public/models/places/fast/daguanlou.glb",
+      "sha256": "079fca1df9939ec79bdc60042c93a8a674fa856c7d051f8fc00694659a5bbbd7",
+      "unsplit": {
+        "sha256": "384d910b71d0aac690488b8cce469364f05d0b41fbe0d42556a8ac9e8354b408",
+        "bytes": 6864220,
+        "bytesBr": 5051412,
+        "decodedSha256": "cb6329efc13df6f4faa4862ebd1f88d28e9c84afc5ad58290a575cfa3796455e"
+      },
+      "parts": [
+        {
+          "layer": "base",
+          "target": "public/models/places/fast/daguanlou.glb",
+          "sha256": "079fca1df9939ec79bdc60042c93a8a674fa856c7d051f8fc00694659a5bbbd7",
+          "bytes": 4454680,
+          "bytesBr": 3391781,
+          "triangles": 584851,
+          "materials": [
+            "bamboo",
+            "bark",
+            "bookcloth",
+            "bookcover",
+            "canopy",
+            "canopy_light",
+            "canopy_shadow",
+            "ceramic",
+            "courtbase",
+            "cutstone",
+            "darkwood",
+            "floorwood",
+            "furniture",
+            "gold",
+            "botanical_litter",
+            "ink",
+            "ivory",
+            "lantern",
+            "latticewood",
+            "limestone",
+            "paper",
+            "paving",
+            "plaster",
+            "goldroof",
+            "screen",
+            "stone",
+            "wood",
+            "plaster"
+          ],
+          "maps": [
+            {
+              "file": "public/textures/shared/1e2914b650e1d684d13874db026583c304fcb70f8845edf8d15da7514868dcb5.jpg",
+              "sha256": "1e2914b650e1d684d13874db026583c304fcb70f8845edf8d15da7514868dcb5",
+              "bytes": 1858,
+              "view": 1
+            },
+            {
+              "file": "public/textures/shared/5329b7290087c6b1117fd2c5a77f693553796a55d940de53d55920f54d33e2af.jpg",
+              "sha256": "5329b7290087c6b1117fd2c5a77f693553796a55d940de53d55920f54d33e2af",
+              "bytes": 1744,
+              "view": 3
+            },
+            {
+              "file": "public/textures/shared/fa00f4e80f1bf2bfcf12efa512150c2b87539070a288bcba79ad982f9fb5aa2e.jpg",
+              "sha256": "fa00f4e80f1bf2bfcf12efa512150c2b87539070a288bcba79ad982f9fb5aa2e",
+              "bytes": 8432,
+              "view": 11
+            },
+            {
+              "file": "public/textures/shared/44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330.jpg",
+              "sha256": "44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330",
+              "bytes": 11240,
+              "view": 12
+            },
+            {
+              "file": "public/textures/shared/9edcc07ccfd0c9b754e9db2ab9c9199b45994bee7deb8d3df12c2edf6f732703.jpg",
+              "sha256": "9edcc07ccfd0c9b754e9db2ab9c9199b45994bee7deb8d3df12c2edf6f732703",
+              "bytes": 10262,
+              "view": 14
+            },
+            {
+              "file": "public/textures/shared/1ff29b3b78f9907cf658c083cd9a9e619145eeac14e4cbb3bc4a4095dc9e700e.jpg",
+              "sha256": "1ff29b3b78f9907cf658c083cd9a9e619145eeac14e4cbb3bc4a4095dc9e700e",
+              "bytes": 3387,
+              "view": 16
+            },
+            {
+              "file": "public/textures/shared/6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9.jpg",
+              "sha256": "6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9",
+              "bytes": 4713,
+              "view": 17
+            },
+            {
+              "file": "public/textures/shared/58d5c2d6e5f2aaafb1cb15239e9e5fb4a576a9e80895a5863e1bd8be4908f4c7.jpg",
+              "sha256": "58d5c2d6e5f2aaafb1cb15239e9e5fb4a576a9e80895a5863e1bd8be4908f4c7",
+              "bytes": 14711,
+              "view": 19
+            },
+            {
+              "file": "public/textures/shared/84f9b6efccb2dfb7619f2e9ab67c36578ec0f14358168c8179ec65f320b363e5.jpg",
+              "sha256": "84f9b6efccb2dfb7619f2e9ab67c36578ec0f14358168c8179ec65f320b363e5",
+              "bytes": 4922,
+              "view": 20
+            },
+            {
+              "file": "public/textures/shared/99509b772fd605882713cdbed1413e99cb278b03548aad3cc801c676ba38f4ca.jpg",
+              "sha256": "99509b772fd605882713cdbed1413e99cb278b03548aad3cc801c676ba38f4ca",
+              "bytes": 10689,
+              "view": 22
+            },
+            {
+              "file": "public/textures/shared/d842713a6b3fada97bb70350b1e085dcd30cce45835a84887404332a2bf94104.jpg",
+              "sha256": "d842713a6b3fada97bb70350b1e085dcd30cce45835a84887404332a2bf94104",
+              "bytes": 5488,
+              "view": 23
+            },
+            {
+              "file": "public/textures/shared/7d406114c27915c88fe886c92f0999fc7ef593cc25dcb1d5eb5ecdab93377608.jpg",
+              "sha256": "7d406114c27915c88fe886c92f0999fc7ef593cc25dcb1d5eb5ecdab93377608",
+              "bytes": 2261,
+              "view": 25
+            },
+            {
+              "file": "public/textures/shared/accba4d255c5f3aa4c0d51058cd5b5e8e2310c9a5cf3684879442ebe34b64fac.jpg",
+              "sha256": "accba4d255c5f3aa4c0d51058cd5b5e8e2310c9a5cf3684879442ebe34b64fac",
+              "bytes": 6671,
+              "view": 27
+            },
+            {
+              "file": "public/textures/shared/7846421b10fbf6450d06011ecac9b3068080537ad8a377cb1bdf93eb9fff2ac4.jpg",
+              "sha256": "7846421b10fbf6450d06011ecac9b3068080537ad8a377cb1bdf93eb9fff2ac4",
+              "bytes": 2400,
+              "view": 30
+            },
+            {
+              "file": "public/textures/shared/eeec952a21652999a4102f77248b4d43f89200e9a0486ca6b7cad0e59f98d89e.jpg",
+              "sha256": "eeec952a21652999a4102f77248b4d43f89200e9a0486ca6b7cad0e59f98d89e",
+              "bytes": 6105,
+              "view": 33
+            },
+            {
+              "file": "public/textures/shared/d0533a21259ca211058fc124ddfc2250bfc508ec67b212aaf16aaafad18c1f14.jpg",
+              "sha256": "d0533a21259ca211058fc124ddfc2250bfc508ec67b212aaf16aaafad18c1f14",
+              "bytes": 1874,
+              "view": 35
+            },
+            {
+              "file": "public/textures/shared/868d02b27dd87cad475c045c8b0561d232fcb1e374b3682d3de06cad58771453.jpg",
+              "sha256": "868d02b27dd87cad475c045c8b0561d232fcb1e374b3682d3de06cad58771453",
+              "bytes": 37012,
+              "view": 36
+            },
+            {
+              "file": "public/textures/shared/2a14e77efe6687eaabb2c82016e330c221b833982edea32cc04e8581528ac2a3.jpg",
+              "sha256": "2a14e77efe6687eaabb2c82016e330c221b833982edea32cc04e8581528ac2a3",
+              "bytes": 2412,
+              "view": 38
+            },
+            {
+              "file": "public/textures/shared/44365b85412aae15e99129db1e86cc0aa1efda940e0b1d4cc2f5eb2e84e80a19.jpg",
+              "sha256": "44365b85412aae15e99129db1e86cc0aa1efda940e0b1d4cc2f5eb2e84e80a19",
+              "bytes": 8247,
+              "view": 40
+            },
+            {
+              "file": "public/textures/shared/d8331a5a313d580da39740a3a7f6707bf1f3f4a9d8a5c668c5f4ee25b1d771a6.jpg",
+              "sha256": "d8331a5a313d580da39740a3a7f6707bf1f3f4a9d8a5c668c5f4ee25b1d771a6",
+              "bytes": 3485,
+              "view": 42
+            },
+            {
+              "file": "public/textures/shared/67a45292f5c9f5d51377d8e013e7c3a6a47d05ac72f92869327ba7a2ea8c81df.jpg",
+              "sha256": "67a45292f5c9f5d51377d8e013e7c3a6a47d05ac72f92869327ba7a2ea8c81df",
+              "bytes": 7281,
+              "view": 44
+            },
+            {
+              "file": "public/textures/shared/22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872.jpg",
+              "sha256": "22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872",
+              "bytes": 10683,
+              "view": 45
+            },
+            {
+              "file": "public/textures/shared/14fa3e3ef537284b55057cdc22b8395f1a264ed9abed38c3dce61b908f14b7a9.jpg",
+              "sha256": "14fa3e3ef537284b55057cdc22b8395f1a264ed9abed38c3dce61b908f14b7a9",
+              "bytes": 2340,
+              "view": 47
+            },
+            {
+              "file": "public/textures/shared/7775a42d323fdd6faf03b48e9aec9b89430f5d858a9b41dee0bd3559332d5916.jpg",
+              "sha256": "7775a42d323fdd6faf03b48e9aec9b89430f5d858a9b41dee0bd3559332d5916",
+              "bytes": 9120,
+              "view": 49
+            },
+            {
+              "file": "public/textures/shared/a836979c6fa37b527b6c83701684e1f7bc236ebbd7042007a8c670176dafba5c.jpg",
+              "sha256": "a836979c6fa37b527b6c83701684e1f7bc236ebbd7042007a8c670176dafba5c",
+              "bytes": 6044,
+              "view": 51
+            },
+            {
+              "file": "public/textures/shared/47d38faa5990c2bba481878e93fcba01a4c62f7832a9ccc5e2642dec449b1381.jpg",
+              "sha256": "47d38faa5990c2bba481878e93fcba01a4c62f7832a9ccc5e2642dec449b1381",
+              "bytes": 5389,
+              "view": 53
+            }
+          ],
+          "roof": {
+            "material": "goldroof",
+            "triangles": 1806,
+            "above15m": 158,
+            "x": [
+              -12,
+              12
+            ],
+            "z": [
+              -7,
+              3
+            ],
+            "spacing": 0.25,
+            "samples": 3977,
+            "hits": 3977
+          }
+        },
+        {
+          "layer": "finish",
+          "target": "public/models/places/fast/daguanlou-finish.glb",
+          "sha256": "b3edf55f14824a13ee3471ef8f64bac02acb02d309ff834f70d463ee41e4b651",
+          "bytes": 2420876,
+          "bytesBr": 1673255,
+          "triangles": 739824,
+          "materials": [
+            "botanical_bamboo",
+            "botanical_stem",
+            "goldtile",
+            "goldtiledark",
+            "goldtilelight"
+          ],
+          "maps": [
+            {
+              "file": "public/textures/shared/401b533b7e7a7db3a1247909aa38ac9d070a536543143b6c0c25f478c7a2b00d.jpg",
+              "sha256": "401b533b7e7a7db3a1247909aa38ac9d070a536543143b6c0c25f478c7a2b00d",
+              "bytes": 9290,
+              "view": 1
+            },
+            {
+              "file": "public/textures/shared/db137d2601dd484caca9a15126461ea5aff905f804c948f9667e31ec6403ef99.jpg",
+              "sha256": "db137d2601dd484caca9a15126461ea5aff905f804c948f9667e31ec6403ef99",
+              "bytes": 2117,
+              "view": 2
+            },
+            {
+              "file": "public/textures/shared/383fc3f68c44ebd735b33b2b71dca931fc8443bd342319353a5de079e47cfffa.jpg",
+              "sha256": "383fc3f68c44ebd735b33b2b71dca931fc8443bd342319353a5de079e47cfffa",
+              "bytes": 9491,
+              "view": 4
+            },
+            {
+              "file": "public/textures/shared/97f3331f3e42de1952d5a82970ce82e1eb63d1b6515baf5ffa378ebce77aae84.jpg",
+              "sha256": "97f3331f3e42de1952d5a82970ce82e1eb63d1b6515baf5ffa378ebce77aae84",
+              "bytes": 8562,
+              "view": 6
+            },
+            {
+              "file": "public/textures/shared/22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872.jpg",
+              "sha256": "22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872",
+              "bytes": 10683,
+              "view": 7
+            },
+            {
+              "file": "public/textures/shared/b9c29f057123f5702216d88cc9f503e0f9280fe2c3fbe9a33e1ccda4fbfeb1f7.jpg",
+              "sha256": "b9c29f057123f5702216d88cc9f503e0f9280fe2c3fbe9a33e1ccda4fbfeb1f7",
+              "bytes": 5527,
+              "view": 9
+            },
+            {
+              "file": "public/textures/shared/f32c9c9d8d2ea049fb387333bfef3ce99a2ce2da2d2388e9dfd9e0db099a9ef3.jpg",
+              "sha256": "f32c9c9d8d2ea049fb387333bfef3ce99a2ce2da2d2388e9dfd9e0db099a9ef3",
+              "bytes": 9132,
+              "view": 11
+            }
+          ]
+        }
+      ],
+      "bytesBr": 5065036,
+      "splitOverheadBr": 13624,
+      "triangles": 1324675,
+      "decodedSha256": "cb6329efc13df6f4faa4862ebd1f88d28e9c84afc5ad58290a575cfa3796455e",
+      "adjusted": [
+        {
+          "role": "botanical_bamboo",
+          "src": 299063,
+          "dst": 288894,
+          "dracoSha256": "9c49b8cdc28411480cea63f9e7845176b17b9825121107172b6506ee6531d9e1",
+          "maxPosition": 0,
+          "maxUV": 0,
+          "maxNormalDegrees": 0.3198361432483592
+        },
+        {
+          "role": "goldtile",
+          "src": 848544,
+          "dst": 805021,
+          "dracoSha256": "4f10f4d90c1b62d042efc64e67d27467ea6d8d1ba09ee8c0c172667cb661bc8a",
+          "maxPosition": 0,
+          "maxUV": 0,
+          "maxNormalDegrees": 0.3257393509791432
+        }
+      ]
+    },
+    {
+      "file": "public/models/places-low/xiaoxiangguan.glb",
+      "sourceSha256": "7c5902f5a5c43203f379af6924ff7ec5f4d4fbe51476b4c14093cd119119cfc4",
+      "sourceBytes": 2706349,
+      "target": "public/models/places-low/fast/xiaoxiangguan.glb",
+      "sha256": "fc4f207c3bbb47640f79e179bf1738e9c29232a2d752ae4d676bacdba4fb0985",
+      "unsplit": {
+        "sha256": "fb8853c2bf94c97b077cbccb3c779aef9698ae788834684189e6b811fd8463a7",
+        "bytes": 2805376,
+        "bytesBr": 2638193,
+        "decodedSha256": "38a904658756045058927b9e973b7d29bb16b93e08d6f31ff062a1ce013e4101"
+      },
+      "parts": [
+        {
+          "layer": "base",
+          "target": "public/models/places-low/fast/xiaoxiangguan.glb",
+          "sha256": "fc4f207c3bbb47640f79e179bf1738e9c29232a2d752ae4d676bacdba4fb0985",
+          "bytes": 883140,
+          "bytesBr": 796210,
+          "triangles": 67594,
+          "materials": [
+            "bankstone",
+            "botanical_banana",
+            "botanical_litter",
+            "botanical_petal",
+            "floorwood",
+            "paving",
+            "Mobile_VertexColor",
+            "Baked_xiaoxiangguan_silk.001",
+            "bookcloth",
+            "bookcover",
+            "ceramic",
+            "furniture",
+            "ink",
+            "lantern",
+            "cutstone",
+            "darkwood",
+            "gold",
+            "ivory",
+            "latticewood",
+            "paper",
+            "plaster",
+            "roof",
+            "screen",
+            "silk",
+            "stone",
+            "tile",
+            "tiledark",
+            "tilelight",
+            "wood"
+          ],
+          "maps": [
+            {
+              "file": "public/textures/shared/4b7a311852342b4c925b1306cba37c8101f45a08b768211dc300b0aa3cea3eae.jpg",
+              "sha256": "4b7a311852342b4c925b1306cba37c8101f45a08b768211dc300b0aa3cea3eae",
+              "bytes": 13397,
+              "view": 1
+            },
+            {
+              "file": "public/textures/shared/38f583024302e27658c5a4f6d9f1c89b4cc8c6a7e66c0605c7665df9cc1313be.jpg",
+              "sha256": "38f583024302e27658c5a4f6d9f1c89b4cc8c6a7e66c0605c7665df9cc1313be",
+              "bytes": 27954,
+              "view": 2
+            },
+            {
+              "file": "public/textures/shared/a7ba847389063b027ff5314a9db90f7f92840c8b59c5de2510b327172837f34d.jpg",
+              "sha256": "a7ba847389063b027ff5314a9db90f7f92840c8b59c5de2510b327172837f34d",
+              "bytes": 10213,
+              "view": 4
+            },
+            {
+              "file": "public/textures/shared/8123416f1a7e449b6e722930ec59cdbca715d101163cecc9f2352d7993dd768e.jpg",
+              "sha256": "8123416f1a7e449b6e722930ec59cdbca715d101163cecc9f2352d7993dd768e",
+              "bytes": 6856,
+              "view": 5
+            },
+            {
+              "file": "public/textures/shared/accba4d255c5f3aa4c0d51058cd5b5e8e2310c9a5cf3684879442ebe34b64fac.jpg",
+              "sha256": "accba4d255c5f3aa4c0d51058cd5b5e8e2310c9a5cf3684879442ebe34b64fac",
+              "bytes": 6671,
+              "view": 7
+            },
+            {
+              "file": "public/textures/shared/e1cfff96b60499f1ebdd2a979394b4ba4bd9f2346938d92e153643a726ccd4a3.jpg",
+              "sha256": "e1cfff96b60499f1ebdd2a979394b4ba4bd9f2346938d92e153643a726ccd4a3",
+              "bytes": 7138,
+              "view": 9
+            },
+            {
+              "file": "public/textures/shared/06cbeaa89ef408192de4bf202119e0ba723c8b3ea83cd9c937870f3097146edd.jpg",
+              "sha256": "06cbeaa89ef408192de4bf202119e0ba723c8b3ea83cd9c937870f3097146edd",
+              "bytes": 14608,
+              "view": 11
+            },
+            {
+              "file": "public/textures/shared/84f9b6efccb2dfb7619f2e9ab67c36578ec0f14358168c8179ec65f320b363e5.jpg",
+              "sha256": "84f9b6efccb2dfb7619f2e9ab67c36578ec0f14358168c8179ec65f320b363e5",
+              "bytes": 4922,
+              "view": 12
+            },
+            {
+              "file": "public/textures/shared/6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9.jpg",
+              "sha256": "6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9",
+              "bytes": 4713,
+              "view": 13
+            },
+            {
+              "file": "public/textures/shared/44365b85412aae15e99129db1e86cc0aa1efda940e0b1d4cc2f5eb2e84e80a19.jpg",
+              "sha256": "44365b85412aae15e99129db1e86cc0aa1efda940e0b1d4cc2f5eb2e84e80a19",
+              "bytes": 8247,
+              "view": 15
+            },
+            {
+              "file": "public/textures/shared/44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330.jpg",
+              "sha256": "44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330",
+              "bytes": 11240,
+              "view": 16
+            },
+            {
+              "file": "public/textures/shared/6a3178e538d0452b654e9f5126e95edb1750392b61e5b409f9e754f366b67e2d.jpg",
+              "sha256": "6a3178e538d0452b654e9f5126e95edb1750392b61e5b409f9e754f366b67e2d",
+              "bytes": 3661,
+              "view": 19
+            },
+            {
+              "file": "public/textures/shared/99509b772fd605882713cdbed1413e99cb278b03548aad3cc801c676ba38f4ca.jpg",
+              "sha256": "99509b772fd605882713cdbed1413e99cb278b03548aad3cc801c676ba38f4ca",
+              "bytes": 10689,
+              "view": 24
+            },
+            {
+              "file": "public/textures/shared/d842713a6b3fada97bb70350b1e085dcd30cce45835a84887404332a2bf94104.jpg",
+              "sha256": "d842713a6b3fada97bb70350b1e085dcd30cce45835a84887404332a2bf94104",
+              "bytes": 5488,
+              "view": 25
+            },
+            {
+              "file": "public/textures/shared/6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9.jpg",
+              "sha256": "6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9",
+              "bytes": 4713,
+              "view": 13
+            },
+            {
+              "file": "public/textures/shared/9edcc07ccfd0c9b754e9db2ab9c9199b45994bee7deb8d3df12c2edf6f732703.jpg",
+              "sha256": "9edcc07ccfd0c9b754e9db2ab9c9199b45994bee7deb8d3df12c2edf6f732703",
+              "bytes": 10262,
+              "view": 29
+            },
+            {
+              "file": "public/textures/shared/44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330.jpg",
+              "sha256": "44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330",
+              "bytes": 11240,
+              "view": 16
+            },
+            {
+              "file": "public/textures/shared/a0d2d6d79a4124a3a8153a1587120b3c562dd423f43fbd9ae7a9aef7f7093a64.jpg",
+              "sha256": "a0d2d6d79a4124a3a8153a1587120b3c562dd423f43fbd9ae7a9aef7f7093a64",
+              "bytes": 3334,
+              "view": 31
+            },
+            {
+              "file": "public/textures/shared/fd0cc7dd24a4a3cd609a10ec97117c9f6de5b196d9b9d4662efdf5d6abc57d13.jpg",
+              "sha256": "fd0cc7dd24a4a3cd609a10ec97117c9f6de5b196d9b9d4662efdf5d6abc57d13",
+              "bytes": 1838,
+              "view": 33
+            },
+            {
+              "file": "public/textures/shared/7846421b10fbf6450d06011ecac9b3068080537ad8a377cb1bdf93eb9fff2ac4.jpg",
+              "sha256": "7846421b10fbf6450d06011ecac9b3068080537ad8a377cb1bdf93eb9fff2ac4",
+              "bytes": 2400,
+              "view": 35
+            },
+            {
+              "file": "public/textures/shared/581f439106209d436e9f03db0b2b33d50a97a1b93c75dc5843bc685b775bbbee.jpg",
+              "sha256": "581f439106209d436e9f03db0b2b33d50a97a1b93c75dc5843bc685b775bbbee",
+              "bytes": 5544,
+              "view": 37
+            },
+            {
+              "file": "public/textures/shared/2a14e77efe6687eaabb2c82016e330c221b833982edea32cc04e8581528ac2a3.jpg",
+              "sha256": "2a14e77efe6687eaabb2c82016e330c221b833982edea32cc04e8581528ac2a3",
+              "bytes": 2412,
+              "view": 39
+            },
+            {
+              "file": "public/textures/shared/6b4bfdc5ddc06afec044bfff927ce76372cda6d647a049a6ce02eaefb925364c.jpg",
+              "sha256": "6b4bfdc5ddc06afec044bfff927ce76372cda6d647a049a6ce02eaefb925364c",
+              "bytes": 5456,
+              "view": 41
+            },
+            {
+              "file": "public/textures/shared/4ddbcc676e0de1c574396a9d500e061e7e7bce2fc0983ec9f64c407d3922492c.jpg",
+              "sha256": "4ddbcc676e0de1c574396a9d500e061e7e7bce2fc0983ec9f64c407d3922492c",
+              "bytes": 4136,
+              "view": 45
+            },
+            {
+              "file": "public/textures/shared/22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872.jpg",
+              "sha256": "22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872",
+              "bytes": 10683,
+              "view": 46
+            },
+            {
+              "file": "public/textures/shared/14fa3e3ef537284b55057cdc22b8395f1a264ed9abed38c3dce61b908f14b7a9.jpg",
+              "sha256": "14fa3e3ef537284b55057cdc22b8395f1a264ed9abed38c3dce61b908f14b7a9",
+              "bytes": 2340,
+              "view": 48
+            },
+            {
+              "file": "public/textures/shared/f185e47bffa8d0a4dc25dcbe364db2eae77c580f800a3a8d5def32599780dd3e.jpg",
+              "sha256": "f185e47bffa8d0a4dc25dcbe364db2eae77c580f800a3a8d5def32599780dd3e",
+              "bytes": 1979,
+              "view": 50
+            },
+            {
+              "file": "public/textures/shared/7775a42d323fdd6faf03b48e9aec9b89430f5d858a9b41dee0bd3559332d5916.jpg",
+              "sha256": "7775a42d323fdd6faf03b48e9aec9b89430f5d858a9b41dee0bd3559332d5916",
+              "bytes": 9120,
+              "view": 52
+            },
+            {
+              "file": "public/textures/shared/bfa072f3d2fed770cd671931de45f75d03ac48ce820ccd5477a2c05c9b80d30a.jpg",
+              "sha256": "bfa072f3d2fed770cd671931de45f75d03ac48ce820ccd5477a2c05c9b80d30a",
+              "bytes": 4673,
+              "view": 54
+            },
+            {
+              "file": "public/textures/shared/876399e0e99ee7cec319e7eb9141856083f6a64e30a6e22e9f4bed90c4dba3d9.jpg",
+              "sha256": "876399e0e99ee7cec319e7eb9141856083f6a64e30a6e22e9f4bed90c4dba3d9",
+              "bytes": 2791,
+              "view": 56
+            },
+            {
+              "file": "public/textures/shared/e20a09d8487880fdeab3ea6095ecf132a6bbb39f70488def868adb419250d459.jpg",
+              "sha256": "e20a09d8487880fdeab3ea6095ecf132a6bbb39f70488def868adb419250d459",
+              "bytes": 6019,
+              "view": 58
+            },
+            {
+              "file": "public/textures/shared/0b63c587aa5f008f365e41b4267e3df239d7c1a357689aecf151e2694ad1f0af.jpg",
+              "sha256": "0b63c587aa5f008f365e41b4267e3df239d7c1a357689aecf151e2694ad1f0af",
+              "bytes": 6047,
+              "view": 60
+            }
+          ]
+        },
+        {
+          "layer": "finish",
+          "target": "public/models/places-low/fast/xiaoxiangguan-finish.glb",
+          "sha256": "88027a2264235860d5b1516814f410d0bec376aef96cbdedd3622b6ae8c6ea1f",
+          "bytes": 1922740,
+          "bytesBr": 1841422,
+          "triangles": 243746,
+          "materials": [
+            "botanical_bamboo",
+            "botanical_stem"
+          ],
+          "maps": [
+            {
+              "file": "public/textures/shared/401b533b7e7a7db3a1247909aa38ac9d070a536543143b6c0c25f478c7a2b00d.jpg",
+              "sha256": "401b533b7e7a7db3a1247909aa38ac9d070a536543143b6c0c25f478c7a2b00d",
+              "bytes": 9290,
+              "view": 1
+            },
+            {
+              "file": "public/textures/shared/db137d2601dd484caca9a15126461ea5aff905f804c948f9667e31ec6403ef99.jpg",
+              "sha256": "db137d2601dd484caca9a15126461ea5aff905f804c948f9667e31ec6403ef99",
+              "bytes": 2117,
+              "view": 2
+            },
+            {
+              "file": "public/textures/shared/383fc3f68c44ebd735b33b2b71dca931fc8443bd342319353a5de079e47cfffa.jpg",
+              "sha256": "383fc3f68c44ebd735b33b2b71dca931fc8443bd342319353a5de079e47cfffa",
+              "bytes": 9491,
+              "view": 4
+            }
+          ]
+        }
+      ],
+      "bytesBr": 2637632,
+      "splitOverheadBr": -561,
+      "triangles": 311340,
+      "decodedSha256": "38a904658756045058927b9e973b7d29bb16b93e08d6f31ff062a1ce013e4101",
+      "adjusted": [
+        {
+          "role": "botanical_bamboo",
+          "src": 1240069,
+          "dst": 1200889,
+          "dracoSha256": "ae16d690f2ddae2e5ac5a8b69a53d35225ed0c785ddc51f4c8464f872857a173",
+          "maxPosition": 0,
+          "maxUV": 0,
+          "maxNormalDegrees": 0.3270587555505934
+        },
+        {
+          "role": "botanical_stem",
+          "src": 636704,
+          "dst": 618195,
+          "dracoSha256": "60f67481644add66f6c95aed32c64a5dbf9e8a320f3153cda751cde3149dd984",
+          "maxPosition": 0,
+          "maxUV": 0,
+          "maxNormalDegrees": 0.32708519112010875
+        }
+      ]
+    },
+    {
+      "file": "public/models/places-low/daguanlou.glb",
+      "sourceSha256": "57b8024f9d9e21d46a0c86e50bacc363bace4b44c4cc2d48a387978b4ff8adbc",
+      "sourceBytes": 3496245,
+      "target": "public/models/places-low/fast/daguanlou.glb",
+      "sha256": "958cf0835f911c23697095a2068faa9bf7ab32cdc5d110bf0782de36f8f8d53a",
+      "unsplit": {
+        "sha256": "7aefe443694113aee37be4556d0a8b60cc91890bcb8ba296c77552b8a7f97de4",
+        "bytes": 3782976,
+        "bytesBr": 3438410,
+        "decodedSha256": "97f214eb377b5e32373171fee5cd435425dadbc2a260b439447da6284f7b1e65"
+      },
+      "parts": [
+        {
+          "layer": "base",
+          "target": "public/models/places-low/fast/daguanlou.glb",
+          "sha256": "958cf0835f911c23697095a2068faa9bf7ab32cdc5d110bf0782de36f8f8d53a",
+          "bytes": 1490868,
+          "bytesBr": 1304645,
+          "triangles": 202497,
+          "materials": [
+            "botanical_litter",
+            "courtbase",
+            "floorwood",
+            "limestone",
+            "paving",
+            "Mobile_VertexColor",
+            "bookcloth",
+            "bookcover",
+            "ceramic",
+            "furniture",
+            "ink",
+            "lantern",
+            "courtbase",
+            "cutstone",
+            "darkwood",
+            "gold",
+            "goldroof",
+            "ivory",
+            "latticewood",
+            "paper",
+            "plaster",
+            "screen",
+            "stone",
+            "wood",
+            "plaster"
+          ],
+          "maps": [
+            {
+              "file": "public/textures/shared/accba4d255c5f3aa4c0d51058cd5b5e8e2310c9a5cf3684879442ebe34b64fac.jpg",
+              "sha256": "accba4d255c5f3aa4c0d51058cd5b5e8e2310c9a5cf3684879442ebe34b64fac",
+              "bytes": 6671,
+              "view": 1
+            },
+            {
+              "file": "public/textures/shared/fa00f4e80f1bf2bfcf12efa512150c2b87539070a288bcba79ad982f9fb5aa2e.jpg",
+              "sha256": "fa00f4e80f1bf2bfcf12efa512150c2b87539070a288bcba79ad982f9fb5aa2e",
+              "bytes": 8432,
+              "view": 3
+            },
+            {
+              "file": "public/textures/shared/44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330.jpg",
+              "sha256": "44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330",
+              "bytes": 11240,
+              "view": 4
+            },
+            {
+              "file": "public/textures/shared/06cbeaa89ef408192de4bf202119e0ba723c8b3ea83cd9c937870f3097146edd.jpg",
+              "sha256": "06cbeaa89ef408192de4bf202119e0ba723c8b3ea83cd9c937870f3097146edd",
+              "bytes": 14608,
+              "view": 6
+            },
+            {
+              "file": "public/textures/shared/84f9b6efccb2dfb7619f2e9ab67c36578ec0f14358168c8179ec65f320b363e5.jpg",
+              "sha256": "84f9b6efccb2dfb7619f2e9ab67c36578ec0f14358168c8179ec65f320b363e5",
+              "bytes": 4922,
+              "view": 7
+            },
+            {
+              "file": "public/textures/shared/6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9.jpg",
+              "sha256": "6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9",
+              "bytes": 4713,
+              "view": 8
+            },
+            {
+              "file": "public/textures/shared/d0533a21259ca211058fc124ddfc2250bfc508ec67b212aaf16aaafad18c1f14.jpg",
+              "sha256": "d0533a21259ca211058fc124ddfc2250bfc508ec67b212aaf16aaafad18c1f14",
+              "bytes": 1874,
+              "view": 10
+            },
+            {
+              "file": "public/textures/shared/868d02b27dd87cad475c045c8b0561d232fcb1e374b3682d3de06cad58771453.jpg",
+              "sha256": "868d02b27dd87cad475c045c8b0561d232fcb1e374b3682d3de06cad58771453",
+              "bytes": 37012,
+              "view": 11
+            },
+            {
+              "file": "public/textures/shared/44365b85412aae15e99129db1e86cc0aa1efda940e0b1d4cc2f5eb2e84e80a19.jpg",
+              "sha256": "44365b85412aae15e99129db1e86cc0aa1efda940e0b1d4cc2f5eb2e84e80a19",
+              "bytes": 8247,
+              "view": 13
+            },
+            {
+              "file": "public/textures/shared/99509b772fd605882713cdbed1413e99cb278b03548aad3cc801c676ba38f4ca.jpg",
+              "sha256": "99509b772fd605882713cdbed1413e99cb278b03548aad3cc801c676ba38f4ca",
+              "bytes": 10689,
+              "view": 19
+            },
+            {
+              "file": "public/textures/shared/d842713a6b3fada97bb70350b1e085dcd30cce45835a84887404332a2bf94104.jpg",
+              "sha256": "d842713a6b3fada97bb70350b1e085dcd30cce45835a84887404332a2bf94104",
+              "bytes": 5488,
+              "view": 20
+            },
+            {
+              "file": "public/textures/shared/6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9.jpg",
+              "sha256": "6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9",
+              "bytes": 4713,
+              "view": 8
+            },
+            {
+              "file": "public/textures/shared/44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330.jpg",
+              "sha256": "44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330",
+              "bytes": 11240,
+              "view": 4
+            },
+            {
+              "file": "public/textures/shared/9edcc07ccfd0c9b754e9db2ab9c9199b45994bee7deb8d3df12c2edf6f732703.jpg",
+              "sha256": "9edcc07ccfd0c9b754e9db2ab9c9199b45994bee7deb8d3df12c2edf6f732703",
+              "bytes": 10262,
+              "view": 25
+            },
+            {
+              "file": "public/textures/shared/1ff29b3b78f9907cf658c083cd9a9e619145eeac14e4cbb3bc4a4095dc9e700e.jpg",
+              "sha256": "1ff29b3b78f9907cf658c083cd9a9e619145eeac14e4cbb3bc4a4095dc9e700e",
+              "bytes": 3387,
+              "view": 27
+            },
+            {
+              "file": "public/textures/shared/7d406114c27915c88fe886c92f0999fc7ef593cc25dcb1d5eb5ecdab93377608.jpg",
+              "sha256": "7d406114c27915c88fe886c92f0999fc7ef593cc25dcb1d5eb5ecdab93377608",
+              "bytes": 2261,
+              "view": 29
+            },
+            {
+              "file": "public/textures/shared/67a45292f5c9f5d51377d8e013e7c3a6a47d05ac72f92869327ba7a2ea8c81df.jpg",
+              "sha256": "67a45292f5c9f5d51377d8e013e7c3a6a47d05ac72f92869327ba7a2ea8c81df",
+              "bytes": 7281,
+              "view": 31
+            },
+            {
+              "file": "public/textures/shared/22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872.jpg",
+              "sha256": "22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872",
+              "bytes": 10683,
+              "view": 32
+            },
+            {
+              "file": "public/textures/shared/7846421b10fbf6450d06011ecac9b3068080537ad8a377cb1bdf93eb9fff2ac4.jpg",
+              "sha256": "7846421b10fbf6450d06011ecac9b3068080537ad8a377cb1bdf93eb9fff2ac4",
+              "bytes": 2400,
+              "view": 34
+            },
+            {
+              "file": "public/textures/shared/eeec952a21652999a4102f77248b4d43f89200e9a0486ca6b7cad0e59f98d89e.jpg",
+              "sha256": "eeec952a21652999a4102f77248b4d43f89200e9a0486ca6b7cad0e59f98d89e",
+              "bytes": 6105,
+              "view": 36
+            },
+            {
+              "file": "public/textures/shared/2a14e77efe6687eaabb2c82016e330c221b833982edea32cc04e8581528ac2a3.jpg",
+              "sha256": "2a14e77efe6687eaabb2c82016e330c221b833982edea32cc04e8581528ac2a3",
+              "bytes": 2412,
+              "view": 38
+            },
+            {
+              "file": "public/textures/shared/47d38faa5990c2bba481878e93fcba01a4c62f7832a9ccc5e2642dec449b1381.jpg",
+              "sha256": "47d38faa5990c2bba481878e93fcba01a4c62f7832a9ccc5e2642dec449b1381",
+              "bytes": 5389,
+              "view": 40
+            },
+            {
+              "file": "public/textures/shared/14fa3e3ef537284b55057cdc22b8395f1a264ed9abed38c3dce61b908f14b7a9.jpg",
+              "sha256": "14fa3e3ef537284b55057cdc22b8395f1a264ed9abed38c3dce61b908f14b7a9",
+              "bytes": 2340,
+              "view": 43
+            },
+            {
+              "file": "public/textures/shared/7775a42d323fdd6faf03b48e9aec9b89430f5d858a9b41dee0bd3559332d5916.jpg",
+              "sha256": "7775a42d323fdd6faf03b48e9aec9b89430f5d858a9b41dee0bd3559332d5916",
+              "bytes": 9120,
+              "view": 46
+            },
+            {
+              "file": "public/textures/shared/a836979c6fa37b527b6c83701684e1f7bc236ebbd7042007a8c670176dafba5c.jpg",
+              "sha256": "a836979c6fa37b527b6c83701684e1f7bc236ebbd7042007a8c670176dafba5c",
+              "bytes": 6044,
+              "view": 48
+            },
+            {
+              "file": "public/textures/shared/d8331a5a313d580da39740a3a7f6707bf1f3f4a9d8a5c668c5f4ee25b1d771a6.jpg",
+              "sha256": "d8331a5a313d580da39740a3a7f6707bf1f3f4a9d8a5c668c5f4ee25b1d771a6",
+              "bytes": 3485,
+              "view": 50
+            }
+          ],
+          "roof": {
+            "material": "goldroof",
+            "triangles": 1806,
+            "above15m": 158,
+            "x": [
+              -12,
+              12
+            ],
+            "z": [
+              -7,
+              3
+            ],
+            "spacing": 0.25,
+            "samples": 3977,
+            "hits": 3977
+          }
+        },
+        {
+          "layer": "finish",
+          "target": "public/models/places-low/fast/daguanlou-finish.glb",
+          "sha256": "dbd10e5b82db6012557d5ebb0f5690e06ce69f5d96d16748467956353d476d4e",
+          "bytes": 2303424,
+          "bytesBr": 2146511,
+          "triangles": 264447,
+          "materials": [
+            "botanical_bamboo",
+            "botanical_stem",
+            "goldtile",
+            "goldtiledark",
+            "goldtilelight"
+          ],
+          "maps": [
+            {
+              "file": "public/textures/shared/401b533b7e7a7db3a1247909aa38ac9d070a536543143b6c0c25f478c7a2b00d.jpg",
+              "sha256": "401b533b7e7a7db3a1247909aa38ac9d070a536543143b6c0c25f478c7a2b00d",
+              "bytes": 9290,
+              "view": 1
+            },
+            {
+              "file": "public/textures/shared/db137d2601dd484caca9a15126461ea5aff905f804c948f9667e31ec6403ef99.jpg",
+              "sha256": "db137d2601dd484caca9a15126461ea5aff905f804c948f9667e31ec6403ef99",
+              "bytes": 2117,
+              "view": 2
+            },
+            {
+              "file": "public/textures/shared/383fc3f68c44ebd735b33b2b71dca931fc8443bd342319353a5de079e47cfffa.jpg",
+              "sha256": "383fc3f68c44ebd735b33b2b71dca931fc8443bd342319353a5de079e47cfffa",
+              "bytes": 9491,
+              "view": 4
+            },
+            {
+              "file": "public/textures/shared/97f3331f3e42de1952d5a82970ce82e1eb63d1b6515baf5ffa378ebce77aae84.jpg",
+              "sha256": "97f3331f3e42de1952d5a82970ce82e1eb63d1b6515baf5ffa378ebce77aae84",
+              "bytes": 8562,
+              "view": 6
+            },
+            {
+              "file": "public/textures/shared/22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872.jpg",
+              "sha256": "22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872",
+              "bytes": 10683,
+              "view": 7
+            },
+            {
+              "file": "public/textures/shared/b9c29f057123f5702216d88cc9f503e0f9280fe2c3fbe9a33e1ccda4fbfeb1f7.jpg",
+              "sha256": "b9c29f057123f5702216d88cc9f503e0f9280fe2c3fbe9a33e1ccda4fbfeb1f7",
+              "bytes": 5527,
+              "view": 9
+            },
+            {
+              "file": "public/textures/shared/f32c9c9d8d2ea049fb387333bfef3ce99a2ce2da2d2388e9dfd9e0db099a9ef3.jpg",
+              "sha256": "f32c9c9d8d2ea049fb387333bfef3ce99a2ce2da2d2388e9dfd9e0db099a9ef3",
+              "bytes": 9132,
+              "view": 11
+            }
+          ]
+        }
+      ],
+      "bytesBr": 3451156,
+      "splitOverheadBr": 12746,
+      "triangles": 466944,
+      "decodedSha256": "97f214eb377b5e32373171fee5cd435425dadbc2a260b439447da6284f7b1e65",
+      "adjusted": [
+        {
+          "role": "botanical_bamboo",
+          "src": 341180,
+          "dst": 331689,
+          "dracoSha256": "1412e1be3336e10860c7c7f75a13fa9c8b53325e399ac1f5bc8dd961641a67e5",
+          "maxPosition": 0,
+          "maxUV": 0,
+          "maxNormalDegrees": 0.31487955176103777
+        },
+        {
+          "role": "goldtile",
+          "src": 1330253,
+          "dst": 1298562,
+          "dracoSha256": "999a9b2cf7a38e5a5a74e944e19f04085b61079d73ea96b98edecdc22bb606d8",
+          "maxPosition": 0,
+          "maxUV": 0,
+          "maxNormalDegrees": 0.44022341437928586
+        },
+        {
+          "role": "goldtiledark",
+          "src": 253822,
+          "dst": 248221,
+          "dracoSha256": "0bba9f1e401c8196e151674a2c11f1d2567086bc13b3296cd18f74f7afc6348f",
+          "maxPosition": 0,
+          "maxUV": 0,
+          "maxNormalDegrees": 0.3268265986355102
+        },
+        {
+          "role": "goldtilelight",
+          "src": 103698,
+          "dst": 100731,
+          "dracoSha256": "81b94ff4dcf1e5a8a0c4689f3434912d12ce889b723c2430ba847042664d5bd6",
+          "maxPosition": 0,
+          "maxUV": 0,
+          "maxNormalDegrees": 0.3268332084617391
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "at": "2026-12-23T11:13:04.708Z",
+  "url": "http://127.0.0.1:5522/",
+  "passed": true,
+  "results": [
+    {
+      "file": "scene-manifest.json",
+      "sourceBytes": 227967,
+      "variants": [
+        {
+          "accept": "br",
+          "encoding": "br",
+          "bytes": 50566,
+          "decodedSha256": "de490e980ac95dc52f4540f9c23f8f08ad10aa5b88be4da289a7953574bdf8bc",
+          "etag": "\"c586-1a2a2993f24-br\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip",
+          "encoding": "gzip",
+          "bytes": 52753,
+          "decodedSha256": "de490e980ac95dc52f4540f9c23f8f08ad10aa5b88be4da289a7953574bdf8bc",
+          "etag": "\"37a7f-1a0b2a25b0e-gzip\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "identity",
+          "encoding": "identity",
+          "bytes": 227967,
+          "decodedSha256": "de490e980ac95dc52f4540f9c23f8f08ad10aa5b88be4da289a7953574bdf8bc",
+          "etag": "\"37a7f-1a0b2a25b0e-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip;q=0, br;q=0",
+          "encoding": "identity",
+          "bytes": 227967,
+          "decodedSha256": "de490e980ac95dc52f4540f9c23f8f08ad10aa5b88be4da289a7953574bdf8bc",
+          "etag": "\"37a7f-1a0b2a25b0e-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        }
+      ]
+    },
+    {
+      "file": "models/overview-fast.glb",
+      "sourceBytes": 1357924,
+      "variants": [
+        {
+          "accept": "br",
+          "encoding": "br",
+          "bytes": 950754,
+          "decodedSha256": "b349034c9da529f9966d45464b87dc71ed678aa5a9fbe02f1e5ccfec55a9f76e",
+          "etag": "\"e81e2-1a2a2993f5c-br\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip",
+          "encoding": "gzip",
+          "bytes": 958004,
+          "decodedSha256": "b349034c9da529f9966d45464b87dc71ed678aa5a9fbe02f1e5ccfec55a9f76e",
+          "etag": "\"e81e2-1a2a2993f5c-gzip\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "identity",
+          "encoding": "identity",
+          "bytes": 1357924,
+          "decodedSha256": "b349034c9da529f9966d45464b87dc71ed678aa5a9fbe02f1e5ccfec55a9f76e",
+          "etag": "\"e81e2-1a2a2993f5c-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip;q=0, br;q=0",
+          "encoding": "identity",
+          "bytes": 1357924,
+          "decodedSha256": "b349034c9da529f9966d45464b87dc71ed678aa5a9fbe02f1e5ccfec55a9f76e",
+          "etag": "\"e81e2-1a2a2993f5c-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        }
+      ]
+    },
+    {
+      "file": "models/places-low/fast/xiaoxiangguan.glb",
+      "sourceBytes": 883140,
+      "variants": [
+        {
+          "accept": "br",
+          "encoding": "br",
+          "bytes": 796210,
+          "decodedSha256": "fc4f207c3bbb47640f79e179bf1738e9c29232a2d752ae4d676bacdba4fb0985",
+          "etag": "\"c2632-1a2a2995ed7-br\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip",
+          "encoding": "gzip",
+          "bytes": 798130,
+          "decodedSha256": "fc4f207c3bbb47640f79e179bf1738e9c29232a2d752ae4d676bacdba4fb0985",
+          "etag": "\"c2632-1a2a2995ed7-gzip\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "identity",
+          "encoding": "identity",
+          "bytes": 883140,
+          "decodedSha256": "fc4f207c3bbb47640f79e179bf1738e9c29232a2d752ae4d676bacdba4fb0985",
+          "etag": "\"c2632-1a2a2995ed7-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip;q=0, br;q=0",
+          "encoding": "identity",
+          "bytes": 883140,
+          "decodedSha256": "fc4f207c3bbb47640f79e179bf1738e9c29232a2d752ae4d676bacdba4fb0985",
+          "etag": "\"c2632-1a2a2995ed7-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        }
+      ]
+    },
+    {
+      "file": "models/sunwen-fast/xiaoxiangguan.glb",
+      "sourceBytes": 1255100,
+      "variants": [
+        {
+          "accept": "br",
+          "encoding": "br",
+          "bytes": 849074,
+          "decodedSha256": "d3be1eed1049d1cc10459b39ef0c2c64166f2a740e4d6e336ac6fd9629045210",
+          "etag": "\"cf4b2-1a2a2994460-br\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip",
+          "encoding": "gzip",
+          "bytes": 1058330,
+          "decodedSha256": "d3be1eed1049d1cc10459b39ef0c2c64166f2a740e4d6e336ac6fd9629045210",
+          "etag": "\"cf4b2-1a2a2994460-gzip\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "identity",
+          "encoding": "identity",
+          "bytes": 1255100,
+          "decodedSha256": "d3be1eed1049d1cc10459b39ef0c2c64166f2a740e4d6e336ac6fd9629045210",
+          "etag": "\"cf4b2-1a2a2994460-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip;q=0, br;q=0",
+          "encoding": "identity",
+          "bytes": 1255100,
+          "decodedSha256": "d3be1eed1049d1cc10459b39ef0c2c64166f2a740e4d6e336ac6fd9629045210",
+          "etag": "\"cf4b2-1a2a2994460-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        }
+      ]
+    },
+    {
+      "file": "assets/index-VfyEZj_J.js",
+      "sourceBytes": 691532,
+      "variants": [
+        {
+          "accept": "br",
+          "encoding": "br",
+          "bytes": 208453,
+          "decodedSha256": "254f40d97a191634594d60ebd046cda90f8da3c0ff7fe4a5e7ba53a36e3735da",
+          "etag": "\"32e45-1a2a29941ae-br\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip",
+          "encoding": "gzip",
+          "bytes": 228996,
+          "decodedSha256": "254f40d97a191634594d60ebd046cda90f8da3c0ff7fe4a5e7ba53a36e3735da",
+          "etag": "\"32e45-1a2a29941ae-gzip\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "identity",
+          "encoding": "identity",
+          "bytes": 691532,
+          "decodedSha256": "254f40d97a191634594d60ebd046cda90f8da3c0ff7fe4a5e7ba53a36e3735da",
+          "etag": "\"32e45-1a2a29941ae-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip;q=0, br;q=0",
+          "encoding": "identity",
+          "bytes": 691532,
+          "decodedSha256": "254f40d97a191634594d60ebd046cda90f8da3c0ff7fe4a5e7ba53a36e3735da",
+          "etag": "\"32e45-1a2a29941ae-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        }
+      ]
+    },
+    {
+      "file": "draco/draco_decoder.wasm",
+      "sourceBytes": 192420,
+      "variants": [
+        {
+          "accept": "br",
+          "encoding": "br",
+          "bytes": 54961,
+          "decodedSha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
+          "etag": "\"d6b1-1a2a2994160-br\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip",
+          "encoding": "gzip",
+          "bytes": 63407,
+          "decodedSha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
+          "etag": "\"d6b1-1a2a2994160-gzip\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "identity",
+          "encoding": "identity",
+          "bytes": 192420,
+          "decodedSha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
+          "etag": "\"d6b1-1a2a2994160-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        },
+        {
+          "accept": "gzip;q=0, br;q=0",
+          "encoding": "identity",
+          "bytes": 192420,
+          "decodedSha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
+          "etag": "\"d6b1-1a2a2994160-identity\"",
+          "headMatches": true,
+          "conditional304": true
+        }
+      ]
+    }
+  ]
+}

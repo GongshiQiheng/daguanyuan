@@ -1,0 +1,404 @@
+{
+  "kind": "fiction",
+  "version": 1,
+  "reviewStatus": "staging_checked",
+  "variations": [
+    {
+      "sceneId": "original80.026.closed-door",
+      "chapterSha256": "88161cfd5e40d0eab62f25056f35680779b873dbd7ed7f7d1ce8dd28d12aa9b2",
+      "after": "call-2",
+      "anchor": {
+        "paragraphId": "collated-026-p0021",
+        "start": 109,
+        "end": 181
+      },
+      "context": "黛玉第二次叫门，声音比先前高了些。",
+      "question": "倘若晴雯认出了黛玉的声音",
+      "options": [
+        {
+          "id": "ask",
+          "title": "隔门问清",
+          "result": "门仍关着，黛玉知道了先前是谁在生气。",
+          "beats": [
+            {
+              "id": "if-voice",
+              "durationMs": 5400,
+              "text": "晴雯忽然听出了声音。“林姑娘？方才我没听真。您还在门外么？”",
+              "direction": "晴雯收住脚，把耳朵贴近门缝。",
+              "actors": [
+                {
+                  "id": "qingwen",
+                  "cue": "talk",
+                  "slot": "inner"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-stay",
+              "durationMs": 5500,
+              "text": "“我还在。你只告诉我，是谁叫我回去的？”",
+              "direction": "黛玉放下叩门的手，往前挪半步。",
+              "actors": [
+                {
+                  "id": "daiyu",
+                  "cue": "talk",
+                  "slot": "outer"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-own",
+              "durationMs": 6200,
+              "text": "“哪里有人叫您回去？是我正同人拌嘴，白白地冲着您来。”",
+              "direction": "晴雯垂下眼睛，隔门认了错。",
+              "actors": [
+                {
+                  "id": "qingwen",
+                  "cue": "talk",
+                  "slot": "inner"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "title": "替她开门",
+          "result": "两人打了照面，黛玉要不要进去还由她自己定。",
+          "beats": [
+            {
+              "id": "if-listen",
+              "durationMs": 5200,
+              "text": "晴雯一怔。“是林姑娘！您等一等，我就来。”",
+              "direction": "侧身听清声音，回到门闩前。",
+              "actors": [
+                {
+                  "id": "qingwen",
+                  "cue": "talk",
+                  "slot": "inner"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-unbolt",
+              "durationMs": 6000,
+              "text": "门闩轻响。晴雯往后让出一步，夜风从门缝里钻了进来。",
+              "direction": "双手抬闩，再从门外看两扇门打开。",
+              "actors": [
+                {
+                  "id": "qingwen",
+                  "cue": "gesture",
+                  "slot": "inner"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-face",
+              "durationMs": 6500,
+              "text": "黛玉却没有跨过门槛。“我只道你们不肯见我呢。”",
+              "direction": "门里的人听着，门外的人说完话，停在这一刻。",
+              "actors": [
+                {
+                  "id": "daiyu",
+                  "cue": "talk",
+                  "slot": "outer"
+                },
+                {
+                  "id": "qingwen",
+                  "cue": "listen",
+                  "slot": "inner"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "original80.027.butterflies",
+      "chapterSha256": "0fa2491284db797c17e7d8ec7d3be9ff9ae9e2a390bb3faba81500e4d468cd11",
+      "after": "hear",
+      "anchor": {
+        "paragraphId": "collated-027-p0005",
+        "start": 0,
+        "end": 81
+      },
+      "context": "宝钗听见亭内谈帕子，两个人还没推窗。",
+      "question": "倘若宝钗不借黛玉的名字",
+      "options": [
+        {
+          "id": "hail",
+          "title": "大方应声",
+          "result": "亭里的人知道宝钗就在窗外，仍不知道她听去了多少。",
+          "beats": [
+            {
+              "id": "if-hail",
+              "durationMs": 5500,
+              "text": "宝钗放低团扇。“别惊着，我是宝钗。追了半日蝴蝶，竟赶到你们窗下来了。”",
+              "direction": "宝钗先报姓名，纸窗仍然合着。",
+              "actors": [
+                {
+                  "id": "baochai",
+                  "cue": "talk",
+                  "slot": "outer"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-peek",
+              "durationMs": 5400,
+              "text": "小红和坠儿对望一眼。小红把窗子推开半扇，向外看去。",
+              "direction": "从亭内看小红推窗，坠儿留在她身后。",
+              "actors": [
+                {
+                  "id": "xiaohong",
+                  "cue": "gesture",
+                  "slot": "inner"
+                },
+                {
+                  "id": "zhuier",
+                  "cue": "listen",
+                  "slot": "inner"
+                },
+                {
+                  "id": "baochai",
+                  "cue": "observe",
+                  "slot": "outer"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-leave",
+              "durationMs": 6000,
+              "text": "风掀了掀窗纸。宝钗朝窗下点一点头，沿着曲桥走了。",
+              "direction": "从亭外看团扇落到身侧，窗扇仍开着。",
+              "actors": [
+                {
+                  "id": "baochai",
+                  "cue": "leave",
+                  "slot": "outer"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        },
+        {
+          "id": "back",
+          "title": "避开纸窗",
+          "result": "小红听见了脚步，始终没看见是谁。",
+          "beats": [
+            {
+              "id": "if-back",
+              "durationMs": 5500,
+              "text": "宝钗脚下一顿，轻轻退回桥上。木板却响了一声。",
+              "direction": "脚步落在曲桥上，窗仍旧关着。",
+              "actors": [
+                {
+                  "id": "baochai",
+                  "cue": "walk",
+                  "slot": "outer"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-wonder",
+              "durationMs": 6200,
+              "text": "坠儿把话压低了。“这时候，谁还往亭子上来？”",
+              "direction": "小红侧耳，脚步声渐远。",
+              "actors": [
+                {
+                  "id": "xiaohong",
+                  "cue": "listen",
+                  "slot": "inner"
+                },
+                {
+                  "id": "zhuier",
+                  "cue": "talk",
+                  "slot": "inner"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-pause",
+              "durationMs": 5200,
+              "text": "小红朝她摆了摆手。两个人都不再往下说，只等窗外静下来。",
+              "direction": "不推窗，留在两人的沉默里。",
+              "actors": [
+                {
+                  "id": "xiaohong",
+                  "cue": "turn",
+                  "slot": "inner"
+                },
+                {
+                  "id": "zhuier",
+                  "cue": "listen",
+                  "slot": "inner"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "original80.048.rhyme",
+      "chapterSha256": "7583753cc3a22714b95c6e927da1f949b8bae5e5ace2b984cc2ef9bc86105e8f",
+      "after": "window",
+      "anchor": {
+        "paragraphId": "collated-048-p0018",
+        "start": 128,
+        "end": 149
+      },
+      "context": "探春隔窗劝香菱歇一歇，香菱还在想韵脚。",
+      "question": "倘若探春再多说一句",
+      "options": [
+        {
+          "id": "rest",
+          "title": "把话说明白",
+          "result": "香菱听懂了劝歇的话，暂把韵脚放下。",
+          "beats": [
+            {
+              "id": "if-ask",
+              "durationMs": 5100,
+              "text": "香菱抬起头。“三姑娘，方才说的，是诗里的哪个字？”",
+              "direction": "香菱站在竹阶下，仰头向窗内问。",
+              "actors": [
+                {
+                  "id": "xiangling",
+                  "cue": "talk",
+                  "slot": "outer"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-rest",
+              "durationMs": 5800,
+              "text": "“我说的是你呀！只管让诗歇一歇，这阵风倒值得听听。”",
+              "direction": "探春靠近窗边，放慢了话音。",
+              "actors": [
+                {
+                  "id": "tanchun",
+                  "cue": "talk",
+                  "slot": "inner"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-breathe",
+              "durationMs": 6000,
+              "text": "香菱松开攥着的手。竹叶沙沙地响起来，她才觉出自己站了许久。",
+              "direction": "在竹下留一段空白，不提前替她写成诗。",
+              "actors": [
+                {
+                  "id": "xiangling",
+                  "cue": "wait",
+                  "slot": "outer"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        },
+        {
+          "id": "rhyme",
+          "title": "接一个韵",
+          "result": "香菱有了一个新句子，还没有写成整首诗。",
+          "beats": [
+            {
+              "id": "if-rhyme",
+              "durationMs": 5500,
+              "text": "探春又探出头来。“若要我帮忙，我只送你一个‘寒’字。”",
+              "direction": "探春隔窗试着给一个韵脚。",
+              "actors": [
+                {
+                  "id": "tanchun",
+                  "cue": "talk",
+                  "slot": "inner"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-search",
+              "durationMs": 6200,
+              "text": "“寒……”香菱走了几步，仰头看一看竹梢，又低头看一看衣袖。",
+              "direction": "只让阶外的人入画。",
+              "actors": [
+                {
+                  "id": "xiangling",
+                  "cue": "walk",
+                  "slot": "outer"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-verse",
+              "durationMs": 5700,
+              "text": "她折回来，朝窗里念道：“一庭竹影半衫寒。”",
+              "direction": "这是试演新拟的诗句，念完便停。",
+              "actors": [
+                {
+                  "id": "xiangling",
+                  "cue": "talk",
+                  "slot": "outer"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

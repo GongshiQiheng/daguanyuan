@@ -1,0 +1,2450 @@
+{
+  "date": "2026-12-23",
+  "version": {
+    "base": "91da355",
+    "characters": "garden-players-silk-v13",
+    "runtimeDelivery": "937789cc48fcfcba0a75",
+    "entry": "assets/index-VfyEZj_J.js",
+    "hashes": {
+      "data/canon/repertory.json": "4f0cc8287de9b40f5ee538f14646e00f0244f3dc327b0d7ca157525cd2957cbe",
+      "data/canon/garden-shots.json": "ab64f6e791cc2faac2832c36f260ed480dac9121742eae6c823b9d9e3cfa2d02",
+      "config/runtime-delivery.json": "e82bebfa53ce6db0a933810542c0a6015782afbf65732aff521d965a3448e540",
+      "public/scene-manifest.json": "de490e980ac95dc52f4540f9c23f8f08ad10aa5b88be4da289a7953574bdf8bc"
+    }
+  },
+  "note": "本地测试，未连接生产。MB 为十进制，MiB 按 1,048,576 字节计。资源明细依次为路径、相对起始毫秒、相对结束毫秒、transferSize 字节。",
+  "files": [
+    {
+      "file": "garden.mp4",
+      "bytes": 31135915,
+      "sha256": "8444174c234b380586871e0b289982b4033a00c5564adf1d1297e33e868f55df",
+      "source": "本地三维舞台逐帧取样，按动作时间点离线混音",
+      "width": 1600,
+      "height": 900,
+      "fps": 25,
+      "frames": 1988,
+      "seconds": 79.52,
+      "cuts": [
+        "original80.018.guide/lights",
+        "original80.026.closed-door/call-1",
+        "original80.026.closed-door/laughter",
+        "original80.027.butterflies/chase",
+        "original80.027.butterflies/hear",
+        "original80.037.poetry-club/gather",
+        "original80.037.poetry-club/transcribe",
+        "original80.048.picture/uncover",
+        "original80.048.picture/recognize",
+        "original80.064.revisit/moment",
+        "original80.075.round/half",
+        "original80.075.round/sprig",
+        "original80.076.flute/listen",
+        "original80.076.flute/tears",
+        "original80.076.moon-poem/water",
+        "original80.076.moon-poem/crane",
+        "original80.076.moon-poem/verse"
+      ]
+    },
+    {
+      "file": "morning.mp4",
+      "bytes": 23479932,
+      "sha256": "dcf58762100e26c57613355e8c72df79b2ea290f0645eeab8c8e024ab06c7da9",
+      "source": "本地三维舞台逐帧取样，按动作时间点离线混音",
+      "width": 1600,
+      "height": 900,
+      "fps": 25,
+      "frames": 540,
+      "seconds": 21.6,
+      "cuts": [
+        "garden.morning/enter",
+        "garden.morning/listen",
+        "garden.morning/leaf"
+      ]
+    }
+  ],
+  "delivery": {
+    "build": "npm run build + npm run deploy:package",
+    "environment": "Ego 浏览器，发布参数 Brotli，本地未降速 CPU，像素比 1。同源子资源，不含导航文档。不同端口冷启后在同一地址刷新。",
+    "downloadBytesPerSec": 1250000,
+    "uploadBytesPerSec": 312500,
+    "latencyMs": 100,
+    "method": "总览取 data-scene-ready。选院和推演各新开一轮。选院初显和精细就绪取 data-court-ready 与 data-detail-ready，后者再观察约 4.1 秒。推演取四份 GLB 请求完成且无载入提示，再观察约 3.9 秒。",
+    "excluded": "较早的预检中一次模拟手机刷新超过控制端 15 秒上限，原因未核实。此处列最终包三次独立完整记录。",
+    "desktop": {
+      "viewport": [
+        1470,
+        753
+      ],
+      "cold": [
+        {
+          "ms": 3196,
+          "bytes": 2474443,
+          "requests": 32,
+          "lastResponseMs": 3072
+        },
+        {
+          "ms": 3194,
+          "bytes": 2474443,
+          "requests": 32,
+          "lastResponseMs": 3059
+        },
+        {
+          "ms": 3212,
+          "bytes": 2474443,
+          "requests": 32,
+          "lastResponseMs": 3063
+        }
+      ],
+      "hot": [
+        {
+          "ms": 1018,
+          "bytes": 1129,
+          "requests": 18,
+          "lastResponseMs": 784
+        },
+        {
+          "ms": 1044,
+          "bytes": 1129,
+          "requests": 18,
+          "lastResponseMs": 817
+        },
+        {
+          "ms": 1100,
+          "bytes": 1129,
+          "requests": 18,
+          "lastResponseMs": 796
+        }
+      ],
+      "coldMedianMs": 3196,
+      "hotMedianMs": 1044,
+      "idle": {
+        "ms": 33276,
+        "bytes": 4432636,
+        "requests": 40,
+        "lastResponseMs": 7407
+      },
+      "idleActorFiles": 0,
+      "firstCourt": {
+        "id": "xiaoxiangguan",
+        "before": {
+          "ms": 13272,
+          "bytes": 4432636,
+          "requests": 40,
+          "lastResponseMs": 7360
+        },
+        "initial": {
+          "ms": 14715,
+          "bytes": 5643272,
+          "requests": 42,
+          "lastResponseMs": 14450
+        },
+        "detail": {
+          "ms": 17892,
+          "bytes": 9020082,
+          "requests": 58,
+          "lastResponseMs": 17740
+        },
+        "observation": {
+          "ms": 22091,
+          "bytes": 9020082,
+          "requests": 58,
+          "lastResponseMs": 17740
+        },
+        "firstVisibleMs": 1443,
+        "detailReadyMs": 4620,
+        "lastResponseMs": 4468,
+        "extraBytes": 4587446
+      },
+      "world": {
+        "before": {
+          "ms": 3383,
+          "bytes": 2474443,
+          "requests": 32,
+          "lastResponseMs": 3052
+        },
+        "panel": {
+          "ms": 3783,
+          "bytes": 2534422,
+          "requests": 43,
+          "lastResponseMs": 3714
+        },
+        "actors": {
+          "ms": 6656,
+          "bytes": 5620970,
+          "requests": 64,
+          "lastResponseMs": 6596
+        },
+        "observation": {
+          "ms": 10646,
+          "bytes": 8968728,
+          "requests": 118,
+          "lastResponseMs": 10514
+        },
+        "panelMs": 400,
+        "fourModelsNoPlaceholderMs": 3273,
+        "modelAndTextureBytes": 1798946
+      },
+      "sameOriginResources": {
+        "firstToIdle": [
+          [
+            "/assets/index-VfyEZj_J.js",
+            114,
+            418,
+            208753
+          ],
+          [
+            "/assets/index-MOehB5AW.css",
+            114,
+            270,
+            24626
+          ],
+          [
+            "/assets/garden-mark-COPNxcSD.svg",
+            432,
+            537,
+            758
+          ],
+          [
+            "/data/places.json",
+            470,
+            581,
+            2621
+          ],
+          [
+            "/data/characters.json",
+            470,
+            582,
+            1224
+          ],
+          [
+            "/data/events.json",
+            470,
+            584,
+            3142
+          ],
+          [
+            "/assets/garden-mark-COPNxcSD.svg",
+            541,
+            544,
+            0
+          ],
+          [
+            "/scene-manifest.json",
+            582,
+            732,
+            50866
+          ],
+          [
+            "/data/editionCatalog.json",
+            583,
+            695,
+            4860
+          ],
+          [
+            "/data/relations.json",
+            585,
+            688,
+            445
+          ],
+          [
+            "/data/routes.json",
+            689,
+            796,
+            1172
+          ],
+          [
+            "/data/sources.json",
+            699,
+            809,
+            10284
+          ],
+          [
+            "/assets/GardenScene-Jm9mcia0.js",
+            816,
+            1195,
+            121628
+          ],
+          [
+            "/assets/stonePatina-bZWsOIl5.js",
+            816,
+            952,
+            4807
+          ],
+          [
+            "/assets/Gltf-Bp_V5Xwr.js",
+            816,
+            1105,
+            65635
+          ],
+          [
+            "/assets/three.module-BIUnD2ez.js",
+            816,
+            1229,
+            162233
+          ],
+          [
+            "/assets/modelDelivery-nm6RmU7Z.js",
+            816,
+            958,
+            6896
+          ],
+          [
+            "/assets/Texture-DSjz5gET.js",
+            817,
+            935,
+            792
+          ],
+          [
+            "/art/manifest.json",
+            823,
+            1054,
+            4886
+          ],
+          [
+            "/assets/garden-mark-COPNxcSD.svg",
+            825,
+            1106,
+            0
+          ],
+          [
+            "/api/dreams/config",
+            832,
+            1058,
+            518
+          ],
+          [
+            "/api/dreams/jobs",
+            832,
+            1064,
+            311
+          ],
+          [
+            "/textures/vegetation/canopy-atlas-fast.webp",
+            1510,
+            2038,
+            173058
+          ],
+          [
+            "/models/sunwen-architecture-fast.glb",
+            1557,
+            2058,
+            135091
+          ],
+          [
+            "/models/sunwen-landscape-fast.glb",
+            1563,
+            2196,
+            238677
+          ],
+          [
+            "/models/urban-context.glb",
+            1563,
+            2000,
+            103767
+          ],
+          [
+            "/models/overview-fast.glb",
+            2004,
+            3072,
+            951054
+          ],
+          [
+            "/draco/draco_decoder.wasm",
+            2080,
+            2278,
+            55261
+          ],
+          [
+            "/draco/draco_wasm_wrapper.js",
+            2199,
+            2319,
+            11168
+          ],
+          [
+            "/textures/landscape-light-low.webp",
+            2388,
+            2629,
+            45218
+          ],
+          [
+            "/textures/ground/garden-ground-zones-fast.webp",
+            2388,
+            2609,
+            37088
+          ],
+          [
+            "/textures/ground/garden-ground.webp",
+            2388,
+            2633,
+            47604
+          ],
+          [
+            "/textures/ground/pond-normal-fast.webp",
+            5722,
+            6063,
+            57476
+          ],
+          [
+            "/textures/ground/surface-zones-fast.png",
+            5722,
+            6088,
+            64422
+          ],
+          [
+            "/textures/vegetation/canopy-atlas.webp",
+            5722,
+            7407,
+            903158
+          ],
+          [
+            "/textures/forest_grove.hdr",
+            5730,
+            6199,
+            118436
+          ],
+          [
+            "/models/vegetation/scholar-tree.glb",
+            5732,
+            6159,
+            93846
+          ],
+          [
+            "/models/vegetation/ginkgo.glb",
+            6304,
+            6709,
+            94234
+          ],
+          [
+            "/models/vegetation/white-blossom.glb",
+            6306,
+            7274,
+            358698
+          ],
+          [
+            "/models/vegetation/willow.glb",
+            6306,
+            7127,
+            267923
+          ]
+        ],
+        "afterCourtClick": [
+          [
+            "/art/sunwen-096-thumb.webp",
+            14,
+            153,
+            38818
+          ],
+          [
+            "/models/places/fast/xiaoxiangguan.glb",
+            123,
+            1178,
+            1171818
+          ],
+          [
+            "/assets/NearGarden-CSbWMLlF.js",
+            1439,
+            1554,
+            5221
+          ],
+          [
+            "/assets/gardenInk-Dej4j1AM.js",
+            1439,
+            1552,
+            1937
+          ],
+          [
+            "/models/places/fast/xiaoxiangguan-finish.glb",
+            1643,
+            4468,
+            2029061
+          ],
+          [
+            "/models/vegetation/ground-cover.glb",
+            1783,
+            1897,
+            4300
+          ],
+          [
+            "/models/vegetation/fern-0.glb",
+            1784,
+            1901,
+            5924
+          ],
+          [
+            "/models/sunwen-fast/xiaoxiangguan.glb",
+            1897,
+            3723,
+            849374
+          ],
+          [
+            "/textures/shared/bf419c6dfc099cc8f4e48bb2d8b5406a2ce5ce14fa22a2cc114f4d249a436f71.jpg",
+            1902,
+            2150,
+            59983
+          ],
+          [
+            "/textures/shared/179cfb37c2829c819c7059311d623692992d2744aa1353d56b29ef797f3a8c9d.png",
+            2153,
+            2963,
+            293977
+          ],
+          [
+            "/textures/shared/c6ce78b0ad6d975d68188eb86a1be97a745933f1880c90a281989cffa4e469d6.jpg",
+            2967,
+            3177,
+            44192
+          ],
+          [
+            "/textures/shared/56efbc52a72c2b78b69dc7bac8cd4fa9eba511bae6119458401899649a128b33.jpg",
+            3221,
+            3408,
+            35356
+          ],
+          [
+            "/models/vegetation/orchid.glb",
+            3409,
+            3527,
+            6475
+          ],
+          [
+            "/models/vegetation/chrysanthemum.glb",
+            3528,
+            3656,
+            11150
+          ],
+          [
+            "/models/vegetation/lotus.glb",
+            3661,
+            3775,
+            6230
+          ],
+          [
+            "/models/vegetation/peony.glb",
+            3729,
+            3849,
+            11237
+          ],
+          [
+            "/models/vegetation/iris.glb",
+            3854,
+            3970,
+            6531
+          ],
+          [
+            "/models/vegetation/fern-1.glb",
+            3854,
+            3972,
+            5862
+          ]
+        ],
+        "afterWorldClick": [
+          [
+            "/assets/saved-DkJXlTyk.js",
+            76,
+            205,
+            4497
+          ],
+          [
+            "/assets/SimulationPanel-CB9Yyp-G.js",
+            76,
+            220,
+            16353
+          ],
+          [
+            "/assets/SimulationPanel-CJtAq8Is.css",
+            76,
+            195,
+            1163
+          ],
+          [
+            "/models/characters-stream/portraits/daiyu.webp",
+            79,
+            209,
+            5356
+          ],
+          [
+            "/models/characters-stream/portraits/baoyu.webp",
+            79,
+            210,
+            4710
+          ],
+          [
+            "/models/characters-stream/portraits/baochai.webp",
+            79,
+            319,
+            4908
+          ],
+          [
+            "/models/characters-stream/portraits/wangxifeng.webp",
+            80,
+            208,
+            5436
+          ],
+          [
+            "/assets/GardenCharacter-gMs0x2fB.js",
+            94,
+            315,
+            3804
+          ],
+          [
+            "/assets/resources-BkhfldXW.js",
+            94,
+            331,
+            8400
+          ],
+          [
+            "/assets/rig-DoEYdNxM.js",
+            95,
+            314,
+            1095
+          ],
+          [
+            "/assets/Props-DIM2HrDC.js",
+            95,
+            326,
+            4257
+          ],
+          [
+            "/models/places/yihongyuan.glb",
+            206,
+            2605,
+            1158112
+          ],
+          [
+            "/models/characters-stream/baoyu-low.glb",
+            334,
+            1219,
+            326441
+          ],
+          [
+            "/models/characters-stream/daiyu-low.glb",
+            334,
+            1370,
+            408208
+          ],
+          [
+            "/api/simulation/config",
+            387,
+            493,
+            339
+          ],
+          [
+            "/models/characters-stream/wangxifeng-low.glb",
+            1221,
+            2237,
+            401758
+          ],
+          [
+            "/models/characters-stream/baochai-low.glb",
+            1373,
+            2397,
+            405064
+          ],
+          [
+            "/textures/characters-shared/b41b0a4c03431fd33fc129b611fa287f12632f79111a65f6dce6bbeb14552b83.webp",
+            2240,
+            2417,
+            34640
+          ],
+          [
+            "/textures/ground/pond-normal-fast.webp",
+            2330,
+            2666,
+            57476
+          ],
+          [
+            "/textures/ground/surface-zones-fast.png",
+            2330,
+            2679,
+            64422
+          ],
+          [
+            "/textures/vegetation/canopy-atlas.webp",
+            2338,
+            3682,
+            903158
+          ],
+          [
+            "/textures/characters-shared/a85568e6b83ad26c4af3bcde08c302d073c6a7abdbf87a1c9bd0f95e4ee91bc8.webp",
+            2400,
+            2547,
+            12478
+          ],
+          [
+            "/textures/characters-shared/1ada47f83893f782bbe31abbe259e661edf7b13e61ba84474a3f45f15139fb28.webp",
+            2418,
+            2646,
+            40212
+          ],
+          [
+            "/textures/characters-shared/5cfd7c6d2a50a26cd449a41b2146b7a00bb4462c375c96d86728ccb50851c410.webp",
+            2549,
+            2694,
+            30940
+          ],
+          [
+            "/textures/characters-shared/56bdb6456f83c016fe87e73fd49880846e0af10099872b75eaba0c63c45461f0.webp",
+            2613,
+            2740,
+            23896
+          ],
+          [
+            "/textures/characters-shared/f73cab2fc39b551493a6e29df81d4a92cff9aafec54f357f9112ac756668e2f1.webp",
+            2648,
+            2775,
+            29292
+          ],
+          [
+            "/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png",
+            2878,
+            3093,
+            64455
+          ],
+          [
+            "/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+            2879,
+            2983,
+            1152
+          ],
+          [
+            "/textures/shared/979bd23c5bff0e6a0f6006a271cec7ff407fedd9d62ffb0a26ca0858d51d98f0.jpg",
+            2879,
+            2998,
+            6829
+          ],
+          [
+            "/textures/shared/28459838d44ded764c0c2dfebb99be9e64961a114aa9a39c273fa16cbc48f118.jpg",
+            2984,
+            3095,
+            3653
+          ],
+          [
+            "/textures/shared/e76521b7bbaad65c59af56aec99778718930880c4c60e0638e93d25fa6b54847.jpg",
+            3000,
+            3110,
+            5461
+          ],
+          [
+            "/textures/shared/7775a42d323fdd6faf03b48e9aec9b89430f5d858a9b41dee0bd3559332d5916.jpg",
+            3094,
+            3213,
+            9420
+          ],
+          [
+            "/textures/shared/180a6146ec7957a350cf9bd5682ad9dabe9426f78e1662fcb9c8bc89dc26d03d.jpg",
+            3095,
+            3202,
+            2300
+          ],
+          [
+            "/textures/shared/22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872.jpg",
+            3272,
+            3403,
+            10983
+          ],
+          [
+            "/textures/shared/f27e8f93348f77864dc46e6695c8fbd7ca8ab49c8b26c298e3331c9032948ccc.jpg",
+            3273,
+            3392,
+            4637
+          ],
+          [
+            "/textures/shared/44365b85412aae15e99129db1e86cc0aa1efda940e0b1d4cc2f5eb2e84e80a19.jpg",
+            3273,
+            3400,
+            8547
+          ],
+          [
+            "/textures/shared/2a14e77efe6687eaabb2c82016e330c221b833982edea32cc04e8581528ac2a3.jpg",
+            3392,
+            3500,
+            2712
+          ],
+          [
+            "/textures/shared/868d02b27dd87cad475c045c8b0561d232fcb1e374b3682d3de06cad58771453.jpg",
+            3403,
+            3568,
+            37312
+          ],
+          [
+            "/textures/shared/d0533a21259ca211058fc124ddfc2250bfc508ec67b212aaf16aaafad18c1f14.jpg",
+            3404,
+            3512,
+            2174
+          ],
+          [
+            "/textures/shared/86263db65c85bda20bd20e6772a975e359982217421268ca5570732bc6d68bdc.jpg",
+            3500,
+            3613,
+            6144
+          ],
+          [
+            "/textures/shared/7846421b10fbf6450d06011ecac9b3068080537ad8a377cb1bdf93eb9fff2ac4.jpg",
+            3512,
+            3620,
+            2700
+          ],
+          [
+            "/textures/shared/d1864224c43db98415e57495f01e834b0a178183f3bda5df9a07d70165750a79.jpg",
+            3569,
+            3674,
+            2222
+          ],
+          [
+            "/textures/shared/38f583024302e27658c5a4f6d9f1c89b4cc8c6a7e66c0605c7665df9cc1313be.jpg",
+            3613,
+            3751,
+            28254
+          ],
+          [
+            "/textures/shared/7eaa26e8b0c61d729047fae21d9dc09ece89632002c4542a7c00b51003c8c6e3.jpg",
+            3620,
+            3738,
+            10138
+          ],
+          [
+            "/textures/shared/d842713a6b3fada97bb70350b1e085dcd30cce45835a84887404332a2bf94104.jpg",
+            3675,
+            3790,
+            5788
+          ],
+          [
+            "/textures/shared/99509b772fd605882713cdbed1413e99cb278b03548aad3cc801c676ba38f4ca.jpg",
+            3864,
+            3986,
+            10989
+          ],
+          [
+            "/textures/shared/79d0663056feeb8929df60303962b27a479f38c1bc21904670a59f6226742805.jpg",
+            3865,
+            3978,
+            1994
+          ],
+          [
+            "/textures/shared/c65a0228e0367ad687b8e65b9735c41625c2ac9f805bbddbfa048f331ec7e8ff.jpg",
+            3865,
+            3979,
+            1871
+          ],
+          [
+            "/textures/shared/ac7dfc88d2f270a5a823212b0ebc9d76b49c0fd2ecb4d5c47356b160fcbbf34e.jpg",
+            3978,
+            4092,
+            1985
+          ],
+          [
+            "/textures/shared/383fc3f68c44ebd735b33b2b71dca931fc8443bd342319353a5de079e47cfffa.jpg",
+            3980,
+            4109,
+            9791
+          ],
+          [
+            "/textures/shared/e1cfff96b60499f1ebdd2a979394b4ba4bd9f2346938d92e153643a726ccd4a3.jpg",
+            3986,
+            4107,
+            7438
+          ],
+          [
+            "/textures/shared/accba4d255c5f3aa4c0d51058cd5b5e8e2310c9a5cf3684879442ebe34b64fac.jpg",
+            4096,
+            4209,
+            6971
+          ],
+          [
+            "/textures/shared/fadc5a0d5584f2607e8113ff9ed34e5c440a783119638c33ca819001b66e49f5.jpg",
+            4110,
+            4224,
+            7183
+          ],
+          [
+            "/textures/shared/a7ba847389063b027ff5314a9db90f7f92840c8b59c5de2510b327172837f34d.jpg",
+            4110,
+            4228,
+            10513
+          ],
+          [
+            "/textures/shared/db137d2601dd484caca9a15126461ea5aff905f804c948f9667e31ec6403ef99.jpg",
+            4216,
+            4330,
+            2417
+          ],
+          [
+            "/textures/shared/401b533b7e7a7db3a1247909aa38ac9d070a536543143b6c0c25f478c7a2b00d.jpg",
+            4226,
+            4340,
+            9590
+          ],
+          [
+            "/textures/shared/5329b7290087c6b1117fd2c5a77f693553796a55d940de53d55920f54d33e2af.jpg",
+            4230,
+            4335,
+            2044
+          ],
+          [
+            "/textures/shared/1e2914b650e1d684d13874db026583c304fcb70f8845edf8d15da7514868dcb5.jpg",
+            4334,
+            4447,
+            2158
+          ],
+          [
+            "/textures/shared/84f9b6efccb2dfb7619f2e9ab67c36578ec0f14358168c8179ec65f320b363e5.jpg",
+            4336,
+            4454,
+            5222
+          ],
+          [
+            "/textures/shared/58d5c2d6e5f2aaafb1cb15239e9e5fb4a576a9e80895a5863e1bd8be4908f4c7.jpg",
+            4344,
+            4463,
+            15011
+          ],
+          [
+            "/textures/shared/a2ffac879e95497895b469122a30484187605d7b3a69966a558a06a58c3d4b48.jpg",
+            4456,
+            4566,
+            3437
+          ],
+          [
+            "/textures/shared/9edcc07ccfd0c9b754e9db2ab9c9199b45994bee7deb8d3df12c2edf6f732703.jpg",
+            4456,
+            4579,
+            10562
+          ],
+          [
+            "/textures/shared/44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330.jpg",
+            4464,
+            4582,
+            11540
+          ],
+          [
+            "/textures/shared/fa00f4e80f1bf2bfcf12efa512150c2b87539070a288bcba79ad982f9fb5aa2e.jpg",
+            4571,
+            4696,
+            8732
+          ],
+          [
+            "/textures/shared/14fa3e3ef537284b55057cdc22b8395f1a264ed9abed38c3dce61b908f14b7a9.jpg",
+            4579,
+            4686,
+            2640
+          ],
+          [
+            "/textures/shared/6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9.jpg",
+            4583,
+            4694,
+            5013
+          ],
+          [
+            "/textures/shared/0675292bc64babf1de5c850ab88dbe76e485811addd2eb294d924dbf00a0dd92.jpg",
+            4687,
+            4809,
+            5674
+          ],
+          [
+            "/textures/shared/db54d84a1f4b317596b46e08227eb24ddd1b80f40066f6fd4a24872ccc772561.jpg",
+            4695,
+            4810,
+            5622
+          ],
+          [
+            "/textures/forest_grove.hdr",
+            4697,
+            4903,
+            118436
+          ],
+          [
+            "/models/vegetation/scholar-tree.glb",
+            4836,
+            5018,
+            93846
+          ],
+          [
+            "/models/vegetation/ginkgo.glb",
+            5047,
+            5311,
+            94234
+          ],
+          [
+            "/models/sunwen-fast/yihongyuan.glb",
+            5048,
+            5835,
+            699197
+          ],
+          [
+            "/models/vegetation/orchid.glb",
+            5048,
+            5171,
+            6475
+          ],
+          [
+            "/models/vegetation/chrysanthemum.glb",
+            5548,
+            5673,
+            11150
+          ],
+          [
+            "/models/vegetation/lotus.glb",
+            5548,
+            5666,
+            6230
+          ],
+          [
+            "/models/vegetation/peony.glb",
+            5666,
+            5792,
+            11237
+          ],
+          [
+            "/models/vegetation/iris.glb",
+            5673,
+            5791,
+            6531
+          ],
+          [
+            "/models/vegetation/fern-1.glb",
+            5791,
+            5912,
+            5862
+          ],
+          [
+            "/models/vegetation/fern-0.glb",
+            5793,
+            5913,
+            5924
+          ],
+          [
+            "/models/vegetation/ground-cover.glb",
+            5840,
+            5951,
+            4300
+          ],
+          [
+            "/models/vegetation/red-maple.glb",
+            6030,
+            6752,
+            256600
+          ],
+          [
+            "/models/vegetation/white-blossom.glb",
+            6030,
+            6945,
+            358698
+          ],
+          [
+            "/models/vegetation/crabapple.glb",
+            6030,
+            6940,
+            356341
+          ],
+          [
+            "/textures/shared/bf419c6dfc099cc8f4e48bb2d8b5406a2ce5ce14fa22a2cc114f4d249a436f71.jpg",
+            6754,
+            6964,
+            59983
+          ],
+          [
+            "/textures/shared/c6ce78b0ad6d975d68188eb86a1be97a745933f1880c90a281989cffa4e469d6.jpg",
+            6942,
+            7131,
+            44192
+          ],
+          [
+            "/textures/shared/56efbc52a72c2b78b69dc7bac8cd4fa9eba511bae6119458401899649a128b33.jpg",
+            6947,
+            7118,
+            35356
+          ]
+        ]
+      },
+      "httpErrors": []
+    },
+    "mobileSimulation": {
+      "viewport": [
+        390,
+        844
+      ],
+      "cold": [
+        {
+          "ms": 3252,
+          "bytes": 2474443,
+          "requests": 32,
+          "lastResponseMs": 3095
+        },
+        {
+          "ms": 3218,
+          "bytes": 2474443,
+          "requests": 32,
+          "lastResponseMs": 3056
+        },
+        {
+          "ms": 3181,
+          "bytes": 2474443,
+          "requests": 32,
+          "lastResponseMs": 3053
+        }
+      ],
+      "hot": [
+        {
+          "ms": 1018,
+          "bytes": 1129,
+          "requests": 18,
+          "lastResponseMs": 744
+        },
+        {
+          "ms": 1054,
+          "bytes": 1129,
+          "requests": 18,
+          "lastResponseMs": 800
+        },
+        {
+          "ms": 1046,
+          "bytes": 1129,
+          "requests": 18,
+          "lastResponseMs": 818
+        }
+      ],
+      "coldMedianMs": 3218,
+      "hotMedianMs": 1046,
+      "idle": {
+        "ms": 33336,
+        "bytes": 3181827,
+        "requests": 36,
+        "lastResponseMs": 6459
+      },
+      "idleActorFiles": 0,
+      "firstCourt": {
+        "id": "xiaoxiangguan",
+        "before": {
+          "ms": 13255,
+          "bytes": 3181827,
+          "requests": 36,
+          "lastResponseMs": 6261
+        },
+        "initial": {
+          "ms": 14685,
+          "bytes": 4017155,
+          "requests": 38,
+          "lastResponseMs": 14612
+        },
+        "detail": {
+          "ms": 17868,
+          "bytes": 7394706,
+          "requests": 57,
+          "lastResponseMs": 17658
+        },
+        "observation": {
+          "ms": 22041,
+          "bytes": 7394706,
+          "requests": 57,
+          "lastResponseMs": 17658
+        },
+        "firstVisibleMs": 1430,
+        "detailReadyMs": 4613,
+        "lastResponseMs": 4403,
+        "extraBytes": 4212879
+      },
+      "world": {
+        "before": {
+          "ms": 3371,
+          "bytes": 2474443,
+          "requests": 32,
+          "lastResponseMs": 3067
+        },
+        "panel": {
+          "ms": 3771,
+          "bytes": 2534422,
+          "requests": 43,
+          "lastResponseMs": 3693
+        },
+        "actors": {
+          "ms": 6544,
+          "bytes": 5366937,
+          "requests": 61,
+          "lastResponseMs": 6426
+        },
+        "observation": {
+          "ms": 10479,
+          "bytes": 7612393,
+          "requests": 113,
+          "lastResponseMs": 9979
+        },
+        "panelMs": 400,
+        "fourModelsNoPlaceholderMs": 3173,
+        "modelAndTextureBytes": 1798946
+      },
+      "sameOriginResources": {
+        "firstToIdle": [
+          [
+            "/assets/index-VfyEZj_J.js",
+            114,
+            414,
+            208753
+          ],
+          [
+            "/assets/index-MOehB5AW.css",
+            114,
+            266,
+            24626
+          ],
+          [
+            "/assets/garden-mark-COPNxcSD.svg",
+            433,
+            544,
+            758
+          ],
+          [
+            "/data/places.json",
+            476,
+            586,
+            2621
+          ],
+          [
+            "/data/characters.json",
+            476,
+            588,
+            1224
+          ],
+          [
+            "/data/events.json",
+            476,
+            590,
+            3142
+          ],
+          [
+            "/assets/garden-mark-COPNxcSD.svg",
+            552,
+            556,
+            0
+          ],
+          [
+            "/scene-manifest.json",
+            587,
+            746,
+            50866
+          ],
+          [
+            "/data/editionCatalog.json",
+            589,
+            709,
+            4860
+          ],
+          [
+            "/data/relations.json",
+            591,
+            702,
+            445
+          ],
+          [
+            "/data/routes.json",
+            703,
+            810,
+            1172
+          ],
+          [
+            "/data/sources.json",
+            710,
+            824,
+            10284
+          ],
+          [
+            "/assets/Gltf-Bp_V5Xwr.js",
+            832,
+            1111,
+            65635
+          ],
+          [
+            "/assets/GardenScene-Jm9mcia0.js",
+            832,
+            1201,
+            121628
+          ],
+          [
+            "/assets/three.module-BIUnD2ez.js",
+            832,
+            1236,
+            162233
+          ],
+          [
+            "/assets/stonePatina-bZWsOIl5.js",
+            832,
+            957,
+            4807
+          ],
+          [
+            "/assets/modelDelivery-nm6RmU7Z.js",
+            832,
+            964,
+            6896
+          ],
+          [
+            "/assets/Texture-DSjz5gET.js",
+            832,
+            941,
+            792
+          ],
+          [
+            "/art/manifest.json",
+            839,
+            1059,
+            4886
+          ],
+          [
+            "/assets/garden-mark-COPNxcSD.svg",
+            841,
+            1112,
+            0
+          ],
+          [
+            "/api/dreams/config",
+            847,
+            1063,
+            518
+          ],
+          [
+            "/api/dreams/jobs",
+            847,
+            1068,
+            311
+          ],
+          [
+            "/textures/vegetation/canopy-atlas-fast.webp",
+            1510,
+            2069,
+            173058
+          ],
+          [
+            "/models/sunwen-architecture-fast.glb",
+            1545,
+            2057,
+            135091
+          ],
+          [
+            "/models/sunwen-landscape-fast.glb",
+            1552,
+            2286,
+            238677
+          ],
+          [
+            "/models/urban-context.glb",
+            1552,
+            1988,
+            103767
+          ],
+          [
+            "/models/overview-fast.glb",
+            1991,
+            3095,
+            951054
+          ],
+          [
+            "/draco/draco_decoder.wasm",
+            2059,
+            2295,
+            55261
+          ],
+          [
+            "/draco/draco_wasm_wrapper.js",
+            2289,
+            2409,
+            11168
+          ],
+          [
+            "/textures/landscape-light-low.webp",
+            2521,
+            2762,
+            45218
+          ],
+          [
+            "/textures/ground/garden-ground-zones-fast.webp",
+            2521,
+            2741,
+            37088
+          ],
+          [
+            "/textures/ground/garden-ground.webp",
+            2521,
+            2765,
+            47604
+          ],
+          [
+            "/textures/ground/pond-normal-fast.webp",
+            5780,
+            6067,
+            57476
+          ],
+          [
+            "/textures/ground/surface-zones-fast.png",
+            5780,
+            6089,
+            64422
+          ],
+          [
+            "/textures/forest_grove.hdr",
+            5790,
+            6177,
+            118436
+          ],
+          [
+            "/textures/vegetation/canopy-atlas-low.webp",
+            5799,
+            6459,
+            467050
+          ]
+        ],
+        "afterCourtClick": [
+          [
+            "/art/sunwen-096-thumb.webp",
+            22,
+            163,
+            38818
+          ],
+          [
+            "/models/places-low/fast/xiaoxiangguan.glb",
+            611,
+            1357,
+            796510
+          ],
+          [
+            "/assets/NearGarden-CSbWMLlF.js",
+            1428,
+            1543,
+            5221
+          ],
+          [
+            "/assets/gardenInk-Dej4j1AM.js",
+            1428,
+            1541,
+            1937
+          ],
+          [
+            "/models/places-low/fast/xiaoxiangguan-finish.glb",
+            1562,
+            4403,
+            1841722
+          ],
+          [
+            "/models/vegetation/scholar-tree.glb",
+            1563,
+            1895,
+            93846
+          ],
+          [
+            "/models/vegetation/ginkgo.glb",
+            1563,
+            1898,
+            94234
+          ],
+          [
+            "/models/sunwen-fast/xiaoxiangguan.glb",
+            1896,
+            3632,
+            849374
+          ],
+          [
+            "/models/vegetation/orchid.glb",
+            1901,
+            2019,
+            6475
+          ],
+          [
+            "/models/vegetation/chrysanthemum.glb",
+            2022,
+            2151,
+            11150
+          ],
+          [
+            "/models/vegetation/lotus.glb",
+            2153,
+            2272,
+            6230
+          ],
+          [
+            "/models/vegetation/peony.glb",
+            2375,
+            2504,
+            11237
+          ],
+          [
+            "/models/vegetation/iris.glb",
+            2505,
+            2623,
+            6531
+          ],
+          [
+            "/models/vegetation/fern-1.glb",
+            2624,
+            2743,
+            5862
+          ],
+          [
+            "/models/vegetation/fern-0.glb",
+            2744,
+            2863,
+            5924
+          ],
+          [
+            "/textures/shared/179cfb37c2829c819c7059311d623692992d2744aa1353d56b29ef797f3a8c9d.png",
+            2864,
+            3664,
+            293977
+          ],
+          [
+            "/textures/shared/179cfb37c2829c819c7059311d623692992d2744aa1353d56b29ef797f3a8c9d.png",
+            3639,
+            3665,
+            0
+          ],
+          [
+            "/models/vegetation/ground-cover.glb",
+            3802,
+            3912,
+            4300
+          ],
+          [
+            "/textures/shared/56efbc52a72c2b78b69dc7bac8cd4fa9eba511bae6119458401899649a128b33.jpg",
+            3913,
+            4098,
+            35356
+          ],
+          [
+            "/textures/shared/c6ce78b0ad6d975d68188eb86a1be97a745933f1880c90a281989cffa4e469d6.jpg",
+            3913,
+            4115,
+            44192
+          ],
+          [
+            "/textures/shared/bf419c6dfc099cc8f4e48bb2d8b5406a2ce5ce14fa22a2cc114f4d249a436f71.jpg",
+            4099,
+            4301,
+            59983
+          ]
+        ],
+        "afterWorldClick": [
+          [
+            "/assets/saved-DkJXlTyk.js",
+            62,
+            182,
+            4497
+          ],
+          [
+            "/assets/SimulationPanel-CB9Yyp-G.js",
+            62,
+            197,
+            16353
+          ],
+          [
+            "/assets/SimulationPanel-CJtAq8Is.css",
+            62,
+            177,
+            1163
+          ],
+          [
+            "/models/characters-stream/portraits/wangxifeng.webp",
+            65,
+            322,
+            5436
+          ],
+          [
+            "/models/characters-stream/portraits/baoyu.webp",
+            65,
+            318,
+            4710
+          ],
+          [
+            "/models/characters-stream/portraits/daiyu.webp",
+            65,
+            320,
+            5356
+          ],
+          [
+            "/models/characters-stream/portraits/baochai.webp",
+            65,
+            321,
+            4908
+          ],
+          [
+            "/assets/GardenCharacter-gMs0x2fB.js",
+            87,
+            199,
+            3804
+          ],
+          [
+            "/assets/rig-DoEYdNxM.js",
+            87,
+            192,
+            1095
+          ],
+          [
+            "/assets/resources-BkhfldXW.js",
+            87,
+            203,
+            8400
+          ],
+          [
+            "/assets/Props-DIM2HrDC.js",
+            87,
+            289,
+            4257
+          ],
+          [
+            "/models/places-low/yihongyuan.glb",
+            302,
+            2350,
+            919239
+          ],
+          [
+            "/models/characters-stream/baoyu-low.glb",
+            374,
+            1259,
+            326441
+          ],
+          [
+            "/models/characters-stream/daiyu-low.glb",
+            374,
+            1406,
+            408208
+          ],
+          [
+            "/api/simulation/config",
+            380,
+            485,
+            339
+          ],
+          [
+            "/models/characters-stream/wangxifeng-low.glb",
+            1264,
+            2284,
+            401758
+          ],
+          [
+            "/models/characters-stream/baochai-low.glb",
+            1411,
+            2386,
+            405064
+          ],
+          [
+            "/textures/characters-shared/b41b0a4c03431fd33fc129b611fa287f12632f79111a65f6dce6bbeb14552b83.webp",
+            2289,
+            2422,
+            34640
+          ],
+          [
+            "/textures/ground/pond-normal-fast.webp",
+            2343,
+            2608,
+            57476
+          ],
+          [
+            "/textures/ground/surface-zones-fast.png",
+            2343,
+            2627,
+            64422
+          ],
+          [
+            "/textures/vegetation/canopy-atlas-low.webp",
+            2361,
+            3196,
+            467050
+          ],
+          [
+            "/textures/characters-shared/a85568e6b83ad26c4af3bcde08c302d073c6a7abdbf87a1c9bd0f95e4ee91bc8.webp",
+            2369,
+            2504,
+            12478
+          ],
+          [
+            "/textures/characters-shared/56bdb6456f83c016fe87e73fd49880846e0af10099872b75eaba0c63c45461f0.webp",
+            2394,
+            2569,
+            23896
+          ],
+          [
+            "/textures/characters-shared/1ada47f83893f782bbe31abbe259e661edf7b13e61ba84474a3f45f15139fb28.webp",
+            2423,
+            2633,
+            40212
+          ],
+          [
+            "/textures/characters-shared/5cfd7c6d2a50a26cd449a41b2146b7a00bb4462c375c96d86728ccb50851c410.webp",
+            2508,
+            2650,
+            30940
+          ],
+          [
+            "/textures/characters-shared/f73cab2fc39b551493a6e29df81d4a92cff9aafec54f357f9112ac756668e2f1.webp",
+            2571,
+            2700,
+            29292
+          ],
+          [
+            "/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png",
+            2635,
+            2849,
+            64455
+          ],
+          [
+            "/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+            2936,
+            3039,
+            1152
+          ],
+          [
+            "/textures/shared/0675292bc64babf1de5c850ab88dbe76e485811addd2eb294d924dbf00a0dd92.jpg",
+            2936,
+            3051,
+            5674
+          ],
+          [
+            "/textures/shared/979bd23c5bff0e6a0f6006a271cec7ff407fedd9d62ffb0a26ca0858d51d98f0.jpg",
+            2937,
+            3055,
+            6829
+          ],
+          [
+            "/textures/shared/28459838d44ded764c0c2dfebb99be9e64961a114aa9a39c273fa16cbc48f118.jpg",
+            3040,
+            3146,
+            3653
+          ],
+          [
+            "/textures/shared/e76521b7bbaad65c59af56aec99778718930880c4c60e0638e93d25fa6b54847.jpg",
+            3179,
+            3294,
+            5461
+          ],
+          [
+            "/textures/shared/7775a42d323fdd6faf03b48e9aec9b89430f5d858a9b41dee0bd3559332d5916.jpg",
+            3179,
+            3299,
+            9420
+          ],
+          [
+            "/textures/shared/180a6146ec7957a350cf9bd5682ad9dabe9426f78e1662fcb9c8bc89dc26d03d.jpg",
+            3180,
+            3291,
+            2300
+          ],
+          [
+            "/textures/shared/14fa3e3ef537284b55057cdc22b8395f1a264ed9abed38c3dce61b908f14b7a9.jpg",
+            3302,
+            3416,
+            2640
+          ],
+          [
+            "/textures/shared/22ebdbb9b75d4598b92cdccfa8145d4075bd69f9d38008f8773811cee051a872.jpg",
+            3303,
+            3427,
+            10983
+          ],
+          [
+            "/textures/shared/f27e8f93348f77864dc46e6695c8fbd7ca8ab49c8b26c298e3331c9032948ccc.jpg",
+            3303,
+            3423,
+            4637
+          ],
+          [
+            "/textures/shared/db54d84a1f4b317596b46e08227eb24ddd1b80f40066f6fd4a24872ccc772561.jpg",
+            3416,
+            3539,
+            5622
+          ],
+          [
+            "/textures/shared/2a14e77efe6687eaabb2c82016e330c221b833982edea32cc04e8581528ac2a3.jpg",
+            3423,
+            3536,
+            2712
+          ],
+          [
+            "/textures/shared/86263db65c85bda20bd20e6772a975e359982217421268ca5570732bc6d68bdc.jpg",
+            3428,
+            3541,
+            6144
+          ],
+          [
+            "/textures/shared/7846421b10fbf6450d06011ecac9b3068080537ad8a377cb1bdf93eb9fff2ac4.jpg",
+            3538,
+            3652,
+            2700
+          ],
+          [
+            "/textures/shared/d1864224c43db98415e57495f01e834b0a178183f3bda5df9a07d70165750a79.jpg",
+            3540,
+            3650,
+            2222
+          ],
+          [
+            "/textures/shared/a2ffac879e95497895b469122a30484187605d7b3a69966a558a06a58c3d4b48.jpg",
+            3543,
+            3654,
+            3437
+          ],
+          [
+            "/textures/shared/9edcc07ccfd0c9b754e9db2ab9c9199b45994bee7deb8d3df12c2edf6f732703.jpg",
+            3657,
+            3792,
+            10562
+          ],
+          [
+            "/textures/shared/d842713a6b3fada97bb70350b1e085dcd30cce45835a84887404332a2bf94104.jpg",
+            3658,
+            3785,
+            5788
+          ],
+          [
+            "/textures/shared/99509b772fd605882713cdbed1413e99cb278b03548aad3cc801c676ba38f4ca.jpg",
+            3658,
+            3793,
+            10989
+          ],
+          [
+            "/textures/shared/c6d1ecc5a1d91d7dd39e71bf4d5e4a9d370de2a0d533e03298c74148c650cefe.jpg",
+            3787,
+            3904,
+            6490
+          ],
+          [
+            "/textures/shared/44365b85412aae15e99129db1e86cc0aa1efda940e0b1d4cc2f5eb2e84e80a19.jpg",
+            3795,
+            3912,
+            8547
+          ],
+          [
+            "/textures/shared/868d02b27dd87cad475c045c8b0561d232fcb1e374b3682d3de06cad58771453.jpg",
+            3795,
+            3938,
+            37312
+          ],
+          [
+            "/textures/shared/d0533a21259ca211058fc124ddfc2250bfc508ec67b212aaf16aaafad18c1f14.jpg",
+            3909,
+            4022,
+            2174
+          ],
+          [
+            "/textures/shared/38f583024302e27658c5a4f6d9f1c89b4cc8c6a7e66c0605c7665df9cc1313be.jpg",
+            3913,
+            4048,
+            28254
+          ],
+          [
+            "/textures/shared/7eaa26e8b0c61d729047fae21d9dc09ece89632002c4542a7c00b51003c8c6e3.jpg",
+            3939,
+            4053,
+            10138
+          ],
+          [
+            "/textures/shared/6d966d8574872d7fbb5fd402c401e000611d9bebe5e51e7b66d83dee2f83e9d9.jpg",
+            4029,
+            4140,
+            5013
+          ],
+          [
+            "/textures/shared/84f9b6efccb2dfb7619f2e9ab67c36578ec0f14358168c8179ec65f320b363e5.jpg",
+            4055,
+            4169,
+            5222
+          ],
+          [
+            "/textures/shared/06cbeaa89ef408192de4bf202119e0ba723c8b3ea83cd9c937870f3097146edd.jpg",
+            4055,
+            4179,
+            14908
+          ],
+          [
+            "/textures/shared/44b95552771dcf621667bb465f23affa3d33110588f14f98949174196ec39330.jpg",
+            4142,
+            4262,
+            11540
+          ],
+          [
+            "/textures/shared/fa00f4e80f1bf2bfcf12efa512150c2b87539070a288bcba79ad982f9fb5aa2e.jpg",
+            4173,
+            4297,
+            8732
+          ],
+          [
+            "/textures/shared/383fc3f68c44ebd735b33b2b71dca931fc8443bd342319353a5de079e47cfffa.jpg",
+            4180,
+            4300,
+            9791
+          ],
+          [
+            "/textures/shared/e1cfff96b60499f1ebdd2a979394b4ba4bd9f2346938d92e153643a726ccd4a3.jpg",
+            4263,
+            4377,
+            7438
+          ],
+          [
+            "/textures/shared/accba4d255c5f3aa4c0d51058cd5b5e8e2310c9a5cf3684879442ebe34b64fac.jpg",
+            4300,
+            4422,
+            6971
+          ],
+          [
+            "/textures/shared/8123416f1a7e449b6e722930ec59cdbca715d101163cecc9f2352d7993dd768e.jpg",
+            4301,
+            4422,
+            7156
+          ],
+          [
+            "/textures/shared/a7ba847389063b027ff5314a9db90f7f92840c8b59c5de2510b327172837f34d.jpg",
+            4381,
+            4497,
+            10513
+          ],
+          [
+            "/textures/shared/db137d2601dd484caca9a15126461ea5aff905f804c948f9667e31ec6403ef99.jpg",
+            4423,
+            4538,
+            2417
+          ],
+          [
+            "/textures/shared/401b533b7e7a7db3a1247909aa38ac9d070a536543143b6c0c25f478c7a2b00d.jpg",
+            4424,
+            4546,
+            9590
+          ],
+          [
+            "/textures/forest_grove.hdr",
+            4498,
+            4701,
+            118436
+          ],
+          [
+            "/models/vegetation/scholar-tree.glb",
+            4988,
+            5316,
+            93846
+          ],
+          [
+            "/models/vegetation/ginkgo.glb",
+            4989,
+            5321,
+            94234
+          ],
+          [
+            "/models/sunwen-fast/yihongyuan.glb",
+            4994,
+            5872,
+            699197
+          ],
+          [
+            "/models/vegetation/orchid.glb",
+            5352,
+            5469,
+            6475
+          ],
+          [
+            "/models/vegetation/chrysanthemum.glb",
+            5352,
+            5477,
+            11150
+          ],
+          [
+            "/models/vegetation/lotus.glb",
+            5470,
+            5585,
+            6230
+          ],
+          [
+            "/models/vegetation/peony.glb",
+            5478,
+            5601,
+            11237
+          ],
+          [
+            "/models/vegetation/iris.glb",
+            5586,
+            5698,
+            6531
+          ],
+          [
+            "/models/vegetation/fern-1.glb",
+            5606,
+            5718,
+            5862
+          ],
+          [
+            "/models/vegetation/fern-0.glb",
+            5700,
+            5812,
+            5924
+          ],
+          [
+            "/models/vegetation/ground-cover.glb",
+            5719,
+            5829,
+            4300
+          ],
+          [
+            "/textures/shared/179cfb37c2829c819c7059311d623692992d2744aa1353d56b29ef797f3a8c9d.png",
+            5813,
+            6231,
+            293977
+          ],
+          [
+            "/textures/shared/179cfb37c2829c819c7059311d623692992d2744aa1353d56b29ef797f3a8c9d.png",
+            5829,
+            6231,
+            0
+          ],
+          [
+            "/textures/shared/bf419c6dfc099cc8f4e48bb2d8b5406a2ce5ce14fa22a2cc114f4d249a436f71.jpg",
+            5878,
+            6076,
+            59983
+          ],
+          [
+            "/textures/shared/c6ce78b0ad6d975d68188eb86a1be97a745933f1880c90a281989cffa4e469d6.jpg",
+            6077,
+            6240,
+            44192
+          ],
+          [
+            "/textures/shared/56efbc52a72c2b78b69dc7bac8cd4fa9eba511bae6119458401899649a128b33.jpg",
+            6473,
+            6608,
+            35356
+          ]
+        ]
+      },
+      "httpErrors": []
+    }
+  },
+  "bitmap": {
+    "environment": "改动前后各用独立本地地址，从第一院开始连续三轮。Vite 测试构建，20,000,000 B/s，无外加延迟。测试时浏览器与 HTTP 缓存状态可能不同。",
+    "order": [
+      "daguanyuan_gate",
+      "qujingtongyou",
+      "xiaoxiangguan",
+      "yihongyuan",
+      "hengwuyuan",
+      "qiushuangzhai",
+      "daoxiangcun",
+      "ouxiangxie",
+      "dicuiting",
+      "luxuean",
+      "tubishanzhuang",
+      "aojingxiguan",
+      "daguanlou",
+      "longcuian",
+      "nuanxiangwu"
+    ],
+    "note": "统计 createImageBitmap、close 及 WebGL 2 的 texImage2D 和 texSubImage2D。共享图片限定 /textures/shared/。所有活跃 ImageBitmap 按像素 × 4 估算，未含多级纹理、显存及其他副本。lapEnds 顺序为累计共享解码、累计共享上传、活跃图片数、活跃像素 MiB 和累计峰值 MiB。",
+    "desktop": {
+      "before": {
+        "detailTier": "high",
+        "steps": 45,
+        "allDecodes": 1124,
+        "distinctShared": 128,
+        "sharedDecodes": 851,
+        "sharedUploads": 839,
+        "allPeakLiveBitmaps": 164,
+        "allPeakPixelMiB": 69.5,
+        "doubleClose": 0,
+        "uploadAfterClose": 0,
+        "contextLost": 0,
+        "lapEnds": [
+          [
+            287,
+            283,
+            100,
+            45.875,
+            68
+          ],
+          [
+            569,
+            561,
+            103,
+            46.625,
+            68.75
+          ],
+          [
+            851,
+            839,
+            106,
+            47.375,
+            69.5
+          ]
+        ]
+      },
+      "after": {
+        "detailTier": "high",
+        "steps": 45,
+        "allDecodes": 617,
+        "distinctShared": 128,
+        "sharedDecodes": 383,
+        "sharedUploads": 449,
+        "allPeakLiveBitmaps": 111,
+        "allPeakPixelMiB": 44.5,
+        "doubleClose": 0,
+        "uploadAfterClose": 0,
+        "contextLost": 0,
+        "lapEnds": [
+          [
+            139,
+            161,
+            80,
+            35.625,
+            43.75
+          ],
+          [
+            261,
+            305,
+            83,
+            36.375,
+            44.5
+          ],
+          [
+            383,
+            449,
+            80,
+            35.625,
+            44.5
+          ]
+        ]
+      }
+    },
+    "mobileSimulation": {
+      "before": {
+        "detailTier": "low",
+        "steps": 45,
+        "allDecodes": 1025,
+        "distinctShared": 125,
+        "sharedDecodes": 770,
+        "sharedUploads": 758,
+        "allPeakLiveBitmaps": 117,
+        "allPeakPixelMiB": 54.125,
+        "doubleClose": 0,
+        "uploadAfterClose": 0,
+        "contextLost": 0,
+        "lapEnds": [
+          [
+            260,
+            256,
+            69,
+            32.875,
+            52.625
+          ],
+          [
+            515,
+            507,
+            72,
+            33.625,
+            53.375
+          ],
+          [
+            770,
+            758,
+            75,
+            34.375,
+            54.125
+          ]
+        ]
+      },
+      "after": {
+        "detailTier": "low",
+        "steps": 45,
+        "allDecodes": 646,
+        "distinctShared": 125,
+        "sharedDecodes": 424,
+        "sharedUploads": 481,
+        "allPeakLiveBitmaps": 89,
+        "allPeakPixelMiB": 40.5,
+        "doubleClose": 0,
+        "uploadAfterClose": 0,
+        "contextLost": 0,
+        "lapEnds": [
+          [
+            152,
+            171,
+            49,
+            22.625,
+            40.5
+          ],
+          [
+            288,
+            326,
+            52,
+            23.375,
+            40.5
+          ],
+          [
+            424,
+            481,
+            49,
+            22.625,
+            40.5
+          ]
+        ]
+      }
+    }
+  },
+  "playback": {
+    "environment": "水面优化前、后分别在浏览器本地测试构建中取四段。场景就绪后，抽取约 3.6 秒的 useFrame 时间间隔，去掉开头跨采样边界的一项。附加绘制数按渲染器计数增量减去框架更新次数，含倒影，不作为帧数。仅作本机浏览器观测。",
+    "desktop": {
+      "before": [
+        {
+          "shot": "original80.027.butterflies/chase",
+          "intervals": 213,
+          "sampledMs": 3583.9,
+          "meanUpdatesPerSec": 59.4,
+          "p50Ms": 16.7,
+          "p95Ms": 19.4,
+          "maxMs": 55.6,
+          "over40Ms": 1,
+          "additionalRenderPasses": 2
+        },
+        {
+          "shot": "original80.037.poetry-club/gather",
+          "intervals": 215,
+          "sampledMs": 3633.9,
+          "meanUpdatesPerSec": 59.2,
+          "p50Ms": 16.7,
+          "p95Ms": 24.5,
+          "maxMs": 41.1,
+          "over40Ms": 1,
+          "additionalRenderPasses": 2
+        },
+        {
+          "shot": "original80.075.round/call",
+          "intervals": 215,
+          "sampledMs": 3600.1,
+          "meanUpdatesPerSec": 59.7,
+          "p50Ms": 16.7,
+          "p95Ms": 22.1,
+          "maxMs": 31.5,
+          "over40Ms": 0,
+          "additionalRenderPasses": 27
+        },
+        {
+          "shot": "original80.076.moon-poem/crane",
+          "intervals": 211,
+          "sampledMs": 3566.6,
+          "meanUpdatesPerSec": 59.2,
+          "p50Ms": 16.7,
+          "p95Ms": 19.6,
+          "maxMs": 52.7,
+          "over40Ms": 1,
+          "additionalRenderPasses": 21
+        }
+      ],
+      "after": [
+        {
+          "shot": "original80.027.butterflies/chase",
+          "intervals": 209,
+          "sampledMs": 3567.4,
+          "meanUpdatesPerSec": 58.6,
+          "p50Ms": 16.7,
+          "p95Ms": 22,
+          "maxMs": 52.9,
+          "over40Ms": 2,
+          "additionalRenderPasses": 2
+        },
+        {
+          "shot": "original80.037.poetry-club/gather",
+          "intervals": 211,
+          "sampledMs": 3599.9,
+          "meanUpdatesPerSec": 58.6,
+          "p50Ms": 16.7,
+          "p95Ms": 22.6,
+          "maxMs": 50,
+          "over40Ms": 1,
+          "additionalRenderPasses": 2
+        },
+        {
+          "shot": "original80.075.round/call",
+          "intervals": 212,
+          "sampledMs": 3582.2,
+          "meanUpdatesPerSec": 59.2,
+          "p50Ms": 16.7,
+          "p95Ms": 22.1,
+          "maxMs": 43.6,
+          "over40Ms": 1,
+          "additionalRenderPasses": 0
+        },
+        {
+          "shot": "original80.076.moon-poem/crane",
+          "intervals": 213,
+          "sampledMs": 3570.9,
+          "meanUpdatesPerSec": 59.6,
+          "p50Ms": 16.7,
+          "p95Ms": 20.7,
+          "maxMs": 42.5,
+          "over40Ms": 1,
+          "additionalRenderPasses": 22
+        }
+      ]
+    },
+    "mobileSimulation": {
+      "before": [
+        {
+          "shot": "original80.027.butterflies/chase",
+          "intervals": 212,
+          "sampledMs": 3583.1,
+          "meanUpdatesPerSec": 59.2,
+          "p50Ms": 16.7,
+          "p95Ms": 20.5,
+          "maxMs": 52.8,
+          "over40Ms": 2,
+          "additionalRenderPasses": 2
+        },
+        {
+          "shot": "original80.037.poetry-club/gather",
+          "intervals": 212,
+          "sampledMs": 3567.6,
+          "meanUpdatesPerSec": 59.4,
+          "p50Ms": 16.7,
+          "p95Ms": 22.2,
+          "maxMs": 35.1,
+          "over40Ms": 0,
+          "additionalRenderPasses": 2
+        },
+        {
+          "shot": "original80.075.round/call",
+          "intervals": 209,
+          "sampledMs": 3602.3,
+          "meanUpdatesPerSec": 58,
+          "p50Ms": 16.7,
+          "p95Ms": 22.6,
+          "maxMs": 53.1,
+          "over40Ms": 3,
+          "additionalRenderPasses": 26
+        },
+        {
+          "shot": "original80.076.moon-poem/crane",
+          "intervals": 209,
+          "sampledMs": 3565.2,
+          "meanUpdatesPerSec": 58.6,
+          "p50Ms": 16.7,
+          "p95Ms": 20.6,
+          "maxMs": 63.7,
+          "over40Ms": 2,
+          "additionalRenderPasses": 22
+        }
+      ],
+      "after": [
+        {
+          "shot": "original80.027.butterflies/chase",
+          "intervals": 210,
+          "sampledMs": 3551.6,
+          "meanUpdatesPerSec": 59.1,
+          "p50Ms": 16.7,
+          "p95Ms": 20.3,
+          "maxMs": 49.8,
+          "over40Ms": 3,
+          "additionalRenderPasses": 2
+        },
+        {
+          "shot": "original80.037.poetry-club/gather",
+          "intervals": 214,
+          "sampledMs": 3597.7,
+          "meanUpdatesPerSec": 59.5,
+          "p50Ms": 16.7,
+          "p95Ms": 20.1,
+          "maxMs": 53.2,
+          "over40Ms": 1,
+          "additionalRenderPasses": 2
+        },
+        {
+          "shot": "original80.075.round/call",
+          "intervals": 212,
+          "sampledMs": 3550.5,
+          "meanUpdatesPerSec": 59.7,
+          "p50Ms": 16.7,
+          "p95Ms": 19.4,
+          "maxMs": 31.6,
+          "over40Ms": 0,
+          "additionalRenderPasses": 0
+        },
+        {
+          "shot": "original80.076.moon-poem/crane",
+          "intervals": 211,
+          "sampledMs": 3567.1,
+          "meanUpdatesPerSec": 59.2,
+          "p50Ms": 16.7,
+          "p95Ms": 19,
+          "maxMs": 54.9,
+          "over40Ms": 2,
+          "additionalRenderPasses": 22
+        }
+      ]
+    }
+  },
+  "water": {
+    "environment": "暂停第 75 回半席，转向凹晶溪馆水面，原地调低视场角，再转回宴席、转回水面。计数为每个受测视角中额外镜面绘制次数。",
+    "sequence": [
+      "宴席",
+      "水面",
+      "仅变焦",
+      "回到宴席",
+      "再转向水面"
+    ],
+    "before": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "afterDesktop": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "afterMobileSimulation": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ]
+  },
+  "court": {
+    "environment": "水面优化前的本地发布包。通过院落入口依次打开每场，跳到每镜约 57% 位置，检查场次、就绪状态、时间、横向溢出与资源错误。水面优化后另做专项复测。",
+    "desktop": {
+      "places": 15,
+      "scenes": 51,
+      "shots": 111,
+      "errors": 0,
+      "digestOfOrderedShotsAndPositions": "d4f0714f2ae4a8d13109431094691407c896c3928566bbfc5818e7c737e1d3e2"
+    },
+    "mobileSimulation": {
+      "places": 15,
+      "scenes": 51,
+      "shots": 111,
+      "errors": 0,
+      "digestOfOrderedShotsAndPositions": "d4f0714f2ae4a8d13109431094691407c896c3928566bbfc5818e7c737e1d3e2"
+    }
+  },
+  "stage": {
+    "environment": "水面优化前的浏览器本地测试构建。逐镜定位到本镜时长约 55% 处，核对入口、场次和镜号、时间值、在场模型、正文回退和横向溢出。首尾动作、遮挡与审美不在此计数中。",
+    "desktop": {
+      "viewport": [
+        1470,
+        753
+      ],
+      "chapters": 120,
+      "scenes": 233,
+      "shots": 371,
+      "stages": 36,
+      "actorsAcrossShots": 885,
+      "errors": 0,
+      "digestOfOrderedStageNamesAndPositions": "9776b1a3067d41645a49c262e890fe2d21a402ba83595d1f237806d2e7825db7"
+    },
+    "mobileSimulation": {
+      "viewport": [
+        390,
+        844
+      ],
+      "chapters": 120,
+      "scenes": 233,
+      "shots": 371,
+      "stages": 36,
+      "actorsAcrossShots": 847,
+      "errors": 0,
+      "digestOfOrderedStageNamesAndPositions": "9776b1a3067d41645a49c262e890fe2d21a402ba83595d1f237806d2e7825db7"
+    }
+  }
+}

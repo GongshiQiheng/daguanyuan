@@ -1,0 +1,27 @@
+{
+  "id": "garden.morning",
+  "kind": "artistic",
+  "reviewStatus": "staging_checked",
+  "title": "潇湘晨读",
+  "location": "潇湘馆",
+  "placeId": "xiaoxiangguan",
+  "actorId": "daiyu",
+  "notice": "原创小景。门、竹径和书斋是舞台布景，未据此认定院落布局和原著情节。",
+  "shots": [
+    {
+      "id": "enter", "name": "穿月门", "durationMs": 6600,
+      "text": "晨光进了竹径，黛玉从月洞门里走来。",
+      "direction": "门外取全身。先让远处的人入画，再跟她穿门停步。"
+    },
+    {
+      "id": "listen", "name": "闻声回望", "durationMs": 5800,
+      "text": "竹梢上的绣眼叫了两声。她回过头去。",
+      "direction": "先听见鸟，眼睛先转，肩颈随后。视线落在竹梢上，再切近处。"
+    },
+    {
+      "id": "leaf", "name": "窗下翻书", "durationMs": 9200,
+      "text": "书页一翻，画里的绣眼从这一枝跳到了那一枝。",
+      "direction": "从她肩后看画册。指尖挑起一页，顺着纸边把鸟送过书脊。"
+    }
+  ]
+}

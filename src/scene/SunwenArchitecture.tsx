@@ -1,8 +1,10 @@
-import {useDeferredValue,useEffect,useMemo,useRef} from 'react';
-import {Html,useGLTF} from '@react-three/drei';
+import {applySeasonSurface} from './seasonMaterials';
+import BambooWindows from './BambooWindows';
+import {useLayoutEffect,useMemo,useRef} from 'react';
+import {Html} from '@react-three/drei';
 import {useFrame,useThree} from '@react-three/fiber';
 import * as THREE from 'three';
-import {batchOverview} from './batchOverview';
+import {useSunwenLayer,type LayerProps} from '../loading/useSunwenLayer';
 import {useGarden} from '../state/store';
 import {useSimulation} from '../simulation/store';
 import type {ArchitecturalScene} from '../data/types';
@@ -15,21 +17,27 @@ function SceneryLabel({place,chosen}:{place:ArchitecturalScene;chosen:boolean}){
 }
 
 /** Modeled windows, porticoes and supplementary scenery from the saved master. */
-export default function SunwenArchitecture({fast=false,detailed=true}:{fast?:boolean;detailed?:boolean}){
- const quality=useGarden(s=>s.qualityLevel);
+export default function SunwenArchitecture(props:LayerProps){
+ const {distant,local,replacement}=useSunwenLayer('architecture',props);
+ const bambooOrigin=useGarden(s=>s.data?.manifest.places.find(p=>p.id==='xiaoxiangguan')?.position);
  const selected=useGarden(s=>s.selectedPlaceId),focus=useGarden(s=>s.architecturalFocusId),labels=useGarden(s=>s.labels),night=useGarden(s=>s.timeOfDay==='night');
  const inside=useGarden(s=>s.cutaway&&!!s.hotspotId?.endsWith('-study'));
  const scenes=useGarden(s=>s.data?.manifest.architecturalScenes),simulation=useSimulation(s=>s.open);
- const url=useDeferredValue(import.meta.env.BASE_URL+`models/sunwen-architecture${fast?'-fast':quality==='low'||!detailed?'-low':''}.glb`);
- const gltf=useGLTF(url);
- const scene=useMemo(()=>batchOverview(gltf.scene.clone(true)),[gltf]);
- useEffect(()=>()=>{scene.traverse(o=>{if(o instanceof THREE.BatchedMesh)o.dispose()})},[scene]);
- useEffect(()=>{scene.traverse(o=>{
-  if(!(o instanceof THREE.BatchedMesh))return;
-  const material=o.material as THREE.MeshStandardMaterial,role=material.userData.architecturalRole;
-  const roof=['roof','tile','ridge'].includes(role);
-  for(const [i,id] of (o.userData.batchPlaceIds as (string|null)[]).entries())o.setVisibleAt(i,!(inside&&roof&&id===selected));
-  if(role==='paper'){material.emissive.set('#ffd4a0');material.emissiveIntensity=night?.25:0}
- })},[scene,selected,inside,night]);
- return <><primitive object={scene}/>{labels&&!selected&&!simulation&&scenes?.filter(p=>!focus||focus===p.id).map(place=><SceneryLabel key={place.id} place={place} chosen={focus===place.id}/>)}</>;
+ useLayoutEffect(()=>{
+  for(const scene of [distant,local])scene?.traverse(o=>{
+   if(!(o instanceof THREE.BatchedMesh))return;
+   const material=o.material as THREE.MeshStandardMaterial,role=material.userData.architecturalRole;
+   const roof=['roof','tile','ridge'].includes(role);
+   if(roof&&!material.userData.seasonFinished){applySeasonSurface(material);material.userData.seasonFinished=true;material.needsUpdate=true;}
+   for(const [i,id] of (o.userData.batchPlaceIds as (string|null)[]).entries()){
+    const replaced=scene===distant&&id===replacement;
+    o.setVisibleAt(i,!replaced&&!(inside&&roof&&id===selected));
+   }
+   if(role==='paper'){material.emissive.set('#ffd4a0');material.emissiveIntensity=night?.25:0}
+  });
+ },[distant,local,replacement,selected,inside,night]);
+ return <><primitive object={distant}/>{local&&<primitive object={local}/>}
+  {replacement==='xiaoxiangguan'&&bambooOrigin&&<BambooWindows origin={bambooOrigin}/>}
+  {labels&&!selected&&!simulation&&scenes?.filter(p=>!focus||focus===p.id).map(place=><SceneryLabel key={place.id} place={place} chosen={focus===place.id}/>)}
+ </>;
 }

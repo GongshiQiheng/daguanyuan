@@ -5,7 +5,11 @@ test('primary navigation keeps versions and saved worlds separate, including on 
   await page.goto('/');
   const header = page.locator('.workspace-header');
   const nav = page.getByRole('navigation', {name: '主导航'});
-  await expect(nav.getByRole('button')).toHaveCount(3);
+  await expect(nav.getByRole('button')).toHaveCount(4);
+  for (const name of ['原著重游','世界推演','IF 世界','园林漫游']) {
+    await expect(nav.getByRole('button', {name, exact:true})).toBeVisible();
+  }
+  await expect(nav.getByRole('button', {name:'原著重游'})).toHaveAttribute('aria-haspopup', 'dialog');
   await expect(header.getByRole('button', {name: '八十回本', exact: true})).toHaveAttribute('aria-pressed', 'true');
   await nav.getByRole('button', {name: 'IF 世界', exact: true}).click();
   await expect(page.getByLabel('写下你的「如果」')).toBeVisible();

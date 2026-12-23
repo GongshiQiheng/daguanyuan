@@ -1,15 +1,18 @@
 """Package only the reviewed static website and its tiny HTTP server."""
 from pathlib import Path
+from check_delivery_snapshot import SnapshotError, check_delivery_snapshot
 import shutil,gzip,json,datetime,hashlib,os,subprocess,re
 try:import brotli
 except ImportError:brotli=None
 R=Path(__file__).resolve().parents[1];target=(R/'.deploy'/('reference-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d-%H%M%S-%f'))).resolve();output=target/'dist'
 assert target.parent==R/'.deploy' and output.resolve().parent==target
+try:build=check_delivery_snapshot(R)
+except SnapshotError as error:raise SystemExit(str(error)) from None
 target.mkdir(parents=True,exist_ok=False)
 # Use the exact current Vite manifest and validated public tree. Old Windows
 # build snapshots can retain unreferenced hashed files after directory cleanup.
 shutil.copytree(R/'public',output);shutil.copy2(R/'dist/index.html',output/'index.html');(output/'assets').mkdir()
-build=json.loads((R/'dist/.vite/manifest.json').read_text(encoding='utf8'));bundles=set()
+bundles=set()
 for entry in build.values():bundles.add(entry['file']);bundles.update(entry.get('css',[]));bundles.update(entry.get('assets',[]))
 for file in bundles:
  assert file.startswith('assets/') and '..' not in Path(file).parts

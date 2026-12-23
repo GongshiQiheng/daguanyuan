@@ -1,3 +1,4 @@
+import {ensembleBrief} from './ensemble.mjs';
 import {continuationInstructions, playbackInstructions, validContinuationInput, validContinuationResult} from './continuation.mjs';
 import {storyInstructions, validStoryInput, validStoryResult} from './openstory.mjs';
 import {continuationIssues, continuationSchema, parseModelObject, schemaIssues} from './story-format.mjs';
@@ -159,7 +160,7 @@ export function createSimulationApi(env = process.env, request = fetch, {corpusR
       // deliberation exhausted 16k tokens on real IF tests before returning JSON.
       const thinking = body.operation==='story-review' || deliberative && !story && body.operation !== 'story-dialogue' && !adaptationSource;
       const contract = narrative ? continuationSchema(body.operation, body.payload) : null;
-      const baseMessages = [{role: 'system', content: instructions[body.operation] + (adaptationSource?'\n'+playbackInstructions:'') + (deliberative && !narrative ? literaryRule : '') + (body.operation === 'action' ? actionFormat + decisionRule : body.operation === 'conversation' ? conversationGrounding : '')
+      const baseMessages = [{role: 'system', content: instructions[body.operation] + (story&&body.payload.ensemble?'\n'+ensembleBrief(body.payload):'') + (adaptationSource?'\n'+playbackInstructions:'') + (deliberative && !narrative ? literaryRule : '') + (body.operation === 'action' ? actionFormat + decisionRule : body.operation === 'conversation' ? conversationGrounding : '')
         + (contract ? '\n输出必须符合以下JSON结构及全部长度上限；sourceChapter由服务器填写，不输出该字段。review只在审稿时必填。禁止Markdown或解释：\n'+JSON.stringify(contract) : '')}, {role: 'user', content: JSON.stringify(modelPayload)}];
       // DashScope hybrid models use enable_thinking/max_tokens rather than
       // the official DeepSeek thinking object. The independent seven-check
@@ -170,7 +171,7 @@ export function createSimulationApi(env = process.env, request = fetch, {corpusR
       });
       let messages = baseMessages, formatOnly = false, result, lastFailure = 'format', compactDraft;
       const compactSchema = {type:'object', properties:{narrative:contract?.properties.narrative}, required:['narrative'], additionalProperties:false};
-      const compress = draft => [{role:'system',content:`你是小说演绎的篇幅编辑。输入JSON的narrative有${draft.narrative.length}字。将全部主要情节压缩为600—1000字，最多8个短段，每段最多150字。保留人物行动、因果、时间顺序和重要结尾结果；少量对白保留人物个性。诗词只点明意境，次要场景合并一句。不能只截取开头、遗漏结尾、创造新事实或另起故事。只返回JSON {"narrative":"精简后的完整情节"}，不输出其他字段或Markdown。`}, {role:'user',content:JSON.stringify({narrative:draft.narrative})}];
+      const compress = draft => [{role:'system',content:`你是小说演绎的篇幅编辑。输入JSON的narrative有${draft.narrative.length}字。将全部主要情节压缩为600—1000字，最多8个短段，每段最多150字。保留人物行动、因果、时间顺序和重要结尾结果；少量对白保留人物个性。诗词只点明意境，次要场景合并一句。不能只截取开头、遗漏结尾、创造新事实或另起故事。只返回JSON {"narrative":"精简后的完整情节"}，不输出其他字段或Markdown。${draft.ensembleActions?.length?'须在相同上下文中逐字保留 keep 列出的当事人和地点原句。':''}`}, {role:'user',content:JSON.stringify({narrative:draft.narrative,...(draft.ensembleActions?.length?{keep:draft.ensembleActions.flatMap(a=>[a.quote,a.entry]).filter(Boolean)}:{})})}];
       const attempts = narrative ? 4 : 1;
       // One shared deadline and bounded call budget, including ALL recovery
       // stages. A corrected editor response is parsed and checked again too.

@@ -50,6 +50,8 @@
 .sim-person-label>small:empty{display:none}
 .sim-person-label>small{margin:0!important;padding-left:4px}
 .sim-character-retry{padding:9px 12px;min-height:44px;width:155px;font-size:11px;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:4px}
+.sim-stage-person>.sim-character-retry{width:auto;min-height:44px;padding:3px 9px;flex:0 0 auto;flex-direction:column;line-height:1.4;gap:2px;font-size:11px}
+.sim-stage-person>.sim-character-retry span{color:var(--accent)}
 @media(max-width:900px){
  .sim-stage-roster{top:55px;left:12px;right:12px;width:max-content;max-width:calc(100% - 24px);gap:2px}
  .sim-stage-roster button{font-size:11px;padding:3px 7px 3px 2px;gap:3px;min-height:44px}

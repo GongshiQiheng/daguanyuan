@@ -1,0 +1,174 @@
+import {Suspense,useLayoutEffect,useMemo} from 'react';
+import {useGLTF} from '@react-three/drei';
+import {useFrame,useThree} from '@react-three/fiber';
+import * as THREE from 'three';
+import type {ScenePlace} from '../data/types';
+import {ArticulatedActor} from '../repertory/ArticulatedActor';
+import BambooCourtProps from './BambooCourtProps';
+import PavilionWindow from './PavilionWindow';
+import {PictureProps} from '../repertory/PictureProps';
+import {CreekRock} from './CreekRockProp';
+import {FestivalProps} from '../repertory/FestivalProps';
+import {TowerProps} from '../repertory/TowerProps';
+import {WinterProps} from '../repertory/WinterProps';
+import {Crane} from '../repertory/WhiteCrane';
+import {Flutter} from '../repertory/JadeButterfly';
+import {Pebble} from '../repertory/StageObjects';
+import {waterLevel} from './waterGeometry';
+import {RenderGuard} from '../repertory/RenderGuard';
+import {costume} from '../repertory/staging';
+import {actorURL,reserveStage,retryStage,setURL,useStageResource} from '../repertory/resources';
+import {useCourt,type SiteCast,type SiteShot} from '../repertory/court';
+import {placementFor,toGarden} from './sitePlacements';
+import {TableEffects} from '../repertory/StageEffects';
+import {prepareSetPose} from '../repertory/setPose';
+import {useGarden} from '../state/store';
+import {Glow} from './Lamplight';
+import {lanterns} from './teaLight';
+import {gateOrchard} from './gateOrchard';
+import {paintCloseSurface} from './materials';
+import {doorJoinery} from './moonGate';
+import InteriorDress from './InteriorDress';
+import {CourtTea} from './CourtTea';
+import {viewResources} from '../repertory/viewResources';
+
+const movable=['desk','brush_rest','paperwork','poetry','timer','supper','chest_lid','lockbox','folds',
+  'daybed','pillow','cell_service','ladder'];
+function usesFurniture({shot,score}:SiteCast){
+  // The painter's free-standing frame carries its own workbench.
+  if(score.scene.id==='original80.048.picture'||score.scene.id==='original80.050.urge')return false;
+  return !!placementFor(shot).indoor&&['study','chamber','hall','temple','plain','rest','green','cell'].includes(score.set);
+}
+
+// Carry only the named furniture and its animation across from the set.
+// Doors, walls, ground and the room itself come from the garden model.
+function Furnish({cast}:{cast:SiteCast}){
+  const {score,phase}=cast;
+  const url=setURL(score.set);
+  const source=useGLTF(url,import.meta.env.BASE_URL+'draco/').scene;
+  useStageResource(url,source,'set');
+  const {root,update,dispose}=useMemo(()=>{
+    const root=new THREE.Group(),resources=viewResources();
+    for(const name of movable){
+      const part=source.getObjectByName(name);
+      if(!part)continue;
+      const copy=part.clone(true);
+      if(name==='ladder'){
+        // The slope drops away west of the gate. Plant the ladder on
+        // the eastern bank, with its top resting on the outer coping.
+        copy.rotation.y=Math.PI;
+        copy.scale.y=.885;
+        copy.position.set(-2.65,-.531,-24.73);
+      }
+      root.add(copy);
+    }
+    resources.prepare(root);
+    root.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=false;o.receiveShadow=true}});
+    return {root,update:prepareSetPose(root),dispose:resources.dispose};
+  },[source]);
+  useLayoutEffect(()=>dispose,[dispose]);
+  useFrame(()=>update(score,phase.current));
+  return <>
+    <primitive object={root} dispose={null}/>
+    <TableEffects score={score} phase={phase}/>
+  </>;
+}
+
+// Both sides of the same gate share the knocker and the pivot from the
+// full performance. Its leaves open for the visitors in the next chapter.
+function MoonGate({cast}:{cast:SiteCast}){
+  const {score,phase}=cast;
+  const locked=score.beat.id!=='part';
+  const url=setURL('gate'),source=useGLTF(url,import.meta.env.BASE_URL+'draco/').scene;
+  useStageResource(url,source,'set');
+  const {door,pose,dispose}=useMemo(()=>{
+    const door=new THREE.Group(),resources=viewResources();
+    for(const name of ['gate_left','gate_right','bolt']){
+      const leaf=source.getObjectByName(name);
+      if(!leaf)throw Error('Missing gate leaf');
+      const copy=leaf.clone(true);
+      copy.traverse(o=>{if(o instanceof THREE.Mesh){
+        o.castShadow=false;o.receiveShadow=true;
+      }});
+      door.add(copy);
+    }
+    resources.prepare(door);
+    door.traverse(o=>{
+      if(o instanceof THREE.Mesh&&o.material instanceof THREE.MeshStandardMaterial&&o.material.name==='cedar')paintCloseSurface(o.material);
+    });
+    return {door,pose:prepareSetPose(door),dispose:resources.dispose};
+  },[source]);
+  useLayoutEffect(()=>dispose,[dispose]);
+  const gate=useMemo(()=>doorJoinery(locked),[locked]);
+  const compact=useGarden(s=>s.qualityLevel==='low');
+  const foliage=useMemo(()=>gateOrchard(compact),[compact]);
+  const light=useMemo(()=>lanterns.map(p=>[...p,.74]),[]);
+  useLayoutEffect(()=>()=>foliage.dispose(),[foliage]);
+  useFrame(()=>pose(score,phase.current));
+  useLayoutEffect(()=>()=>{gate.wood.dispose();gate.silk.dispose()},[gate]);
+  return <>
+    <primitive object={door} position-z={-.02} dispose={null}/>
+    <mesh name="garden-moon-gate" geometry={gate.wood} receiveShadow>
+      <meshStandardMaterial vertexColors roughness={.74}/>
+    </mesh>
+    <mesh name="gate-flower-shade" geometry={foliage} receiveShadow>
+      <meshStandardMaterial vertexColors side={THREE.DoubleSide} roughness={.97}/>
+    </mesh>
+    <Glow places={light} local ground={0}/>
+    <mesh name="gate-lanterns" geometry={gate.silk}>
+      <meshStandardMaterial color="#ff9d52" emissive="#ff8429" emissiveIntensity={1.31} side={THREE.DoubleSide}/>
+    </mesh>
+  </>;
+}
+
+function OnStage({cast,anchor}:{cast:SiteCast;anchor:THREE.Matrix4}){
+  const {score,phase,still,report,playing,paint}=cast;
+  const invalidate=useThree(s=>s.invalidate);
+  useLayoutEffect(()=>{report(true);return()=>report(false)},[report]);
+  useLayoutEffect(()=>invalidate(),[paint,playing,still,invalidate]);
+  useFrame(()=>{if(playing&&!document.hidden)invalidate()});
+  return <>
+    <group matrixAutoUpdate={false} matrix={anchor} name="court-props">
+      {score.scene.id==='original80.076.miaoyu-arrives'&&<CreekRock garden/>}
+      <FestivalProps score={score} phase={phase} garden/>
+      <PictureProps score={score} phase={phase}/>
+      {score.scene.id==='original80.040.tower'&&<TowerProps score={score} phase={phase} garden/>}
+      {score.set==='gate'&&<MoonGate cast={cast}/>}
+      {score.set==='bamboo'&&<BambooCourtProps score={score} phase={phase}/>}
+      {score.set==='pavilion'&&<PavilionWindow score={score} phase={phase}/>}
+      {score.set==='snow'&&<WinterProps score={score} phase={phase}/>}
+      {usesFurniture(cast)&&<Furnish cast={cast}/>}
+      {['original80.037.plan-chrysanthemum','original80.038.crab-feast','original80.038.chrysanthemum','original80.041.revisit'].includes(score.scene.id)&&
+        <CourtTea placeId={cast.shot.placeId}/>}
+      {score.beat.id==='chase'&&[0,1].map(i=><Flutter key={i} phase={phase} index={i}/>)}
+      {score.beat.id==='water'&&<Pebble phase={phase} waterY={waterLevel-anchor.elements[13]}/>}
+      {score.beat.id==='crane'&&<Crane phase={phase} waterY={waterLevel-anchor.elements[13]}/>}
+    </group>
+    {score.visible.map(actor=><ArticulatedActor key={actor.id} anchor={anchor} actor={actor}
+      score={score} phase={phase} still={still}/>)}
+  </>;
+}
+
+function Company({place,shot,cast}:{place:ScenePlace;shot:SiteShot;cast:SiteCast}){
+  const {score,revision}=cast;
+  const anchor=useMemo(()=>{
+    const {base,yaw}=placementFor(shot);
+    return new THREE.Matrix4().makeRotationY(yaw).setPosition(...toGarden(place,base));
+  },[place,shot]);
+  const urls=useMemo(()=>[
+    ...score.set==='gate'||usesFurniture(cast)?[setURL(score.set)]:[],
+    ...score.visible.map(a=>actorURL(costume(score.scene,score.beat.id,a.id),score.detail))
+  ],[score,shot]);
+  useLayoutEffect(()=>reserveStage(urls),[urls,revision]);
+  return <RenderGuard key={revision} fallback={null} onFailure={()=>{retryStage(urls);cast.fail()}}>
+    <Suspense fallback={null}><OnStage cast={cast} anchor={anchor}/></Suspense>
+  </RenderGuard>;
+}
+
+export default function CourtCast({place,shot}:{place:ScenePlace;shot:SiteShot}){
+  const cast=useCourt(s=>s.cast);
+  return cast?<>
+    {placementFor(shot).indoor&&<group position={place.position}><InteriorDress placeId={place.id}/></group>}
+    <Company place={place} shot={shot} cast={cast}/>
+  </>:null;
+}

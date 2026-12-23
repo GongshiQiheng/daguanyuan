@@ -1,3 +1,5 @@
+import {canContinue,hiddenWorld} from './readingLimit';
+import {throwIfAborted} from '../loading/abort';
 import {savedAccess} from './access';
 import {runTick} from './engine';
 import {setStoryTask} from './openstory';
@@ -51,7 +53,7 @@ interface SimulationState {
   dismissGathering: () => void;
   issueDirective: (input: Omit<PlayerDirective, 'id' | 'tick'>) => boolean;
   readingProgress: string;
-  setContinuation: (direction:string, through:number) => void;
+  setContinuation: (direction:string, through:number, focus?:string) => void;
   importSource: (file:File,through:number) => Promise<void>;
   assignStoryTask: (id: AgentId, task: string) => boolean;
   withdrawDirective: (id: AgentId) => void;
@@ -79,7 +81,7 @@ function commit(journal: Journal) {
   if (!state.open && state.phase !== 'ready') useSimulation.setState({backgroundNotice: useSimulation.getState().storageNotice ? '本次任务已完成，存档未写入，请返回导出' : '本次任务已完成，已存到本机'});
 }
 function execute(command: SceneCommand, signal: AbortSignal): Promise<void> {
-  signal.throwIfAborted();
+  throwIfAborted(signal);
   // Narrative validation and authoritative state transitions never depend on
   // a GPU or asset download. Unavailable/hidden staging commits its real result
   // immediately; the scene catches up from that snapshot when it becomes ready.
@@ -111,6 +113,11 @@ function execute(command: SceneCommand, signal: AbortSignal): Promise<void> {
   });
 }
 
+export function useWorldHidden(){
+  const limit=useGarden(s=>s.spoilerLimit);
+  return useSimulation(s=>s.open&&hiddenWorld(s.journal,s.preview,limit));
+}
+
 export const useSimulation = create<SimulationState>((set, get) => ({
   editionId: 'original80', editionJournals: {}, libraryOpen: false, comicCue: null, comicAutomatic: true,
   open: false, ifComposerOpen: false, journal: null, preview: null, phase: 'ready', actor: null,
@@ -121,9 +128,9 @@ export const useSimulation = create<SimulationState>((set, get) => ({
   conversationDrafts: {},
   inspectionTarget: null, inspectionRevision: 0,
   readingProgress: '',
-  setContinuation: (direction,through) => {
+  setContinuation: (direction,through,focus) => {
     const {journal,phase}=get(),data=useGarden.getState().data;if(!journal||!data||phase!=='ready')return;
-    try{commit(prepareContinuation(journal,data,direction,through));set({error:''});}catch(e){set({error:(e as Error).message});}
+    try{commit(prepareContinuation(journal,data,direction,through,undefined,focus));set({error:''});}catch(e){set({error:(e as Error).message});}
   },
   importSource: async(file,through) => {
     const {journal,phase}=get(),data=useGarden.getState().data;if(!journal||!data||phase!=='ready')return;
@@ -132,7 +139,7 @@ export const useSimulation = create<SimulationState>((set, get) => ({
     if(currentWorld(journal).continuation?.sequence){set({error:'请先在时间快照回到续演前，再更换原文。'});return;}
     if(file.size>5*1024*1024||! /\.(txt|md)$/i.test(file.name)){set({error:'请选择不超过5MB的TXT或Markdown纯文本。'});return;}
     const active=new AbortController();controller=active;set({phase:'parsing',automatic:false,error:'',readingProgress:'正在读取原文…'});
-    try{const bytes=await file.arrayBuffer();let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{text=new TextDecoder('gb18030',{fatal:true}).decode(bytes);}text=text.replace(/^\uFEFF/,'');const source=await readStorySource(text,file.name,through,get().editionId,new RemoteProvider(get().accessToken,get().remoteLabel),active.signal,(done,total)=>set({readingProgress:`正在整理原文 ${done}/${total}`}));active.signal.throwIfAborted();commit(prepareContinuation(journal,data,currentWorld(journal).continuation?.direction??'',through,source));}
+    try{const bytes=await file.arrayBuffer();let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{text=new TextDecoder('gb18030',{fatal:true}).decode(bytes);}text=text.replace(/^\uFEFF/,'');const source=await readStorySource(text,file.name,through,get().editionId,new RemoteProvider(get().accessToken,get().remoteLabel),active.signal,(done,total)=>set({readingProgress:`正在整理原文 ${done}/${total}`}));throwIfAborted(active.signal);commit(prepareContinuation(journal,data,currentWorld(journal).continuation?.direction??'',through,source));}
     catch(e){set({error:active.signal.aborted?'原文读取已取消，原存档未更改。':(e as Error).message});}
     finally{if(controller===active)controller=null;set({phase:'ready',readingProgress:''});}
   },
@@ -200,6 +207,10 @@ export const useSimulation = create<SimulationState>((set, get) => ({
   next: async () => {
     const {journal, phase} = get(), data = useGarden.getState().data;
     if (!journal || !data || phase !== 'ready') return;
+    if(!canContinue(journal,useGarden.getState().spoilerLimit)){
+      set({error:'下一段已超出阅读进度，可在游园设置中调整。',automatic:false});
+      return;
+    }
     if(!get().accessToken.trim()){set({error:'请先在页面顶部解锁访问口令，再推演后续故事。',automatic:false});return;}
     const active = new AbortController(); controller = active;
     set({phase: 'deciding', paused: false, error: ''});
@@ -208,7 +219,7 @@ export const useSimulation = create<SimulationState>((set, get) => ({
       const result = await runContinuation(prepared, data, new RemoteProvider(get().accessToken,get().remoteLabel), execute, active.signal, (world, phase, actor) => set(current => ({preview: world, phase, actor, ...(current.open && current.director && current.focused !== actor ? {focused: actor, focusRevision: current.focusRevision + 1} : {})})));
       if (active.signal.aborted) return;
       commit(result);
-      if(playbackComplete(result))set({automatic:false});
+      if(playbackComplete(result)||!canContinue(result,useGarden.getState().spoilerLimit))set({automatic:false});
       const after = currentWorld(result), before = currentWorld(journal);
       if (get().open && get().director && after.gathering?.status === 'completed' && before.gathering?.status === 'pending') {
         set({focused:after.gathering.participants[0],cameraMode:'follow',focusRevision:get().focusRevision+1});

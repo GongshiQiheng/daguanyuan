@@ -1,0 +1,42 @@
+.index .book-count {margin:5px 9px 9px;color:var(--text-muted);font-size:12px;line-height:1.65}
+.index .book-retry {color:#ebca97;padding:9px 8px;font-size:13px;min-height:44px}
+.book-people .role-portrait,.book-people .character-seal {
+  box-sizing:border-box;display:inline-grid;place-items:center;object-fit:cover;object-position:center 18%;
+  border:1px solid #b79a6663;border-radius:50%;width:42px;height:42px;background:#e6ddc8;
+  color:#54372d;flex:none;font:15px var(--serif)
+}
+.book-people>button,.book-chapters .book-chapter>button {padding:9px 8px;min-height:60px}
+.book-people strong,.book-chapters strong {font-size:15px}
+.book-people small,.book-chapters small {font-size:11px;line-height:1.45}
+.book-chapter {display:flex;align-items:stretch;border-bottom:1px solid var(--border)}
+.book-chapters .book-chapter>button {border:0;gap:9px}
+.book-chapters .book-chapter>button:hover {background:var(--panel-hover)}
+.book-chapters .book-chapter>button>span:nth-child(2) {margin:0;color:inherit;flex:1}
+.book-chapter svg,.book-chapter span:last-child {flex-shrink:0}
+.book-chapters .book-chapter :is(.chapter-scenes,.chapter-read){width:45px;flex:none;flex-flow:column;justify-content:center;gap:3px;color:#ebca97;font-size:11px}
+.book-chapters :is(.chapter-scenes,.chapter-read) svg{color:inherit}
+.book-chapters .book-chapter .chapter-read{color:var(--text-muted)}
+.book-chapters .book-chapter>button:first-child{min-width:0;flex:1}
+.book-chapters .book-chapter>button>span:nth-child(2){min-width:0}
+.book-chapters .chapter-selection{display:flex;flex-direction:column;gap:2px;margin:0;font-size:11px;color:#ebca97;text-align:center;align-items:center}
+.book-chapters .book-chapter .chapter-selection small{font-size:11px;white-space:nowrap}
+
+/* Give the book room on phones. Keep the close control in the tab row and
+   keep search visible when scrolling through a long list of portraits. */
+@media(max-width:900px),(max-height:700px){
+  .index.open .index-footer,.index.open .index-heading h2{display:none}
+  .index.open .index-heading{position:absolute;right:7px;top:4px;min-width:0;padding:0}
+  .index.open .index-heading button,.index.open .index-tabs button{min-width:44px;min-height:44px}
+  .index.open .index-tabs{margin:4px 60px 0 14px;justify-content:flex-start;gap:14px}
+  .index.open .search{margin:4px 18px;padding:0;min-height:44px}
+  .index.open .search button{min-height:40px;min-width:36px;align-items:center;justify-content:center}
+  .index.open .index-scroll{padding-inline:12px}
+  .index.open .go-replay{margin:0 0 5px;border-top:0}
+  .index.open .book-count{margin-block:4px}
+}
+@media(max-height:610px){
+  .index.open{position:fixed;top:max(8px,env(safe-area-inset-top));bottom:max(8px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));width:min(324px,calc(100vw - 20px));z-index:48}
+}
+@media(max-width:465px){
+  .index.open~.garden-main .garden-view-tools,.index.open~.garden-main .scene-heading{visibility:hidden}
+}

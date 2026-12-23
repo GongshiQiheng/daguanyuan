@@ -1,0 +1,1865 @@
+{
+  "version": 1,
+  "interpretation": "staged",
+  "provenance": "项目自制布景。网格、灯具、花木与配色均从项目生成脚本构建。取景标记仅用于演出。",
+  "inputs": {
+    "blender/build_playhouses.py": "63de578ce82dc5054c98420b2cbb228af5e42e74b3ee2c325b70c98c651c3594",
+    "config/garden.layout.json": "281da6dd696018ebb3127610d0a509062f802ac0c028ef8699a4934fedbe2884",
+    "scripts/build_playhouses.mjs": "5a125f6e364c33c4475984c78afbab936e97d5120a012f2b3df16cad12b43b32"
+  },
+  "sets": {
+    "bamboo": {
+      "id": "bamboo",
+      "reference": "xiaoxiangguan",
+      "marks": {
+        "window.inner": {
+          "position": [
+            -0.56,
+            0,
+            -0.76
+          ],
+          "side": -1
+        },
+        "window.outer": {
+          "position": [
+            0.73,
+            0,
+            0.97
+          ],
+          "side": 1
+        },
+        "window.sill": {
+          "position": [
+            0,
+            0.9,
+            0
+          ],
+          "opening": [
+            -1.27,
+            1.27
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -16
+          ],
+          "placeId": "xiaoxiangguan",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "shutter": [
+          0,
+          2.244,
+          0
+        ],
+        "dried-cloth": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 95149,
+      "bytes": 690440,
+      "sha256": "10cc1ba3f6186b6efd33209327e41d28c7d13c6751d4a72b45f68204903d5d28"
+    },
+    "boat": {
+      "id": "boat",
+      "reference": null,
+      "marks": {
+        "prow": {
+          "position": [
+            0.546,
+            0,
+            0.008
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "desk": [
+          0,
+          0,
+          0
+        ],
+        "paperwork": [
+          0,
+          0,
+          0
+        ],
+        "brush_rest": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 24969,
+      "bytes": 182060,
+      "sha256": "89e29b925681b2f5ab335d08d3180bf2c6a89957adc4141028a68f6916036688"
+    },
+    "bridge": {
+      "id": "bridge",
+      "reference": "ouxiangxie",
+      "marks": {
+        "table": {
+          "position": [
+            0,
+            0.776,
+            0.73
+          ],
+          "width": 2.54,
+          "depth": 0.78
+        },
+        "water": {
+          "position": [
+            0,
+            -0.31,
+            0
+          ]
+        },
+        "bank.left": {
+          "position": [
+            -0.86,
+            0,
+            0
+          ]
+        },
+        "bank.right": {
+          "position": [
+            0.86,
+            0,
+            0
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -1,
+            0
+          ],
+          "placeId": "ouxiangxie",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "supper": [
+          0,
+          0,
+          0
+        ],
+        "desk": [
+          0,
+          0,
+          0
+        ],
+        "paperwork": [
+          0,
+          0,
+          0
+        ],
+        "brush_rest": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 67397,
+      "bytes": 440796,
+      "sha256": "b31d46fd03a18c48e81dd48449a292411ed83fb39f3ee51c5c558f06bbc55aee"
+    },
+    "cell": {
+      "id": "cell",
+      "reference": "longcuian",
+      "marks": {
+        "open_gate": {
+          "position": [
+            0,
+            0,
+            -1.86
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -16
+          ],
+          "placeId": "longcuian",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "cell_service": [
+          0,
+          0,
+          0
+        ],
+        "ladder": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 41340,
+      "bytes": 266904,
+      "sha256": "a82a777a731e2ece4bf6e51cdf162a15d28a2450515bfd7424fe16de4a96fd6f"
+    },
+    "chamber": {
+      "id": "chamber",
+      "reference": "yihongyuan",
+      "marks": {
+        "desk": {
+          "position": [
+            0,
+            0.764,
+            0.748
+          ],
+          "width": 2.05,
+          "depth": 0.601
+        },
+        "study.left": {
+          "position": [
+            -0.72,
+            0,
+            0.056
+          ]
+        },
+        "study.right": {
+          "position": [
+            0.72,
+            0,
+            0.056
+          ]
+        },
+        "speaker": {
+          "position": [
+            0,
+            0,
+            -0.128
+          ]
+        },
+        "table": {
+          "position": [
+            0,
+            0.776,
+            0.73
+          ],
+          "width": 2.54,
+          "depth": 0.78
+        },
+        "chest": {
+          "position": [
+            0,
+            0.556,
+            0.712
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -16
+          ],
+          "placeId": "yihongyuan",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "desk": [
+          0,
+          0,
+          0
+        ],
+        "paperwork": [
+          0,
+          0,
+          0
+        ],
+        "brush_rest": [
+          0,
+          0,
+          0
+        ],
+        "supper": [
+          0,
+          0,
+          0
+        ],
+        "lockbox": [
+          0,
+          0,
+          0
+        ],
+        "folds": [
+          0,
+          0,
+          0
+        ],
+        "chest_lid": [
+          0,
+          0.55,
+          0.43
+        ]
+      },
+      "triangles": 75891,
+      "bytes": 534712,
+      "sha256": "0f4255e87daa7cb5319bafd06249824b031cd3fd3a872514fb8675b07af46474"
+    },
+    "cottage": {
+      "id": "cottage",
+      "reference": null,
+      "marks": {
+        "seat": {
+          "position": [
+            -0.16,
+            0.543,
+            -0.061
+          ]
+        },
+        "pillow": {
+          "position": [
+            -0.81,
+            0.744,
+            -0.599
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "pillow": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 28631,
+      "bytes": 243116,
+      "sha256": "c0d082f933ce681cdf11f461b69b864172d7a8374d22bce1a6c00ef2fe7fb1cb"
+    },
+    "court": {
+      "id": "court",
+      "reference": null,
+      "marks": {
+        "desk": {
+          "position": [
+            0,
+            0.764,
+            0.748
+          ],
+          "width": 2.05,
+          "depth": 0.601
+        },
+        "study.left": {
+          "position": [
+            -0.72,
+            0,
+            0.056
+          ]
+        },
+        "study.right": {
+          "position": [
+            0.72,
+            0,
+            0.056
+          ]
+        },
+        "speaker": {
+          "position": [
+            0,
+            0,
+            -0.128
+          ]
+        },
+        "poetry.timer": {
+          "position": [
+            -0.805,
+            1.187,
+            0.734
+          ]
+        },
+        "table": {
+          "position": [
+            0,
+            0.776,
+            0.73
+          ],
+          "width": 2.54,
+          "depth": 0.78
+        },
+        "chest": {
+          "position": [
+            0,
+            0.556,
+            0.712
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "desk": [
+          0,
+          0,
+          0
+        ],
+        "paperwork": [
+          0,
+          0,
+          0
+        ],
+        "brush_rest": [
+          0,
+          0,
+          0
+        ],
+        "poetry": [
+          0,
+          0,
+          0
+        ],
+        "timer": [
+          -0.805,
+          0.913,
+          0.734
+        ],
+        "supper": [
+          0,
+          0,
+          0
+        ],
+        "lockbox": [
+          0,
+          0,
+          0
+        ],
+        "folds": [
+          0,
+          0,
+          0
+        ],
+        "chest_lid": [
+          0,
+          0.55,
+          0.43
+        ]
+      },
+      "triangles": 79183,
+      "bytes": 570000,
+      "sha256": "55c07dddcdf9926deb0a6a31a2eae8cd0d7f7c02c2f398c2fc487d6a9fcaaf0b"
+    },
+    "crossing": {
+      "id": "crossing",
+      "reference": null,
+      "marks": {
+        "water": {
+          "position": [
+            0,
+            -0.31,
+            0
+          ]
+        },
+        "rider": {
+          "position": [
+            0,
+            0,
+            -0.87
+          ]
+        },
+        "observer": {
+          "position": [
+            -0.36,
+            0,
+            0.32
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 90790,
+      "bytes": 620924,
+      "sha256": "9fa048d2de023a024618cb4fd39308cd5399833ddec7e71f81a426f5aa6504eb"
+    },
+    "estate": {
+      "id": "estate",
+      "reference": null,
+      "marks": {
+        "desk": {
+          "position": [
+            0,
+            0.764,
+            0.748
+          ],
+          "width": 2.05,
+          "depth": 0.601
+        },
+        "study.left": {
+          "position": [
+            -0.72,
+            0,
+            0.056
+          ]
+        },
+        "study.right": {
+          "position": [
+            0.72,
+            0,
+            0.056
+          ]
+        },
+        "speaker": {
+          "position": [
+            0,
+            0,
+            -0.128
+          ]
+        },
+        "poetry.timer": {
+          "position": [
+            -0.805,
+            1.187,
+            0.734
+          ]
+        },
+        "table": {
+          "position": [
+            0,
+            0.776,
+            0.73
+          ],
+          "width": 2.54,
+          "depth": 0.78
+        },
+        "chest": {
+          "position": [
+            0,
+            0.556,
+            0.712
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "desk": [
+          0,
+          0,
+          0
+        ],
+        "paperwork": [
+          0,
+          0,
+          0
+        ],
+        "brush_rest": [
+          0,
+          0,
+          0
+        ],
+        "poetry": [
+          0,
+          0,
+          0
+        ],
+        "timer": [
+          -0.805,
+          0.913,
+          0.734
+        ],
+        "supper": [
+          0,
+          0,
+          0
+        ],
+        "lockbox": [
+          0,
+          0,
+          0
+        ],
+        "folds": [
+          0,
+          0,
+          0
+        ],
+        "chest_lid": [
+          0,
+          0.55,
+          0.43
+        ]
+      },
+      "triangles": 79423,
+      "bytes": 569164,
+      "sha256": "512d33e236b319fd0bed73108365c3d7b0f5da5fa663b23e9151d8403795aa89"
+    },
+    "gate": {
+      "id": "gate",
+      "reference": "yihongyuan",
+      "marks": {
+        "door.outer": {
+          "position": [
+            0.31,
+            0,
+            0.57
+          ],
+          "side": 1
+        },
+        "door.inner": {
+          "position": [
+            -0.37,
+            0,
+            -0.68
+          ],
+          "side": -1
+        },
+        "knocker": {
+          "position": [
+            0.205,
+            1.19,
+            0.144
+          ],
+          "side": 1
+        },
+        "petals": {
+          "position": [
+            1.76,
+            0,
+            0.71
+          ],
+          "side": 1
+        },
+        "lamp.outer": {
+          "position": [
+            1.32,
+            2.14,
+            0.64
+          ]
+        },
+        "lamp.inner": {
+          "position": [
+            -1.32,
+            2.14,
+            -0.64
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -16
+          ],
+          "placeId": "yihongyuan",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "gate_left": [
+          -1.04,
+          0,
+          0
+        ],
+        "gate_right": [
+          1.04,
+          0,
+          0
+        ],
+        "bolt": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 123276,
+      "bytes": 917004,
+      "sha256": "0728ab95028312176df62c7d46596414499617d125e15e6eedb8349930ca4bda"
+    },
+    "green": {
+      "id": "green",
+      "reference": null,
+      "marks": {
+        "seat": {
+          "position": [
+            -0.16,
+            0.543,
+            -0.061
+          ]
+        },
+        "pillow": {
+          "position": [
+            -0.81,
+            0.744,
+            -0.599
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "daybed": [
+          0,
+          0,
+          0
+        ],
+        "pillow": [
+          0,
+          0,
+          0
+        ],
+        "gauze": [
+          0,
+          0,
+          0
+        ],
+        "screen": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 50560,
+      "bytes": 419636,
+      "sha256": "b65908f9a8fc69924f7cbb4486dc751758fad6b038395d0e16edb8bf4abe324d"
+    },
+    "hall": {
+      "id": "hall",
+      "reference": "qiushuangzhai",
+      "marks": {
+        "desk": {
+          "position": [
+            0,
+            0.764,
+            0.748
+          ],
+          "width": 2.05,
+          "depth": 0.601
+        },
+        "study.left": {
+          "position": [
+            -0.72,
+            0,
+            0.056
+          ]
+        },
+        "study.right": {
+          "position": [
+            0.72,
+            0,
+            0.056
+          ]
+        },
+        "speaker": {
+          "position": [
+            0,
+            0,
+            -0.128
+          ]
+        },
+        "poetry.timer": {
+          "position": [
+            -0.805,
+            1.187,
+            0.734
+          ]
+        },
+        "table": {
+          "position": [
+            0,
+            0.776,
+            0.73
+          ],
+          "width": 2.54,
+          "depth": 0.78
+        },
+        "chest": {
+          "position": [
+            0,
+            0.556,
+            0.712
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -16
+          ],
+          "placeId": "qiushuangzhai",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "desk": [
+          0,
+          0,
+          0
+        ],
+        "paperwork": [
+          0,
+          0,
+          0
+        ],
+        "brush_rest": [
+          0,
+          0,
+          0
+        ],
+        "poetry": [
+          0,
+          0,
+          0
+        ],
+        "timer": [
+          -0.805,
+          0.913,
+          0.734
+        ],
+        "supper": [
+          0,
+          0,
+          0
+        ],
+        "lockbox": [
+          0,
+          0,
+          0
+        ],
+        "folds": [
+          0,
+          0,
+          0
+        ],
+        "chest_lid": [
+          0,
+          0.55,
+          0.43
+        ]
+      },
+      "triangles": 79543,
+      "bytes": 569868,
+      "sha256": "87e099736346968c9308e85aa01f9e62fb83e18acef550e9f839d7843fb2b400"
+    },
+    "lunargate": {
+      "id": "lunargate",
+      "reference": "xiaoxiangguan",
+      "marks": {
+        "threshold": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.35,
+          "centerHeight": 1.2
+        },
+        "approach": {
+          "position": [
+            -0.2,
+            0,
+            -1.6
+          ]
+        },
+        "turn": {
+          "position": [
+            0.27,
+            0,
+            1.41
+          ]
+        },
+        "bird.perch": {
+          "position": [
+            1.31,
+            1.89,
+            0.66
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -16
+          ],
+          "placeId": "xiaoxiangguan",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 57270,
+      "bytes": 495176,
+      "sha256": "b56fc39f9aaad9b41689269de4e115092c1d1077d6be9d6ad8dc6846e507006b"
+    },
+    "moss": {
+      "id": "moss",
+      "reference": "xiaoxiangguan",
+      "marks": {
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -16
+          ],
+          "placeId": "xiaoxiangguan",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 58822,
+      "bytes": 417936,
+      "sha256": "a9fdbcfda9136b47b6dd91f3982f9bde109493de3d729eb50ac0a4940f73e48e"
+    },
+    "pavilion": {
+      "id": "pavilion",
+      "reference": "dicuiting",
+      "marks": {
+        "window.inner": {
+          "position": [
+            -0.56,
+            0,
+            -0.76
+          ],
+          "side": -1
+        },
+        "window.outer": {
+          "position": [
+            0.73,
+            0,
+            0.97
+          ],
+          "side": 1
+        },
+        "window.sill": {
+          "position": [
+            0,
+            0.9,
+            0
+          ],
+          "opening": [
+            -1.27,
+            1.27
+          ]
+        },
+        "water": {
+          "position": [
+            0,
+            -0.31,
+            0
+          ]
+        },
+        "butterfly.path": {
+          "position": [
+            -1.61,
+            1.42,
+            1.31
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            -5,
+            -0.6,
+            0
+          ],
+          "placeId": "dicuiting",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "shutter": [
+          0,
+          2.244,
+          0
+        ]
+      },
+      "triangles": 109400,
+      "bytes": 701224,
+      "sha256": "25f0ea2cb589d46fafb4601da61e7d9ef9db0fe4b3266a188d331dfd03f457a4"
+    },
+    "peach": {
+      "id": "peach",
+      "reference": null,
+      "marks": {
+        "stone.seat": {
+          "position": [
+            -1.679,
+            0.403,
+            -0.329
+          ]
+        },
+        "water": {
+          "position": [
+            0,
+            -0.31,
+            0
+          ]
+        },
+        "bank.left": {
+          "position": [
+            -0.86,
+            0,
+            0
+          ]
+        },
+        "bank.right": {
+          "position": [
+            0.86,
+            0,
+            0
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 71661,
+      "bytes": 558820,
+      "sha256": "eeee2539c24256403e110aeee43592d72e818b3f766b2aef081b80c715a95812"
+    },
+    "peonies": {
+      "id": "peonies",
+      "reference": null,
+      "marks": {
+        "bench": {
+          "position": [
+            0,
+            0.551,
+            0.089
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 41535,
+      "bytes": 290580,
+      "sha256": "e58400d87f83330f75ebf43a893b6b0d4009d4e3eddac23583338bc78bd1a0f2"
+    },
+    "plain": {
+      "id": "plain",
+      "reference": "hengwuyuan",
+      "marks": {
+        "desk": {
+          "position": [
+            0,
+            0.764,
+            0.748
+          ],
+          "width": 2.05,
+          "depth": 0.601
+        },
+        "study.left": {
+          "position": [
+            -0.72,
+            0,
+            0.056
+          ]
+        },
+        "study.right": {
+          "position": [
+            0.72,
+            0,
+            0.056
+          ]
+        },
+        "speaker": {
+          "position": [
+            0,
+            0,
+            -0.128
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -16
+          ],
+          "placeId": "hengwuyuan",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "desk": [
+          0,
+          0,
+          0
+        ],
+        "paperwork": [
+          0,
+          0,
+          0
+        ],
+        "brush_rest": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 86864,
+      "bytes": 580244,
+      "sha256": "8ed8b4259721bd102f974056f67a1e2ab5718be39c4ec22f6e6438a94b15b9d8"
+    },
+    "rest": {
+      "id": "rest",
+      "reference": null,
+      "marks": {
+        "seat": {
+          "position": [
+            -0.16,
+            0.543,
+            -0.061
+          ]
+        },
+        "pillow": {
+          "position": [
+            -0.81,
+            0.744,
+            -0.599
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "daybed": [
+          0,
+          0,
+          0
+        ],
+        "pillow": [
+          0,
+          0,
+          0
+        ],
+        "gauze": [
+          0,
+          0,
+          0
+        ],
+        "screen": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 50800,
+      "bytes": 417208,
+      "sha256": "290da14257ad5da1186020c9c96f6b7158888046d8b2f8f9f83d4292fcc633b7"
+    },
+    "rockery": {
+      "id": "rockery",
+      "reference": "qujingtongyou",
+      "marks": {
+        "garden.reference": {
+          "position": [
+            -20,
+            -0.22,
+            -9
+          ],
+          "placeId": "qujingtongyou",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 56492,
+      "bytes": 445616,
+      "sha256": "549d99027577f71bc22e8d8b93cce64653ed9bbbc2700c9df74620d7cebb93fa"
+    },
+    "roses": {
+      "id": "roses",
+      "reference": null,
+      "marks": {
+        "soil": {
+          "position": [
+            0,
+            0.013,
+            0.27
+          ]
+        },
+        "rose": {
+          "position": [
+            -0.161,
+            0.017,
+            0.84
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 71218,
+      "bytes": 556624,
+      "sha256": "0db5b4985f7f12b030d8d3def5063f5456b38d13aa62125d52f5f5c5fa4bffe8"
+    },
+    "scholar": {
+      "id": "scholar",
+      "reference": null,
+      "marks": {
+        "desk": {
+          "position": [
+            0,
+            0.764,
+            0.748
+          ],
+          "width": 1.812,
+          "depth": 0.619
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "desk": [
+          0,
+          0,
+          0
+        ],
+        "paperwork": [
+          0,
+          0,
+          0
+        ],
+        "brush_rest": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 36225,
+      "bytes": 283800,
+      "sha256": "73d4ac427f5cdd203b9b44edff9f11bf493611a0fe373191b4eae935ff0e37d7"
+    },
+    "school": {
+      "id": "school",
+      "reference": null,
+      "marks": {
+        "ink": {
+          "position": [
+            0,
+            0.701,
+            0.782
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 49968,
+      "bytes": 336480,
+      "sha256": "cb8c66ef01d84f1157ae35d20b0888bfbd148b30170b197e6686dc12bccc0d7f"
+    },
+    "screenroom": {
+      "id": "screenroom",
+      "reference": null,
+      "marks": {},
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 16866,
+      "bytes": 139364,
+      "sha256": "cfd534132e67088e8a2685c8697f5fb7557db0f2d588981bf5dbda83518863d3"
+    },
+    "sedan": {
+      "id": "sedan",
+      "reference": null,
+      "marks": {
+        "seat": {
+          "position": [
+            0,
+            0.589,
+            0
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "palanquin": [
+          0,
+          0,
+          0
+        ],
+        "blind": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 100486,
+      "bytes": 697352,
+      "sha256": "b5cdaa812023a1e04c496afe662d2950c69052d1d0f034bfa99081be6a18a3a5"
+    },
+    "shore": {
+      "id": "shore",
+      "reference": null,
+      "marks": {},
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 32417,
+      "bytes": 216136,
+      "sha256": "2b3c2229434ab001f8de2bea3074a82a00fa5cd4d753d3d66fcadebf0ab391c1"
+    },
+    "snow": {
+      "id": "snow",
+      "reference": "luxuean",
+      "marks": {
+        "water": {
+          "position": [
+            0,
+            -0.31,
+            0
+          ]
+        },
+        "bank.left": {
+          "position": [
+            -0.86,
+            0,
+            0
+          ]
+        },
+        "bank.right": {
+          "position": [
+            0.86,
+            0,
+            0
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -16
+          ],
+          "placeId": "luxuean",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "desk": [
+          0,
+          0,
+          0
+        ],
+        "paperwork": [
+          0,
+          0,
+          0
+        ],
+        "brush_rest": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 82600,
+      "bytes": 636620,
+      "sha256": "b86bc3ed6b2abe5c9a7b30315872cd6ed1912c7bf2c3f60e587b911bf83ea6e2"
+    },
+    "stream": {
+      "id": "stream",
+      "reference": "aojingxiguan",
+      "marks": {
+        "crane.lift": {
+          "position": [
+            -1.87,
+            -0.31,
+            -3.04
+          ]
+        },
+        "water": {
+          "position": [
+            0,
+            -0.31,
+            0
+          ]
+        },
+        "bank.left": {
+          "position": [
+            -0.86,
+            0,
+            0
+          ]
+        },
+        "bank.right": {
+          "position": [
+            0.86,
+            0,
+            0
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -4
+          ],
+          "placeId": "aojingxiguan",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 65220,
+      "bytes": 520796,
+      "sha256": "8a2e510e56cc3eca46147bcbda622a1633ae8d2b1023b40c08398a28f41a6330"
+    },
+    "study": {
+      "id": "study",
+      "reference": "xiaoxiangguan",
+      "marks": {
+        "desk": {
+          "position": [
+            0,
+            0.764,
+            0.748
+          ],
+          "width": 2.05,
+          "depth": 0.601
+        },
+        "study.left": {
+          "position": [
+            -0.72,
+            0,
+            0.056
+          ]
+        },
+        "study.right": {
+          "position": [
+            0.72,
+            0,
+            0.056
+          ]
+        },
+        "speaker": {
+          "position": [
+            0,
+            0,
+            -0.128
+          ]
+        },
+        "chest": {
+          "position": [
+            0,
+            0.556,
+            0.712
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -16
+          ],
+          "placeId": "xiaoxiangguan",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "desk": [
+          0,
+          0,
+          0
+        ],
+        "paperwork": [
+          0,
+          0,
+          0
+        ],
+        "brush_rest": [
+          0,
+          0,
+          0
+        ],
+        "lockbox": [
+          0,
+          0,
+          0
+        ],
+        "folds": [
+          0,
+          0,
+          0
+        ],
+        "chest_lid": [
+          0,
+          0.55,
+          0.43
+        ]
+      },
+      "triangles": 100633,
+      "bytes": 692056,
+      "sha256": "aa0b2275b8f3b47a1f7d521e8ad9eef14fe235764f6846afadfb5532d2437d96"
+    },
+    "tavern": {
+      "id": "tavern",
+      "reference": null,
+      "marks": {
+        "table": {
+          "position": [
+            0,
+            0.726,
+            0.694
+          ],
+          "width": 1.772,
+          "depth": 0.712
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 89470,
+      "bytes": 587652,
+      "sha256": "c05676e74c0865bad01037a3b79fd442623441525b05d5c93d545717ce59d20a"
+    },
+    "temple": {
+      "id": "temple",
+      "reference": "longcuian",
+      "marks": {
+        "desk": {
+          "position": [
+            0,
+            0.764,
+            0.748
+          ],
+          "width": 2.05,
+          "depth": 0.601
+        },
+        "study.left": {
+          "position": [
+            -0.72,
+            0,
+            0.056
+          ]
+        },
+        "study.right": {
+          "position": [
+            0.72,
+            0,
+            0.056
+          ]
+        },
+        "speaker": {
+          "position": [
+            0,
+            0,
+            -0.128
+          ]
+        },
+        "garden.reference": {
+          "position": [
+            0,
+            -0.22,
+            -16
+          ],
+          "placeId": "longcuian",
+          "use": "spatial inspiration only"
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "desk": [
+          0,
+          0,
+          0
+        ],
+        "paperwork": [
+          0,
+          0,
+          0
+        ],
+        "brush_rest": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 54317,
+      "bytes": 385432,
+      "sha256": "f7a7d57879db790de2da2cb8bfee1020e2a68c745ea38fecdfa22d147af1ef5b"
+    },
+    "threshold": {
+      "id": "threshold",
+      "reference": null,
+      "marks": {
+        "passage": {
+          "position": [
+            0,
+            0.106,
+            -1.58
+          ],
+          "width": 2.37
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 134562,
+      "bytes": 848084,
+      "sha256": "cb880c10fe7b4113350b236e1a2c8ee8bdccc55f1be9e5c029df74e1f5cefd81"
+    },
+    "trellis": {
+      "id": "trellis",
+      "reference": null,
+      "marks": {
+        "soil": {
+          "position": [
+            0,
+            0.013,
+            0.27
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 67215,
+      "bytes": 517780,
+      "sha256": "ad4ae87885b38127577cfa1e1c4ed066befa25daa562f8ad4e6bad277bd43c11"
+    },
+    "vision": {
+      "id": "vision",
+      "reference": null,
+      "marks": {
+        "threshold": {
+          "position": [
+            0,
+            0.039,
+            -1.836
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 85030,
+      "bytes": 621344,
+      "sha256": "df789b5852796775fc417767431d4b4d2f2fffd846f3be3112ccb16a116d34c8"
+    },
+    "wall": {
+      "id": "wall",
+      "reference": null,
+      "marks": {
+        "stone.seat": {
+          "position": [
+            0.11,
+            0.411,
+            -0.306
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 52459,
+      "bytes": 359748,
+      "sha256": "ee57cad2f493577f07fe53e0c5a7d8542608c3aa2c9673894eef4c1fd0914d8b"
+    },
+    "wedding": {
+      "id": "wedding",
+      "reference": null,
+      "marks": {
+        "seat": {
+          "position": [
+            -0.16,
+            0.543,
+            -0.061
+          ]
+        },
+        "pillow": {
+          "position": [
+            -0.81,
+            0.744,
+            -0.599
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ],
+        "pillow": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 47540,
+      "bytes": 377292,
+      "sha256": "16df2f8c2ea4f39d1f893b53fc000db48f831add2ef97ba5f4b9a64d1b9e570e"
+    },
+    "well": {
+      "id": "well",
+      "reference": null,
+      "marks": {
+        "well": {
+          "position": [
+            0.81,
+            0.66,
+            -0.94
+          ]
+        }
+      },
+      "hinges": {
+        "set": [
+          0,
+          0,
+          0
+        ]
+      },
+      "triangles": 40850,
+      "bytes": 300340,
+      "sha256": "b49f810b19190a87100fda0285c4a62270e75ac956658e9a7e9130ddbc90e3b7"
+    }
+  }
+}

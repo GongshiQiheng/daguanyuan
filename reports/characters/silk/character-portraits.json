@@ -1,0 +1,1311 @@
+{
+  "revision": "garden-players-silk-v13",
+  "width": 144,
+  "height": 144,
+  "files": [
+    {
+      "agent": "baoyu",
+      "source": "public/textures/characters/baoyu.png",
+      "sourceSha256": "ebfd37185580b1a3368fe2a7e15bc50a00085c2a21a8c7dfaf83924568d39b00",
+      "path": "public/models/characters-stream/portraits/baoyu.webp",
+      "sha256": "4a602172bdf160e660eedcd1852d104470d1d0de5f0a0085c165005e929ca0be",
+      "bytes": 4410,
+      "manifest": "public/textures/characters/manifest.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "daiyu",
+      "source": "public/textures/characters/daiyu.png",
+      "sourceSha256": "d49a9c8c1d57a23892fb2cad3321569a0bf1249b15032b9c19d25cbcd1e5fae2",
+      "path": "public/models/characters-stream/portraits/daiyu.webp",
+      "sha256": "c871f03f0531cb09e2faa8de6517214466ddcb33ec80bb160452f4d72480e323",
+      "bytes": 5056,
+      "manifest": "public/textures/characters/manifest.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases",
+        "style3d-ming-clothing"
+      ]
+    },
+    {
+      "agent": "baochai",
+      "source": "public/textures/characters/baochai.png",
+      "sourceSha256": "034f5ce1be091be78ce1df6cb1b6956a70721c27acd27c72cd557d99f07c9dd7",
+      "path": "public/models/characters-stream/portraits/baochai.webp",
+      "sha256": "75b28fb8a935396f83c0823a71ad51587965f2bcafeecc255108e168ccd5b23b",
+      "bytes": 4608,
+      "manifest": "public/textures/characters/manifest.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases",
+        "style3d-ming-clothing"
+      ]
+    },
+    {
+      "agent": "wangxifeng",
+      "source": "public/textures/characters/wangxifeng.png",
+      "sourceSha256": "889c34f3728f10642709f4f36a4fbc9e52a8c04aff6fc49d1da2ae581a2b9933",
+      "path": "public/models/characters-stream/portraits/wangxifeng.webp",
+      "sha256": "cd5fd3f5487d5a5991219ca0d6205b306755b542495758e7473915cb0c178371",
+      "bytes": 5136,
+      "manifest": "public/textures/characters/manifest.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases",
+        "style3d-ming-clothing"
+      ]
+    },
+    {
+      "agent": "qingwen",
+      "source": "public/textures/characters/qingwen.png",
+      "sourceSha256": "0821e7006df485d2c2f07e692dd723d2ec0cf52fa9f16850d2835bc643188d79",
+      "path": "public/models/characters-stream/portraits/qingwen.webp",
+      "sha256": "842922d749a2b2f9420062b667f3478e6ac6962f575ef48cf56a0bfdbd232d79",
+      "bytes": 4192,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xiangling",
+      "source": "public/textures/characters/xiangling.png",
+      "sourceSha256": "6119040169ad7c09121be4a47b72edb14daa55b1f3b043ac58b2eff43c293546",
+      "path": "public/models/characters-stream/portraits/xiangling.webp",
+      "sha256": "d3b9d53f12a50e16d5104d96c2ae375420ae95c65d3b2868ec3c2d294d843fa4",
+      "bytes": 3888,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "tanchun",
+      "source": "public/textures/characters/tanchun.png",
+      "sourceSha256": "166b08fc9616055d8e451a3644a983548ef1e3e8f898a90c571c66752355ea29",
+      "path": "public/models/characters-stream/portraits/tanchun.webp",
+      "sha256": "32c91ac78fc155258e76784458568dd980fee7e38e39bfb7635c11b18f263671",
+      "bytes": 4856,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xiaohong",
+      "source": "public/textures/characters/xiaohong.png",
+      "sourceSha256": "4eda821599ea67d5ba3943f171a785c72e4f2c2885d441a0e95116f15047e836",
+      "path": "public/models/characters-stream/portraits/xiaohong.webp",
+      "sha256": "3444009f28950e47e09bfb33efe2f734773180932c08367eb118a74030f915b0",
+      "bytes": 3726,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "zhuier",
+      "source": "public/textures/characters/zhuier.png",
+      "sourceSha256": "fb59b2dd931b7f4bc35f045d195b7b37efe9082d9cb1823adceaf93ad56f250d",
+      "path": "public/models/characters-stream/portraits/zhuier.webp",
+      "sha256": "4c44c5d2c48ce7c5bae6441e8cbb172dce235526fb8e6ef6aca7bed68c88792a",
+      "bytes": 4162,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xiren",
+      "source": "public/textures/characters/xiren.png",
+      "sourceSha256": "434fe596b430b3ce79e375c756ed5829778566c74a2e1892ca9528ee3f7842bd",
+      "path": "public/models/characters-stream/portraits/xiren.webp",
+      "sha256": "834ff77553f8ef6ba11347db338e3c2d3e8a92725bb0940d712732bfbf63314d",
+      "bytes": 3822,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "zijuan",
+      "source": "public/textures/characters/zijuan.png",
+      "sourceSha256": "2270508fb86beb1cdbf727cf933bb6e24efaa623e5834f79a9ac32523fc48745",
+      "path": "public/models/characters-stream/portraits/zijuan.webp",
+      "sha256": "83cb40e5ce63d760e6db3615e41488ddbe6ff0ce5065dfd2aa3455f1c7e2b33b",
+      "bytes": 4130,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xiangyun",
+      "source": "public/textures/characters/xiangyun.png",
+      "sourceSha256": "d482f3b135f124b25c6d988b43462368d1e07c30ab7e0df61c70baf9858d0fcc",
+      "path": "public/models/characters-stream/portraits/xiangyun.webp",
+      "sha256": "dc7f6e30ea1ff02b497fbc06bac911f06241d6c31d4b86058afcb2972e00ecfa",
+      "bytes": 4320,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiamu",
+      "source": "public/textures/characters/jiamu.png",
+      "sourceSha256": "84a4bd72565a3e281a78010918ed35494fd271a40b15bd49b87852c7531f5786",
+      "path": "public/models/characters-stream/portraits/jiamu.webp",
+      "sha256": "991f3ea29e8cc75c687bc0fe363d0c0a7cbe0db23d26c2220130997856758427",
+      "bytes": 5132,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "wangfuren",
+      "source": "public/textures/characters/wangfuren.png",
+      "sourceSha256": "bab901ef211d6a3e6bad8e6b6232b99e2806798f6f9121680a363990a844d061",
+      "path": "public/models/characters-stream/portraits/wangfuren.webp",
+      "sha256": "58871ecd4885867de4b5f0f85d5740e6682ab9fa4a6fd83815fcd11c62e67908",
+      "bytes": 4196,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "liulaolao",
+      "source": "public/textures/characters/liulaolao.png",
+      "sourceSha256": "9c638069fd3c7eef5115dbe1536b57480d802b824eefb37aeb6575e28d99433f",
+      "path": "public/models/characters-stream/portraits/liulaolao.webp",
+      "sha256": "558f72bccfe3834ea83971ce435b4ddd25f7d645c6d0327bbc2f86814b62d3a3",
+      "bytes": 4266,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "yuanyang",
+      "source": "public/textures/characters/yuanyang.png",
+      "sourceSha256": "123524a66000c3c1b49dbf174fadc11c044c1a94af90d31ea63f04c5cee07876",
+      "path": "public/models/characters-stream/portraits/yuanyang.webp",
+      "sha256": "da884b16b3c5727b1bb103ff33e4ef58d1cfe4889554b262e483967d09a4bc95",
+      "bytes": 3840,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "liwan",
+      "source": "public/textures/characters/liwan.png",
+      "sourceSha256": "661e9382f631336874c4ef29b7394bb252ec4bdacbc27b5d1e0593b1adb365be",
+      "path": "public/models/characters-stream/portraits/liwan.webp",
+      "sha256": "2162a242f6d1caf7f266b1c99b75c9e4c3717ef5ee11d6ba4ed2f2221900a302",
+      "bytes": 3694,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "yingchun",
+      "source": "public/textures/characters/yingchun.png",
+      "sourceSha256": "1dfc43cf62b40ca0b710d1046c7036cce09c46f5114cb6fb229ed08216e487c5",
+      "path": "public/models/characters-stream/portraits/yingchun.webp",
+      "sha256": "6bf72c518668695b3f2db2424b8c014b699caf0c13eb7414c121ba655eee2a84",
+      "bytes": 4444,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xichun",
+      "source": "public/textures/characters/xichun.png",
+      "sourceSha256": "14d78a238fcf942983d3cb7467c585eb816b81fda6d0ca9c6d4f5916cf594216",
+      "path": "public/models/characters-stream/portraits/xichun.webp",
+      "sha256": "57de09a4c6260bb9135c1d1f28c5592cbd6f3a41bd00d03b279e03cd8025db83",
+      "bytes": 4172,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "miaoyu",
+      "source": "public/textures/characters/miaoyu.png",
+      "sourceSha256": "caf0167a2f05278c97ad60ca17aa3da59750f74826e76cfdbe2389a4f0463c70",
+      "path": "public/models/characters-stream/portraits/miaoyu.webp",
+      "sha256": "37d32812469d3fa25a1da7b4c5d6ad099f972953f7b0ec7f7e28ace328d846cf",
+      "bytes": 3574,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "pinger",
+      "source": "public/textures/characters/pinger.png",
+      "sourceSha256": "78154f0c9630fdfdd2730fff2640e254b1128c5f662d024dc8233f10b91782ae",
+      "path": "public/models/characters-stream/portraits/pinger.webp",
+      "sha256": "3d5cbb65735eff54ee42e87abf8dfd6241aa960cdc108764ae6a01c2f4ad04cf",
+      "bytes": 3732,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiazheng",
+      "source": "public/textures/characters/jiazheng.png",
+      "sourceSha256": "45770844c07ef9ef1d381a79b2d7fa691fc75bad2d042bee00b79c234d55003f",
+      "path": "public/models/characters-stream/portraits/jiazheng.webp",
+      "sha256": "e144b195350cb9e67dc42a22fecf0f2e48ac1ad5c61f0fd0bab2d9b1ad8af29c",
+      "bytes": 4758,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "wangshanbaojia",
+      "source": "public/textures/characters/wangshanbaojia.png",
+      "sourceSha256": "f36df18954c318828f6c38d010b09b8c394039d422fb1902567bef4754bc862b",
+      "path": "public/models/characters-stream/portraits/wangshanbaojia.webp",
+      "sha256": "b05c63a362cc4b0242c14d065333c5888d1e9bdcf3beed34440e7d426682ba59",
+      "bytes": 3758,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xueyima",
+      "source": "public/textures/characters/xueyima.png",
+      "sourceSha256": "f29e6d735c8dc559773ffa6e9cc314f103289900d042f5f293de0a69c632b5a9",
+      "path": "public/models/characters-stream/portraits/xueyima.webp",
+      "sha256": "0b04a8f738bbb81ca0e60c88381b3780b49684a77799426bc28a156e5e31e877",
+      "bytes": 4112,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "yuanchun",
+      "source": "public/textures/characters/yuanchun.png",
+      "sourceSha256": "9dfd660b8c3ccf9082379f613ddca61b9d38287d90fc8917884122b50b329c25",
+      "path": "public/models/characters-stream/portraits/yuanchun.webp",
+      "sha256": "86f02cbb92ddc47dc3e49e2aa7c3888fbfef05c0f3c1994d48dd026d642734ee",
+      "bytes": 5674,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "qiaojie",
+      "source": "public/textures/characters/qiaojie.png",
+      "sourceSha256": "b3f6d43701a0d4bc4dbc86ce39cfdb3879671d0e6980894a3ebbbe29b8c3c64f",
+      "path": "public/models/characters-stream/portraits/qiaojie.webp",
+      "sha256": "48417adb9a4cadcb168761c43918bddce31b17151d7e9d913bfc789b83ea845c",
+      "bytes": 5596,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "qinkeqing",
+      "source": "public/textures/characters/qinkeqing.png",
+      "sourceSha256": "012a03af3590cc589c3dcb830bdbfa0f45515d1e59b118448d6c1071d1adee0a",
+      "path": "public/models/characters-stream/portraits/qinkeqing.webp",
+      "sha256": "83c2fe85ca242b4a4f601790135ef817a431d563ec6fb717e72b95773e83d7b7",
+      "bytes": 4470,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jialian",
+      "source": "public/textures/characters/jialian.png",
+      "sourceSha256": "adc5f911f64fbe845aba45345bb7c32a1f9fccaefc405dfd6090458a35cc6127",
+      "path": "public/models/characters-stream/portraits/jialian.webp",
+      "sha256": "09dba649d0fbdf7880686bb47cf2e91f555e29b887d1f9af980a9d550dd04092",
+      "bytes": 4436,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiahuan",
+      "source": "public/textures/characters/jiahuan.png",
+      "sourceSha256": "02db4c9cbd9f1140e1ca4206340f6e33525d6c59d37fef752329695221781c2e",
+      "path": "public/models/characters-stream/portraits/jiahuan.webp",
+      "sha256": "3209195aa782f0926cdb929a9ccc8691cf7bcd9e4e3b7b5e41b9cc283d637a17",
+      "bytes": 3556,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "zhaoyiniang",
+      "source": "public/textures/characters/zhaoyiniang.png",
+      "sourceSha256": "c305c887b85c92cc0f216332fdc949ba6a7b52213ff622e2e18c62c3578d9d78",
+      "path": "public/models/characters-stream/portraits/zhaoyiniang.webp",
+      "sha256": "a8a32e7d4044e5f01e4083a94f73493eaaf423a0c5b26ea43a0073ad764e03a1",
+      "bytes": 3806,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiayun",
+      "source": "public/textures/characters/jiayun.png",
+      "sourceSha256": "d8243856379d28c56cb772af91ea28fef57268801011c16f04be8e17e227b421",
+      "path": "public/models/characters-stream/portraits/jiayun.webp",
+      "sha256": "19f1aad3c3598da536154be6c0d679509219497165e574efa7bb5ec9ef2b5e02",
+      "bytes": 3860,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiazhen",
+      "source": "public/textures/characters/jiazhen.png",
+      "sourceSha256": "5a9f53cd4e25d4528bb90881f2e77b054d647449bcabb266c10312e65a3f0cdc",
+      "path": "public/models/characters-stream/portraits/jiazhen.webp",
+      "sha256": "a90063107f99a890b3674eb5b3511dc0ecb5b0f8696280731fa454b35aa849f6",
+      "bytes": 4832,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "youshi",
+      "source": "public/textures/characters/youshi.png",
+      "sourceSha256": "e17b969b063f572752c255b8ae87d54b382123e235179ac1c90319291e7d7cd2",
+      "path": "public/models/characters-stream/portraits/youshi.webp",
+      "sha256": "1472e34ea919597bfe132cef3ff4dcd416ae2497b2c87e7cae93ac5b353b69fc",
+      "bytes": 4366,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xuepan",
+      "source": "public/textures/characters/xuepan.png",
+      "sourceSha256": "600b8e811a63a95e383f31e70455eac2b7a16b7b7c8b03d1f775a1a132cb6cf0",
+      "path": "public/models/characters-stream/portraits/xuepan.webp",
+      "sha256": "9b264db6aa0f1effe17eb808470f1b17df98f6d9cb46ebf6bae0a7358e1b3e4d",
+      "bytes": 4442,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "baoqin",
+      "source": "public/textures/characters/baoqin.png",
+      "sourceSha256": "5ffd28cee2fe879fc2ac33d583df50e70bb6cf77dfc29f34b4c92bb49e486100",
+      "path": "public/models/characters-stream/portraits/baoqin.webp",
+      "sha256": "b369bbb388d9ce5493e2229ef0ccde269d04fe7135c95e83ed8d8f1a9d9f6a1a",
+      "bytes": 4472,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "siqi",
+      "source": "public/textures/characters/siqi.png",
+      "sourceSha256": "cd1a253778bf16104d1fb2a9a1db089827c2a8490b34a557ad6f689350d4efd0",
+      "path": "public/models/characters-stream/portraits/siqi.webp",
+      "sha256": "85f8d39482243e82ef85ca2309993926c10b7ea34fe6d6da5c480b29c082f34a",
+      "bytes": 3940,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "zhouruijia",
+      "source": "public/textures/characters/zhouruijia.png",
+      "sourceSha256": "76938912baf13b374f78321f61691c9de0ac55387d5f34abac315e4f3f4621e7",
+      "path": "public/models/characters-stream/portraits/zhouruijia.webp",
+      "sha256": "f1c2a9e0eda71a96fb5fefd416534fcadb81453d3467bb84f8e2b710df081ab9",
+      "bytes": 4134,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "daishu",
+      "source": "public/textures/characters/daishu.png",
+      "sourceSha256": "e522f02f2a88ef6eadc000f52834f3bcdcc0c5c86fed6e609eed6fe913ec2610",
+      "path": "public/models/characters-stream/portraits/daishu.webp",
+      "sha256": "44cb0a3eee14123072813b7718d603c6384c79f198682819609bfdf191107c3d",
+      "bytes": 4236,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "cuilv",
+      "source": "public/textures/characters/cuilv.png",
+      "sourceSha256": "5fa40a4f1c8b911aebab14b4aa1ee5ad61cc54f81bb538ed0e00fc5f32c3380c",
+      "path": "public/models/characters-stream/portraits/cuilv.webp",
+      "sha256": "e6c393abe5bafad9f2faedc9baba2749405c8888e95a38733ac51e214fcb7a4a",
+      "bytes": 3996,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "sheyue",
+      "source": "public/textures/characters/sheyue.png",
+      "sourceSha256": "f2c0493d4f1eec4933fc8ed8b4ae8bf95cb772cc2ae5a887224c37b25e8d5e66",
+      "path": "public/models/characters-stream/portraits/sheyue.webp",
+      "sha256": "f50ee3c4aa4a9a88ecbc54b716573d94a78824cb6bb5dd8cf7b2134253d38b2c",
+      "bytes": 3422,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiahui",
+      "source": "public/textures/characters/jiahui.png",
+      "sourceSha256": "8b1151aab881edd144b9e54789030c7baebadc444d6772da0ad62abd15fab23a",
+      "path": "public/models/characters-stream/portraits/jiahui.webp",
+      "sha256": "8eea00b481b30df3845a329298e91d2956e4eacd82b0349090fa038870bfe520",
+      "bytes": 4646,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "mingyan",
+      "source": "public/textures/characters/mingyan.png",
+      "sourceSha256": "515c63b690763d324f0445a8069037eef4af94e9d3ccab0960cd07cff404f750",
+      "path": "public/models/characters-stream/portraits/mingyan.webp",
+      "sha256": "1547378ae2f0e54c158a77716c95237df813a87b62664df1940cb791ffc55c42",
+      "bytes": 3936,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "zhenshiyin",
+      "source": "public/textures/characters/zhenshiyin.png",
+      "sourceSha256": "a41457ec9235fd2359ef15b45f0a329253b067d146103a622b2263148c960610",
+      "path": "public/models/characters-stream/portraits/zhenshiyin.webp",
+      "sha256": "0f8b923d36aa0b186f74c1f3931af06837345bbe36f3ce8ad610cf16bf5fd86e",
+      "bytes": 3850,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiayucun",
+      "source": "public/textures/characters/jiayucun.png",
+      "sourceSha256": "1171fd15dd24d52c38068e26c9bd1a1945670958cf73cb1a8b556932898432bb",
+      "path": "public/models/characters-stream/portraits/jiayucun.webp",
+      "sha256": "8f4c8f517d7a9d8c8751247207b66908e893f7d801f6861f22764dbe8f1ae8ab",
+      "bytes": 4008,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "lengzixing",
+      "source": "public/textures/characters/lengzixing.png",
+      "sourceSha256": "8777394432ea52e4e7b54903f439c464a7bb3fc424801451cc8dba1da2b54c84",
+      "path": "public/models/characters-stream/portraits/lengzixing.webp",
+      "sha256": "7be6e7cdc94f74e54f741c360862f10f1365601628c1b7c4103e21dfcafba1d9",
+      "bytes": 4444,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "lingguan",
+      "source": "public/textures/characters/lingguan.png",
+      "sourceSha256": "5bc2dad0279a6c12e6043b48091a8f17c17979d789153ea43203160290b724a4",
+      "path": "public/models/characters-stream/portraits/lingguan.webp",
+      "sha256": "565fc4b2aeed7ada3e57dc898a68ba081940dc06fb8377f323e2d10bb66903be",
+      "bytes": 4330,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiaqiang",
+      "source": "public/textures/characters/jiaqiang.png",
+      "sourceSha256": "d77791ff4e5958b320fea90091024ff0c00c64058e73bc946ad1f25c8b6caace",
+      "path": "public/models/characters-stream/portraits/jiaqiang.webp",
+      "sha256": "77aa09b0627d12b5b19168d380f0d38af3a0f9078b3da44199ffa2eecdee116c",
+      "bytes": 4360,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "liuxianglian",
+      "source": "public/textures/characters/liuxianglian.png",
+      "sourceSha256": "892812e46a7c609746f3073a571d2bee1246258daed4cb33493b68455f53cf0e",
+      "path": "public/models/characters-stream/portraits/liuxianglian.webp",
+      "sha256": "b162cfb112625906ca1241c8129d4d3f9c07f24fe6dfd092ab0a6c107a6713df",
+      "bytes": 4080,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "youerjie",
+      "source": "public/textures/characters/youerjie.png",
+      "sourceSha256": "279c6dbd8d95cface6dda929d6d6aebd17c0398483ea3c6f653be4db4049264f",
+      "path": "public/models/characters-stream/portraits/youerjie.webp",
+      "sha256": "85e5bbcbdefc53afeb3cf8a6a3da0f23976c66b6f12a11824de74a602f16005c",
+      "bytes": 4006,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "yousanjie",
+      "source": "public/textures/characters/yousanjie.png",
+      "sourceSha256": "efea9629ab2f58bd89dd2fdeed52ece2b18bf0a38abb36fa67d158cd6011198e",
+      "path": "public/models/characters-stream/portraits/yousanjie.webp",
+      "sha256": "b114ab14dafb20f2b2e345cd3a5b9154f55c62a42e4aebef394cbbc9ee3d62a2",
+      "bytes": 4818,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiashe",
+      "source": "public/textures/characters/jiashe.png",
+      "sourceSha256": "3287e09cfc56c94855446f9532c3ee2ad97495a4785a3752774f2a650b1cf97c",
+      "path": "public/models/characters-stream/portraits/jiashe.webp",
+      "sha256": "27ccf6bc0fadf6987657ce4bf0209a34010db8955cc080b6c72e53b7c31a086e",
+      "bytes": 4538,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "lishier",
+      "source": "public/textures/characters/lishier.png",
+      "sourceSha256": "0d7f0dd73ece58d68a2c5010b325e2813cfcfcad43a7df9d0b5c7ef81d6c40bd",
+      "path": "public/models/characters-stream/portraits/lishier.webp",
+      "sha256": "6e93e2a48ff52d346d597d366ccc4ee865a8c5631476ff677db99bacc3644ee2",
+      "bytes": 3708,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "hupo",
+      "source": "public/textures/characters/hupo.png",
+      "sourceSha256": "edc7d7b96a7b26fafebbb3f602be8e965abd5d472b6b457d2f8ce02292ba7221",
+      "path": "public/models/characters-stream/portraits/hupo.webp",
+      "sha256": "442dd8707a4189354ce0214cbc95c124ea5d4493dda3a4204959dd5c5b370b86",
+      "bytes": 3822,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "qinzhong",
+      "source": "public/textures/characters/qinzhong.png",
+      "sourceSha256": "e97886973850c806b0d01bda9da37833dc08f55c7acea45699c52fec69cd5e58",
+      "path": "public/models/characters-stream/portraits/qinzhong.webp",
+      "sha256": "9e65d9b0f60f3fceef02ff35be461ec175f0b2af67cbca9f113b22bc66c95002",
+      "bytes": 4252,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "menzi",
+      "source": "public/textures/characters/menzi.png",
+      "sourceSha256": "6f04fca41472d5f5ea4cc39b4fb9b900adbde4e625292f00aa186e9d725e4442",
+      "path": "public/models/characters-stream/portraits/menzi.webp",
+      "sha256": "b2d04411d44d08db637d76bc0c3d80e86ec9d32e0cfa4b7cc4ed269ac5a3eb67",
+      "bytes": 3728,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "yinger",
+      "source": "public/textures/characters/yinger.png",
+      "sourceSha256": "90e229cd1b4c2de6bb1f5417049d4c6cbda9dd6f31dce7b14a75580fb36f3003",
+      "path": "public/models/characters-stream/portraits/yinger.webp",
+      "sha256": "c5c8be7e6d8c58aceb3229348d4d38b9502dbbf658b0d1828d8e22eab7d511d7",
+      "bytes": 4592,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "zhangyoushi",
+      "source": "public/textures/characters/zhangyoushi.png",
+      "sourceSha256": "17aed2ecf66585c310d01e6f178ec8de27ffcb578a8fb6bfbff46ae361304a56",
+      "path": "public/models/characters-stream/portraits/zhangyoushi.webp",
+      "sha256": "2980940ef35a1206d32c52641d910ed1e65927b6545c5906d47bc2a6d9bc0ae5",
+      "bytes": 4204,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiarong",
+      "source": "public/textures/characters/jiarong.png",
+      "sourceSha256": "68a262f8dbafc169b11f2b4de7477e6ded993456ecd4ec565c1187d58a8ee8a0",
+      "path": "public/models/characters-stream/portraits/jiarong.webp",
+      "sha256": "5e5ca8f1c4548fe0656445d787803cfe40f7de05b046c27be3ca42c4f78e5ccb",
+      "bytes": 4584,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiarui",
+      "source": "public/textures/characters/jiarui.png",
+      "sourceSha256": "0372088ec4befbd58b5e9e6a9976e1ee1fdb28e1778fca1b253d084c1f577c0f",
+      "path": "public/models/characters-stream/portraits/jiarui.webp",
+      "sha256": "d0bc7cfcea04d5ea4d0975923ee9263aaffb5b58d0431971f5de73f85c3c18ce",
+      "bytes": 3988,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "shuirong",
+      "source": "public/textures/characters/shuirong.png",
+      "sourceSha256": "bfab935ed7e15062534d6b42b297ece0468c95efeaa15bc458d57460d4e2f343",
+      "path": "public/models/characters-stream/portraits/shuirong.webp",
+      "sha256": "539e35b31c888acfeb5cdc54f54c45ab48c06fb2c5e7f4ee8940b433970ca8ba",
+      "bytes": 5464,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "yuchuan",
+      "source": "public/textures/characters/yuchuan.png",
+      "sourceSha256": "2a6df85fcf7bccc81493cc6c909797e132645f0ed45e5bf8085c3b9d70bdcc7c",
+      "path": "public/models/characters-stream/portraits/yuchuan.webp",
+      "sha256": "b2c33101c08cfd060ac178ac8e72adfdfd1e75483c13f4ff7662a2136b4c9ded",
+      "bytes": 3956,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "nier",
+      "source": "public/textures/characters/nier.png",
+      "sourceSha256": "27cb9bbc7a0e002a0e8d3bdef8aadcc374eee531bad5fdfe4eecde55f709a75c",
+      "path": "public/models/characters-stream/portraits/nier.webp",
+      "sha256": "ce80168ce69a2894a75db59a06cbef8ea0f3100d8c72893736b9a3e5779ca4e9",
+      "bytes": 4434,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xueyan",
+      "source": "public/textures/characters/xueyan.png",
+      "sourceSha256": "ef3b39ad1eeaf18fa515d6d47651eac214fcf61b178ac72e41e3f1101ac59d88",
+      "path": "public/models/characters-stream/portraits/xueyan.webp",
+      "sha256": "88f8a7fb840289ff07cc9958c906643a11b5b948df8a2e19b67f9f878a70ce81",
+      "bytes": 4522,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jinchuan",
+      "source": "public/textures/characters/jinchuan.png",
+      "sourceSha256": "c073a97fab989c7e8ede7522d4512cbc082168bf12d67108858eaa11cef96765",
+      "path": "public/models/characters-stream/portraits/jinchuan.webp",
+      "sha256": "e7f9a2a520cfaadc3d070a8b93e66b68a6d1d97a5f3cd5975df150e9c0d257af",
+      "bytes": 4414,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "qiguan",
+      "source": "public/textures/characters/qiguan.png",
+      "sourceSha256": "8494ad0c3eac981e38ef39adc2a933ea3dc30b4cb3f513b736e518c0945106f6",
+      "path": "public/models/characters-stream/portraits/qiguan.webp",
+      "sha256": "94b8933c6ebc4b6fc499b1270f95e8f3d00e9ab772ecbfa71681825bc72c9eea",
+      "bytes": 3948,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "liuwuer",
+      "source": "public/textures/characters/liuwuer.png",
+      "sourceSha256": "7a9095abc3af62afdbfddbae7f4a2c98744dad453870277f53d934d5384c88ee",
+      "path": "public/models/characters-stream/portraits/liuwuer.webp",
+      "sha256": "c6114cfe4719e4e3b1eeefe405b2f1bc2cf41bab43834afda51e22b5a680c797",
+      "bytes": 4024,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jialan",
+      "source": "public/textures/characters/jialan.png",
+      "sourceSha256": "34da7cfdf7d40dd2554ce01d591fe4fcb31fb16895dbe9399f1f1380cfd05339",
+      "path": "public/models/characters-stream/portraits/jialan.webp",
+      "sha256": "c15615220cb1eb4dd5ee6fd55e27409aff17778161c837b27f957495b0bd506e",
+      "bytes": 4316,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiajun",
+      "source": "public/textures/characters/jiajun.png",
+      "sourceSha256": "aaecd735006a0cd3d8758aad89d53c34d88bb7e0e4e2d11acefe687dab29a6bb",
+      "path": "public/models/characters-stream/portraits/jiajun.webp",
+      "sha256": "dd369e07d67b4db19f9fcc7b386b96cf5c911b9560c7a87bbe3b73f247563bae",
+      "bytes": 4366,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jinrong",
+      "source": "public/textures/characters/jinrong.png",
+      "sourceSha256": "950e9a2596397037a96bf8f285009da62bf6685b3c2162f59acb59fd79198eff",
+      "path": "public/models/characters-stream/portraits/jinrong.webp",
+      "sha256": "fe33102f1cacff1d57cc9c9f36c771109c313cf48d8c0b5813d39b906ee90569",
+      "bytes": 4220,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xiagui",
+      "source": "public/textures/characters/xiagui.png",
+      "sourceSha256": "d817716ea50d0cd1cfe13c8c6adc49085e2c1d0752fbe6c0786802bde618d343",
+      "path": "public/models/characters-stream/portraits/xiagui.webp",
+      "sha256": "1d3e375bc31ac44fef13050df0f85c1458b74e7d1ba217b2fd35acfe9b9644cf",
+      "bytes": 4932,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jinghuan",
+      "source": "public/textures/characters/jinghuan.png",
+      "sourceSha256": "6c971ac57d4fceee93913dedf97ab0fbacd98d6b291a940478ffed63ecedcd72",
+      "path": "public/models/characters-stream/portraits/jinghuan.webp",
+      "sha256": "d2e1e06a405991a74cfdae0d1c11188f30d1e3b107ca7f10bb4911a3959fd8e7",
+      "bytes": 5638,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "nuni",
+      "source": "public/textures/characters/nuni.png",
+      "sourceSha256": "069440f5a4bff388c3462afdbbc4e70f3ff9692e1ada16dc775b759642f1e4e0",
+      "path": "public/models/characters-stream/portraits/nuni.webp",
+      "sha256": "cc66d43c1df54a087bc53f278d5b603f2700e46db01f99f965617c3f91126236",
+      "bytes": 3468,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "ruhua",
+      "source": "public/textures/characters/ruhua.png",
+      "sourceSha256": "769911065ba721530e2df3301501ef81c4980ed486285dfbbb239839b7ef3a34",
+      "path": "public/models/characters-stream/portraits/ruhua.webp",
+      "sha256": "6ccd435848de4e6285b2c076766ca3d9d7ea54cbb33ce644b9abd9295250a901",
+      "bytes": 4004,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "wenguan",
+      "source": "public/textures/characters/wenguan.png",
+      "sourceSha256": "d58ffd63fab3f049a621741ac05cb942f7917456f7a974a33b6a10acba8f92a3",
+      "path": "public/models/characters-stream/portraits/wenguan.webp",
+      "sha256": "776b794155384767994c08d7a953ef819e4505f5a3ce523d15ca3a29eb45945e",
+      "bytes": 4138,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "huoqi",
+      "source": "public/textures/characters/huoqi.png",
+      "sourceSha256": "5ec2ef941556e49fa59f691e1273c7e9f7333a422943f034af9f4edb77ef39b4",
+      "path": "public/models/characters-stream/portraits/huoqi.webp",
+      "sha256": "a415071dd174ac907ea44e473145e0aa7a1304ba084c866831b4d889832b1aba",
+      "bytes": 4074,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "baner",
+      "source": "public/textures/characters/baner.png",
+      "sourceSha256": "a96e861a8ed804fde967aecbdfdb34686ce7d85179774a2b1cacc7278e4efe29",
+      "path": "public/models/characters-stream/portraits/baner.webp",
+      "sha256": "589c48d92f9023930902e5fff8ef6fbea091ac7cdebf7e71ef0fec318817287e",
+      "bytes": 4364,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "caiming",
+      "source": "public/textures/characters/caiming.png",
+      "sourceSha256": "dc6a850bb4dbad9c31e518a9fe39c226a40220e9222cf5b1c87f80a119983eca",
+      "path": "public/models/characters-stream/portraits/caiming.webp",
+      "sha256": "3bb2b76cc7eb7e38736538535b3b2a11c06869cbdbebe15cce546024d3802ad7",
+      "bytes": 4208,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xiashouzhong",
+      "source": "public/textures/characters/xiashouzhong.png",
+      "sourceSha256": "2ea6c053a611d575ec50a2085f68a54093d5f45e37c6a1ec3d50b1022a2acad3",
+      "path": "public/models/characters-stream/portraits/xiashouzhong.webp",
+      "sha256": "24b017d9d03d8d7918192ee1dcf0dcba50aa8aca161fa57677ea45d89be03ea7",
+      "bytes": 4552,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "chunxian",
+      "source": "public/textures/characters/chunxian.png",
+      "sourceSha256": "8513c2ed45f072363a48f47de512e5a3018cbc604cb51789339ec7a74a43de52",
+      "path": "public/models/characters-stream/portraits/chunxian.webp",
+      "sha256": "7a79332a77951359b989b62c591fdd87c05f363352d418bcf6ab097a38d0edab",
+      "bytes": 4112,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiajing",
+      "source": "public/textures/characters/jiajing.png",
+      "sourceSha256": "9f0b171dbccd7fbd4a772bf82bf92fcd2e61301240907c420e2f4ab92a0835a4",
+      "path": "public/models/characters-stream/portraits/jiajing.webp",
+      "sha256": "c1207c470ecd210547628397c2c843e485bf62fbef45a5a1f72b401f5bec1c81",
+      "bytes": 4472,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiacong",
+      "source": "public/textures/characters/jiacong.png",
+      "sourceSha256": "9cc5e63f690ff589dc3f516390ae14cd45f3d5ff814814dfe6deb5e78b1e3e6b",
+      "path": "public/models/characters-stream/portraits/jiacong.webp",
+      "sha256": "91724e2d041985b574318e87442dfeb120f8bfce2a4170b8d90ea5208cb374af",
+      "bytes": 4444,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "wuxindengjia",
+      "source": "public/textures/characters/wuxindengjia.png",
+      "sourceSha256": "baa204216790e730816009785665ea47cb23f95ed0c5054b05cbb4508ad626e5",
+      "path": "public/models/characters-stream/portraits/wuxindengjia.webp",
+      "sha256": "6c1cf7f6720a8e8cc636d78292c5a2a8aa5a9fb63520c0cfb28714a721061686",
+      "bytes": 3898,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "ouguan",
+      "source": "public/textures/characters/ouguan.png",
+      "sourceSha256": "ea0d81139087e248d630c8abd2e402e6250fb44f661eaa859709bef95bcc99cd",
+      "path": "public/models/characters-stream/portraits/ouguan.webp",
+      "sha256": "034bf5670e7f6516859fe2d50a37fbd386058e4579f68ce5f2c961db8b2d3946",
+      "bytes": 4438,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "fangguan",
+      "source": "public/textures/characters/fangguan.png",
+      "sourceSha256": "ab25e30951b0fb59ea6c239cf809bb4055745f744c076caac2d423e276c27d3b",
+      "path": "public/models/characters-stream/portraits/fangguan.webp",
+      "sha256": "b10bad7c2b73bc197a8cb67292d10230cbb036292f95765985677c98817d17a7",
+      "bytes": 4142,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xinger",
+      "source": "public/textures/characters/xinger.png",
+      "sourceSha256": "52bde5c1a95b89a13d723f864f7b05eef817205523ce2031bfc48053dc04abe7",
+      "path": "public/models/characters-stream/portraits/xinger.webp",
+      "sha256": "a67f8360ed114a727b62bd837c3881e9807b8fe7438fcfbaa283ad89cb0dff05",
+      "bytes": 3950,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xiuju",
+      "source": "public/textures/characters/xiuju.png",
+      "sourceSha256": "775d21f8ac752d59ac713ebe23292ef9915d60f5b84d7c7e0d6274002d2603ed",
+      "path": "public/models/characters-stream/portraits/xiuju.webp",
+      "sha256": "931819c995625da07bfe5a726c5930b0afb8d8cb5af3f8d48469a8826e1c263b",
+      "bytes": 3918,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "liwen",
+      "source": "public/textures/characters/liwen.png",
+      "sourceSha256": "6d607b1d3cde5393a58088c1921e36547908733737f1758b40d83fb304142157",
+      "path": "public/models/characters-stream/portraits/liwen.webp",
+      "sha256": "eca0cda6ff6814f995c69559ee281d70bf06202091ea6261adedd791bb527928",
+      "bytes": 4002,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "liqi",
+      "source": "public/textures/characters/liqi.png",
+      "sourceSha256": "d7e374a17e1130e1ecde08a55fa9fee50d06e78f1e612519dd5ff2ae4c423db1",
+      "path": "public/models/characters-stream/portraits/liqi.webp",
+      "sha256": "c069291e00eda8958ef2ac602f7656ea05c25341745a8c7dd18ef78aca4d4bf3",
+      "bytes": 4106,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xingxiuyan",
+      "source": "public/textures/characters/xingxiuyan.png",
+      "sourceSha256": "9fe0025a11793f0e193d14158e5e4d9fa5ce0cf477ab24ad117ca27b03b0c5a0",
+      "path": "public/models/characters-stream/portraits/xingxiuyan.webp",
+      "sha256": "47ed187952ffebe557dc98cabad71129833739bf0c7892048c34170fda8b41af",
+      "bytes": 3590,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "jiadairu",
+      "source": "public/textures/characters/jiadairu.png",
+      "sourceSha256": "fa6c78b2b7d2f56cb4ca84f6a00795e1da90541ee1d72415f01c7171dc253c34",
+      "path": "public/models/characters-stream/portraits/jiadairu.webp",
+      "sha256": "2ff68d70f262ea5dd069ea191837df3afa9e0bcd67b0e06b56818f8fc41efcb7",
+      "bytes": 3984,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "fenger",
+      "source": "public/textures/characters/fenger.png",
+      "sourceSha256": "69409c9f45bc5b42ecfbf3480fc28501942bb257c1ff28616129089092f32a12",
+      "path": "public/models/characters-stream/portraits/fenger.webp",
+      "sha256": "2675b4f7092a140e69ce1d3d9f04051263aab9e308fdb2f47932a8ec3e5eac05",
+      "bytes": 4296,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "shadajie",
+      "source": "public/textures/characters/shadajie.png",
+      "sourceSha256": "6f48a6639963a366c4f0d1560b27f673407fb236f49706f7b13c3602f94bae4f",
+      "path": "public/models/characters-stream/portraits/shadajie.webp",
+      "sha256": "630f323fc70aeb31a1413513463a4736ad0b6502043184702221a2820dbfc47a",
+      "bytes": 3834,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xiping",
+      "source": "public/textures/characters/xiping.png",
+      "sourceSha256": "0b082e9167679aada9fe600c6f987b17e1d32d55c56e80491719177b6172e4d0",
+      "path": "public/models/characters-stream/portraits/xiping.webp",
+      "sha256": "6ad0c651e8f736d941784b8e94a534876b6d8bc219202a935baccd0c02c90ba3",
+      "bytes": 5262,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "qiuwen",
+      "source": "public/textures/characters/qiuwen.png",
+      "sourceSha256": "4b693e29d9f048b7913c06415badf7d8af2783757fa8fcc4dce43704487468b2",
+      "path": "public/models/characters-stream/portraits/qiuwen.webp",
+      "sha256": "cd08b634427b7337914ee0b649d157b06eb2511923fe649502517f2eebb2f8a7",
+      "bytes": 3964,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "baoyong",
+      "source": "public/textures/characters/baoyong.png",
+      "sourceSha256": "f0100708be533437eb033595f1bcb2dbf9543c3d36005472f3f0aafb240ff604",
+      "path": "public/models/characters-stream/portraits/baoyong.webp",
+      "sha256": "25eb77dfc78fa1c3110cf989f10e0f8e9752f5e78d263cdef0e6e42375bb0e89",
+      "bytes": 4250,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "daopo",
+      "source": "public/textures/characters/daopo.png",
+      "sourceSha256": "b8385ca2fed7fa2f490c80f9bbb60424662387704c5ecdf6031f296ef64ef82e",
+      "path": "public/models/characters-stream/portraits/daopo.webp",
+      "sha256": "2b3e63121384a23365daaf68dcc445014eb6adc9d9b600c35bc6ba969974dd1d",
+      "bytes": 3734,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "zhenbaoyu",
+      "source": "public/textures/characters/zhenbaoyu.png",
+      "sourceSha256": "9beda7d6c6b5f9211a9c7b7864facab54c50ca3c86b5a5d860c1d2ea79991c46",
+      "path": "public/models/characters-stream/portraits/zhenbaoyu.webp",
+      "sha256": "8451fffa9db2208a7b7364b6b3aaad885f00fae861a6432138f89a4b395a0160",
+      "bytes": 4192,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "changshi",
+      "source": "public/textures/characters/changshi.png",
+      "sourceSha256": "19bedd5a85410e9f1d292c280a373e9083a04cc7e8b2ce43129661da4e8a45fa",
+      "path": "public/models/characters-stream/portraits/changshi.webp",
+      "sha256": "c9211548112f6d6bd98b73941d79b0669dfcffc81c67db16b85bbb10bb478098",
+      "bytes": 4600,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "youlaoniang",
+      "source": "public/textures/characters/youlaoniang.png",
+      "sourceSha256": "9dffb946f99a45eca4d02eafb2e6991b7675a77ddf247b659a38d3fe4f5c1eee",
+      "path": "public/models/characters-stream/portraits/youlaoniang.webp",
+      "sha256": "a7fd51c95a0b9beeef56d9e816dd01b39a6f927c072590f09ba118b7faa7854c",
+      "bytes": 3966,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "wangr",
+      "source": "public/textures/characters/wangr.png",
+      "sourceSha256": "aafe9bf1706adb9a519eb2cd149912c8e4d2dce0e0928a94ff68e6986672c1ff",
+      "path": "public/models/characters-stream/portraits/wangr.webp",
+      "sha256": "fd087aa951d492ea359e5fb69c30041f46c550d30ae57b63f7826efa934efad2",
+      "bytes": 3922,
+      "manifest": "public/textures/characters/extras.json",
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    }
+  ],
+  "totalBytes": 425234
+}

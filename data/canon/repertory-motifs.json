@@ -1,0 +1,524 @@
+{
+  "version": 1,
+  "sourceEdition": "wikisource-collated",
+  "reviewStatus": "source_checked",
+  "motifs": [
+    {
+      "id": "jade",
+      "title": "通灵宝玉",
+      "kind": "echo",
+      "nodes": [
+        {
+          "sceneId": "original80.001.dream-jade",
+          "beatId": "moment",
+          "paragraphId": "collated-001-p0014",
+          "note": "甄士隐在梦里借玉看，才认出上面的四个字，僧人便夺了回去。"
+        },
+        {
+          "sceneId": "original80.003.first-meeting",
+          "beatId": "ask-jade",
+          "paragraphId": "collated-003-p0022",
+          "note": "宝玉问起佩玉，黛玉说自己没有。"
+        },
+        {
+          "sceneId": "original80.003.first-meeting",
+          "beatId": "throw-jade",
+          "paragraphId": "collated-003-p0022",
+          "note": "听了这话，宝玉摘下自己那块玉，狠狠摔了出去。"
+        },
+        {
+          "sceneId": "original80.003.first-meeting",
+          "beatId": "soothe",
+          "paragraphId": "collated-003-p0022",
+          "note": "贾母从丫鬟手里接回玉，亲手给宝玉戴上。"
+        },
+        {
+          "sceneId": "original80.008.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-008-p0006",
+          "note": "莺儿听出，玉上的两句话恰和宝钗项圈上的两句相对。"
+        },
+        {
+          "sceneId": "original80.029.revisit",
+          "beatId": "rescue",
+          "paragraphId": "collated-029-p0017",
+          "note": "宝玉下死力砸玉，众人夺不下，赶来的袭人才把玉夺走。"
+        },
+        {
+          "sceneId": "original80.029.revisit",
+          "beatId": "cut",
+          "paragraphId": "collated-029-p0019",
+          "note": "袭人拿玉穗劝和，黛玉却夺过玉，剪断了穗子。"
+        },
+        {
+          "sceneId": "cheng120.094.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-094-p0015",
+          "note": "宝玉说换衣时把玉搁在炕桌上，袭人回头找，桌上空了。"
+        },
+        {
+          "sceneId": "cheng120.095.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-095-p0015",
+          "note": "贾母戴上眼镜端详送来的玉，疑心它怎么少了原来的光彩。"
+        },
+        {
+          "sceneId": "cheng120.117.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-117-p0002",
+          "note": "宝玉想把手里的玉还给和尚，袭人、紫鹃一起拦住他。"
+        },
+        {
+          "sceneId": "cheng120.117.take-jade",
+          "beatId": "moment",
+          "paragraphId": "collated-117-p0002",
+          "note": "宝钗上前把玉取走，叫袭人放手，让宝玉去见和尚。"
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "title": "桃花下的书",
+      "kind": "object",
+      "nodes": [
+        {
+          "sceneId": "original80.023.read-west",
+          "beatId": "read",
+          "paragraphId": "collated-023-p0022",
+          "note": "宝玉在桃树下展开《会真记》，风吹得书上也落满了花。"
+        },
+        {
+          "sceneId": "original80.023.read-west",
+          "beatId": "share",
+          "paragraphId": "collated-023-p0024",
+          "note": "黛玉放下葬花用具接过书，一气看完十六出。"
+        },
+        {
+          "sceneId": "original80.023.read-west",
+          "beatId": "tease",
+          "paragraphId": "collated-023-p0025",
+          "note": "书才读完，宝玉就借书里的话打趣，惹得黛玉红了脸。"
+        },
+        {
+          "sceneId": "original80.023.read-west",
+          "beatId": "leave",
+          "paragraphId": "collated-023-p0026",
+          "note": "袭人来寻，宝玉拿起书，辞别黛玉。"
+        },
+        {
+          "sceneId": "original80.023.opera",
+          "beatId": "sit",
+          "paragraphId": "collated-023-p0027",
+          "note": "书已被带走，黛玉在墙外听曲，又想起方才读过的落花流水。"
+        }
+      ]
+    },
+    {
+      "id": "petals",
+      "title": "落花",
+      "kind": "echo",
+      "nodes": [
+        {
+          "sceneId": "original80.023.read-west",
+          "beatId": "petals",
+          "paragraphId": "collated-023-p0022",
+          "note": "宝玉怕花瓣被踩，把桃花兜到池边，看它们流出沁芳闸。"
+        },
+        {
+          "sceneId": "original80.023.read-west",
+          "beatId": "arrive",
+          "paragraphId": "collated-023-p0023",
+          "note": "地上还剩许多，黛玉带着花锄、花囊和花帚来了。"
+        },
+        {
+          "sceneId": "original80.027.burial",
+          "beatId": "carry",
+          "paragraphId": "collated-027-p0017",
+          "note": "这回落的是凤仙、石榴等花，宝玉兜着花去寻旧日葬桃花的地方。"
+        },
+        {
+          "sceneId": "original80.027.burial",
+          "beatId": "verse",
+          "paragraphId": "collated-027-p0018",
+          "note": "吟诗人从收葬落花，想到自己有一天又由谁来收葬。"
+        },
+        {
+          "sceneId": "original80.062.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-062-p0022",
+          "note": "芍药落了湘云一身，她却拿帕子包起一包花瓣作枕。"
+        }
+      ]
+    },
+    {
+      "id": "kerchief",
+      "title": "手帕",
+      "kind": "echo",
+      "nodes": [
+        {
+          "sceneId": "original80.026.handkerchief",
+          "beatId": "moment",
+          "paragraphId": "collated-026-p0009",
+          "note": "坠儿来追问丢失的帕子，贾芸从袖里取出的却是自己的。"
+        },
+        {
+          "sceneId": "original80.027.butterflies",
+          "beatId": "hear",
+          "paragraphId": "collated-027-p0005",
+          "note": "滴翠亭里，坠儿让小红认帕，小红认下了这块帕子。"
+        },
+        {
+          "sceneId": "original80.034.entrusted",
+          "beatId": "moment",
+          "paragraphId": "collated-034-p0007",
+          "note": "另有两方帕子，是宝玉交给晴雯，请她带给黛玉的。"
+        },
+        {
+          "sceneId": "original80.034.railing",
+          "beatId": "moment",
+          "paragraphId": "collated-034-p0008",
+          "note": "晴雯带帕进院，春纤正在栏上晾帕，摆手说黛玉睡下了。"
+        },
+        {
+          "sceneId": "original80.034.revisit",
+          "beatId": "deliver",
+          "paragraphId": "collated-034-p0008",
+          "note": "听说是家常旧帕，黛玉想了一会儿才叫放下。晴雯仍不明白。"
+        },
+        {
+          "sceneId": "original80.034.revisit",
+          "beatId": "inscribe",
+          "paragraphId": "collated-034-p0009",
+          "note": "晴雯走后，黛玉叫人掌灯，提笔在两方旧帕上写诗。"
+        },
+        {
+          "sceneId": "cheng120.097.revisit",
+          "beatId": "old-cloth",
+          "paragraphId": "collated-097-p0013",
+          "note": "黛玉撇开白绢，要有字的。紫鹃这才让雪雁取出那块题诗的旧帕。"
+        },
+        {
+          "sceneId": "cheng120.097.revisit",
+          "beatId": "burn-cloth",
+          "paragraphId": "collated-097-p0014",
+          "note": "紫鹃两手都在扶她，黛玉趁这时把旧帕投进了火盆。"
+        },
+        {
+          "sceneId": "cheng120.098.last-words",
+          "beatId": "moment",
+          "paragraphId": "collated-098-p0014",
+          "note": "宝玉追问临终情形，紫鹃把焚帕的经过也告诉了他。"
+        }
+      ]
+    },
+    {
+      "id": "fan",
+      "title": "扇子",
+      "kind": "echo",
+      "nodes": [
+        {
+          "sceneId": "original80.027.butterflies",
+          "beatId": "chase",
+          "paragraphId": "collated-027-p0004",
+          "note": "宝钗从袖里取扇扑蝶，一路追到滴翠亭。"
+        },
+        {
+          "sceneId": "original80.028.exchange",
+          "beatId": "pendant",
+          "paragraphId": "collated-028-p0030",
+          "note": "廊下初识琪官，宝玉解下自己扇上的玉玦相赠。"
+        },
+        {
+          "sceneId": "original80.028.missing-pendant",
+          "beatId": "notice",
+          "paragraphId": "collated-028-p0031",
+          "note": "回园袭人问起扇坠，宝玉说是在马上丢的。"
+        },
+        {
+          "sceneId": "original80.031.revisit",
+          "beatId": "tear",
+          "paragraphId": "collated-031-p0006",
+          "note": "晴雯撕开宝玉递来的扇子，宝玉笑着还要听。"
+        },
+        {
+          "sceneId": "original80.031.revisit",
+          "beatId": "another",
+          "paragraphId": "collated-031-p0006",
+          "note": "麝月来劝，手里的扇子也被宝玉拿去让晴雯撕了。"
+        },
+        {
+          "sceneId": "original80.031.revisit",
+          "beatId": "gather",
+          "paragraphId": "collated-031-p0006",
+          "note": "撕扇的人倦了，佳蕙过来拾走破扇。"
+        },
+        {
+          "sceneId": "original80.032.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-032-p0004",
+          "note": "袭人怕宝玉热，赶来送扇，他一时竟没看清来的是谁。"
+        },
+        {
+          "sceneId": "original80.062.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-062-p0022",
+          "note": "湘云醉卧石凳，扇子落在地上，半被芍药花瓣埋住。"
+        }
+      ]
+    },
+    {
+      "id": "sash",
+      "title": "大红汗巾",
+      "kind": "object",
+      "nodes": [
+        {
+          "sceneId": "original80.028.exchange",
+          "beatId": "sashes",
+          "paragraphId": "collated-028-p0030",
+          "note": "琪官解下大红汗巾送给宝玉，换得他系着的松花色汗巾。"
+        },
+        {
+          "sceneId": "original80.028.missing-pendant",
+          "beatId": "notice",
+          "paragraphId": "collated-028-p0031",
+          "note": "袭人昨夜见红汗巾系在宝玉腰间，清早竟换到了自己身上。她把它掷进空箱。"
+        },
+        {
+          "sceneId": "original80.033.summons",
+          "beatId": "moment",
+          "paragraphId": "collated-033-p0003",
+          "note": "长史官追问红汗巾怎么到了宝玉腰间，宝玉一下答不出话。"
+        }
+      ]
+    },
+    {
+      "id": "begonias",
+      "title": "两盆白海棠",
+      "kind": "object",
+      "nodes": [
+        {
+          "sceneId": "original80.037.invitations",
+          "beatId": "moment",
+          "paragraphId": "collated-037-p0006",
+          "note": "听说带来了两盆花，宝玉吩咐送到自己屋里，先赶去赴约。"
+        },
+        {
+          "sceneId": "original80.037.poetry-club",
+          "beatId": "roles",
+          "paragraphId": "collated-037-p0010",
+          "note": "李纨来时见人抬进两盆白海棠，便提议拿它们作诗题。"
+        },
+        {
+          "sceneId": "original80.037.haitang-gifts",
+          "beatId": "moment",
+          "paragraphId": "collated-037-p0025",
+          "note": "另一边，袭人让人摆好两盆海棠，又封了银子赏抬花的人。"
+        }
+      ]
+    },
+    {
+      "id": "poems",
+      "title": "诗稿",
+      "kind": "echo",
+      "nodes": [
+        {
+          "sceneId": "original80.037.poetry-club",
+          "beatId": "timer",
+          "paragraphId": "collated-037-p0011",
+          "note": "限时的香点起来，探春头一个写好，改了几处交给迎春。"
+        },
+        {
+          "sceneId": "original80.037.poetry-club",
+          "beatId": "transcribe",
+          "paragraphId": "collated-037-p0011",
+          "note": "宝钗已经誊好，宝玉一看香只剩一寸，自己才有四句。"
+        },
+        {
+          "sceneId": "original80.037.poetry-club",
+          "beatId": "finish",
+          "paragraphId": "collated-037-p0018",
+          "note": "轮到众人催黛玉交卷，她提笔一挥，把写好的稿子掷给大家。"
+        },
+        {
+          "sceneId": "original80.049.invitation",
+          "beatId": "moment",
+          "paragraphId": "collated-049-p0003",
+          "note": "香菱又拿出一稿，这一回众人看了，直说要请她入社。"
+        },
+        {
+          "sceneId": "original80.064.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-064-p0017",
+          "note": "读过黛玉的五首咏史诗，宝玉在后面添上《五美吟》的题名。"
+        },
+        {
+          "sceneId": "original80.076.tea",
+          "beatId": "copy",
+          "paragraphId": "collated-076-p0054",
+          "note": "妙玉请黛玉、湘云重念刚才的联句，自己一一记在纸上。"
+        },
+        {
+          "sceneId": "original80.076.tea",
+          "beatId": "write",
+          "paragraphId": "collated-076-p0054",
+          "note": "这一次妙玉也接着写，把续好的诗递给两人。"
+        },
+        {
+          "sceneId": "cheng120.097.revisit",
+          "beatId": "burn-pages",
+          "paragraphId": "collated-097-p0014",
+          "note": "黛玉把手边的诗稿放下，又拾起投进火里。这里没说稿上是哪几首。"
+        },
+        {
+          "sceneId": "cheng120.097.revisit",
+          "beatId": "remains",
+          "paragraphId": "collated-097-p0014",
+          "note": "雪雁进门时没看清扔的是什么，抢出残纸踩火，已经所剩无几。"
+        },
+        {
+          "sceneId": "cheng120.098.last-words",
+          "beatId": "moment",
+          "paragraphId": "collated-098-p0014",
+          "note": "宝玉从紫鹃口中听到了焚稿的经过。"
+        }
+      ]
+    },
+    {
+      "id": "gauze",
+      "title": "窗纱",
+      "kind": "echo",
+      "nodes": [
+        {
+          "sceneId": "original80.040.window-gauze",
+          "beatId": "gauze",
+          "paragraphId": "collated-040-p0005",
+          "note": "在潇湘馆，贾母讲起软烟罗，银红的那一种又叫霞影纱。"
+        },
+        {
+          "sceneId": "original80.079.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-079-p0001",
+          "note": "黛玉说如今窗上糊的都是霞影纱，就拿眼前的颜色帮宝玉改祭文。"
+        }
+      ]
+    },
+    {
+      "id": "qiao-name",
+      "title": "巧姐的名字",
+      "kind": "echo",
+      "nodes": [
+        {
+          "sceneId": "original80.042.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-042-p0003",
+          "note": "听说孩子生在七月初七，刘姥姥取了个巧字，盼她遇难成祥。"
+        },
+        {
+          "sceneId": "cheng120.113.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-113-p0005",
+          "note": "凤姐告诉巧姐，眼前这位姥姥替她取了名字，就像干娘一样。"
+        },
+        {
+          "sceneId": "cheng120.113.entrust",
+          "beatId": "trust",
+          "paragraphId": "collated-113-p0007",
+          "note": "金镯子留了下来。凤姐说起多病的巧姐，把女儿也托付给姥姥。"
+        },
+        {
+          "sceneId": "cheng120.119.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-119-p0008",
+          "note": "平儿请巧姐的干娘刘姥姥想办法，又将巧姐扮作青儿，护她乘车离府。"
+        }
+      ]
+    },
+    {
+      "id": "cloak",
+      "title": "雀金裘",
+      "kind": "object",
+      "nodes": [
+        {
+          "sceneId": "original80.052.revisit",
+          "beatId": "inspect",
+          "paragraphId": "collated-052-p0018",
+          "note": "灯挪近了，晴雯看出衣料是孔雀金线织的。"
+        },
+        {
+          "sceneId": "original80.052.revisit",
+          "beatId": "thread",
+          "paragraphId": "collated-052-p0018",
+          "note": "晴雯勉强坐起，只叫麝月帮忙拈线。"
+        },
+        {
+          "sceneId": "original80.052.revisit",
+          "beatId": "stitch",
+          "paragraphId": "collated-052-p0018",
+          "note": "小竹弓绷住里侧，晴雯照着原来的纹样织补，几针就要歇一歇。"
+        },
+        {
+          "sceneId": "original80.052.revisit",
+          "beatId": "finish",
+          "paragraphId": "collated-052-p0018",
+          "note": "自鸣钟敲了四下，晴雯剔起绒毛，麝月和宝玉都说看不出补痕。"
+        },
+        {
+          "sceneId": "cheng120.089.revisit",
+          "beatId": "moment",
+          "paragraphId": "collated-089-p0003",
+          "note": "焙茗送来晴雯补过的那件雀金裘。宝玉起初叫包回去，听他再劝才穿上。"
+        }
+      ]
+    },
+    {
+      "id": "lot",
+      "title": "牡丹花签",
+      "kind": "object",
+      "nodes": [
+        {
+          "sceneId": "original80.063.flower-lots",
+          "beatId": "draw",
+          "paragraphId": "collated-063-p0004",
+          "note": "宝钗先摇签筒，抽出一支画着牡丹的签。"
+        },
+        {
+          "sceneId": "original80.063.flower-lots",
+          "beatId": "sing",
+          "paragraphId": "collated-063-p0006",
+          "note": "众人为这支签举杯，宝钗喝过酒，请芳官唱曲。"
+        },
+        {
+          "sceneId": "original80.063.flower-lots",
+          "beatId": "return",
+          "paragraphId": "collated-063-p0008",
+          "note": "宝玉拿着签反复念诗，湘云一把夺过，掷还宝钗。"
+        }
+      ]
+    },
+    {
+      "id": "swords",
+      "title": "鸳鸯剑",
+      "kind": "object",
+      "nodes": [
+        {
+          "sceneId": "original80.066.swords",
+          "beatId": "moment",
+          "paragraphId": "collated-066-p0005",
+          "note": "贾琏把定礼交给尤三姐。她抽开一看，原来是两把剑合在一起。"
+        },
+        {
+          "sceneId": "original80.066.promise-question",
+          "beatId": "doubt",
+          "paragraphId": "collated-066-p0007",
+          "note": "柳湘莲向宝玉打听尤家姊妹，说起自己后悔留下这剑作定礼。"
+        },
+        {
+          "sceneId": "original80.066.return-gift",
+          "beatId": "moment",
+          "paragraphId": "collated-066-p0007",
+          "note": "听说还要出去再议，三姐自己摘下剑，走出来退还定礼。"
+        }
+      ]
+    }
+  ]
+}

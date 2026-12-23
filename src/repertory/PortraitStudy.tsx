@@ -1,0 +1,162 @@
+import {viewResources} from './viewResources';
+import {Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {Canvas, useThree} from '@react-three/fiber';
+import {useGLTF} from '@react-three/drei';
+import {cloneActorRig,disposeActorRig} from './actorRig';
+import * as THREE from 'three';
+import {ChevronLeft, ChevronRight, RotateCcw} from 'lucide-react';
+import {applyHandPose} from '../scene/characterHands';
+import {agentIds} from '../simulation/types';
+import {actorURL, reserveStage, retryStage, useStageResource} from './resources';
+import {rigOf, morph} from './rig';
+import {RenderGuard, supportsStage} from './RenderGuard';
+import type {Appearance} from './wardrobe';
+import type {RepertoryCharacter} from './data';
+
+const views={face:'面容',cloth:'衣饰',whole:'全身'};
+const moods={calm:'静观',smile:'浅笑',sorrow:'含愁',surprise:'惊讶'};
+type View = keyof typeof views;
+type Mood = keyof typeof moods;
+type StudyProps={url:string;id:string;angle:number;mood:Mood;view:View;ready:(url:string)=>void};
+
+function Model({url,id,angle,mood,view,ready}:StudyProps) {
+  const source=useGLTF(url,import.meta.env.BASE_URL+'draco/').scene;
+  useStageResource(url,source,'actor');
+  const handles=useMemo(viewResources,[source]);
+  useLayoutEffect(()=>handles.dispose,[handles]);
+  const {camera,size,invalidate}=useThree();
+  const {model,rig,top,chin,brow}=useMemo(()=>{
+    const model=cloneActorRig(source);
+    handles.prepare(model);
+    const rig=rigOf(model,id);
+    applyHandPose(rig,'wait',0,false,0,true);
+    for(const limb of ['leftArm','rightArm','leftForearm','rightForearm']){
+      rig['cloth_'+limb]?.quaternion.copy(rig[limb].quaternion);
+    }
+    model.updateMatrixWorld(true);
+    const head=new THREE.Box3().setFromObject(rig.head,true);
+    const face=new THREE.Box3().setFromObject(rig.face,true);
+    return {model,rig,top:head.max.y,chin:face.min.y,brow:face.max.y};
+  },[source,id,handles]);
+  useLayoutEffect(()=>()=>disposeActorRig(model),[model]);
+  useLayoutEffect(()=>{
+    for(const part of [rig.face,rig.lashes,rig.brows]){
+      morph(part,'smile',mood==='smile'?.61:0);
+      morph(part,'sorrow',mood==='sorrow'?.43:0);
+      morph(part,'surprise',mood==='surprise'?.81:0);
+      morph(part,'speak',0);morph(part,'blink',0);
+    }
+    rig.head.rotation.set(mood==='sorrow'?.102:mood==='surprise'?-.046:0,0,mood==='smile'?-.048:0);
+    for(const eye of [rig.leftEye,rig.rightEye])if(eye)eye.rotation.set(
+      mood==='sorrow'?.092:mood==='surprise'?-.067:0,
+      -.068*Math.sin(angle*Math.PI/180),0);
+    const aspect=size.width/Math.max(1,size.height);
+    const height=view==='whole'?top*1.132:view==='cloth'?Math.max(1.29,.92/aspect):Math.max(top-chin+.209,.52,.407/aspect);
+    const y=view==='whole'?top*.493:view==='cloth'?brow*.595:top-height*.426;
+    if(camera instanceof THREE.PerspectiveCamera){
+      camera.position.set(0,y+height*(view==='whole'?.052:.008),height*.5/Math.tan(camera.fov*Math.PI/360));
+      camera.lookAt(0,y,0);camera.updateProjectionMatrix();
+    }
+    invalidate();ready(url);
+  },[view,mood,angle,rig,top,chin,brow,camera,size,ready,url,invalidate]);
+  return <group rotation-y={angle*Math.PI/180}>
+    <primitive object={model} dispose={null}/>
+  </group>;
+}
+
+function Context({fail}:{fail:()=>void}){
+  const {gl,scene,camera}=useThree();
+  // A demand-rendered WebGL canvas clears between frames. The QA build
+  // can inspect a frame without keeping a second colour buffer alive.
+  useLayoutEffect(()=>{
+    if(import.meta.env.MODE!=='test')return;
+    const lab=window as Window & {__portraitTest?:()=>string};
+    lab.__portraitTest=()=>{
+      gl.render(scene,camera);
+      return gl.domElement.toDataURL();
+    };
+    return ()=>{delete lab.__portraitTest};
+  },[gl,scene,camera]);
+  useEffect(()=>{
+    gl.domElement.addEventListener('webglcontextlost',fail,{once:true});
+    return ()=>gl.domElement.removeEventListener('webglcontextlost',fail);
+  },[gl,fail]);
+  return null;
+}
+
+const normalise=(angle:number)=>((Math.round(angle)+180)%360+360)%360-180;
+
+export default function PortraitStudy({person,looks,watch,initial}:{person:RepertoryCharacter;initial?:string;looks:Appearance[];watch:(look:Appearance)=>void}) {
+  const id=person.modelId!;
+  const [available]=useState(supportsStage);
+  const [view,focus]=useState<View>('face');
+  const [mood,express]=useState<Mood>('calm');
+  const [angle,turn]=useState(-12);
+  const [detail,setDetail]=useState(false);
+  const [failed,fail]=useState(false);
+  const [revision,reload]=useState(0);
+  const [loaded,ready]=useState('');
+  const pointer=useRef<{id:number;x:number;yaw:number}|null>(null);
+  const [outfit,wear]=useState(looks.find(a=>a.key===initial)?.key??looks[0]?.key??id);
+  const look=looks.find(a=>a.key===outfit);
+  const high=outfit===id&&agentIds.some(a=>a===id);
+  const url=actorURL(outfit,detail&&high);
+  const fallback=useCallback(()=>fail(true),[]);
+  useLayoutEffect(()=>{
+    if(!failed&&available)return reserveStage([url]);
+  },[url,available,failed,revision]);
+  const rotate=(by:number)=>turn(value=>normalise(value+by));
+  return <section className="portrait-study" aria-label={person.name+'的三维造型'} data-character={id} data-outfit={outfit}>
+    <div className="study-views">
+      {(Object.keys(views) as View[]).map(k=><button key={k} onClick={()=>focus(k)} aria-pressed={k===view}>{views[k]}</button>)}
+      {high&&<button aria-pressed={detail} onClick={()=>{fail(false);ready('');setDetail(!detail)}} title="按需载入精细模型">精细</button>}
+    </div>
+    <div className="study-picture" data-ready={loaded===url&&!failed} data-angle={angle}
+      onPointerDown={e=>{
+        if(failed||!available)return;
+        pointer.current={id:e.pointerId,x:e.clientX,yaw:angle};
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }}
+      onPointerMove={e=>{
+        const start=pointer.current;
+        if(start?.id===e.pointerId)turn(normalise(start.yaw+(e.clientX-start.x)*295/Math.max(240,e.currentTarget.clientWidth)));
+      }}
+      onLostPointerCapture={()=>{pointer.current=null}}>
+      {available&&!failed?<RenderGuard key={revision} fallback={null} onFailure={fallback}>
+        <Canvas frameloop="demand" dpr={[1,1.8]} camera={{near:.025,far:18,fov:27,position:[0,1.46,1.48]}}
+          gl={{antialias:true,alpha:true,toneMapping:THREE.ACESFilmicToneMapping,toneMappingExposure:1.05}}>
+          <Context fail={fallback}/>
+          <hemisphereLight args={['#fff5eb','#c08c80',1.29]}/>
+          <directionalLight position={[-3.6,2.9,4.6]} color="#fff0e2" intensity={2.06}/>
+          <directionalLight position={[3.1,1.6,3.8]} color="#d7ebff" intensity={.66}/>
+          <directionalLight position={[2.1,2.2,-2.2]} color="#ffe6c8" intensity={2.23}/>
+          <Suspense fallback={null}><Model {...{url,id,mood,view,angle,ready}}/></Suspense>
+        </Canvas>
+        {loaded!==url&&<p role="status" className="study-status">正在展开衣冠…</p>}
+      </RenderGuard>:<div className="study-status" role="alert">暂时无法显示立体造型
+        {available&&<button onClick={()=>{retryStage([url]);fail(false);ready('');reload(n=>n+1)}}>重试</button>}
+      </div>}
+      <span aria-hidden="true">{person.name}</span>
+    </div>
+    <div className="study-turn">
+      <button onClick={()=>rotate(-45)} aria-label="向左转动"><ChevronLeft size={17}/></button>
+      <input type="range" aria-label="人物转角" min="-180" max="180" value={angle} aria-valuetext={angle+' 度'} onChange={e=>turn(Number(e.target.value))}/>
+      <button onClick={()=>rotate(45)} aria-label="向右转动"><ChevronRight size={17}/></button>
+      <button onClick={()=>turn(0)} aria-label="转回正面"><RotateCcw size={16}/></button>
+    </div>
+    <div className="study-moods">
+      {(Object.keys(moods) as Mood[]).map(k=><button key={k} onClick={()=>express(k)} aria-pressed={mood===k}>{moods[k]}</button>)}
+    </div>
+    {look&&<div className="study-costumes">
+      {looks.length>1&&<select aria-label="按回目换装" value={look.key} onChange={e=>{
+        wear(e.target.value);setDetail(false);fail(false);ready('');
+      }}>
+        {looks.map(a=><option key={a.key} value={a.key}>{a.label}</option>)}
+      </select>}
+      <button className="study-entrance" onClick={()=>watch(look)}>
+        <span>看第 {look.scene.chapter} 回 · {look.scene.title}</span><ChevronRight size={15}/>
+      </button>
+    </div>}
+    <small>左右拖动可转身。衣冠、神情均为艺术设计。</small>
+  </section>;
+}

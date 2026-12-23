@@ -1,19 +1,45 @@
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Images,Moon,Sun,X,Expand,View,BookOpen} from 'lucide-react';
 import {useGarden} from '../state/store';
+import {dailyGuestName,dailyNotice,dailyStop} from '../scene/dailySchedule';
+import {UsersRound,Clapperboard} from 'lucide-react';
+import {revisit} from '../repertory/navigation';
 export interface Art {id:string;n:number;title:string;placeId:string|null;url:string;thumbnail:string;chapters:number[];width:number;height:number;sourceTitle:string;sourceUrl:string}
 let catalogue:Promise<Art[]>|undefined;
 function useArt(){const [images,setImages]=useState<Art[]>([]),[status,setStatus]=useState<'loading'|'ready'|'error'>('loading'),[attempt,setAttempt]=useState(0);useEffect(()=>{let live=true;setStatus('loading');catalogue??=fetch(import.meta.env.BASE_URL+'art/manifest.json').then(r=>{if(!r.ok)throw Error('图录载入失败');return r.json()});catalogue.then(items=>{if(live){setImages(items);setStatus('ready')}}).catch(()=>{catalogue=undefined;if(live)setStatus('error')});return()=>{live=false}},[attempt]);return {images,status,retry:()=>{catalogue=undefined;setAttempt(n=>n+1)}}}
 const url=(path:string)=>import.meta.env.BASE_URL+path;
 export function AtmosphereControl(){const time=useGarden(s=>s.timeOfDay);return <div className="atmosphere-control" aria-label="园林光照"><button aria-pressed={time==='day'} onClick={()=>useGarden.setState({timeOfDay:'day'})}><Sun size={15}/>晨光</button><button aria-pressed={time==='night'} onClick={()=>useGarden.setState({timeOfDay:'night'})}><Moon size={15}/>月夜</button></div>}
 export function GalleryButton(){return <button className="gallery-open" onClick={()=>useGarden.setState({galleryOpen:true,activeImageId:null})}><Images size={17}/>园景图录</button>}
-export function PlaceReference({placeId}:{placeId:string}){const {images:all}=useArt(),s=useGarden();const pics=all.filter(a=>a.placeId===placeId&&(s.spoilerLimit===null||Math.min(...a.chapters)<=s.spoilerLimit));const selected=pics[0];if(!selected)return null;return <figure className="place-reference"><button onClick={()=>useGarden.setState({galleryOpen:true,activeImageId:selected.id})} aria-label={'放大'+selected.title}><img src={url(selected.url)} alt={selected.title+'，孙温绘本原图'} loading="lazy" width={selected.width} height={selected.height}/><span><Expand size={15}/>孙温绘本</span></button><figcaption>清代绘本原图 · 点击对照建筑与色彩</figcaption></figure>}
+export function PlaceReference({placeId}:{placeId:string}){const {images:all}=useArt(),s=useGarden();const pics=all.filter(a=>a.placeId===placeId&&(s.spoilerLimit===null||Math.min(...a.chapters)<=s.spoilerLimit));const selected=pics[0];if(!selected)return null;return <figure className="place-reference"><button onClick={()=>useGarden.setState({galleryOpen:true,activeImageId:selected.id})} aria-label={'放大'+selected.title}><img src={url(selected.thumbnail)} alt={selected.title+'，孙温绘本缩略图'} loading="lazy" width={selected.width} height={selected.height}/><span><Expand size={15}/>孙温绘本</span></button><figcaption>清代绘本 · 点击放大原图</figcaption></figure>}
+function allowDaily(progress:number|null){return progress===null||progress>=38}
+function toggleDaily(enabled:boolean){
+ useGarden.setState(enabled?{daily:true,closeView:true,hotspotId:null,cutaway:false}:{daily:false});
+}
+export function DailyControl(){
+ const s=useGarden();
+ if(!allowDaily(s.spoilerLimit))return null;
+ const places=s.data?.places.filter(place=>dailyStop(place.id,s.timeOfDay));
+ return <>
+  <button aria-pressed={s.daily} onClick={()=>toggleDaily(!s.daily)}><UsersRound size={16}/>园中日常</button>
+  <p className="daily-hint">{s.timeOfDay==='day'?'晨光':'夜景'}可访{places?.map(p=>p.name).join('、')}。{s.daily?dailyNotice:'取意第 37 至 38 回的游园编排。'}</p>
+ </>;
+}
 export function ViewControls(){
  const s=useGarden(),p=s.data?.manifest.places.find(p=>p.id===s.selectedPlaceId);
  if(!p)return null;
  const inside=s.hotspotId===p.id+'-study';
+ const stop=allowDaily(s.spoilerLimit)&&s.tourState.status==='idle'&&dailyStop(p.id,s.timeOfDay);
+ const visiting=!!stop&&s.daily&&s.closeView&&!s.hotspotId;
  return <>
-  <div className="view-controls"><button aria-pressed={!s.hotspotId} onClick={()=>useGarden.setState({hotspotId:null,cutaway:false,closeView:false})}><View size={14}/>院落全貌</button>{p.interiorCamera&&<button aria-pressed={inside&&!s.cutaway} onClick={()=>useGarden.setState({hotspotId:p.id+'-study',cutaway:false})}><BookOpen size={14}/>{p.id==='daguanlou'?'层楼细看':'屋内陈设'}</button>}<button aria-pressed={inside&&s.cutaway} onClick={()=>useGarden.setState({hotspotId:p.id+'-study',cutaway:true})}><Expand size={14}/>剖视结构</button></div>
+  <div className="view-controls"><button aria-pressed={!s.hotspotId&&!visiting} onClick={()=>useGarden.setState({hotspotId:null,cutaway:false,closeView:false})}><View size={14}/>院落全貌</button>{p.interiorCamera&&<button aria-pressed={inside&&!s.cutaway} onClick={()=>useGarden.setState({hotspotId:p.id+'-study',cutaway:false})}><BookOpen size={14}/>{p.id==='daguanlou'?'层楼细看':'屋内陈设'}</button>}<button aria-pressed={inside&&s.cutaway} onClick={()=>useGarden.setState({hotspotId:p.id+'-study',cutaway:true})}><Expand size={14}/>剖视结构</button></div>
+  {stop&&<div className="daily-visit">
+   <button aria-pressed={visiting} onClick={()=>toggleDaily(!visiting)}><UsersRound size={15}/> {stop.activity} <span>{stop.people.map(id=>s.data?.characters.find(person=>person.id===id)?.name??dailyGuestName(id)).join('、')}</span></button>
+   {visiting&&<p className="daily-hint">{stop.staging&&<>{stop.staging}<br/></>}{dailyNotice}</p>}
+  </div>}
+  {p.id==='xiaoxiangguan'&&(s.spoilerLimit===null||s.spoilerLimit>=23)&&s.tourState.status==='idle'&&
+    <div className="daily-visit"><button aria-haspopup="dialog" onClick={()=>revisit({sketch:'morning'})}>
+      <Clapperboard size={15}/>潇湘晨读<span>原创小景 · 三镜</span>
+    </button></div>}
   <label className="detail-point-picker"><span>院内细节</span><select value={s.hotspotId??''} onChange={event=>useGarden.setState({hotspotId:event.target.value||null,cutaway:false})}><option value="">选择一处细看</option>{p.hotspots.map((point,index)=><option key={point.id} value={point.id}>{index+1} · {point.name}</option>)}</select></label>
  </>;
 }

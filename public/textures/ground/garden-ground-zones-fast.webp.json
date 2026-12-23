@@ -1,0 +1,15 @@
+{
+  "source": "public/textures/ground/garden-ground-zones.png",
+  "sourceSha256": "676eecfeec7e42d0520452a02e8dd71af6e4ee6d70ca1f2e85e5139ef40cd4de",
+  "sourceLicenseEvidence": "public/textures/ground/garden-ground-zones.png.json",
+  "target": "public/textures/ground/garden-ground-zones-fast.webp",
+  "sha256": "2ab179e402fce5dfb439c0fb5ad8c9adf041fe749ce27e1aed4edf5ea22608f3",
+  "sourceBytes": 69000,
+  "bytes": 36788,
+  "width": 2048,
+  "height": 2048,
+  "channels": 3,
+  "rawPixelSha256": "bd72d5d3f30dc3417a451ed087c49c0520baf90ae9ebca993e0244c1bd46ad64",
+  "origin": "World-registered pigments for soft garden ground, courts, paths and actual roots.",
+  "method": "Lossless WebP, effort 6"
+}

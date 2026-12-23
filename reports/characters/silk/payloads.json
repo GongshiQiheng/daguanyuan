@@ -1,0 +1,67 @@
+[
+  {
+    "category": "core-low",
+    "actors": 4,
+    "primitives": 95,
+    "triangles": 204922,
+    "maxTriangles": 54765,
+    "sourceBytes": 2548128,
+    "deliveredBytes": 2278289,
+    "maxMeshBytes": 533396,
+    "sharedMaps": 8,
+    "textureBytes": 234665,
+    "textureRGBA8NoMips": 6619136
+  },
+  {
+    "category": "core-high",
+    "actors": 4,
+    "primitives": 95,
+    "triangles": 603201,
+    "maxTriangles": 172609,
+    "sourceBytes": 9693072,
+    "deliveredBytes": 7871953,
+    "maxMeshBytes": 1532428,
+    "sharedMaps": 11,
+    "textureBytes": 2132821,
+    "textureRGBA8NoMips": 66387968
+  },
+  {
+    "category": "extras-low",
+    "actors": 96,
+    "primitives": 1926,
+    "triangles": 3465800,
+    "maxTriangles": 50856,
+    "sourceBytes": 46622360,
+    "deliveredBytes": 40446979,
+    "maxMeshBytes": 516056,
+    "sharedMaps": 2,
+    "textureBytes": 65007,
+    "textureRGBA8NoMips": 327680
+  },
+  {
+    "category": "all-low",
+    "actors": 100,
+    "primitives": 2021,
+    "triangles": 3670722,
+    "maxTriangles": 54765,
+    "sourceBytes": 49170488,
+    "deliveredBytes": 42660261,
+    "maxMeshBytes": 533396,
+    "sharedMaps": 8,
+    "textureBytes": 234665,
+    "textureRGBA8NoMips": 6619136
+  },
+  {
+    "category": "period-low",
+    "actors": 12,
+    "primitives": 248,
+    "triangles": 516055,
+    "maxTriangles": 54102,
+    "sourceBytes": 6598116,
+    "deliveredBytes": 5747495,
+    "maxMeshBytes": 552036,
+    "sharedMaps": 6,
+    "textureBytes": 198891,
+    "textureRGBA8NoMips": 4521984
+  }
+]

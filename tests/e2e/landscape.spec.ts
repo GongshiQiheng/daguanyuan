@@ -3,8 +3,9 @@ import {test,expect} from '@playwright/test';
 import {mkdirSync,readFileSync} from 'node:fs';
 import {shot,writeArtifact} from './artifacts';
 const revision=JSON.parse(readFileSync('config/garden.layout.json','utf8')).assetRevision.split('-').at(-1);
-const screenshots=`reports/browser/${revision}`;
+const screenshots=`reports/browser/garden-streaming/${revision}/landscape`;
 
+test.beforeAll(()=>{mkdirSync('reports/acceptance/garden-streaming',{recursive:true})});
 test('tended garden, five planting characters and night scene load without missing assets',async({page})=>{
  test.setTimeout(150000);
  const errors:string[]=[],failed:string[]=[];
@@ -31,5 +32,5 @@ test('tended garden, five planting characters and night scene load without missi
  await page.waitForTimeout(1800);
  await shot(page,`${screenshots}/night.png`);
  expect(errors).toEqual([]);expect(failed).toEqual([]);
- writeArtifact(`reports/acceptance/${revision}-landscape-browser.json`,JSON.stringify({views:['overview',...places.map(([id])=>id),'night'],errors,failed,viewport:page.viewportSize()},null,2));
+ writeArtifact(`reports/acceptance/garden-streaming/${revision}-landscape-browser.json`,JSON.stringify({views:['overview',...places.map(([id])=>id),'night'],errors,failed,viewport:page.viewportSize()},null,2));
 });

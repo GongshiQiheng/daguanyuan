@@ -1,10 +1,12 @@
+import {canContinue,readable,requiredChapter} from '../simulation/readingLimit';
+import StoryHistory from './StoryHistory';
 import SimulationStory from './SimulationStory';
 import SimulationBranch from './SimulationBranch';
 import {useEffect, useRef, useState} from 'react';
 import {ArrowRight, Download, GitBranch, LocateFixed, RotateCcw, X} from 'lucide-react';
 import {useGarden} from '../state/store';
 import {agentIds} from '../simulation/types';
-import {exportJournal, exportPreviousSaves, hasPreviousSaves, useSimulation} from '../simulation/store';
+import {exportJournal, exportPreviousSaves, hasPreviousSaves, useSimulation, useWorldHidden} from '../simulation/store';
 import {agentColors, clockLabel, currentBranch, currentWorld} from '../simulation/world';
 import {spotName} from '../simulation/space';
 import {SimulationAutomatic, SimulationRunControls, SimulationSpeed} from './SimulationControls';
@@ -21,24 +23,29 @@ const kinds: Record<string, string> = {rule: '规则校验', relationship: '关�
 
 export default function SimulationPanel() {
   const s = useSimulation(), data = useGarden(state => state.data);
+  const limit=useGarden(state=>state.spoilerLimit),hidden=useWorldHidden();
   const [prompt, setPrompt] = useState(EXAMPLE_IF);
   const [config, setConfig] = useState<{configured: boolean; needsToken?: boolean; modelLabel?: string} | null>(null);
   const [configError, setConfigError] = useState(false), [configAttempt, setConfigAttempt] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null), scroll = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (data) s.initialize(data); }, [data]);
   useEffect(() => {
     if (!s.open) return;
     heading.current?.focus();
+    if(hidden)return;
     const abort = new AbortController(); setConfigError(false);
     fetch('/api/simulation/config', {signal: abort.signal}).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(config => { setConfig(config);  }).catch(() => { if (!abort.signal.aborted) setConfigError(true); });
     return () => abort.abort();
-  }, [s.open, configAttempt]);
+  }, [s.open, configAttempt, hidden]);
   useEffect(() => {
+    if (s.automatic&&s.journal&&(hidden||!canContinue(s.journal,limit))) {
+      useSimulation.setState({automatic:false});
+      return;
+    }
     if (!s.automatic || s.phase !== 'ready' || !s.open || s.paused) return;
     const timer = setTimeout(() => { if (!document.hidden) void useSimulation.getState().next(); }, 1400);
     return () => clearTimeout(timer);
-  }, [s.automatic, s.phase, s.open, s.paused, s.journal]);
+  }, [s.automatic, s.phase, s.open, s.paused, s.journal, hidden, limit]);
   useEffect(() => {
     const visibility = () => { if (document.hidden) useSimulation.setState({automatic: false}); };
     document.addEventListener('visibilitychange', visibility); return () => document.removeEventListener('visibilitychange', visibility);
@@ -56,6 +63,27 @@ export default function SimulationPanel() {
   if (!s.open || !s.journal || !data) return null;
   const world = s.preview ?? currentWorld(s.journal), branch = currentBranch(s.journal), snapshot = branch.snapshots[branch.cursor];
   const busy = s.phase !== 'ready', person = s.focused ?? 'baoyu', actor = world.agents[person], view = s.recordView;
+  if(hidden){
+    const required=Math.max(requiredChapter(currentWorld(s.journal)),requiredChapter(world));
+    return <aside className="simulation-panel" aria-label="世界推演控制台">
+      <div className="sim-heading"><div><h2 tabIndex={-1} ref={heading}>阅读进度</h2></div>
+        <button type="button" className="sim-expand" onClick={s.toggle}>返回园林</button>
+      </div>
+      <div className="sim-scroll" ref={scroll}>
+        <p className="sim-note" role="status">你已读至第 {limit} 回。这条故事线涉及第 {required} 回，已暂时隐藏正文和人物状态。存档会保留。</p>
+        <button type="button" className="go-replay" onClick={()=>{
+          useGarden.setState({settingsOpen:true,sourcesOpen:false});
+          requestAnimationFrame(()=>{
+            const progress=document.querySelector<HTMLInputElement>('.settings-panel input[type=range]');
+            progress?.focus({preventScroll:true});
+            progress?.scrollIntoView({block:'center'});
+          });
+        }}>调整阅读进度</button>
+        {busy&&<button type="button" className="go-replay" onClick={s.cancel}>撤销本步</button>}
+        {!busy&&!s.preview&&<StoryHistory journal={s.journal} includeRecent/>}
+      </div>
+    </aside>;
+  }
   const playback=isBookPlayback(s.journal),isIf=s.journal.active==='if';
   const status = s.phase === 'conversing' ? `${world.agents[s.actor ?? 'baoyu'].name}正在回应…` : s.paused ? '已暂停 · 可继续或撤销本步' : s.phase === 'parsing' ? s.readingProgress || '正在解析假设条件…' : s.phase === 'reviewing' ? '正在核对前情、时间顺序与人物状态…' : s.phase === 'deciding' ? (playback?`正在根据原文演绎第${(world.continuation?.playbackChapter??80)+1}回…`:'正在根据前情推演下一段故事…') : s.phase === 'executing' ? `${world.agents[s.actor!].name}正在${actions[world.agents[s.actor!].currentAction?.action ?? 'wait']}…` : s.automatic ? '自动推演中' : `故事已记至第 ${world.tick} 步`;
   return <aside className={'simulation-panel ' + (expanded ? 'expanded' : '') + (s.ifComposerOpen ? ' composing' : '')+(isIf&&!s.ifComposerOpen?' if-world':'')} aria-label="世界推演控制台" hidden={s.immersive}>
@@ -94,7 +122,7 @@ export default function SimulationPanel() {
         <h4>与他人的关系</h4><div className="sim-table-wrap"><table><caption>数值为推演设定，每项每步变化最多5点</caption><thead><tr><th>人物</th><th>亲近</th><th>信任</th><th>妒意</th><th>怨意</th></tr></thead><tbody>{agentIds.filter(id => id !== person).map(id => <tr key={id}><th scope="row">{world.agents[id].name}</th><td>{actor.relationships[id].affection}</td><td>{actor.relationships[id].trust}</td><td>{actor.relationships[id].jealousy}</td><td>{actor.relationships[id].resentment}</td></tr>)}</tbody></table></div>
       </section>}
       {view === 'flow' && <SimulationFlow/>}{view === 'worlds' && <SimulationWorldlines data={data}/>}
-      {view === 'history' && <section className="sim-history" aria-label="世界快照"><h3>回到一个已发生的时刻</h3><p className="sim-note">续本演绎最多保留64个快照，可回看完整后续回目；自由推演保留最近30个。恢复后继续会改写后续记录。</p><ol>{branch.snapshots.map((item, index) => <li key={index}><div><strong>{item.worldState.continuation ? (item.worldState.continuation.sequence ? `第${item.worldState.continuation.sequence}段` : '续演起点') : `Tick ${item.worldState.tick}`}</strong>{!item.worldState.continuation && <span>{clockLabel(item.worldState.minutes)}</span>}{item.label && <span>{item.label}</span>}</div><button disabled={busy || index === branch.cursor} onClick={() => s.restore(index)}>{index === branch.cursor ? '当前时刻' : <><RotateCcw size={13}/>恢复</>}</button></li>)}</ol><button className="sim-export" onClick={exportJournal}><Download size={15}/>导出所有世界与全部快照</button></section>}
+      {view === 'history' && <section className="sim-history" aria-label="世界快照"><h3>回到一个已发生的时刻</h3><p className="sim-note">续本演绎最多保留64个快照，可回看完整后续回目；自由推演保留最近30个。恢复后继续会改写后续记录。</p><ol>{branch.snapshots.map((item, index) => !readable(item.worldState,limit)?null:<li key={index}><div><strong>{item.worldState.continuation ? (item.worldState.continuation.sequence ? `第${item.worldState.continuation.sequence}段` : '续演起点') : `Tick ${item.worldState.tick}`}</strong>{!item.worldState.continuation && <span>{clockLabel(item.worldState.minutes)}</span>}{item.label && <span>{item.label}</span>}</div><button disabled={busy || index === branch.cursor} onClick={() => s.restore(index)}>{index === branch.cursor ? '当前时刻' : <><RotateCcw size={13}/>恢复</>}</button></li>)}</ol><button className="sim-export" onClick={exportJournal}><Download size={15}/>导出所有世界与全部快照</button></section>}
       </>}<details className="sim-options"><summary>推演设置</summary><SimulationSpeed/><SimulationAutomatic/>{configError && <p className="sim-note">暂时无法获取服务状态。<button onClick={() => setConfigAttempt(configAttempt + 1)}>重试</button></p>}{config && !config.configured && <p className="sim-error">故事服务尚未配置，无法推演剧情。</p>}<button className="sim-export" onClick={exportJournal}><Download size={15}/>导出存档</button>{hasPreviousSaves()&&<button className="sim-export" onClick={exportPreviousSaves}><Download size={15}/>导出旧版世界存档</button>}</details>
     </div>
   </aside>;

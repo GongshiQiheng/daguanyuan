@@ -1,3 +1,8 @@
+import {EnsemblePicker,EpisodePerson} from './Ensemble';
+import {BookOpen} from 'lucide-react';
+import {useReplay} from '../repertory/navigation';
+import {compareChapter,comparisonSource} from '../repertory/compare';
+import StoryHistory,{SavedReplayButton} from './StoryHistory';
 import {useEffect,useRef,useState} from 'react';
 import {isBookPlayback,playbackComplete} from '../simulation/continuation';
 import {branchOrigin,currentBranch} from '../simulation/world';
@@ -5,6 +10,36 @@ import {editionFor} from '../data/editions';
 import {useGarden} from '../state/store';
 import {useSimulation} from '../simulation/store';
 import type {WorldState} from '../simulation/types';
+
+function CompareOriginal({world,number}:{world:WorldState;number:number}){
+ const journal=useSimulation(s=>s.journal);
+ const limit=useGarden(g=>g.spoilerLimit);
+ const source=comparisonSource(journal,world,number,limit);
+ const pending=useRef<AbortController|null>(null);
+ const [status,show]=useState<'idle'|'checking'|'error'|'mismatch'>('idle');
+ useEffect(()=>()=>pending.current?.abort(),[]);
+ if(!source)return null;
+ if(status==='mismatch')return <p role="status" className="sim-note">本段来源与公开校本不符，无法对读。</p>;
+ async function open(){
+  if(pending.current)return;
+  const controller=new AbortController();
+  pending.current=controller;
+  show('checking');
+  try{
+   const result=await compareChapter(()=>{
+    const live=useSimulation.getState();
+    if(live.journal!==journal||live.editionId!=='cheng120'||live.phase!=='ready'||live.preview||useReplay.getState().request)return;
+    return comparisonSource(live.journal,world,number,useGarden.getState().spoilerLimit);
+   },controller.signal);
+   if(!controller.signal.aborted)show(result==='mismatch'?'mismatch':'idle');
+  }catch{
+   if(!controller.signal.aborted)show('error');
+  }finally{pending.current=null}
+ }
+ return <button type="button" className="go-replay" aria-haspopup="dialog" disabled={status==='checking'} onClick={open}>
+  <BookOpen size={16}/>{status==='checking'?'正在核对原著…':status==='error'?'载入失败，重试对读第 '+source.chapter+' 回原著':'对读第 '+source.chapter+' 回原著'}
+ </button>;
+}
 const checks={chronology:'时间顺序',knowledge:'人物知情',motivation:'选择与动机',continuity:'前后衔接',branch:'分支条件',edition:'版本依据',staging:'场景一致性'};
 /** Implementation provenance belongs in server/continuation.mjs and third_party/. */
 export default function SimulationStory({world,busy}:{world:WorldState;busy:boolean}){
@@ -13,7 +48,8 @@ export default function SimulationStory({world,busy}:{world:WorldState;busy:bool
  const s=useSimulation(),c=world.continuation,edition=editionFor(s.editionId);
  const playback=!!s.journal&&isBookPlayback(s.journal),complete=!!s.journal&&playbackComplete(s.journal);
  const branch=s.journal?.active==='if'?currentBranch(s.journal):null,origin=branch?branchOrigin(branch):null;
- const episodes=c?.episodes.filter(r=>!branch||origin?.sequence===undefined||r.number>origin.sequence)??[];
+ const episodes=c?.episodes.filter(r=>r.number<=c.sequence&&(!branch||origin?.sequence===undefined||r.number>origin.sequence))??[];
+ const canReplay=!busy&&!s.preview&&!s.automatic&&s.journal&&s.editionId===(s.journal.editionId??'original80');
  const inherited=branch&&origin?.sequence!==undefined?c?.episodes.filter(r=>r.number<=origin.sequence!)??[]:[];
  const newest=useRef<HTMLElement>(null),previousSequence=useRef(c?.sequence);
  useEffect(()=>{if(busy)return;if(c?.sequence&&c.sequence!==previousSequence.current)newest.current?.scrollIntoView({block:'start',behavior:'smooth'});previousSequence.current=c?.sequence;},[c?.sequence,busy]);
@@ -24,7 +60,12 @@ export default function SimulationStory({world,busy}:{world:WorldState;busy:bool
   {playback?<p className="sim-note">{complete?`已演至第${edition.chapters}回，可回看快照或创建IF世界。`:`下一回：第${(c?.playbackChapter??80)+1}回。按本版本正文顺序呈现情节；对白与镜头依据原文改编。`}</p>:<><p className="sim-note">不预设续本结局，依据前80回的人物与前情展开。</p>{direction}</>}
   </>}
   {branch&&!episodes.length&&<div className="sim-branch-empty"><h3>分支已开启，新的故事还未发生</h3><p>点击「推演这个如果」，看这个改变怎样影响人物的选择。</p><span>不会改写主故事，也不预设这个如果的结局。</span></div>}
-  {episodes.slice().reverse().map((r,i)=><article ref={i===0?newest:undefined} key={r.number}><small>{branch?`IF 分支${origin?.sequence!==undefined?` · 第${r.number-origin.sequence}段`:''}`:r.sourceChapter?`原文演绎 · 第${r.sourceChapter.chapter}回`:`第${r.number}段`}</small><h4>{r.title}</h4><div className="sim-narrative">{r.narrative.split(/\n+/).map((p,i)=><p key={i}>{p}</p>)}</div>{r.shots?.length ? <details className="story-shots" aria-label="剧情分镜"><summary>随剧情看园</summary>{r.shots.map((shot,index)=><button key={index} aria-pressed={selectedShot===`${r.number}:${index}`} disabled={!world.agents[shot.agent].alive||world.agents[shot.agent].location!==shot.place} onClick={()=>{setSelectedShot(`${r.number}:${index}`);s.focus(shot.agent);useSimulation.setState({cameraMode:'follow',focusRevision:s.focusRevision+1});}}><strong>{world.agents[shot.agent].name} · {data?.places.find(p=>p.id===shot.place)?.name??'园中'}</strong><span>{shot.caption}</span></button>)}</details>:null}<details><summary>前因与后果</summary><p>{r.causality}</p></details>{r.review&&<details className="sim-review"><summary>情节核对记录</summary><dl>{r.review.checks.map(check=><div key={check.category}><dt>{checks[check.category]}</dt><dd>{check.evidence}</dd></div>)}</dl></details>}</article>)}
+  {canReplay&&s.journal&&<StoryHistory journal={s.journal}/>}
+  {!playback&&<EnsemblePicker world={world} fork={origin?.sequence} busy={busy||!!s.preview}/>}
+  {episodes.slice().reverse().map((r,i)=><article ref={i===0?newest:undefined} key={r.number}><small>{branch?`IF 分支${origin?.sequence!==undefined?` · 第${r.number-origin.sequence}段`:''}`:r.sourceChapter?`原文演绎 · 第${r.sourceChapter.chapter}回`:`第${r.number}段`}</small><h4>{r.title}</h4><div className="sim-narrative">{r.narrative.split(/\n+/).map((p,i)=><p key={i}>{p}</p>)}</div>{(r.shots?.length||r.ensembleActions?.length)&&canReplay&&s.journal?<SavedReplayButton journal={s.journal} number={r.number}/>:null}
+    {r.ensembleActions?.[0]&&<EpisodePerson action={r.ensembleActions[0]} world={world} narrative={r.narrative}/>}
+    {!busy&&!s.preview&&playback&&s.editionId==='cheng120'&&r.sourceChapter&&<CompareOriginal key={s.journal?.main.cursor+'-'+r.sourceChapter.sha256} world={world} number={r.number}/>}
+    {r.shots?.length ? <details className="story-shots" aria-label="剧情分镜"><summary>随剧情看园</summary>{r.shots.map((shot,index)=><button key={index} aria-pressed={selectedShot===`${r.number}:${index}`} disabled={!world.agents[shot.agent].alive||world.agents[shot.agent].location!==shot.place} onClick={()=>{setSelectedShot(`${r.number}:${index}`);s.focus(shot.agent);useSimulation.setState({cameraMode:'follow',focusRevision:s.focusRevision+1});}}><strong>{world.agents[shot.agent].name} · {data?.places.find(p=>p.id===shot.place)?.name??'园中'}</strong><span>{shot.caption}</span></button>)}</details>:null}<details><summary>前因与后果</summary><p>{r.causality}</p></details>{r.review&&<details className="sim-review"><summary>情节核对记录</summary><dl>{r.review.checks.map(check=><div key={check.category}><dt>{checks[check.category]}</dt><dd>{check.evidence}</dd></div>)}</dl></details>}</article>)}
   {!!inherited.length&&<details><summary>分岔前的最近前情</summary>{inherited.map(r=><div key={r.number}><h4>{r.title}</h4><p>{r.narrative}</p></div>)}</details>}
   {!!c?.threads.length&&<details><summary>尚未解开的线索</summary><ul>{c.threads.map(t=><li key={t}>{t}</li>)}</ul></details>}
   {branch&&<details><summary>补充分支的发展方向</summary>{direction}<p className="sim-note">补充探索方向不会替换顶部的分支条件，也不等于已经发生的事实。</p></details>}
@@ -34,7 +75,7 @@ export default function SimulationStory({world,busy}:{world:WorldState;busy:bool
    {!playback&&<label>导入前80回原文<input type="file" accept=".txt,.md,text/plain" disabled={busy||!!c?.sequence} onChange={e=>{const file=e.target.files?.[0];if(file)void s.importSource(file,80);e.target.value='';}}/></label>}
    {c?.source.imported&&<p>{c.source.label} · {c.source.characters.toLocaleString()} 字</p>}
    {s.readingProgress&&<p role="status">{s.readingProgress}</p>}
-   {!!c?.sequence&&<p className="sim-note">可在时间快照阅读或恢复更早的段落；更换原文需回到续演前。</p>}
+   {!!c?.sequence&&<p className="sim-note">在「时间快照」可恢复过往进度。更换原文需回到续演前。</p>}
   </details>
  </section>;
 }

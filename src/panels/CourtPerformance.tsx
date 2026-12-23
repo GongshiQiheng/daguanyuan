@@ -1,0 +1,165 @@
+import {ArrowRight,ChevronLeft,ChevronRight,LocateFixed,Pause,Play,RotateCcw,Volume2,VolumeX,X} from 'lucide-react';
+import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
+import {allowedRepertory,fetchRepertory,formatTime} from '../repertory/reading';
+import {courtProgram,type CourtProgram} from '../repertory/courtProgram';
+import {placementFor} from '../scene/sitePlacements';
+import type {Performance} from '../repertory/director';
+import {continueCourt,nextAtSite,siteTitles,leaveCourt,liveShot,shotKey,useCourt,type SiteSession,type SiteShot} from '../repertory/court';
+import {revisit,useReplay} from '../repertory/navigation';
+import {useTimeline} from '../repertory/useTimeline';
+import {useStageAudio,useStageSound,type StageSound} from '../repertory/sound';
+import {stagePhase} from '../repertory/stagePhase';
+import {useGarden} from '../state/store';
+import './court.css';
+
+export function useCourtPlayback(session:SiteSession,first:Performance,run?:CourtProgram){
+  const blocked=useReplay(s=>!!s.request);
+  const canvas=useCourt(s=>s.canvas);
+  const graphics=canvas.status;
+  const [still,freeze]=useState(()=>!useGarden.getState().motion&&!session.paused);
+  const [revision,revise]=useState(0),[failed,fail]=useState<'script'|'actor'|null>(null),[mounted,show]=useState('');
+  const clip=useMemo(()=>({id:first.scene.id,beats:run?.scores.map(s=>s.beat)??[first.beat]}),[first,run]);
+  const clock=useTimeline(clip,run?.start??0,blocked||!!failed||graphics!=='ready',!session.paused&&!still,0,'',session.offset);
+  const score=run?.scores[clock.at.index]??first;
+  const shot=run?.shots[clock.at.index]??session.shot;
+  const loaded=graphics==='ready'&&mounted===score.id&&!failed;
+  const {at,ready,phase,playing,setPlay}=clock;
+  const stage=useMemo(()=>stagePhase(score,phase,still),[phase,score,still]);
+  const report=useCallback((ok:boolean)=>{
+    // An abandoned R3F root may unmount after the new cast is ready.
+    if(canvas.status!=='ready'||useCourt.getState().canvas!==canvas)return;
+    if(ok&&useCourt.getState().cast?.score.id!==score.id)return;
+    const next=ok?score.id:'';
+    show(active=>ok||active===score.id?next:active);
+    ready(active=>ok||active===score.id?next:active);
+  },[score.id,ready,canvas]);
+  const error=useCallback((cause?:'script')=>{
+    if(canvas.status!=='ready'||useCourt.getState().canvas!==canvas)return;
+    fail(cause??'actor');setPlay(false);report(false);
+  },[canvas,report,setPlay]);
+  const seconds=playing?0:at.time;
+  const {seek}=clock;
+  const seekFrame=useCallback((ms:number,next:SiteShot)=>{
+    const index=run?run.shots.findIndex(s=>shotKey(s)===shotKey(next)):0;
+    if(index<0)return;
+    freeze(false);fail(null);seek(clock.track.starts[index]+ms);
+  },[seek,run,clock.track]);
+  useLayoutEffect(()=>{
+    if(useCourt.getState().session!==session)return;
+    const {night,season}=placementFor(shot);
+    useGarden.setState({timeOfDay:night?'night':'day',season});
+  },[shot,session]);
+  // A stable score and mutable phase bridge the DOM and the existing R3F root.
+  // Scrubbing invalidates a single frame. No second render context is mounted.
+  useLayoutEffect(()=>{
+    if(useCourt.getState().session===session)useCourt.setState({cast:{
+      shot,score,phase:stage,still,playing,paint:seconds,revision,report,fail:error,seek:seekFrame
+    }});
+  },[shot,score,session,stage,still,playing,seconds,revision,report,error,seekFrame]);
+  const retry=()=>{fail(null);revise(r=>r+1)};
+  return {clock,shot,score,graphics,stage,revision,loaded,failed,retry,still,freeze};
+}
+
+type Options={sound:StageSound;caption:boolean;toggleCaption:()=>void};
+function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSession;run:CourtProgram}){
+  const {clock,shot,score,graphics,stage,revision,loaded,failed,retry,still,freeze}=useCourtPlayback(session,run.scores[run.start],run);
+  const {at,playing,setPlay,toggle,seek}=clock;
+  useStageAudio(sound,score,clock,still);
+  const limit=useGarden(s=>s.spoilerLimit);
+  const next=loaded&&at.done?nextAtSite(shot,limit):undefined;
+  const play=()=>{freeze(false);toggle()};
+  const scrub=(n:number)=>{freeze(false);seek(n)};
+  const button=at.done?'重播':clock.play?'暂停':'播放';
+  const value=Math.round(clock.track.starts[at.index]+stage.current*score.beat.durationMs);
+  const placeholder=still?'静帧':formatTime(value)+' / '+formatTime(clock.track.duration);
+  const many=run.shots.length>1;
+  const advance=(i:number)=>{
+    if(!run.shots[i])return;
+    if(failed)retry();
+    freeze(false);clock.jump(i);
+  };
+  return <>
+    <div className="court-tools">
+      {many&&<div className="court-cuts">
+        <button aria-label="园中上一镜" title={run.shots[at.index-1]?.label} disabled={!at.index} onClick={()=>advance(at.index-1)}><ChevronLeft size={15}/></button>
+        <small>{at.index+1} / {run.shots.length}</small>
+        <button aria-label="园中下一镜" title={run.shots[at.index+1]?.label} disabled={at.index===run.shots.length-1} onClick={()=>advance(at.index+1)}><ChevronRight size={15}/></button>
+      </div>}
+      <button aria-label="镜头复位" title="镜头复位" onClick={()=>useCourt.setState(s=>({center:s.center+1}))}><LocateFixed size={18}/></button>
+      <button aria-label="园中字幕" aria-pressed={caption} onClick={toggleCaption}>字</button>
+      {sound.supported&&<button aria-label="园中音效" aria-pressed={sound.enabled} onClick={sound.toggle}>
+        {sound.enabled?<Volume2 size={18}/>:<VolumeX size={18}/>}
+      </button>}
+    </div>
+    <div className="court-transport" data-ready={loaded} data-playing={playing}>
+      {graphics!=='ready'?<div className="court-note" role="status">{graphics==='lost'?'演出已暂停，等待恢复园景。':'此设备无法显示园中演出，可点「看全场」阅读分镜。'}</div>:
+        failed?<div className="court-note" role="alert">
+          {failed==='script'?(revision?'演出组件加载失败，请联网后刷新页面。':'演出组件未能载入，请检查网络。'):'造型未能载入。'}
+          <button onClick={retry}>重试此镜</button>
+        </div>:
+        !loaded?<div className="court-note" role="status">正在布置园景和人物…</div>:
+        caption&&<p>{score.beat.text}</p>}
+      {next&&<button className="court-next" onClick={()=>continueCourt(session)}>
+        <small>下一场</small>
+        <span>{next.chapter>80?'程高续回 · ':''}第 {next.chapter} 回 · {siteTitles[next.sceneId]??next.label}</span>
+        <ArrowRight size={16}/>
+      </button>}
+      <div>
+        <button disabled={!loaded} aria-label={button} onClick={play}>
+          {at.done?<RotateCcw size={18}/>:clock.play?<Pause size={18}/>:<Play size={18}/>}
+        </button>
+        <input type="range" min="0" max={clock.track.duration} step="1" value={value}
+          disabled={!loaded} aria-label="园中演出进度" aria-valuetext={many?shot.label+'，'+placeholder:placeholder}
+          onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+            e.preventDefault();scrub(value+(e.key==='ArrowRight'?500:-500));
+          }}} onChange={e=>scrub(+e.target.value)}/>
+        <small>{placeholder}</small>
+        <button className="court-full" onClick={()=>{
+          setPlay(false);
+          const page=useCourt.getState().stop;
+          const path=page?.sceneId===shot.sceneId?page.path:undefined;
+          revisit({shot:{sceneId:shot.sceneId,beatId:shot.beatId},
+             path:path?.kind==='motif'?{...path,whole:true}:path,
+             offsetMs:at.done||failed?0:Math.round(stage.current*score.beat.durationMs)});
+        }}>看全场<ArrowRight size={15}/></button>
+      </div>
+    </div>
+  </>;
+}
+
+export default function CourtPerformance({session}:{session:SiteSession}){
+  const sound=useStageSound();
+  const [caption,labels]=useState(true);
+  return <Programme key={shotKey(session.shot)} session={session}
+    sound={sound} caption={caption} toggleCaption={()=>labels(!caption)}/>;
+}
+
+function Programme({session,...options}:Options&{session:SiteSession}){
+  const entry=session.shot,limit=useGarden(s=>s.spoilerLimit);
+  const shot=useCourt(liveShot)??entry;
+  const place=useGarden(s=>s.data?.places.find(p=>p.id===entry.placeId));
+  const [loaded,show]=useState<CourtProgram|null>(null),[failed,fail]=useState(false);
+  const exit=useRef<HTMLButtonElement>(null);
+  useLayoutEffect(()=>exit.current?.focus({preventScroll:true}),[]);
+  useEffect(()=>{
+    if(limit!==null&&entry.chapter>limit){leaveCourt();return}
+    if(failed)return;
+    const task=new AbortController();
+    fetchRepertory(task.signal).then(catalogue=>{
+      if(task.signal.aborted)return;
+      const data=allowedRepertory(catalogue,limit);
+      show(courtProgram(data,entry));
+    }).catch(()=>{if(!task.signal.aborted)fail(true)});
+    return()=>task.abort();
+  },[entry,limit,failed]);
+  return <section className="court-performance" data-shot={shotKey(shot)} aria-label="园中看戏">
+    <div className="court-heading">
+      <button ref={exit} aria-label="返回院落" onClick={leaveCourt}><X size={20}/></button>
+      <div><h2>{shot.label}</h2><small>{place?.name} · 第 {shot.chapter} 回<span>{shot.chapter>80?'程高续回':'园中编排'}</span></small></div>
+    </div>
+    {loaded?<Scene {...options} session={session} run={loaded}/>:<div className="court-transport">
+      {failed?<div className="court-note" role="alert">剧目暂未打开。<button onClick={()=>fail(false)}>重试</button></div>:
+      <div className="court-note" role="status">正在翻开第 {shot.chapter} 回…</div>}
+    </div>}
+  </section>;
+}

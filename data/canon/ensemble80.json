@@ -1,0 +1,2862 @@
+{
+  "version": 1,
+  "sourceEdition": "wikisource-collated",
+  "reviewStatus": "source_checked",
+  "editionId": "original80",
+  "throughChapter": 80,
+  "asOf": "第80回末，迎春已被孙家的人接走。",
+  "scope": "仅核对前八十回的身份、近况和知情范围。不得据此认定人物在场、授予行动权限或将续演写入原著。",
+  "rules": [
+    "身份与近况依据叙述或人物言行整理。知情范围只列有据事例，读者所知不等于人物所知。",
+    "出场条件和限制供续演审稿使用。新到场、重逢、传话等均须由新段落明确交代。",
+    "不预设任何人的当前位置。别名取自重游人物档案，仅供辨认同一人。别名、旧居、集体称谓都不能证明本人在场。",
+    "原文短引保留底本字形和标点。偏移量按该段的 UTF-16 码元计算，从零开始，包含起点，不含终点。",
+    "同段剧目只标出入选该场、仅被提及或未列入名单。整段共用一个段号，不表示短引都已演出，也不表示人物亲历整段。"
+  ],
+  "eligibility": {
+    "contextual": "须由本段明确写出本人在场",
+    "restricted": "须交代病况或来访情形，并明确写出本人在场",
+    "indirect": "仅限有据的传达，不安排本人在府中出场",
+    "departed": "已经离场，不能接续原差事或按旧居安排出场",
+    "deceased": "已经身故，排除现实场景中的本人行动"
+  },
+  "source": {
+    "corpus": "data/canon/corpus/manifest.json",
+    "repertory": "data/canon/repertory.json",
+    "chapters": [
+      {
+        "chapter": 2,
+        "path": "chapters/002.txt",
+        "sha256": "66c04a27054b3981b406bcacd90beef6cf8843abe6bc6c34abadf88bc65381c9"
+      },
+      {
+        "chapter": 3,
+        "path": "chapters/003.txt",
+        "sha256": "07437b38a60c535189011ee27a7a74a6abc44fe8953d5b76773bd6f02a61fbcd"
+      },
+      {
+        "chapter": 4,
+        "path": "chapters/004.txt",
+        "sha256": "aee44a2b154f75c99a679fdab142b4e4440c6d9ef5d7ebd0e3a02f1467b50eb1"
+      },
+      {
+        "chapter": 16,
+        "path": "chapters/016.txt",
+        "sha256": "6c98391d612cabad05d7ed400f85a7f17c754814d0db8c5dbb1f8ce15f8d73ed"
+      },
+      {
+        "chapter": 18,
+        "path": "chapters/018.txt",
+        "sha256": "85ecec24f4055c24b6dd80dafdba6faaf541080e06e733d3ecaf0068059e1a6b"
+      },
+      {
+        "chapter": 37,
+        "path": "chapters/037.txt",
+        "sha256": "235d4c3526b860b51df3843810f25feaeb6eb3ec609566021656f911a4f17ef5"
+      },
+      {
+        "chapter": 38,
+        "path": "chapters/038.txt",
+        "sha256": "0a2657bdb8a9250f0b5524bf4011913d01b39e02ccbf25898c2d26ccc108b8b7"
+      },
+      {
+        "chapter": 48,
+        "path": "chapters/048.txt",
+        "sha256": "7583753cc3a22714b95c6e927da1f949b8bae5e5ace2b984cc2ef9bc86105e8f"
+      },
+      {
+        "chapter": 49,
+        "path": "chapters/049.txt",
+        "sha256": "d89cd19c99c20d001ddadbd42c7f2b5e45b4c99d83430742765424cda4bca226"
+      },
+      {
+        "chapter": 55,
+        "path": "chapters/055.txt",
+        "sha256": "f251e265e7c061f6b955e967ae1747edaea8a6a83ca6c2437e3d490c6867a788"
+      },
+      {
+        "chapter": 57,
+        "path": "chapters/057.txt",
+        "sha256": "37e65921d48c9ee07bd9fc39e9e5d8a29a90f762780bbc03bcd9a43768b3bf9d"
+      },
+      {
+        "chapter": 70,
+        "path": "chapters/070.txt",
+        "sha256": "f4a72b75770b6ca029c65cacf89d49831ee79225927155cf12bb0d31c17175b1"
+      },
+      {
+        "chapter": 71,
+        "path": "chapters/071.txt",
+        "sha256": "41b5b52446f3df189d998be6488e7bc618ca9a4978aa6bf24aeea05f1988c748"
+      },
+      {
+        "chapter": 72,
+        "path": "chapters/072.txt",
+        "sha256": "f740f195fe157685bb8c928c27ba4d1a2ba017ac47aa296125faed5860cbda04"
+      },
+      {
+        "chapter": 73,
+        "path": "chapters/073.txt",
+        "sha256": "3bc75551e017b8749a24d1f561ed3cc10dd1fbe8b66aebcefa21ff4b10799c3d"
+      },
+      {
+        "chapter": 74,
+        "path": "chapters/074.txt",
+        "sha256": "4ac7f4fe8a55a00105c5705b4379eeb7f775f6c148d6ee2a0d46f9a43948527b"
+      },
+      {
+        "chapter": 75,
+        "path": "chapters/075.txt",
+        "sha256": "5fc8c4a653219df62c114d620f990b26dec96572087b35eb945dd8c1318ea2a4"
+      },
+      {
+        "chapter": 76,
+        "path": "chapters/076.txt",
+        "sha256": "7318d4260c3b5d3c46c0a3591e089cb2bede0c80bfe2adfdd45b12e5817afee7"
+      },
+      {
+        "chapter": 77,
+        "path": "chapters/077.txt",
+        "sha256": "872df88c6e1f14c797155c28c5c49e6512fea217647c44a53106fa0ee05d78ad"
+      },
+      {
+        "chapter": 78,
+        "path": "chapters/078.txt",
+        "sha256": "15cb365e5dc577771d076ed22a51f41e1468e4e7cafd198bcfbbae5fafc1839e"
+      },
+      {
+        "chapter": 79,
+        "path": "chapters/079.txt",
+        "sha256": "36618e2c2aecd4728098def9dea6990e73a6d7a240e88b5a901a93805018bdf1"
+      },
+      {
+        "chapter": 80,
+        "path": "chapters/080.txt",
+        "sha256": "cf748ec7de96a261983cdf72bf5ee9d21392cbd92336eb3eaed56af74f167884"
+      }
+    ]
+  },
+  "stats": {
+    "people": 20,
+    "eligibility": {
+      "contextual": 12,
+      "restricted": 4,
+      "indirect": 1,
+      "departed": 2,
+      "deceased": 1
+    },
+    "quotes": 186,
+    "paragraphs": 64,
+    "chapters": 22,
+    "scenesSharingParagraphs": 34
+  },
+  "people": [
+    {
+      "id": "tanchun",
+      "name": "贾探春",
+      "aliases": [
+        "蕉下客"
+      ],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "贾政之女，府中三姑娘。凤姐休养时曾奉王夫人之命与李纨协理家事。",
+      "recent": "第74回命丫鬟打开箱柜，请凤姐查验，凤姐叫人关上。探春拒绝搜自己的丫鬟。第77回有官媒婆来说亲。",
+      "witnessed": "她亲历自己院内的查检，是否亲闻说亲一事未明。",
+      "entryCondition": "本段须写明本人到场或正在场。曾协理家事，不能据此认定她如今独掌内务。",
+      "limits": "官媒来说亲不能证明她应允或已订亲。第80回诉苦一节只说“众姊妹”，不能据此单列探春在场。",
+      "evidence": [
+        {
+          "chapter": 2,
+          "paragraphId": "collated-002-p0018",
+          "start": 63,
+          "end": 77,
+          "quote": "三小姐乃政老爹之庶出，名探春",
+          "context": "称谓与亲缘",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 37,
+          "paragraphId": "collated-037-p0008",
+          "start": 149,
+          "end": 163,
+          "quote": "我最喜芭蕉，就稱‘蕉下客’罷",
+          "context": "诗社别号",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.037.poetry-club",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 55,
+          "paragraphId": "collated-055-p0002",
+          "start": 7,
+          "end": 24,
+          "quote": "鳳姐兒便小月了，在家一月，不能理事",
+          "context": "协理缘由",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 55,
+          "paragraphId": "collated-055-p0002",
+          "start": 149,
+          "end": 162,
+          "quote": "王夫人便命探春合同李紈裁處",
+          "context": "旧有职责",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0009",
+          "start": 153,
+          "end": 164,
+          "quote": "既如此，先來搜我的箱柜",
+          "context": "亲口所说",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.tanchun-protest",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.074.search-ruhua",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0009",
+          "start": 182,
+          "end": 196,
+          "quote": "說著便命丫頭們把箱柜一齊打開",
+          "context": "开箱",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.tanchun-protest",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.074.search-ruhua",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0009",
+          "start": 258,
+          "end": 267,
+          "quote": "因命丫鬟們快快關上",
+          "context": "凤姐命关箱",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.tanchun-protest",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.074.search-ruhua",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0009",
+          "start": 303,
+          "end": 315,
+          "quote": "要想搜我的丫頭，這卻不能",
+          "context": "亲口所说",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.tanchun-protest",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.074.search-ruhua",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0009",
+          "start": 644,
+          "end": 657,
+          "quote": "且又有官媒婆來求說探春等事",
+          "context": "叙述，未写本人在场",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 276,
+          "end": 288,
+          "quote": "連王夫人并眾姊妹無不落淚",
+          "context": "集体称谓，未单列此人",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "unlisted"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liwan",
+      "name": "李纨",
+      "aliases": [
+        "稻香老农"
+      ],
+      "eligibility": "restricted",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "贾珠之妻，贾兰之母。曾受托协理家事。",
+      "recent": "第70回众人在稻香村议定改海棠社为桃花社，由黛玉任社主。第74回查检时李纨病卧，第76回中秋仍在病中。",
+      "witnessed": "看过众人送来的诗。查检时她已服药睡下，众人只搜了丫鬟房间。",
+      "entryCondition": "须交代当下病况和在场缘由。稻香村仅为前文场所。",
+      "limits": "不假定已康复、仍卧床或仍掌诗社。不能写她亲自领检或亲见其他院内搜查。",
+      "evidence": [
+        {
+          "chapter": 4,
+          "paragraphId": "collated-004-p0004",
+          "start": 2,
+          "end": 25,
+          "quote": "這李氏即賈珠之妻。珠雖夭亡，幸存一子，取名賈蘭",
+          "context": "亲缘",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 4,
+          "paragraphId": "collated-004-p0004",
+          "start": 172,
+          "end": 182,
+          "quote": "因取名為李紈，字宮裁",
+          "context": "姓名",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 37,
+          "paragraphId": "collated-037-p0008",
+          "start": 63,
+          "end": 79,
+          "quote": "我是定了‘稻香老農’，再無人占的",
+          "context": "诗社别号",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.037.poetry-club",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 55,
+          "paragraphId": "collated-055-p0002",
+          "start": 120,
+          "end": 129,
+          "quote": "一應都暫令李紈協理",
+          "context": "旧有职责",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 70,
+          "paragraphId": "collated-070-p0008",
+          "start": 0,
+          "end": 14,
+          "quote": "已至稻香村中，將詩與李紈看了",
+          "context": "亲历",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.070.peach-club",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 70,
+          "paragraphId": "collated-070-p0008",
+          "start": 47,
+          "end": 60,
+          "quote": "便改“海棠社”為“桃花社”",
+          "context": "改社名",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.070.peach-club",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 70,
+          "paragraphId": "collated-070-p0008",
+          "start": 61,
+          "end": 68,
+          "quote": "林黛玉就為社主",
+          "context": "另有社主",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.070.peach-club",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0010",
+          "start": 34,
+          "end": 48,
+          "quote": "因李紈才吃了藥睡著，不好驚動",
+          "context": "查检时状况",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.search-ruhua",
+              "personInScene": "mentioned"
+            },
+            {
+              "sceneId": "original80.074.search-siqi",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0010",
+          "start": 49,
+          "end": 63,
+          "quote": "只到丫鬟們房中一一的搜了一遍",
+          "context": "搜查范围",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.search-ruhua",
+              "personInScene": "mentioned"
+            },
+            {
+              "sceneId": "original80.074.search-siqi",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0001",
+          "start": 105,
+          "end": 115,
+          "quote": "且李紈鳳姐二人又病著",
+          "context": "中秋近况",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.076.flute",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiren",
+      "name": "袭人",
+      "aliases": [
+        "珍珠"
+      ],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "原为贾母的丫鬟，名珍珠。后服侍宝玉，改名袭人。",
+      "recent": "第78回王夫人向贾母说明私下拨给袭人月银的安排，两人议定暂不明说。另据小丫头回话，袭人曾派宋妈妈探望晴雯。",
+      "witnessed": "第77回听宝玉说晴雯死了，袭人当他胡闹。当时这句话还不足以证实死讯。",
+      "entryCondition": "须有本段随侍、交接或到场的明确交代。",
+      "limits": "不能把长辈的私议当作她亲耳听见或名分已经公开。派人探望也不能证明她亲临病榻或告密。",
+      "evidence": [
+        {
+          "chapter": 3,
+          "paragraphId": "collated-003-p0025",
+          "start": 0,
+          "end": 16,
+          "quote": "原來這襲人亦是賈母之婢，本名珍珠",
+          "context": "旧名",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.003.quarters",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 3,
+          "paragraphId": "collated-003-p0025",
+          "start": 53,
+          "end": 58,
+          "quote": "遂與了寶玉",
+          "context": "旧职掌",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.003.quarters",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 3,
+          "paragraphId": "collated-003-p0025",
+          "start": 86,
+          "end": 96,
+          "quote": "遂回明賈母，更名襲人",
+          "context": "改名",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.003.quarters",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0008",
+          "start": 650,
+          "end": 668,
+          "quote": "晴雯死了。”襲人笑道：“這是那里的話",
+          "context": "对话，非确证",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0008",
+          "start": 669,
+          "end": 684,
+          "quote": "你就知道胡鬧，被人聽著什麼意思",
+          "context": "袭人回应宝玉",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0008",
+          "start": 954,
+          "end": 961,
+          "quote": "催寶玉起來盥漱",
+          "context": "近时职掌",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0001",
+          "start": 590,
+          "end": 606,
+          "quote": "我的月分銀子里批出二兩銀子來給他",
+          "context": "王夫人对贾母说",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0001",
+          "start": 765,
+          "end": 781,
+          "quote": "且大家別提這事，只是心里知道罷了",
+          "context": "贾母的嘱咐",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0005",
+          "start": 59,
+          "end": 67,
+          "quote": "打發宋媽媽瞧去了",
+          "context": "小丫头转述",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.078.flower-spirit",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pinger",
+      "name": "平儿",
+      "aliases": [],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "服侍凤姐，曾奉命取物、传话。",
+      "recent": "第72回奉命取金项圈。第74回贾琏说起借当的消息走漏，平儿回忆送箱的情形。查检探春院子时，她劝解并拉回待书。",
+      "witnessed": "知道送箱之事，亲历探春院里的争执。",
+      "entryCondition": "只有当段写到跟随、受命、传话或前来才出场。",
+      "limits": "她猜测是谁泄露消息，未获证实。不能因她经手差事就认定她知道凤姐的隐情和钱物的全部去向。",
+      "evidence": [
+        {
+          "chapter": 55,
+          "paragraphId": "collated-055-p0002",
+          "start": 61,
+          "end": 70,
+          "quote": "便命平兒去回王夫人",
+          "context": "凤姐差她回话",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 72,
+          "paragraphId": "collated-072-p0005",
+          "start": 433,
+          "end": 449,
+          "quote": "叫平兒，“把我那兩個金項圈拿出去",
+          "context": "凤姐吩咐",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 72,
+          "paragraphId": "collated-072-p0005",
+          "start": 718,
+          "end": 728,
+          "quote": "平兒伏侍鳳姐另洗了面",
+          "context": "职掌",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0002",
+          "start": 25,
+          "end": 43,
+          "quote": "前兒我和鴛鴦借當，那邊太太怎麼知道了",
+          "context": "贾琏询问",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0002",
+          "start": 257,
+          "end": 267,
+          "quote": "但晚上送東西來的時節",
+          "context": "平儿回忆",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0002",
+          "start": 299,
+          "end": 311,
+          "quote": "見一大箱子東西，自然要問",
+          "context": "平儿揣想来人反应",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0002",
+          "start": 312,
+          "end": 331,
+          "quote": "必是小丫頭們不知道，說了出來，也未可知",
+          "context": "猜测",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0009",
+          "start": 1503,
+          "end": 1521,
+          "quote": "平兒忙也陪笑解勸，一面又拉了待書進來",
+          "context": "亲历",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.tanchun-protest",
+              "personInScene": "unlisted"
+            },
+            {
+              "sceneId": "original80.074.search-ruhua",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zijuan",
+      "name": "紫鹃",
+      "aliases": [
+        "紫娟"
+      ],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "在黛玉身边照料起居，曾与雪雁分担差事。",
+      "recent": "第74回查检潇湘馆，在紫鹃房中查出宝玉的旧物，凤姐没有追究。第76回她与翠缕等到栊翠庵寻人，后回潇湘馆移灯掩门。",
+      "witnessed": "她答称不记得何时有了这些旧物。中秋夜她到栊翠庵时，黛玉等已在吃茶。",
+      "entryCondition": "照料、寻人、传话各须本段写明，不按旧居定位。",
+      "limits": "不能推定她亲听此前的联句。第79回黛玉说到紫鹃的死是打比方，不能据此认定她已身故。",
+      "evidence": [
+        {
+          "chapter": 48,
+          "paragraphId": "collated-048-p0009",
+          "start": 677,
+          "end": 696,
+          "quote": "黛玉聽說，便命紫娟將王右丞的五言律拿來",
+          "context": "校本另写作紫娟",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.048.learn-poetry",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 57,
+          "paragraphId": "collated-057-p0005",
+          "start": 11,
+          "end": 20,
+          "quote": "又囑咐雪雁好生聽叫",
+          "context": "分担差事",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.057.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0008",
+          "start": 204,
+          "end": 225,
+          "quote": "因從紫鵑房中抄出兩副寶玉常換下來的寄名符兒",
+          "context": "查检",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.search-bamboo",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0008",
+          "start": 337,
+          "end": 356,
+          "quote": "這也不算什麼罕事，撂下再往別處去是正經",
+          "context": "凤姐回应",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.search-bamboo",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0008",
+          "start": 358,
+          "end": 381,
+          "quote": "紫鵑笑道：“直到如今，我們兩下里的東西也算不清",
+          "context": "答话",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.search-bamboo",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0008",
+          "start": 388,
+          "end": 401,
+          "quote": "連我也忘了是那年月日有的了",
+          "context": "紫鹃答话",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.search-bamboo",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0054",
+          "start": 77,
+          "end": 96,
+          "quote": "卻是紫鵑翠縷與幾個老嬤嬤來找他姊妹兩個",
+          "context": "到场次序",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.076.tea",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0054",
+          "start": 97,
+          "end": 105,
+          "quote": "進來見他們正吃茶",
+          "context": "到场时点",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.076.tea",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0057",
+          "start": 122,
+          "end": 135,
+          "quote": "紫鵑放下綃帳，移燈掩門出去",
+          "context": "起居",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0001",
+          "start": 651,
+          "end": 664,
+          "quote": "等我的紫鵑死了，我再如此說",
+          "context": "假设语句",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.079.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yuanyang",
+      "name": "鸳鸯",
+      "aliases": [],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "在贾母身边服侍，照应衣物，也曾奉命取药材。",
+      "recent": "第72回贾琏求借贾母器物去典当，事后自称尚未获准。第74回贾琏、平儿又提到借当和送箱。第77回贾母命鸳鸯取出余参。",
+      "witnessed": "亲听贾琏开口相求，曾被贾母差遣。",
+      "entryCondition": "贾母跟前与别处都需本段到场证据。",
+      "limits": "第72回尚未应允，不代表后来始终未办。也不能断言她独自经手、物件已赎回或贾母已知情。诔中“鸳鸯”二字不能证明她在场。",
+      "evidence": [
+        {
+          "chapter": 72,
+          "paragraphId": "collated-072-p0003",
+          "start": 1092,
+          "end": 1114,
+          "quote": "暫且把老太太查不著的金銀家伙偷著運出一箱子來",
+          "context": "贾琏请求",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.072.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 72,
+          "paragraphId": "collated-072-p0003",
+          "start": 1407,
+          "end": 1419,
+          "quote": "雖然未應准，卻有幾分成手",
+          "context": "贾琏事后所说",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.072.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0002",
+          "start": 25,
+          "end": 33,
+          "quote": "前兒我和鴛鴦借當",
+          "context": "贾琏追述",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0002",
+          "start": 122,
+          "end": 134,
+          "quote": "前兒一千銀子的當是那里的",
+          "context": "转述",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0002",
+          "start": 257,
+          "end": 267,
+          "quote": "但晚上送東西來的時節",
+          "context": "平儿事后回忆",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0002",
+          "start": 409,
+          "end": 423,
+          "quote": "只見鴛鴦拿了軟巾兜與大斗篷來",
+          "context": "职掌",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.076.flute",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0001",
+          "start": 437,
+          "end": 451,
+          "quote": "賈母忙命鴛鴦取出當日所餘的來",
+          "context": "奉命取参",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0026",
+          "start": 428,
+          "end": 439,
+          "quote": "帶斷鴛鴦，誰續五絲之縷",
+          "context": "诔文用语",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.078.requiem",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baoqin",
+      "name": "薛宝琴",
+      "aliases": [],
+      "eligibility": "restricted",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "薛蝌的胞妹，先前已许配给梅翰林之子。须与薛宝钗区分。",
+      "recent": "第73回与宝钗、黛玉、探春相约安慰迎春。第75回在贾母处与探春对坐。第76回中秋席上只说宝钗姊妹回家过节。",
+      "witnessed": "参与的是第73回的慰问，不能据此认定她听了第80回迎春诉苦。",
+      "entryCondition": "须有赴约、来访或随行的明确交代。",
+      "limits": "不把回家过节解释为永久迁居，也不由已许配推出已完婚。宝钗搬出蘅芜苑不等于宝琴同住或同行。",
+      "evidence": [
+        {
+          "chapter": 49,
+          "paragraphId": "collated-049-p0005",
+          "start": 106,
+          "end": 140,
+          "quote": "薛蟠之從弟薛蝌，因當年父親在京時已將胞妹薛寶琴許配都中梅翰林之子為婚",
+          "context": "关系与旧约",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 73,
+          "paragraphId": "collated-073-p0008",
+          "start": 9,
+          "end": 37,
+          "quote": "寶釵，黛玉，寶琴，探春等因恐迎春今日不自在，都約來安慰他",
+          "context": "相约",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 75,
+          "paragraphId": "collated-075-p0003",
+          "start": 1051,
+          "end": 1067,
+          "quote": "探春也都讓過了，便和寶琴對面坐下",
+          "context": "亲历",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.075.rice",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0001",
+          "start": 84,
+          "end": 104,
+          "quote": "寶釵姊妹二人不在坐內，知他們家去圓月去了",
+          "context": "合称，不作单人定位",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.076.flute",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0006",
+          "start": 330,
+          "end": 351,
+          "quote": "寶姑娘出去了。這里交我們看著，還沒有搬清楚",
+          "context": "宝钗离开，不作宝琴定位",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 276,
+          "end": 288,
+          "quote": "連王夫人并眾姊妹無不落淚",
+          "context": "集体称谓，未单列此人",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "unlisted"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jiamu",
+      "name": "贾母",
+      "aliases": [
+        "史太君"
+      ],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "贾赦、贾政之母，黛玉的外祖母。",
+      "recent": "第79回得知迎春婚事，心中不称意，只答“知道了”。第80回遣人叫宝玉去还愿。迎春回娘家短住后向她拜辞。",
+      "witnessed": "已听迎春定亲之事，曾听王夫人说起袭人的月银。",
+      "entryCondition": "须有入内请安、召见、来人回话等本段实据。",
+      "limits": "受辞不等于知道迎春受苦。王夫人嘱宝玉保密，不能据此认定贾母已知详情或始终不知。",
+      "evidence": [
+        {
+          "chapter": 3,
+          "paragraphId": "collated-003-p0006",
+          "start": 28,
+          "end": 37,
+          "quote": "黛玉便知是他外祖母",
+          "context": "亲缘",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.003.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 3,
+          "paragraphId": "collated-003-p0006",
+          "start": 113,
+          "end": 133,
+          "quote": "此即冷子興所云之史氏太君，賈赦賈政之母也",
+          "context": "亲缘",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.003.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0001",
+          "start": 590,
+          "end": 606,
+          "quote": "我的月分銀子里批出二兩銀子來給他",
+          "context": "王夫人交代月银",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0001",
+          "start": 679,
+          "end": 691,
+          "quote": "所以直到今日才回明老太太",
+          "context": "王夫人回话",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0002",
+          "start": 156,
+          "end": 173,
+          "quote": "亦曾回明賈母。賈母心中卻不十分稱意",
+          "context": "知情范围",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.079.match",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0002",
+          "start": 210,
+          "end": 221,
+          "quote": "為此只說“知道了”三字",
+          "context": "答话",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.079.match",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0006",
+          "start": 202,
+          "end": 211,
+          "quote": "賈母打發人來找寶玉",
+          "context": "差遣",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0006",
+          "start": 215,
+          "end": 225,
+          "quote": "明兒一早往天齊廟還願",
+          "context": "传话",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 592,
+          "end": 606,
+          "quote": "不許在老太太跟前走漏一些風聲",
+          "context": "王夫人嘱宝玉",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "unlisted"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 672,
+          "end": 681,
+          "quote": "先辭過賈母及王夫人",
+          "context": "迎春拜辞",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "unlisted"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiangyun",
+      "name": "史湘云",
+      "aliases": [
+        "枕霞旧友"
+      ],
+      "eligibility": "restricted",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "曾应邀来作海棠诗，中秋夜与黛玉联句。",
+      "recent": "第76回中秋夜宽慰黛玉，联句后决定不惊动病人，到潇湘馆与黛玉同宿。",
+      "witnessed": "亲听黛玉对句，也听她说失眠。",
+      "entryCondition": "本段须交代来访、续住或同行，不从节日留宿推断仍在园中。",
+      "limits": "不将潇湘馆写成常住处，也不从“众姊妹”推断她亲历迎春诉苦。",
+      "evidence": [
+        {
+          "chapter": 37,
+          "paragraphId": "collated-037-p0029",
+          "start": 18,
+          "end": 28,
+          "quote": "直到午後，史湘雲才來",
+          "context": "旧日来访",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.037.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 37,
+          "paragraphId": "collated-037-p0029",
+          "start": 138,
+          "end": 149,
+          "quote": "我雖不能，只得勉強出丑",
+          "context": "应邀作诗",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.037.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 38,
+          "paragraphId": "collated-038-p0007",
+          "start": 823,
+          "end": 850,
+          "quote": "寶玉不待湘雲動手，便代將“湘”字抹了，改了一個“霞”字",
+          "context": "菊花诗题署名",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 38,
+          "paragraphId": "collated-038-p0018",
+          "start": 0,
+          "end": 4,
+          "quote": "枕霞舊友",
+          "context": "《对菊》署名",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0004",
+          "start": 142,
+          "end": 154,
+          "quote": "所以只剩了湘雲一人寬慰他",
+          "context": "亲历",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0004",
+          "start": 310,
+          "end": 324,
+          "quote": "他們不作，咱們兩個竟聯起句來",
+          "context": "湘云提议",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0048",
+          "start": 166,
+          "end": 188,
+          "quote": "湘雲笑道：“這個鶴有趣，倒助了我了。”因聯道",
+          "context": "引出湘云诗句",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.076.moon-poem",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0049",
+          "start": 6,
+          "end": 11,
+          "quote": "寒塘渡鶴影",
+          "context": "湘云出句",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.076.moon-poem",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0050",
+          "start": 146,
+          "end": 165,
+          "quote": "你不必說嘴，我也有了，你聽聽。”因對道",
+          "context": "引出黛玉诗句",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.076.moon-poem",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0051",
+          "start": 0,
+          "end": 5,
+          "quote": "冷月葬花魂",
+          "context": "黛玉对句",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.076.moon-poem",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0057",
+          "start": 56,
+          "end": 77,
+          "quote": "我這一去未免驚動病人，不如鬧林姑娘半夜去罷",
+          "context": "湘云选择当夜落脚处",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0057",
+          "start": 79,
+          "end": 90,
+          "quote": "說著，大家走至瀟湘館中",
+          "context": "当夜去处",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 76,
+          "paragraphId": "collated-076-p0057",
+          "start": 268,
+          "end": 284,
+          "quote": "一年之中，通共也只好睡十夜滿足的",
+          "context": "黛玉自述",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 276,
+          "end": 288,
+          "quote": "連王夫人并眾姊妹無不落淚",
+          "context": "集体称谓，未单列此人",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "unlisted"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiangling",
+      "name": "香菱",
+      "aliases": [
+        "甄英莲",
+        "英莲",
+        "秋菱"
+      ],
+      "addressAt80": "秋菱",
+      "eligibility": "restricted",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "曾服侍薛蟠。第80回金桂将香菱改称秋菱，叙述仍用香菱。",
+      "recent": "第80回她请求跟随宝钗，获准后便随宝钗去了，断了与前头的往来。后来患干血之症，服药未见效。",
+      "witnessed": "先前已闻晴雯死讯，曾问病因。后来问到故乡父母，她回答已忘。",
+      "entryCondition": "须交代病况与相见缘由，另证同场。",
+      "limits": "不默认痊愈、身故或仍在薛蟠房里。宝钗已出蘅芜苑，不能按旧居定位。读者知道她的旧名，不能由此断定她记得家世。",
+      "evidence": [
+        {
+          "chapter": 4,
+          "paragraphId": "collated-004-p0010",
+          "start": 458,
+          "end": 470,
+          "quote": "甄老爺的小姐，名喚英蓮的",
+          "context": "门子所说的旧名",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.004.lost-name",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 4,
+          "paragraphId": "collated-004-p0015",
+          "start": 612,
+          "end": 626,
+          "quote": "薛蟠見英蓮生得不俗，立意買他",
+          "context": "旧事",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.004.relatives",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0006",
+          "start": 330,
+          "end": 351,
+          "quote": "寶姑娘出去了。這里交我們看著，還沒有搬清楚",
+          "context": "排除按宝钗旧居定位",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0004",
+          "start": 213,
+          "end": 233,
+          "quote": "怎麼忽然把個晴雯姐姐也沒了，到底是什麼病",
+          "context": "香菱已闻死讯，仍问病因",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0006",
+          "start": 257,
+          "end": 275,
+          "quote": "又見有香菱這等一個才貌俱全的愛妾在室",
+          "context": "金桂所见",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.079.hometown",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0006",
+          "start": 974,
+          "end": 988,
+          "quote": "問香菱家鄉父母。香菱皆答忘記",
+          "context": "本人回答",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.079.hometown",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0001",
+          "start": 513,
+          "end": 529,
+          "quote": "後來我自伏侍了爺，就與姑娘無涉了",
+          "context": "改名前自述",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.rename",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0001",
+          "start": 578,
+          "end": 591,
+          "quote": "‘香’字竟不如‘秋’字妥當",
+          "context": "金桂提议",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.rename",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0001",
+          "start": 629,
+          "end": 644,
+          "quote": "自此後遂改了秋字，寶釵亦不在意",
+          "context": "改字",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.rename",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0003",
+          "start": 504,
+          "end": 520,
+          "quote": "你去告訴秋菱，到我屋里將手帕取來",
+          "context": "改称例",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0005",
+          "start": 1550,
+          "end": 1565,
+          "quote": "情願跟著姑娘，薛姨媽也只得罷了",
+          "context": "本人所求",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.shelter",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0005",
+          "start": 1571,
+          "end": 1591,
+          "quote": "香菱果跟隨寶釵去了，把前面路徑竟一心斷絕",
+          "context": "去向",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.shelter",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0005",
+          "start": 1655,
+          "end": 1674,
+          "quote": "竟釀成干血之症，日漸羸瘦作燒，飲食懶進",
+          "context": "病况",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.shelter",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0005",
+          "start": 1675,
+          "end": 1685,
+          "quote": "請醫診視服藥亦不效驗",
+          "context": "近况",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.shelter",
+              "personInScene": "participant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yingchun",
+      "name": "贾迎春",
+      "aliases": [
+        "菱洲"
+      ],
+      "eligibility": "departed",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "贾赦为她定下孙家婚事，第80回已嫁孙绍祖。",
+      "recent": "回娘家向王夫人诉苦，在园中旧馆住了三日，又在邢夫人处住两日，已被孙家人接走。",
+      "witnessed": "孙绍祖说过的“五千银子”由迎春转述，不能据此坐实一笔交易。",
+      "entryCondition": "回末已离府。若再回园，须另写缘由和抵达经过。",
+      "limits": "不按旧居紫菱洲定位，不推断接走后的遭遇、确切去处或生死。",
+      "evidence": [
+        {
+          "chapter": 37,
+          "paragraphId": "collated-037-p0008",
+          "start": 750,
+          "end": 765,
+          "quote": "他住的是紫菱洲，就叫他‘菱洲’",
+          "context": "宝钗提议别号",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.037.poetry-club",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0002",
+          "start": 0,
+          "end": 13,
+          "quote": "原來賈赦已將迎春許與孫家了",
+          "context": "订亲",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.079.match",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0002",
+          "start": 69,
+          "end": 76,
+          "quote": "此人名喚孫紹祖",
+          "context": "姓名",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.079.match",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 33,
+          "end": 50,
+          "quote": "迎春方哭哭啼啼的在王夫人房中訴委曲",
+          "context": "回家诉苦",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 156,
+          "end": 166,
+          "quote": "你老子使了我五千銀子",
+          "context": "迎春转述孙绍祖的话",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 530,
+          "end": 538,
+          "quote": "不過年輕的夫妻們",
+          "context": "王夫人说夫妻",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 561,
+          "end": 574,
+          "quote": "仍命人忙忙的收拾紫菱洲房屋",
+          "context": "王夫人命收拾旧居",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 634,
+          "end": 644,
+          "quote": "迎春是夕仍在舊館安歇",
+          "context": "当晚去处",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 656,
+          "end": 671,
+          "quote": "一連住了三日，才往邢夫人那邊去",
+          "context": "第一段停留",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 721,
+          "end": 742,
+          "quote": "又在邢夫人處住了兩日，就有孫紹祖的人來接去",
+          "context": "第二段停留及离府",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 759,
+          "end": 768,
+          "quote": "只得勉強忍情作辭了",
+          "context": "离场",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qingwen",
+      "name": "晴雯",
+      "aliases": [],
+      "eligibility": "deceased",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "原在宝玉屋里服侍，病中被逐。",
+      "recent": "第78回已经咽气入殓，宝玉为她作诔祭奠。第79回花影中现身的是黛玉。",
+      "witnessed": "小丫头说晴雯专管芙蓉花，这是小丫头对宝玉的说辞。",
+      "entryCondition": "现实续演中不能让她行动、说话或获知新事。可由生者追念旧事。",
+      "limits": "不当作暂离或病中待归，不把托言、祭文、花影当作复生或显灵。",
+      "evidence": [
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0004",
+          "start": 763,
+          "end": 774,
+          "quote": "晴雯四五日水米不曾沾牙",
+          "context": "病中",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.expulsion",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0004",
+          "start": 791,
+          "end": 806,
+          "quote": "蓬頭垢面，兩個女人才架起來去了",
+          "context": "被带离",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.expulsion",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0004",
+          "start": 807,
+          "end": 824,
+          "quote": "王夫人吩咐，只許把他貼身衣服撂出去",
+          "context": "被逐",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.expulsion",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0001",
+          "start": 39,
+          "end": 47,
+          "quote": "寶玉屋里有個晴雯",
+          "context": "王夫人回述",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0005",
+          "start": 808,
+          "end": 820,
+          "quote": "這丫頭聽了，一時謅不出來",
+          "context": "说辞来由",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.078.flower-spirit",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0005",
+          "start": 839,
+          "end": 851,
+          "quote": "這丫頭便見景生情，忙答道",
+          "context": "说话人",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.078.flower-spirit",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0005",
+          "start": 938,
+          "end": 948,
+          "quote": "他就是專管這芙蓉花的",
+          "context": "小丫头所说",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.078.flower-spirit",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0006",
+          "start": 41,
+          "end": 56,
+          "quote": "誰知他哥嫂見他一咽氣便回了進去",
+          "context": "死亡确证",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0006",
+          "start": 126,
+          "end": 146,
+          "quote": "一面就雇了人來入殮，抬往城外化人場上去了",
+          "context": "入殓",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0024",
+          "start": 621,
+          "end": 635,
+          "quote": "名曰《芙蓉女兒誄》，前序後歌",
+          "context": "诔文",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.078.requiem",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0001",
+          "start": 0,
+          "end": 9,
+          "quote": "話說寶玉祭完了晴雯",
+          "context": "被祭者",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.079.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0001",
+          "start": 25,
+          "end": 41,
+          "quote": "走出來細看，不是別人，卻是林黛玉",
+          "context": "花影中人",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.079.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yuanchun",
+      "name": "贾元春",
+      "aliases": [
+        "元妃"
+      ],
+      "eligibility": "indirect",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "贾政长女，曾选入宫，后晋封贤德妃。",
+      "recent": "第70回为探春生日遣小太监送礼，第71回贾母寿辰又命太监送金寿星。",
+      "witnessed": "原文只写差遣与赠物，不能据此推定她亲见当时的府中情形。",
+      "entryCondition": "府中仅限有据的传话、送礼或转述。送物不能作为本人入府的证据。",
+      "limits": "不假定另有新旨、本人归省或已听说家事，不推测宫中近况。",
+      "evidence": [
+        {
+          "chapter": 2,
+          "paragraphId": "collated-002-p0018",
+          "start": 20,
+          "end": 30,
+          "quote": "政老爹的長女，名元春",
+          "context": "亲缘",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 2,
+          "paragraphId": "collated-002-p0018",
+          "start": 38,
+          "end": 46,
+          "quote": "選入宮作女史去了",
+          "context": "旧职",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 16,
+          "paragraphId": "collated-016-p0004",
+          "start": 194,
+          "end": 214,
+          "quote": "咱們家大小姐晉封為鳳藻宮尚書，加封賢德妃",
+          "context": "赖大回禀",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.016.revisit",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 18,
+          "paragraphId": "collated-018-p0015",
+          "start": 880,
+          "end": 887,
+          "quote": "元妃命快引進來",
+          "context": "省亲时称谓",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.018.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 70,
+          "paragraphId": "collated-070-p0009",
+          "start": 0,
+          "end": 27,
+          "quote": "次日乃是探春的壽日，元春早打發了兩個小太監送了幾件頑器",
+          "context": "遣人送礼",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 71,
+          "paragraphId": "collated-071-p0001",
+          "start": 116,
+          "end": 130,
+          "quote": "今歲八月初三日乃賈母八旬之慶",
+          "context": "寿礼缘由",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 71,
+          "paragraphId": "collated-071-p0001",
+          "start": 405,
+          "end": 418,
+          "quote": "元春又命太監送出金壽星一尊",
+          "context": "寿礼",
+          "sceneRefs": []
+        }
+      ]
+    },
+    {
+      "id": "jiazheng",
+      "name": "贾政",
+      "aliases": [],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "贾母之子，王夫人之夫，宝玉之父。",
+      "recent": "第71回回京后获假一月。第78回评宝玉的《姽婳词》。第79回叙及他曾两次劝贾赦勿与孙家结亲，未被采纳。",
+      "witnessed": "他亲自劝过贾赦。第80回是王夫人追述此事。",
+      "entryCondition": "须有本段召见、回府或在场的明确交代。",
+      "limits": "不把一月休假延长至回末，不认定婚事由他作主，也不假定他亲闻迎春诉苦。",
+      "evidence": [
+        {
+          "chapter": 2,
+          "paragraphId": "collated-002-p0013",
+          "start": 438,
+          "end": 447,
+          "quote": "這政老爹的夫人王氏",
+          "context": "夫妻",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 2,
+          "paragraphId": "collated-002-p0013",
+          "start": 551,
+          "end": 558,
+          "quote": "就取名叫作寶玉",
+          "context": "亲子",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 3,
+          "paragraphId": "collated-003-p0006",
+          "start": 126,
+          "end": 133,
+          "quote": "賈赦賈政之母也",
+          "context": "亲缘",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.003.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 71,
+          "paragraphId": "collated-071-p0001",
+          "start": 0,
+          "end": 22,
+          "quote": "話說賈政回京之後，諸事完畢，賜假一月在家歇息",
+          "context": "限期",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0012",
+          "start": 245,
+          "end": 255,
+          "quote": "這題目名曰《姽嫿詞》",
+          "context": "诗题",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0022",
+          "start": 31,
+          "end": 37,
+          "quote": "寶玉乃又念道",
+          "context": "下段评论指向",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0023",
+          "start": 20,
+          "end": 41,
+          "quote": "賈政笑道：“雖然說了幾句，到底不大懇切。”",
+          "context": "评词",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0002",
+          "start": 227,
+          "end": 234,
+          "quote": "賈政又深惡孫家",
+          "context": "叙述",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.079.match",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0002",
+          "start": 277,
+          "end": 292,
+          "quote": "因此倒勸諫過兩次，無奈賈赦不聽",
+          "context": "劝谏",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.079.match",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 320,
+          "end": 333,
+          "quote": "想當日你叔叔也曾勸過大老爺",
+          "context": "王夫人追述",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "unlisted"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wangfuren",
+      "name": "王夫人",
+      "aliases": [],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "贾政之妻，宝玉之母，迎春称之为婶子。",
+      "recent": "第80回先听奶娘回话，再听迎春诉苦，命人收拾紫菱洲，嘱宝玉保密。迎春往邢夫人处前曾向她拜辞。",
+      "witnessed": "听到奶娘回话和迎春本人的陈述，未写她亲见孙家发生的事。",
+      "entryCondition": "须有本段在场或接见、差遣、回话的明确交代。",
+      "limits": "宝玉应允保密，不能据此认定消息已经传开或始终瞒住。不可由拜辞推断她亲在邢夫人处送行。",
+      "evidence": [
+        {
+          "chapter": 2,
+          "paragraphId": "collated-002-p0013",
+          "start": 438,
+          "end": 447,
+          "quote": "這政老爹的夫人王氏",
+          "context": "夫妻",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 2,
+          "paragraphId": "collated-002-p0013",
+          "start": 551,
+          "end": 558,
+          "quote": "就取名叫作寶玉",
+          "context": "亲子",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0006",
+          "start": 90,
+          "end": 108,
+          "quote": "迎春奶娘來家請安，說起孫紹祖甚屬不端",
+          "context": "奶娘所报",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0006",
+          "start": 135,
+          "end": 151,
+          "quote": "王夫人因說：“我正要這兩日接他去",
+          "context": "回应奶娘",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 33,
+          "end": 50,
+          "quote": "迎春方哭哭啼啼的在王夫人房中訴委曲",
+          "context": "听取本人陈述",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 399,
+          "end": 414,
+          "quote": "幸而過嬸子這邊過了幾年心淨日子",
+          "context": "迎春称呼",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 561,
+          "end": 574,
+          "quote": "仍命人忙忙的收拾紫菱洲房屋",
+          "context": "吩咐",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 592,
+          "end": 606,
+          "quote": "不許在老太太跟前走漏一些風聲",
+          "context": "嘱宝玉",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 626,
+          "end": 633,
+          "quote": "寶玉唯唯的聽命",
+          "context": "回应",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 672,
+          "end": 681,
+          "quote": "先辭過賈母及王夫人",
+          "context": "拜辞",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "participant"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "mentioned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sheyue",
+      "name": "麝月",
+      "aliases": [],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "在宝玉身边服侍。曾与秋纹分工，秋纹取笔墨，麝月拿衣裳。",
+      "recent": "第77回王夫人曾向袭人、麝月等当面告诫。第78回接过宝玉衣裳，又命两个小丫头跟着宝玉，自己先去送东西。",
+      "witnessed": "认得晴雯做的针线，感叹“物在人亡”。",
+      "entryCondition": "本段须有当值、跟随或赴约证据。",
+      "limits": "不默认她听见离开后小丫头的花神之说，也不从诔文中“麝月”二字推出亲临祭奠。",
+      "evidence": [
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0004",
+          "start": 1641,
+          "end": 1651,
+          "quote": "因又吩咐襲人麝月等人",
+          "context": "受嘱",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.expulsion",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0004",
+          "start": 27,
+          "end": 36,
+          "quote": "秋紋便將筆墨拿起來",
+          "context": "秋纹取笔墨",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0004",
+          "start": 69,
+          "end": 84,
+          "quote": "將外面的大衣服都脫下來麝月拿著",
+          "context": "职责",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0004",
+          "start": 150,
+          "end": 167,
+          "quote": "麝月忙也笑道：“這是晴雯的針線。”",
+          "context": "认出针线",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0004",
+          "start": 172,
+          "end": 179,
+          "quote": "真真物在人亡了",
+          "context": "感叹",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0004",
+          "start": 286,
+          "end": 295,
+          "quote": "因命兩個小丫頭跟著",
+          "context": "另有人跟随",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0004",
+          "start": 297,
+          "end": 308,
+          "quote": "我們送了這些東西去再來",
+          "context": "先离开送东西",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0004",
+          "start": 382,
+          "end": 399,
+          "quote": "寶玉聽見，正中心怀，便讓他兩個去了",
+          "context": "离开当段",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 78,
+          "paragraphId": "collated-078-p0026",
+          "start": 383,
+          "end": 389,
+          "quote": "愁開麝月之奩",
+          "context": "诔文用语",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.078.requiem",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xueyan",
+      "name": "雪雁",
+      "aliases": [],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "自幼跟随黛玉的丫鬟。",
+      "recent": "第70回放风筝时手持小银剪，紫鹃从她手里接过后剪断风筝线。",
+      "witnessed": "放风筝时她手持银剪，剪线的是紫鹃。",
+      "entryCondition": "须有本段随侍、传递或受命的明证。",
+      "limits": "不能因她跟随黛玉，就认定她听过黛玉与他人的私语。",
+      "evidence": [
+        {
+          "chapter": 3,
+          "paragraphId": "collated-003-p0024",
+          "start": 31,
+          "end": 44,
+          "quote": "亦是自幼隨身的，名喚作雪雁",
+          "context": "职掌",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.003.quarters",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 70,
+          "paragraphId": "collated-070-p0028",
+          "start": 194,
+          "end": 209,
+          "quote": "紫鵑笑道：“我們姑娘越發小氣了",
+          "context": "说话与动作主体",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.070.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 70,
+          "paragraphId": "collated-070-p0028",
+          "start": 237,
+          "end": 256,
+          "quote": "說著便向雪雁手中接過一把西洋小銀剪子來",
+          "context": "交剪",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.070.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 70,
+          "paragraphId": "collated-070-p0028",
+          "start": 257,
+          "end": 273,
+          "quote": "齊籰子根下寸絲不留，咯登一聲鉸斷",
+          "context": "接剪后动作",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.070.revisit",
+              "personInScene": "participant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xichun",
+      "name": "贾惜春",
+      "aliases": [
+        "藕榭"
+      ],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "贾珍胞妹，府中四姑娘。",
+      "recent": "第74回向尤氏说起查检，请她带走入画。第75回惜春被请出赴席。第77回写到入画已经离开。",
+      "witnessed": "当面听尤氏说明物件赏赐的由来，不能据此说她亲见赏赐。",
+      "entryCondition": "须有本段受邀、会面或回话等证据。",
+      "limits": "不默认仍有入画随侍，不推断她听了迎春诉苦，亦不据旁人评价预定其去向。",
+      "evidence": [
+        {
+          "chapter": 2,
+          "paragraphId": "collated-002-p0018",
+          "start": 78,
+          "end": 94,
+          "quote": "四小姐乃宁府珍爺之胞妹，名喚惜春",
+          "context": "亲缘",
+          "sceneRefs": []
+        },
+        {
+          "chapter": 37,
+          "paragraphId": "collated-037-p0008",
+          "start": 766,
+          "end": 781,
+          "quote": "四丫頭在藕香榭，就叫他‘藕榭’",
+          "context": "宝钗提议别号",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.037.poetry-club",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0011",
+          "start": 55,
+          "end": 70,
+          "quote": "惜春便將昨晚之事細細告訴與尤氏",
+          "context": "亲述",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.confirmation",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0011",
+          "start": 94,
+          "end": 104,
+          "quote": "實是你哥哥賞他哥哥的",
+          "context": "尤氏解释",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.confirmation",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 74,
+          "paragraphId": "collated-074-p0011",
+          "start": 231,
+          "end": 243,
+          "quote": "嫂子來的恰好，快帶了他去",
+          "context": "要求带走入画",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.074.confirmation",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 75,
+          "paragraphId": "collated-075-p0008",
+          "start": 565,
+          "end": 579,
+          "quote": "將迎春，探春，惜春三個請出來",
+          "context": "宴席",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.075.round",
+              "personInScene": "mentioned"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0004",
+          "start": 73,
+          "end": 81,
+          "quote": "上日又見入畫已去",
+          "context": "宝玉所见",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.expulsion",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 276,
+          "end": 288,
+          "quote": "連王夫人并眾姊妹無不落淚",
+          "context": "集体称谓，未单列此人",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "unlisted"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "siqi",
+      "name": "司棋",
+      "aliases": [],
+      "eligibility": "departed",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "原在迎春身边服侍。",
+      "recent": "第77回向迎春磕头告别，收了绣桔递来的绢包。曾拉住宝玉求情，后被带走。",
+      "witnessed": "她亲历辞别。来人说要将她交给母亲配人，不能据此认定婚事已成。",
+      "entryCondition": "已离开原差事，须另有回返与会面依据。",
+      "limits": "不继续安排她随侍迎春或陪嫁孙家。不从被逐推断已婚、去处或死讯。",
+      "evidence": [
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0003",
+          "start": 82,
+          "end": 91,
+          "quote": "因思司棋系迎春之人",
+          "context": "原差事",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.goodbye",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0003",
+          "start": 435,
+          "end": 444,
+          "quote": "太太已賞了他娘配人",
+          "context": "来人说辞",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.goodbye",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0003",
+          "start": 808,
+          "end": 822,
+          "quote": "司棋無法，只得含淚與迎春磕頭",
+          "context": "告别",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.goodbye",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0003",
+          "start": 935,
+          "end": 945,
+          "quote": "一面遞與司棋一個絹包",
+          "context": "绣桔递物",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.goodbye",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0003",
+          "start": 979,
+          "end": 991,
+          "quote": "司棋接了，不覺更哭起來了",
+          "context": "接下绢包",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.goodbye",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0004",
+          "start": 213,
+          "end": 225,
+          "quote": "司棋見了寶玉，因拉住哭道",
+          "context": "求情",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.expulsion",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 77,
+          "paragraphId": "collated-077-p0004",
+          "start": 371,
+          "end": 389,
+          "quote": "那幾個媳婦不由分說，拉著司棋便出去了",
+          "context": "离场",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.077.expulsion",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 79,
+          "paragraphId": "collated-079-p0004",
+          "start": 1267,
+          "end": 1278,
+          "quote": "逐司棋，別迎春，悲晴雯",
+          "context": "回顾",
+          "sceneRefs": []
+        }
+      ]
+    },
+    {
+      "id": "xueyima",
+      "name": "薛姨妈",
+      "aliases": [],
+      "eligibility": "contextual",
+      "autoAppear": false,
+      "currentLocation": null,
+      "role": "王夫人的姊妹，薛蟠与薛宝钗之母。",
+      "recent": "第80回喝止薛蟠，曾要卖香菱，最后允其跟随宝钗。迎春辞别众姊妹时她也参与劝慰。",
+      "witnessed": "亲听香菱哀求。她出现在迎春离别一节，不足以证明她在场听了此前的诉苦。",
+      "entryCondition": "须有本段往来、受请或家中处事的明证。",
+      "limits": "不能把卖人之意写成已卖，也不推断她目睹孙家之事或仍住初来时的住处。",
+      "evidence": [
+        {
+          "chapter": 4,
+          "paragraphId": "collated-004-p0015",
+          "start": 230,
+          "end": 250,
+          "quote": "與榮國府賈政的夫人王氏，是一母所生的姊妹",
+          "context": "亲缘",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.004.relatives",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 4,
+          "paragraphId": "collated-004-p0015",
+          "start": 261,
+          "end": 284,
+          "quote": "只有薛蟠一子。還有一女，比薛蟠小兩歲，乳名寶釵",
+          "context": "子女",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.004.relatives",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0005",
+          "start": 401,
+          "end": 423,
+          "quote": "薛姨媽跑來禁喝說：“不問明白，你就打起人來了",
+          "context": "制止",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.shelter",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0005",
+          "start": 1384,
+          "end": 1391,
+          "quote": "只命人來賣香菱",
+          "context": "一度主张",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.shelter",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0005",
+          "start": 1528,
+          "end": 1543,
+          "quote": "香菱早已跑到薛姨媽跟前痛哭哀求",
+          "context": "哀求",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.shelter",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0005",
+          "start": 1550,
+          "end": 1565,
+          "quote": "情願跟著姑娘，薛姨媽也只得罷了",
+          "context": "改变处置",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.shelter",
+              "personInScene": "participant"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 276,
+          "end": 288,
+          "quote": "連王夫人并眾姊妹無不落淚",
+          "context": "集体称谓，未单列此人",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "unlisted"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        },
+        {
+          "chapter": 80,
+          "paragraphId": "collated-080-p0008",
+          "start": 698,
+          "end": 711,
+          "quote": "還是王夫人薛姨媽等安慰勸釋",
+          "context": "离别时劝慰",
+          "sceneRefs": [
+            {
+              "sceneId": "original80.080.grievance",
+              "personInScene": "unlisted"
+            },
+            {
+              "sceneId": "original80.080.revisit",
+              "personInScene": "unlisted"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

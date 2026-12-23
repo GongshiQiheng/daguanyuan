@@ -1,14 +1,21 @@
 # 大观园 · 入梦
 
-以《红楼梦》原文和十五幅园景参考图为依据的可交互三维园林。点击景点，旋转近看院落、进入屋内、查看结构剖视，并展开原文出处与参考图。
+在三维大观园中循景读《红楼梦》。可从一回、一处院落或一位人物进入演出，回到原文看选段，也能沿故事线追看一件物品或一段关系。
 
-[在线游园](https://daguanyuan.inspiralai.com/) · 用户既有阿里云香港 ECS。当前部署与验证见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。本机存档继续使用同一正式域名读取，Zeabur 旧入口已停用。
+[在线游园](https://daguanyuan.inspiralai.com/) 使用现有火山引擎服务器，部署与回退见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。以下三维演出与加载升级已在本地实现，线上版本另行记录。
 
-![实际浏览器全园截图](.impeccable/review/desktop.png)
+![中秋夜，凸碧山庄击鼓传桂的三维实景](reports/acceptance/world/gallery/lead.webp)
 
-## 三维与叙事设计（未上线）
+## 园中看戏
 
-[人物与分镜互动册](docs/world/WORLD.html)提供 36 位候选演员、120 回选题及 3 场可切换视角的站位示意。HTML 下载后可离线查看，含剧透。另见[世界与演绎设计](docs/world/DESIGN.md)、[三维重建计划](docs/world/3D-PLAN.md)和[11 张现状截图及加载实测](docs/world/3D-REVIEW.html)。
+[查看本轮浏览器实录和对照](reports/acceptance/world/index.html) · [园中看戏短片](reports/acceptance/world/garden.mp4) · [黛玉晨读试镜](reports/acceptance/world/morning.mp4) · [升级记录和实测](docs/world/UPGRADE.md)
+
+- **原著重游**提供 120 回全文和 233 场选演。可从下划线读到对应的镜头，切换人物、全文和场次。后 40 回标为程高续回。[逐回选段](reports/acceptance/repertory/CHAPTER_COVERAGE.md)记录文本覆盖。
+- **人物谱**列出 112 个身份，100 人有可入画的模型。选人物可直达本人出场的镜头，另列画外声与仅提及。服饰和骨骼见[人物模型](docs/CHARACTERS.md)。
+- **园林漫游**的 15 处院落可以就地看戏。选潇湘馆可看香菱拜师、揭出旧帕的来历，或单独观看原创小景《潇湘晨读》。[园中日常与美术说明](docs/SUNWEN_STYLE.md)区分原文和游园编排。
+- **世界推演**保留四人的持续状态。另有 16 位配角可按第 80 回末的前情选作关注人物，详见[出场条件](docs/CONTINUATION.md)。
+
+最初的[三维评估](docs/world/3D-PLAN.md)、[改造前的 11 张截图](docs/world/3D-REVIEW.html)、[世界设计](docs/world/DESIGN.md)和[选题互动册](docs/world/WORLD.html)作为设计依据保留。资料和验收页含剧透。
 
 ## 本轮重建
 
@@ -51,7 +58,7 @@ npm run spatial:check
 npm run build
 ```
 
-完整资产重建需要 Node、Python（requests、beautifulsoup4、Pillow、numpy）与 Blender。Windows 已验证 Blender 4.5.9 LTS；可用 `BLENDER_BIN` 指定另一安装路径。模型优化通过独立进程完成解码和验证，再原子替换，避免 Windows 映射文件锁。
+完整资产重建需要 Node、Conda 环境中的 Python（requests、beautifulsoup4、Pillow、numpy）与 Blender。Windows 已验证 Blender 4.5.9 LTS；可用 `BLENDER_BIN` 指定另一安装路径。模型优化通过独立进程完成解码和验证，再原子替换，避免 Windows 映射文件锁。
 
 ## 世界推演 / IF
 
@@ -76,6 +83,8 @@ npm run build
 - 人物、回目及事件联动原文来源；设置中提供防剧透与阅读进度。
 - 三条导览沿道路图行进，每站停留约 5 秒；可暂停、继续、前后站或退出。它们是策划路线，并非原著完整人物行迹。
 - 手机默认轻量模型、DPR 1、低分辨率反射及按需渲染；选择地点后加载独立手机分区。
+- 游园可选择「园中日常」。当阅读进度允许时，日间 8 处、夜间 5 处有短动作。季节、时段与镜头只影响展示。
+- 实测数据见[加载与复访](docs/world/UPGRADE.md#加载与复访)。离线查看验收页时请保留同目录中的视频、样式、脚本和 `gallery` 文件夹。
 
 ## 交付文件
 
@@ -94,7 +103,7 @@ npm run build
 | `output/imagegen/daguanyuan-reference-20260910/` | 历史 AI 参考档案，已退出当前建模依据与网页图录 |
 | `references/sunwen/` | 固定上游版本的 42 幅孙温原图、203 图目录及来源校验 |
 | `config/garden.sunwen.json` | 孙温绘本建筑配色、树形和疏密规则；详见 [美术依据](docs/SUNWEN_STYLE.md) |
-| `data/canon/` | 15 地点、13 人物、22 事件、46 来源、3 导览 |
+| `data/canon/` | 基础园景索引含 15 地点、13 人物、22 事件、46 来源、3 导览。剧目、人物谱与分镜另见 `repertory.json`、`garden-shots.json` 和同目录的校本 |
 | `assets/manifest.json` | 外部资源许可、来源、原文件和衍生哈希 |
 | `reports/acceptance/` | 数据、模型、浏览器、性能及部署检查记录 |
 

@@ -1,0 +1,1157 @@
+{
+  "interpretation": "Runtime LOD and sector delivery only. No new literary or architectural evidence.",
+  "manifestSha256": "de490e980ac95dc52f4540f9c23f8f08ad10aa5b88be4da289a7953574bdf8bc",
+  "brotliQuality": 8,
+  "initial": 1323922,
+  "models": [
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/daguanyuan_gate.glb",
+      "sha256": "4ef5d77ad41d537653699e31a9a85de0e7eb873d63cb0383130618730537172e",
+      "bytes": 71772,
+      "brotliBytes": 39016,
+      "triangles": 6564,
+      "sourceBounds": {
+        "min": [
+          -70.78123474121094,
+          1.2400000095367432,
+          124.08773803710938
+        ],
+        "max": [
+          11.800000190734863,
+          5.737825393676758,
+          141.3918743133545
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -70.78123474121094,
+          1.2400000095367432,
+          124.08773803710938
+        ],
+        "max": [
+          11.800000190734863,
+          5.737825393676758,
+          141.3918743133545
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 6564
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/qujingtongyou.glb",
+      "sha256": "ff35cc2d1610de07eb3c36822c104d9390774716ce3adf2c90d004939481f9bc",
+      "bytes": 581076,
+      "brotliBytes": 385580,
+      "triangles": 38644,
+      "sourceBounds": {
+        "min": [
+          -66.16217041015625,
+          -0.04919783025979996,
+          49.99801254272461
+        ],
+        "max": [
+          53.45219039916992,
+          2.748283624649048,
+          125.85420227050781
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -66.16217041015625,
+          -0.04919783025979996,
+          49.99801254272461
+        ],
+        "max": [
+          53.45219421386719,
+          2.748514413833618,
+          125.8544921875
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 38644
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/xiaoxiangguan.glb",
+      "sha256": "d3be1eed1049d1cc10459b39ef0c2c64166f2a740e4d6e336ac6fd9629045210",
+      "bytes": 1255100,
+      "brotliBytes": 849074,
+      "triangles": 84546,
+      "sourceBounds": {
+        "min": [
+          -143.277099609375,
+          0.008052483201026917,
+          19.247692108154297
+        ],
+        "max": [
+          -57.97489929199219,
+          4.42800760269165,
+          135.81753540039062
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -143.277099609375,
+          0.008052483201026917,
+          19.247692108154297
+        ],
+        "max": [
+          -57.97459411621094,
+          4.42800760269165,
+          135.81753540039062
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [
+        "412aaaf35456b13303bb3b24117490959e503f205de2f7185a622f6c706c5108",
+        "d7eda7d492e153322e43c7f2bcb2d57dab92879a1cf816ba198ac1663ce152a1",
+        "fb1c3f008d7d1593413f15c84be45a4fee2f11d9a44c09246d85ac281a5f6893"
+      ],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 84546
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/yihongyuan.glb",
+      "sha256": "b38ca5364446936bd151c84aa89fcf25bfc11c3ea86feeebf1963223501a22c0",
+      "bytes": 1047340,
+      "brotliBytes": 698897,
+      "triangles": 76082,
+      "sourceBounds": {
+        "min": [
+          49.07637023925781,
+          0.001627415418624878,
+          60.96000289916992
+        ],
+        "max": [
+          142.7379608154297,
+          5.007972240447998,
+          129.34896850585938
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          49.07637023925781,
+          0.001627415418624878,
+          60.96000289916992
+        ],
+        "max": [
+          142.7379608154297,
+          5.007972240447998,
+          129.3485870361328
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [
+        "412aaaf35456b13303bb3b24117490959e503f205de2f7185a622f6c706c5108",
+        "d7eda7d492e153322e43c7f2bcb2d57dab92879a1cf816ba198ac1663ce152a1",
+        "fb1c3f008d7d1593413f15c84be45a4fee2f11d9a44c09246d85ac281a5f6893"
+      ],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 76082
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/hengwuyuan.glb",
+      "sha256": "1e9a2d30ec657bebaae30fa9b3fab4677f54505e2c02d9e1221a0ea10ae8dbfc",
+      "bytes": 568700,
+      "brotliBytes": 393382,
+      "triangles": 35618,
+      "sourceBounds": {
+        "min": [
+          -145.66616821289062,
+          0.006688825786113739,
+          -90.77253723144531
+        ],
+        "max": [
+          -70.63461303710938,
+          4.400553226470947,
+          -26.067235946655273
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -145.66616821289062,
+          0.006688825786113739,
+          -90.77253723144531
+        ],
+        "max": [
+          -70.63461303710938,
+          4.400553226470947,
+          -26.067440032958984
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [
+        "412aaaf35456b13303bb3b24117490959e503f205de2f7185a622f6c706c5108",
+        "d7eda7d492e153322e43c7f2bcb2d57dab92879a1cf816ba198ac1663ce152a1",
+        "fb1c3f008d7d1593413f15c84be45a4fee2f11d9a44c09246d85ac281a5f6893"
+      ],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 35618
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/qiushuangzhai.glb",
+      "sha256": "7b0435b220cc4e9ad296d76647fa2b7023f7a8b2fdae9106f4918c5133a898ec",
+      "bytes": 590060,
+      "brotliBytes": 411386,
+      "triangles": 37330,
+      "sourceBounds": {
+        "min": [
+          39.71199035644531,
+          -0.04130949825048447,
+          2.9048619270324707
+        ],
+        "max": [
+          142.4017791748047,
+          5.215677738189697,
+          69.23587036132812
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          39.71199035644531,
+          -0.04130949825048447,
+          2.9048619270324707
+        ],
+        "max": [
+          142.4017791748047,
+          5.215677738189697,
+          69.23637390136719
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [
+        "412aaaf35456b13303bb3b24117490959e503f205de2f7185a622f6c706c5108",
+        "d7eda7d492e153322e43c7f2bcb2d57dab92879a1cf816ba198ac1663ce152a1",
+        "fb1c3f008d7d1593413f15c84be45a4fee2f11d9a44c09246d85ac281a5f6893"
+      ],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 37330
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/daoxiangcun.glb",
+      "sha256": "fdf84bc85f90376833e7598a68a126210967094217ec0fa7f206e34cb31cd552",
+      "bytes": 535084,
+      "brotliBytes": 355981,
+      "triangles": 35324,
+      "sourceBounds": {
+        "min": [
+          -124.67562103271484,
+          -0.040406420826911926,
+          -39.03086471557617
+        ],
+        "max": [
+          -53.8228759765625,
+          3.425166130065918,
+          31.486068725585938
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -124.67562103271484,
+          -0.040406420826911926,
+          -39.03086471557617
+        ],
+        "max": [
+          -53.8228759765625,
+          3.425166130065918,
+          31.486068725585938
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 35324
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/ouxiangxie.glb",
+      "sha256": "1b02d15826452c494a3de79036f5833be49b2fc38ae01afbddc740f216d460dc",
+      "bytes": 1982964,
+      "brotliBytes": 1349718,
+      "triangles": 113481,
+      "sourceBounds": {
+        "min": [
+          37.69364547729492,
+          -0.04688769578933716,
+          -119.53992462158203
+        ],
+        "max": [
+          144.99945068359375,
+          5.318290710449219,
+          -23.248991012573242
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          37.69364547729492,
+          -0.04688769578933716,
+          -119.53992462158203
+        ],
+        "max": [
+          144.99945068359375,
+          5.318290710449219,
+          -23.248809814453125
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [
+        "711e854ea990df32774aa6d067d17728935c05f3df04ec159ad8e8199dba0546",
+        "80d4a7f944ec5155af7662bdc0b74355b87d0d05d36a00ea1f0d972d079ea704",
+        "d7eda7d492e153322e43c7f2bcb2d57dab92879a1cf816ba198ac1663ce152a1"
+      ],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 113481
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/dicuiting.glb",
+      "sha256": "878e13bd0e55804b8c6f90673c25946b2ae6383f202847977b6c3279a29a466a",
+      "bytes": 343056,
+      "brotliBytes": 230157,
+      "triangles": 22768,
+      "sourceBounds": {
+        "min": [
+          -76.15572357177734,
+          -0.045282259583473206,
+          21.733367919921875
+        ],
+        "max": [
+          28.638458251953125,
+          2.609138250350952,
+          108.92417907714844
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -76.15572357177734,
+          -0.045282259583473206,
+          21.733367919921875
+        ],
+        "max": [
+          28.638458251953125,
+          2.6095738410949707,
+          108.92404174804688
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 22768
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/luxuean.glb",
+      "sha256": "aa59f0d463be186aa4bb05189d3bb5a0e3f4682bc6278bfd216ad0e1949324e3",
+      "bytes": 433296,
+      "brotliBytes": 286532,
+      "triangles": 28327,
+      "sourceBounds": {
+        "min": [
+          -94.02407836914062,
+          -0.04809815436601639,
+          -142.89596557617188
+        ],
+        "max": [
+          -9.974567413330078,
+          3.260099172592163,
+          -64.01383972167969
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -94.02407836914062,
+          -0.04809815436601639,
+          -142.89596557617188
+        ],
+        "max": [
+          -9.974563598632812,
+          3.260099172592163,
+          -64.01371002197266
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 28327
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/tubishanzhuang.glb",
+      "sha256": "8af55974078738bb1e038360371a83e9fb7cb857223d02f90c5df641b8badff9",
+      "bytes": 381708,
+      "brotliBytes": 252193,
+      "triangles": 25289,
+      "sourceBounds": {
+        "min": [
+          -27.348907470703125,
+          -0.047509804368019104,
+          -138.09951782226562
+        ],
+        "max": [
+          48.89263916015625,
+          13.115799903869629,
+          -77.85103607177734
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -27.348907470703125,
+          -0.047509804368019104,
+          -138.09951782226562
+        ],
+        "max": [
+          48.89263916015625,
+          13.115799903869629,
+          -77.85075378417969
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 25289
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/aojingxiguan.glb",
+      "sha256": "f1538e9c0149c448fc7228159afbea8b9de4b7101b0954c5b1324938157986ff",
+      "bytes": 420372,
+      "brotliBytes": 277812,
+      "triangles": 29272,
+      "sourceBounds": {
+        "min": [
+          17.470603942871094,
+          -0.04269367456436157,
+          -145.34971618652344
+        ],
+        "max": [
+          141.8581085205078,
+          5.966772556304932,
+          -76.43743896484375
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          17.470603942871094,
+          -0.04269367456436157,
+          -145.34971618652344
+        ],
+        "max": [
+          141.8581085205078,
+          5.967240333557129,
+          -76.43799591064453
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 29272
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/daguanlou.glb",
+      "sha256": "e7fbf97013942e9e7661675994ead88d47319f085ded8f76957c683287074577",
+      "bytes": 1768628,
+      "brotliBytes": 948938,
+      "triangles": 145848,
+      "sourceBounds": {
+        "min": [
+          -45.99197769165039,
+          -0.04798256605863571,
+          -72.39199829101562
+        ],
+        "max": [
+          47.66486740112305,
+          14.479830741882324,
+          56.117431640625
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -45.99197769165039,
+          -0.04798256605863571,
+          -72.39199829101562
+        ],
+        "max": [
+          47.66486740112305,
+          14.479830741882324,
+          56.117431640625
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 145848
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/longcuian.glb",
+      "sha256": "e2ea3fa1ec7c4555602543653000d8f8f2b65815a13d0563c42e9e04eac7a2a5",
+      "bytes": 475792,
+      "brotliBytes": 333815,
+      "triangles": 29342,
+      "sourceBounds": {
+        "min": [
+          -145.7455596923828,
+          0.05148358643054962,
+          -142.52157592773438
+        ],
+        "max": [
+          -79.66473388671875,
+          6.88294792175293,
+          -80.53958129882812
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -145.7455596923828,
+          0.05148358643054962,
+          -142.52157592773438
+        ],
+        "max": [
+          -79.66473388671875,
+          6.88294792175293,
+          -80.53958129882812
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [
+        "412aaaf35456b13303bb3b24117490959e503f205de2f7185a622f6c706c5108",
+        "d7eda7d492e153322e43c7f2bcb2d57dab92879a1cf816ba198ac1663ce152a1",
+        "fb1c3f008d7d1593413f15c84be45a4fee2f11d9a44c09246d85ac281a5f6893"
+      ],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 29342
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/nuanxiangwu.glb",
+      "sha256": "0899b0f7408cf3e82d82a484b9dcbf2cf725e0c236d3eeb04c45809f0e08c524",
+      "bytes": 490432,
+      "brotliBytes": 341720,
+      "triangles": 30477,
+      "sourceBounds": {
+        "min": [
+          73.83006286621094,
+          -0.0490441769361496,
+          -47.52928161621094
+        ],
+        "max": [
+          142.9782257080078,
+          4.521228313446045,
+          17.724700927734375
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          73.83006286621094,
+          -0.0490441769361496,
+          -47.52928161621094
+        ],
+        "max": [
+          142.9782257080078,
+          4.521228313446045,
+          17.72469711303711
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [
+        "4b6b90f49a49a8fbd61fbdcde6143124a77f84fd9053a5798c1248cf283fe4db",
+        "631271dd27499bb806328111f4f59ecbb178f55f04335137cc391598122fec10",
+        "8bae0d3e9a6fcccbc258f1a86a685604f9cb95fc9c058376f06c0301025214a5"
+      ],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 30477
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/zilingzhou.glb",
+      "sha256": "9071a523fc2ea6a16dc2347586f9fc1a541b62ce57ea3255f46dabd362818f63",
+      "bytes": 230652,
+      "brotliBytes": 180246,
+      "triangles": 12814,
+      "sourceBounds": {
+        "min": [
+          73.5,
+          0.07949692010879517,
+          7.218244552612305
+        ],
+        "max": [
+          116.22786712646484,
+          5.776065826416016,
+          30.32656478881836
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          73.5,
+          0.07949692010879517,
+          7.218244552612305
+        ],
+        "max": [
+          116.22786712646484,
+          5.776065826416016,
+          30.32656478881836
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [
+        "20529dd96145a01fa459fa9567d1e85fe43b15d5a4cc3c3e74f44fd6b918768b",
+        "822209bea0140cd398f7ce15379c75f6178e1350a00571fb511be8da62d8489c",
+        "f41c80fa93d0074d2277cbd8642784cc00be86af37e52f7755d281ff67830f93"
+      ],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 12814
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/zhuijinlou.glb",
+      "sha256": "3f85fef77481eed0466f5837307cfa274f422279f7f95b0f5734b85acd9be50d",
+      "bytes": 754368,
+      "brotliBytes": 541452,
+      "triangles": 58182,
+      "sourceBounds": {
+        "min": [
+          80.1270604133606,
+          0.10959488153457642,
+          -8.954999923706055
+        ],
+        "max": [
+          100.64418983459473,
+          10.177690505981445,
+          13.515220642089844
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          80.1270604133606,
+          0.10959488153457642,
+          -8.954999923706055
+        ],
+        "max": [
+          100.64418983459473,
+          10.177690505981445,
+          13.515220642089844
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [
+        "95abffce5b076605a2493ec2bd6b6f9863fba337510e983ce53c675a4d3154a6",
+        "9df755ca691d874a89e4dbf71c12a897a0082eacec0552af7dc0299cf587533c",
+        "a6ed62ed78a5ea692502ae095dc26400f92e11b88850ba610bf2c2488c1c62f8"
+      ],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 58182
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture.glb",
+          "sha256": "f76adf03fc03d7398d4628bcee9b41b4f47938b6a627c508713fc30bc332334b"
+        },
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-fast/jiayintang.glb",
+      "sha256": "dd26a4a4de8ab55461cbeb9eb66990755744e6de7168b8f2f50a2b84186949eb",
+      "bytes": 275408,
+      "brotliBytes": 218585,
+      "triangles": 15346,
+      "sourceBounds": {
+        "min": [
+          -79.37190246582031,
+          0.07949692010879517,
+          -54.454999923706055
+        ],
+        "max": [
+          -64.62809753417969,
+          6.358279228210449,
+          -30.844812393188477
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -79.37190246582031,
+          0.07949692010879517,
+          -54.454999923706055
+        ],
+        "max": [
+          -64.62809753417969,
+          6.358279228210449,
+          -30.844812393188477
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [
+        "15b2b299a781fe14f4cabc85b072d438d3200e49856368c0263f8b8d4fc4a82e",
+        "bafa85e428cc78bcf5bfae95ff64d0a287735fc4f45cb3492f5132f335b232c2",
+        "c20073ca9f373fb59101995165cb91953626a0ef9f57b7530511b8d550b71851"
+      ],
+      "method": "Full-detail ornaments and planted beds by authored place. Unassigned root clusters use nearest place for delivery only.",
+      "fullDetailTriangles": 15346
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/overview-low.glb",
+          "sha256": "0d8d676a45d43fd16772ff8a3e3cf9f348763611c2831ef0e638a461b466102d"
+        }
+      ],
+      "target": "public/models/overview-fast.glb",
+      "sha256": "b349034c9da529f9966d45464b87dc71ed678aa5a9fbe02f1e5ccfec55a9f76e",
+      "bytes": 1357924,
+      "brotliBytes": 950754,
+      "triangles": 248589,
+      "sourceBounds": {
+        "min": [
+          -148.5,
+          -1.8936760425567627,
+          -148.5
+        ],
+        "max": [
+          148.5,
+          20.180522918701172,
+          146.99993896484375
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -148.5,
+          -1.8936760425567627,
+          -148.5
+        ],
+        "max": [
+          148.5,
+          20.17751121520996,
+          146.99533081054688
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [],
+      "method": "Structure-aware weld, flat hard surfaces, locked architectural borders, linear-light pigments, Draco",
+      "sourceTriangles": 273490,
+      "originalBounds": {
+        "min": [
+          -148.5,
+          -1.8936760425567627,
+          -148.5
+        ],
+        "max": [
+          148.5,
+          19.824481964111328,
+          146.99993896484375
+        ]
+      },
+      "shade": {
+        "vertices": 91768,
+        "shaded": 69912
+      },
+      "tower": {
+        "lantern": {
+          "before": 174,
+          "after": 960
+        },
+        "cutstone": {
+          "before": 844,
+          "after": 3696
+        },
+        "darkwood": {
+          "before": 1820,
+          "after": 5160
+        },
+        "gold": {
+          "before": 548,
+          "after": 6632
+        },
+        "goldroof": {
+          "before": 1806,
+          "after": 6326
+        },
+        "goldtile": {
+          "before": 7888,
+          "after": 804
+        },
+        "goldtiledark": {
+          "before": 2456,
+          "after": 7688
+        },
+        "goldtilelight": {
+          "before": 636,
+          "after": 3932
+        },
+        "latticewood": {
+          "before": 1032,
+          "after": 10256
+        },
+        "stone": {
+          "before": 142,
+          "after": 948
+        },
+        "wood": {
+          "before": 2620,
+          "after": 10948
+        },
+        "qinfangRailsAndPosts": {
+          "added": 4576,
+          "overlappingTileFacesRemoved": 1852
+        }
+      },
+      "towerSources": [
+        {
+          "file": "scripts/fast_tower.mjs",
+          "sha256": "8c0d6e7a9b2c9a423a8155432c272e9c524ef84f8f034ff28875fca885e0e2b4"
+        },
+        {
+          "file": "blender/r8_architecture.py",
+          "sha256": "724897bdcb0cc66b911b35946eff30dca505dc805208fff4b1f63f63d7deb8ce"
+        },
+        {
+          "file": "blender/qing_enclosures.py",
+          "sha256": "139e0a00e4d58aafdb0f5b22872e760edc226b34cc4c87ac786e1395eb4459f0"
+        },
+        {
+          "file": "blender/reference_world.py",
+          "sha256": "3777bf6da60393559b1155e3c2394fe046d6be94a035ef59f1e8273dc9297230"
+        },
+        {
+          "file": "blender/spatial_world.py",
+          "sha256": "521e340b16598d6a02ef05bef77f1d06e979a2c645eacd8f8a1031823b0eccab"
+        },
+        {
+          "file": "data/canon/places.json",
+          "sha256": "5da9731b5126b2162e3228698d1d82e0d5cb6a5f3c0903b63ec50081c1f045a5"
+        },
+        {
+          "file": "data/canon/sources.json",
+          "sha256": "4424bc268dd41035186d665c60b0ce099a79d3b66f25a0588e573228cb602493"
+        }
+      ],
+      "towerInterpretation": {
+        "name": "大观楼",
+        "sourceRef": "reference-world-daguanlou",
+        "chapter": 18,
+        "evidence": "第十八回给出了正楼的名称。手绘简体字形依项目地点名。",
+        "design": "正楼门楣的题匾位置、右起横排、青绿金饰、牌坊菱花、屋脊和院墙做法均为远景美术设计。笔画由项目内的折线坐标直接建模，未引用字库。"
+      }
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-architecture-low.glb",
+          "sha256": "d8b226cf7b9de25842a55effa713046c073d43b6899c000a85c1db7acc6651e6"
+        }
+      ],
+      "target": "public/models/sunwen-architecture-fast.glb",
+      "sha256": "047c3e64034a2946bb07db0b5de56e3aaedf2558df3a5efb8c7f37554bff3b88",
+      "bytes": 252028,
+      "brotliBytes": 134791,
+      "triangles": 42118,
+      "sourceBounds": {
+        "min": [
+          -124.30000114440918,
+          0.019999999552965164,
+          -128.401535987854
+        ],
+        "max": [
+          124.800124168396,
+          14.479830741882324,
+          141.3918752670288
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -124.30000114440918,
+          0.019999999552965164,
+          -128.401535987854
+        ],
+        "max": [
+          124.80057048797607,
+          14.477987289428711,
+          141.39165019989014
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [],
+      "method": "Structure-aware weld, flat hard surfaces, locked architectural borders, linear-light pigments, Draco",
+      "sourceTriangles": 51002,
+      "originalBounds": {
+        "min": [
+          -124.30000114440918,
+          0.019999999552965164,
+          -128.4021339416504
+        ],
+        "max": [
+          124.800124168396,
+          14.479830741882324,
+          141.3918752670288
+        ]
+      },
+      "shade": null
+    },
+    {
+      "sources": [
+        {
+          "file": "public/models/sunwen-landscape.glb",
+          "sha256": "ac5354be6f2186141907aa9b033f8857e32cf98f278910ee72e702df24b147ba"
+        }
+      ],
+      "target": "public/models/sunwen-landscape-fast.glb",
+      "sha256": "fa68617a9daff6f41e2f741e19d2e75e430e06ebfd62da3bacb82037c966386b",
+      "bytes": 311824,
+      "brotliBytes": 238377,
+      "triangles": 25764,
+      "sourceBounds": {
+        "min": [
+          -145.5049285888672,
+          -0.04919783025979996,
+          -145.3130645751953
+        ],
+        "max": [
+          144.7373504638672,
+          8.713484764099121,
+          135.81753540039062
+        ]
+      },
+      "deliveredBounds": {
+        "min": [
+          -145.5049285888672,
+          -0.04919783025979996,
+          -145.3130645751953
+        ],
+        "max": [
+          144.7373504638672,
+          8.714258193969727,
+          135.81753540039062
+        ]
+      },
+      "textureRequests": 0,
+      "embeddedMaps": [],
+      "method": "Structure-aware weld, flat hard surfaces, locked architectural borders, linear-light pigments, Draco",
+      "sourceTriangles": 467049,
+      "originalBounds": {
+        "min": [
+          -145.7455596923828,
+          -0.04919783025979996,
+          -145.34971618652344
+        ],
+        "max": [
+          144.99945068359375,
+          8.713484764099121,
+          135.81753540039062
+        ]
+      },
+      "shade": null
+    }
+  ],
+  "textures": [
+    {
+      "source": "public/textures/ground/garden-ground-zones.png",
+      "sourceSha256": "676eecfeec7e42d0520452a02e8dd71af6e4ee6d70ca1f2e85e5139ef40cd4de",
+      "sourceLicenseEvidence": "public/textures/ground/garden-ground-zones.png.json",
+      "target": "public/textures/ground/garden-ground-zones-fast.webp",
+      "sha256": "2ab179e402fce5dfb439c0fb5ad8c9adf041fe749ce27e1aed4edf5ea22608f3",
+      "sourceBytes": 69000,
+      "bytes": 36788,
+      "width": 2048,
+      "height": 2048,
+      "channels": 3,
+      "rawPixelSha256": "bd72d5d3f30dc3417a451ed087c49c0520baf90ae9ebca993e0244c1bd46ad64",
+      "origin": "World-registered pigments for soft garden ground, courts, paths and actual roots.",
+      "method": "Lossless WebP, effort 6"
+    },
+    {
+      "source": "public/textures/ground/pond-normal.png",
+      "sourceSha256": "e074f358936501eb66c7576b0896d2fdcde233927bbb5dabd4fa8eca90b879ec",
+      "sourceLicenseEvidence": "public/textures/ground/pond-normal.png.json",
+      "target": "public/textures/ground/pond-normal-fast.webp",
+      "sha256": "47929b94f0b7f3c6dcef3407a73fc92f8e25db6e0e4fbaffa2eb0f44fc2b4afa",
+      "sourceBytes": 150785,
+      "bytes": 57176,
+      "width": 256,
+      "height": 256,
+      "channels": 3,
+      "rawPixelSha256": "1aa08862eee6b9b910d46e9b4b9f376f8ed05072da6747dd7139c97ad9cd9d1c",
+      "origin": "Original deterministic Fourier capillary-wave normal field, authored as a physical shading input.",
+      "method": "Lossless WebP, effort 6"
+    },
+    {
+      "source": "public/textures/ground/surface-zones.png",
+      "sourceSha256": "ce38a6691194b01151f1fcea89c43443b88d3ec1b0a9dd7aacffbd6ef5cc9769",
+      "sourceLicenseEvidence": "public/textures/ground/surface-zones.png.json",
+      "target": "public/textures/ground/surface-zones-fast.png",
+      "sha256": "bd83b18d59915f513470ef64966b3b9f115214837345702255aa0566c8e06fe4",
+      "sourceBytes": 91158,
+      "bytes": 64122,
+      "width": 768,
+      "height": 768,
+      "channels": 4,
+      "rawPixelSha256": "63069aa8ec92f63beb75fc57014b9f186ada8b7d70aa805e564862fed8ccbeb0",
+      "origin": "Blender/Python geometry-derived scalar masks",
+      "method": "PNG, level 9, adaptive filtering, no palette"
+    }
+  ]
+}

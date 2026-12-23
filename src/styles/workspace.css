@@ -35,6 +35,9 @@
 .menu-label:not(:first-child){border-top:1px solid var(--border);margin-top:8px;padding-top:16px}
 .version-boundary{border-top:1px solid var(--border);margin:8px 4px 0;padding:12px 8px 4px;font-size:11px;line-height:1.9;color:var(--text-muted)}
 .garden-view-tools{position:absolute;right:24px;top:22px;z-index:19;display:flex;align-items:center;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow)}
+/* A place panel sits at 23. Its close strip must not take clicks from
+   the expanded day/night, season or daily-visit controls. */
+.garden-view-tools:has(details[open]){z-index:26}
 .garden-view-tools>.icon-button{width:44px;height:44px}
 .garden-view-tools .disclosure-content{min-width:210px}
 .garden-view-tools .atmosphere-control{position:static;box-shadow:none;padding:0;margin:0 0 8px;display:flex;background:none}
@@ -81,7 +84,9 @@
 .sim-footer{padding:10px 22px;font-size:10px}
 .sim-stage-time small{display:none}
 .sim-stage-views.action-disclosure{position:absolute;left:0;bottom:calc(100% + 10px);padding:0;background:var(--panel);border:1px solid var(--border);border-radius:5px;pointer-events:auto;display:block}
-.sim-stage-views>.disclosure-content{right:auto;left:0;top:auto;bottom:calc(100% + 6px);width:220px}
+.sim-stage-views>.disclosure-content{right:auto;left:0;top:auto;bottom:calc(100% + 6px);width:222px;grid-template-columns:repeat(2,minmax(0,1fr));max-height:min(360px,55dvh);overflow:auto}
+.sim-stage-views[open]>.disclosure-content{display:grid}
+.sim-stage-views>.disclosure-content>:is(button:first-child,.sim-speed){grid-column:1/-1}
 .sim-stage-views .disclosure-content button{min-height:44px;justify-content:flex-start;font-size:12px}
 .sim-stage-views .sim-speed{padding:8px 4px 0;margin:6px 0 0;border-top:1px solid var(--border)}
 .sim-stage-views .sim-speed button{width:auto;min-width:42px;justify-content:center}
@@ -198,3 +203,34 @@
 @media(max-width:900px){.sim-heading{padding:10px 16px 7px}.sim-primary-dock{padding-inline:16px}.sim-scroll>.sim-branch-hero{margin:0 0 12px;padding:10px 12px}}
 .sim-story article>h4,.sim-story article>small,.sim-story article>details,.sim-story article>.sim-note{max-width:756px;margin-inline:auto}
 .sim-story article>small{display:block}
+
+.workspace-navline nav .replay-entry {color:#efd19e}
+.workspace-navline nav button {white-space:nowrap}
+.go-replay {display:flex;align-items:center;gap:9px;width:100%;min-height:44px;border-block:1px solid #b79a664a;padding:10px 4px;color:#ebca97;font-size:13px;text-align:left;margin:8px 0 13px}
+.go-replay svg:last-child {margin-left:auto}
+.go-replay:hover,.go-replay:focus-visible{background:#b9975b18}
+.season-control{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+.season-control button{justify-content:center;padding:7px}
+.season-control button[aria-pressed=true]{color:#f4d7a9}
+@media(max-width:1150px){.workspace-navline nav button{min-width:98px;padding-inline:10px;gap:6px}}
+@media(max-width:600px){.workspace-navline nav button{min-width:0;padding-inline:2px;gap:4px;flex:1;font-size:13px}.workspace-navline nav button svg{width:15px;flex-shrink:0}}
+@media(max-width:370px){.workspace-navline nav button svg{display:none}.workspace-navline nav button{font-size:12px}}
+
+.scene-error.garden-recovery{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:25;max-width:min(282px,92%);border:1px solid var(--border);border-radius:6px}
+.garden-recovery small{display:block;margin:8px 0;color:var(--text-muted)}
+.garden-recovery button{min-height:42px;border-radius:4px}
+.scene-loading.replay-loading{pointer-events:auto;position:fixed;bottom:12vh;left:50%;transform:translateX(-50%);z-index:150;display:flex;align-items:center;gap:12px;width:max-content}
+.replay-loading button{min-height:42px;white-space:nowrap;padding:0 13px;border:1px solid var(--gold);border-radius:4px;color:var(--gold)}
+.daily-visit{margin:0 0 14px}
+.daily-visit button{display:flex;gap:8px;align-items:center;justify-content:flex-start;background:var(--panel-secondary);font-size:13px;width:100%;min-height:44px;padding:8px 10px;border-radius:4px;border:1px solid var(--border);color:var(--text)}
+.daily-visit button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:var(--panel-hover)}
+.daily-visit button span{margin-left:auto;color:var(--text-muted);font-size:12px}
+.daily-hint{margin:8px 0 4px;color:var(--text-muted);font-size:11px;line-height:1.6}
+.garden-view-tools .daily-hint{margin:0 10px 6px;max-width:204px}
+.garden-view-tools .disclosure-content{max-height:calc(100dvh - 168px);overflow:auto;overscroll-behavior:contain}
+
+.bottom-area.daily-active{min-width:0;width:auto;left:auto;height:auto}
+.daily-dock{background:var(--panel);color:var(--text);display:flex;gap:2px;align-items:center;justify-content:flex-end;border-radius:6px;padding:3px;box-shadow:var(--shadow);pointer-events:auto}
+.daily-dock button{font-size:13px;display:inline-flex;gap:5px;align-items:center;justify-content:center;min-height:42px;min-width:42px;padding:0 11px;color:inherit}
+.daily-dock button:hover{color:var(--accent)}
+@media(max-width:600px){.bottom-area.daily-active{bottom:max(12px,env(safe-area-inset-bottom));right:12px}}

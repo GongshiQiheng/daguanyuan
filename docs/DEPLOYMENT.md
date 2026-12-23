@@ -18,11 +18,13 @@
 
 ## 发布与回退
 
-1. 在 `main` 完成测试、lint和 `npm run build`。使用 `GARDEN_DEPLOY_MAX_MIB=256 conda run -n daguanyuan python scripts/package_deploy.py` 打包完整资源；本次未依赖构建时从GitHub补下载素材。
+1. 在 `main` 完成测试、lint 和 `npm run build`。使用 `GARDEN_DEPLOY_MAX_MIB=256 conda run -n daguanyuan npm run deploy:package` 打包完整资源。核对本次生成的 `reports/acceptance/deployment-package.json`，确认 `uploadDirectoryBudgetMiB` 为 256、`brotli` 为真且 `buildAssets` 为空。脚本默认的 50 MiB 限额可能触发构建时下载，或在可外置资源不足时中止。
 2. 使用团队授权的 SSH 凭据连接火山引擎实例，核对主机名与 [target.json](../deploy/volcengine/target.json)。将包上传至 `/srv/daguanyuan/incoming` 并解压至新的 `releases/<提交>`。发布目录与 `data/`、`secrets/` 分开，保留上一可用版本供回退。
 3. `DOCKER_HOST=unix:///run/companion-docker/docker.sock docker build --network=host -t daguanyuan:<提交> releases/<提交>`；在 `/srv/daguanyuan/.env` 设置对应 `GARDEN_IMAGE`，执行 `DOCKER_HOST=unix:///run/companion-docker/docker.sock docker compose up -d`。更新时只操作大观园项目。
 4. 检查容器健康、HTTPS资源哈希、访问口令、画册及三维页面；失败则将 `GARDEN_IMAGE` 改回上一版本并重新 `up -d`。画册不随镜像替换。
 5. 确认后清理本次上传和展开的重复临时文件，保留一个必要的数据备份及上一可用发布。不要执行全服务器的镜像或数据卷清理。
+
+打包会在创建上传目录前执行离线预检。也可单独运行 `conda run -n daguanyuan python scripts/check_delivery_snapshot.py`。预检比对 `config/runtime-delivery.json` 和 `public/`、`dist/` 下的两份 `asset-index.json`，核对索引版本、两份 `data/repertory.json` 以及索引内每个文件的实际字节数和 SHA-256，同时检查当前 Vite 清单、入口及轻量阅读页。失败后重新运行 `npm run build`，再打包。预检不会判断源码是否在构建后修改，也不会刷新既有打包报告。不要用旧报告定位本次上传目录。
 
 当前 runtime 是 `companion-docker`，Docker socket 为 `unix:///run/companion-docker/docker.sock`；默认 Docker/containerd 保持禁用，禁止全局清理。大观园端口已并入正式 Compose，不再依赖 `/srv/migration-staging/daguanyuan.override.yaml`。原生 HTTPS 网关入口为 `/srv/swm-app/current/deploy/Caddyfile`，大观园站点位于 `/etc/caddy/migrated-projects.caddy`。只更新本项目站点，保留其他项目及全部 import。
 

@@ -1,3 +1,4 @@
+import {validSnapshotEnsemble} from './ensemble';
 import type {CanonData, Manifest, Vec3} from '../data/types';
 import {editionFor, type EditionId} from '../data/editions';
 import {agentIds, directiveSchema, journalSchema, type Agent, type AgentId, type Branch, type Intervention, type Journal, type Memory, type PlayerDirective, type WorldState} from './types';
@@ -141,6 +142,7 @@ export function readJournal(raw: string, data: CanonData): Journal {
       const edition = parsed.editionId ?? 'original80', world = snapshot.worldState;
       if ((world.editionId ?? 'original80') !== edition || (world.storyChapter ?? 23) > editionFor(edition, data.editionCatalog).chapters) throw new Error('存档文学版本或回目不一致。');
       if (world.storyNodeId && !data.editionCatalog?.nodes.some(n => n.id === world.storyNodeId && n.editions.includes(edition) && n.chapter === world.storyChapter)) throw new Error('存档剧情起点不属于当前版本。');
+      if (!validSnapshotEnsemble(world,edition,data.places))throw Error('存档群像人物与当前版本、段落或人物状态不一致。');
       if (snapshot.worldState.branchId !== branch.id) throw new Error('存档分支不一致。');
       const gathering = snapshot.worldState.gathering;
       if (gathering && (!courtRoutes[gathering.place] || gathering.createdTick > snapshot.worldState.tick)) throw new Error('存档小聚地点或时间无效。');

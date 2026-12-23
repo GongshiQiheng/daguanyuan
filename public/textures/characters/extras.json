@@ -1,0 +1,2587 @@
+{
+  "revision": "garden-players-silk-v13",
+  "origin": "MPFB/MakeHuman CC0 anatomy, individual painted faces, original Ming-inspired costumes and jewellery",
+  "basis": "明式衣冠的舞台设计。身高、发饰、面貌、年龄及用色均属艺术改编。",
+  "externalAssets": [
+    {
+      "assetId": "makehuman-hm08-anatomy",
+      "license": "CC0-1.0",
+      "provenance": "assets/characters/makehuman/provenance.json",
+      "sha256": "a7e4c974d4ce968b1954254a1f8a484d1c8f28522f1ffe49ad845f267642e0b6"
+    },
+    {
+      "assetId": "mpfb-asian-character-bases",
+      "license": "CC0-1.0",
+      "provenance": "assets/characters/mpfb/provenance.json",
+      "sha256": "f7e2113f7414c9a3a9bf7aa3788f07ac9eb4c7e741421c4c4a8773c33f382d3c"
+    }
+  ],
+  "generator": "blender/build_simulation_characters.py",
+  "generatorSha256": "3a0bf018d72e654010ac4539e1104a8b40e8378797a20f56cda93b35cce94314",
+  "generatorDependencies": [
+    {
+      "path": "blender/character_anatomy.py",
+      "sha256": "d44606104e9f4d77ef8d0ae483bd00e3cadb70dbb1e807deba06ae270c72ce12"
+    },
+    {
+      "path": "blender/style3d_clothing.py",
+      "sha256": "624d7578c833b055810c7b256baa9e2deb523f487e2857c9bd5100f397626eed"
+    },
+    {
+      "path": "blender/prepare_character_bases.py",
+      "sha256": "aef640a7ee4d8e6e966dd7ef50627d560f9e169cf420a5a2ec846c690c55064d"
+    },
+    {
+      "path": "blender/prepare_style3d_clothing.py",
+      "sha256": "d99b2946992843a19c49790ab191e7407c0e4ebca5615562c17ed95733bfe8b9"
+    },
+    {
+      "path": "config/simulation.characters.json",
+      "sha256": "68932016632d68f8eac67f693cae4eb6a9cd57c2c30c46e1adf479f4c26e5012"
+    }
+  ],
+  "configuration": "config/character-extras.json",
+  "configurationSha256": "35f8670ed125151ed99e7fde0712c2cdf33c603ce140a0c1113ad731c0033e23",
+  "files": [
+    {
+      "agent": "qingwen",
+      "detail": "low",
+      "path": "public/models/characters/qingwen-low.glb",
+      "bytes": 463608,
+      "sha256": "795b5234228ebd072d7a18710f213f287713153e36f34240e4353db494b74a4f"
+    },
+    {
+      "agent": "qingwen",
+      "path": "public/textures/characters/qingwen.png",
+      "bytes": 137903,
+      "sha256": "0821e7006df485d2c2f07e692dd723d2ec0cf52fa9f16850d2835bc643188d79"
+    },
+    {
+      "agent": "xiangling",
+      "detail": "low",
+      "path": "public/models/characters/xiangling-low.glb",
+      "bytes": 479520,
+      "sha256": "6f308499466036731c1628d7bcfa94bb13810630ab151ead2f885ecd2019318e"
+    },
+    {
+      "agent": "xiangling",
+      "path": "public/textures/characters/xiangling.png",
+      "bytes": 133921,
+      "sha256": "6119040169ad7c09121be4a47b72edb14daa55b1f3b043ac58b2eff43c293546"
+    },
+    {
+      "agent": "tanchun",
+      "detail": "low",
+      "path": "public/models/characters/tanchun-low.glb",
+      "bytes": 486636,
+      "sha256": "9b248c927aa08e5aed06b6989b0c24499127e99b8c8707407cd539267a3ad553"
+    },
+    {
+      "agent": "tanchun",
+      "path": "public/textures/characters/tanchun.png",
+      "bytes": 153748,
+      "sha256": "166b08fc9616055d8e451a3644a983548ef1e3e8f898a90c571c66752355ea29"
+    },
+    {
+      "agent": "xiaohong",
+      "detail": "low",
+      "path": "public/models/characters/xiaohong-low.glb",
+      "bytes": 469160,
+      "sha256": "69db64e4a51e2be0febce7536ccce02ac0db3705f55cf387f03c03c760df384f"
+    },
+    {
+      "agent": "xiaohong",
+      "path": "public/textures/characters/xiaohong.png",
+      "bytes": 129378,
+      "sha256": "4eda821599ea67d5ba3943f171a785c72e4f2c2885d441a0e95116f15047e836"
+    },
+    {
+      "agent": "zhuier",
+      "detail": "low",
+      "path": "public/models/characters/zhuier-low.glb",
+      "bytes": 466800,
+      "sha256": "3dd89b2b312981bbec606ba6ba19230404e043cc6067e23066918b7897bd6424"
+    },
+    {
+      "agent": "zhuier",
+      "path": "public/textures/characters/zhuier.png",
+      "bytes": 140663,
+      "sha256": "fb59b2dd931b7f4bc35f045d195b7b37efe9082d9cb1823adceaf93ad56f250d"
+    },
+    {
+      "agent": "xiren",
+      "detail": "low",
+      "path": "public/models/characters/xiren-low.glb",
+      "bytes": 464424,
+      "sha256": "ad3be6ad061646668fc1fbe3c2136719544db681ac9f9c1243ab1465ac5dfeca"
+    },
+    {
+      "agent": "xiren",
+      "path": "public/textures/characters/xiren.png",
+      "bytes": 133342,
+      "sha256": "434fe596b430b3ce79e375c756ed5829778566c74a2e1892ca9528ee3f7842bd"
+    },
+    {
+      "agent": "zijuan",
+      "detail": "low",
+      "path": "public/models/characters/zijuan-low.glb",
+      "bytes": 473072,
+      "sha256": "b61fad4636594cec35cf703b81254d31cda450683e18ba30f36867cca490128d"
+    },
+    {
+      "agent": "zijuan",
+      "path": "public/textures/characters/zijuan.png",
+      "bytes": 134275,
+      "sha256": "2270508fb86beb1cdbf727cf933bb6e24efaa623e5834f79a9ac32523fc48745"
+    },
+    {
+      "agent": "xiangyun",
+      "detail": "low",
+      "path": "public/models/characters/xiangyun-low.glb",
+      "bytes": 486180,
+      "sha256": "292ab049ff90d8fd75de40756ba8dd73fa82f4af07e367be75f0eebd87071e71"
+    },
+    {
+      "agent": "xiangyun",
+      "path": "public/textures/characters/xiangyun.png",
+      "bytes": 145528,
+      "sha256": "d482f3b135f124b25c6d988b43462368d1e07c30ab7e0df61c70baf9858d0fcc"
+    },
+    {
+      "agent": "jiamu",
+      "detail": "low",
+      "path": "public/models/characters/jiamu-low.glb",
+      "bytes": 581020,
+      "sha256": "b685f8db98bdbd97ecea8a620fc535a98f8f38df910065774bbe9246137fe0b6"
+    },
+    {
+      "agent": "jiamu",
+      "path": "public/textures/characters/jiamu.png",
+      "bytes": 168131,
+      "sha256": "84a4bd72565a3e281a78010918ed35494fd271a40b15bd49b87852c7531f5786"
+    },
+    {
+      "agent": "wangfuren",
+      "detail": "low",
+      "path": "public/models/characters/wangfuren-low.glb",
+      "bytes": 500844,
+      "sha256": "c9c7d538519870398e9764047c16d010737b2e1b15c513eb8230cc0e5b553cc7"
+    },
+    {
+      "agent": "wangfuren",
+      "path": "public/textures/characters/wangfuren.png",
+      "bytes": 144041,
+      "sha256": "bab901ef211d6a3e6bad8e6b6232b99e2806798f6f9121680a363990a844d061"
+    },
+    {
+      "agent": "liulaolao",
+      "detail": "low",
+      "path": "public/models/characters/liulaolao-low.glb",
+      "bytes": 476552,
+      "sha256": "5f2b9dc3f5b5509a576a3fdf80360f0edac37918eb3367cb541007750a036613"
+    },
+    {
+      "agent": "liulaolao",
+      "path": "public/textures/characters/liulaolao.png",
+      "bytes": 138884,
+      "sha256": "9c638069fd3c7eef5115dbe1536b57480d802b824eefb37aeb6575e28d99433f"
+    },
+    {
+      "agent": "yuanyang",
+      "detail": "low",
+      "path": "public/models/characters/yuanyang-low.glb",
+      "bytes": 464176,
+      "sha256": "53014d7df4488dfcec6e4f8e543153e0f1b93429843758ef60c5b9df8e9765c8"
+    },
+    {
+      "agent": "yuanyang",
+      "path": "public/textures/characters/yuanyang.png",
+      "bytes": 131604,
+      "sha256": "123524a66000c3c1b49dbf174fadc11c044c1a94af90d31ea63f04c5cee07876"
+    },
+    {
+      "agent": "liwan",
+      "detail": "low",
+      "path": "public/models/characters/liwan-low.glb",
+      "bytes": 433156,
+      "sha256": "f6119203fb253e25c3e896b73465b7c3c6bb1273f88c141cc5370bf77cf0cdf1"
+    },
+    {
+      "agent": "liwan",
+      "path": "public/textures/characters/liwan.png",
+      "bytes": 131195,
+      "sha256": "661e9382f631336874c4ef29b7394bb252ec4bdacbc27b5d1e0593b1adb365be"
+    },
+    {
+      "agent": "yingchun",
+      "detail": "low",
+      "path": "public/models/characters/yingchun-low.glb",
+      "bytes": 492352,
+      "sha256": "25916d0f563afe43a8879636cd56415c6687d46c245cdb5f508d7a7be7b03eeb"
+    },
+    {
+      "agent": "yingchun",
+      "path": "public/textures/characters/yingchun.png",
+      "bytes": 145527,
+      "sha256": "1dfc43cf62b40ca0b710d1046c7036cce09c46f5114cb6fb229ed08216e487c5"
+    },
+    {
+      "agent": "xichun",
+      "detail": "low",
+      "path": "public/models/characters/xichun-low.glb",
+      "bytes": 462940,
+      "sha256": "b5385f24dab8ba98612b12a9421ec0de2c8805309821ea68c77812e1478478f5"
+    },
+    {
+      "agent": "xichun",
+      "path": "public/textures/characters/xichun.png",
+      "bytes": 136235,
+      "sha256": "14d78a238fcf942983d3cb7467c585eb816b81fda6d0ca9c6d4f5916cf594216"
+    },
+    {
+      "agent": "miaoyu",
+      "detail": "low",
+      "path": "public/models/characters/miaoyu-low.glb",
+      "bytes": 410044,
+      "sha256": "f7ab00aa0aafedc049bb3e3d2a2fd8cf86ee2b2847cd3424720d38afb79c6836"
+    },
+    {
+      "agent": "miaoyu",
+      "path": "public/textures/characters/miaoyu.png",
+      "bytes": 131568,
+      "sha256": "caf0167a2f05278c97ad60ca17aa3da59750f74826e76cfdbe2389a4f0463c70"
+    },
+    {
+      "agent": "pinger",
+      "detail": "low",
+      "path": "public/models/characters/pinger-low.glb",
+      "bytes": 456512,
+      "sha256": "19c84af97aae20d9181a69439c3d17a83f0a0ed4f32350de27d5f52f1614dc5d"
+    },
+    {
+      "agent": "pinger",
+      "path": "public/textures/characters/pinger.png",
+      "bytes": 130782,
+      "sha256": "78154f0c9630fdfdd2730fff2640e254b1128c5f662d024dc8233f10b91782ae"
+    },
+    {
+      "agent": "jiazheng",
+      "detail": "low",
+      "path": "public/models/characters/jiazheng-low.glb",
+      "bytes": 483416,
+      "sha256": "4e861083ae084e2ce03a94ff29cdc264811347cb3a15418a75b2fcf8553cc867"
+    },
+    {
+      "agent": "jiazheng",
+      "path": "public/textures/characters/jiazheng.png",
+      "bytes": 152742,
+      "sha256": "45770844c07ef9ef1d381a79b2d7fa691fc75bad2d042bee00b79c234d55003f"
+    },
+    {
+      "agent": "wangshanbaojia",
+      "detail": "low",
+      "path": "public/models/characters/wangshanbaojia-low.glb",
+      "bytes": 436004,
+      "sha256": "aeeaae1aacfeb7ddf2ba419ca0e0faa306f88294a2abe70c5ffd4de4a3e28cc9"
+    },
+    {
+      "agent": "wangshanbaojia",
+      "path": "public/textures/characters/wangshanbaojia.png",
+      "bytes": 135307,
+      "sha256": "f36df18954c318828f6c38d010b09b8c394039d422fb1902567bef4754bc862b"
+    },
+    {
+      "agent": "xueyima",
+      "detail": "low",
+      "path": "public/models/characters/xueyima-low.glb",
+      "bytes": 494552,
+      "sha256": "1ac45159eab8d2e4311fd66a936b3d0eab411615377be6728e3bd1f9ce85799c"
+    },
+    {
+      "agent": "xueyima",
+      "path": "public/textures/characters/xueyima.png",
+      "bytes": 145345,
+      "sha256": "f29e6d735c8dc559773ffa6e9cc314f103289900d042f5f293de0a69c632b5a9"
+    },
+    {
+      "agent": "yuanchun",
+      "detail": "low",
+      "path": "public/models/characters/yuanchun-low.glb",
+      "bytes": 527004,
+      "sha256": "b0fe5c563a05d68e51eeb76f96e34cecea5de6f4eaf6ca562e53f0e076b2581c"
+    },
+    {
+      "agent": "yuanchun",
+      "path": "public/textures/characters/yuanchun.png",
+      "bytes": 174317,
+      "sha256": "9dfd660b8c3ccf9082379f613ddca61b9d38287d90fc8917884122b50b329c25"
+    },
+    {
+      "agent": "qiaojie",
+      "detail": "low",
+      "path": "public/models/characters/qiaojie-low.glb",
+      "bytes": 471780,
+      "sha256": "934af96d19c090ce68884ab3ba05d18abfc413ad20e7eb14d17704f6ac6f6c0f"
+    },
+    {
+      "agent": "qiaojie",
+      "path": "public/textures/characters/qiaojie.png",
+      "bytes": 173760,
+      "sha256": "b3f6d43701a0d4bc4dbc86ce39cfdb3879671d0e6980894a3ebbbe29b8c3c64f"
+    },
+    {
+      "agent": "qinkeqing",
+      "detail": "low",
+      "path": "public/models/characters/qinkeqing-low.glb",
+      "bytes": 501868,
+      "sha256": "ef741f0ede679d3a438adec674a60025e0865197c4aefd0b02451eefdf7011fb"
+    },
+    {
+      "agent": "qinkeqing",
+      "path": "public/textures/characters/qinkeqing.png",
+      "bytes": 148694,
+      "sha256": "012a03af3590cc589c3dcb830bdbfa0f45515d1e59b118448d6c1071d1adee0a"
+    },
+    {
+      "agent": "jialian",
+      "detail": "low",
+      "path": "public/models/characters/jialian-low.glb",
+      "bytes": 458692,
+      "sha256": "13c4084e1f2fd14002123f7fce345278719fbf05600517a785e7d2cd6520b4e1"
+    },
+    {
+      "agent": "jialian",
+      "path": "public/textures/characters/jialian.png",
+      "bytes": 151081,
+      "sha256": "adc5f911f64fbe845aba45345bb7c32a1f9fccaefc405dfd6090458a35cc6127"
+    },
+    {
+      "agent": "jiahuan",
+      "detail": "low",
+      "path": "public/models/characters/jiahuan-low.glb",
+      "bytes": 453648,
+      "sha256": "37f203344e7f2d20f11940f620d7f237ab81220122775987e1bbfcc0ed6799e6"
+    },
+    {
+      "agent": "jiahuan",
+      "path": "public/textures/characters/jiahuan.png",
+      "bytes": 132162,
+      "sha256": "02db4c9cbd9f1140e1ca4206340f6e33525d6c59d37fef752329695221781c2e"
+    },
+    {
+      "agent": "zhaoyiniang",
+      "detail": "low",
+      "path": "public/models/characters/zhaoyiniang-low.glb",
+      "bytes": 460892,
+      "sha256": "ab435c7cddb7fc98c3b4469f2d31f231b69bc4aaa909d5ca870bdede7c93c09d"
+    },
+    {
+      "agent": "zhaoyiniang",
+      "path": "public/textures/characters/zhaoyiniang.png",
+      "bytes": 130845,
+      "sha256": "c305c887b85c92cc0f216332fdc949ba6a7b52213ff622e2e18c62c3578d9d78"
+    },
+    {
+      "agent": "jiayun",
+      "detail": "low",
+      "path": "public/models/characters/jiayun-low.glb",
+      "bytes": 453340,
+      "sha256": "57a6c8b8a2710d95be6f97faf6fb66325bbf40c9ae454844c5740c1bc5d6f144"
+    },
+    {
+      "agent": "jiayun",
+      "path": "public/textures/characters/jiayun.png",
+      "bytes": 137669,
+      "sha256": "d8243856379d28c56cb772af91ea28fef57268801011c16f04be8e17e227b421"
+    },
+    {
+      "agent": "jiazhen",
+      "detail": "low",
+      "path": "public/models/characters/jiazhen-low.glb",
+      "bytes": 465148,
+      "sha256": "234425c3838e51d84c494ae97488f44ca5b9962339426fa262b9557c674d9818"
+    },
+    {
+      "agent": "jiazhen",
+      "path": "public/textures/characters/jiazhen.png",
+      "bytes": 156227,
+      "sha256": "5a9f53cd4e25d4528bb90881f2e77b054d647449bcabb266c10312e65a3f0cdc"
+    },
+    {
+      "agent": "youshi",
+      "detail": "low",
+      "path": "public/models/characters/youshi-low.glb",
+      "bytes": 487472,
+      "sha256": "b788ea368201b1d5bdf4fedb5d3b67e036bccfaf4e836b1414700bb57be14785"
+    },
+    {
+      "agent": "youshi",
+      "path": "public/textures/characters/youshi.png",
+      "bytes": 141974,
+      "sha256": "e17b969b063f572752c255b8ae87d54b382123e235179ac1c90319291e7d7cd2"
+    },
+    {
+      "agent": "xuepan",
+      "detail": "low",
+      "path": "public/models/characters/xuepan-low.glb",
+      "bytes": 478028,
+      "sha256": "45585d2caa245f64c61a91524f444ec8c8c03f0861b530c910314e4e760a37a1"
+    },
+    {
+      "agent": "xuepan",
+      "path": "public/textures/characters/xuepan.png",
+      "bytes": 148174,
+      "sha256": "600b8e811a63a95e383f31e70455eac2b7a16b7b7c8b03d1f775a1a132cb6cf0"
+    },
+    {
+      "agent": "baoqin",
+      "detail": "low",
+      "path": "public/models/characters/baoqin-low.glb",
+      "bytes": 502448,
+      "sha256": "ef0f152429cde2aeb5cb3e743a2e8258abbf5f551e02bf101bf2eff539a20d63"
+    },
+    {
+      "agent": "baoqin",
+      "path": "public/textures/characters/baoqin.png",
+      "bytes": 147056,
+      "sha256": "5ffd28cee2fe879fc2ac33d583df50e70bb6cf77dfc29f34b4c92bb49e486100"
+    },
+    {
+      "agent": "siqi",
+      "detail": "low",
+      "path": "public/models/characters/siqi-low.glb",
+      "bytes": 463840,
+      "sha256": "f04f29e137133a2ff61668bd5d558791870fda55a07323c78cd882f0673befea"
+    },
+    {
+      "agent": "siqi",
+      "path": "public/textures/characters/siqi.png",
+      "bytes": 132286,
+      "sha256": "cd1a253778bf16104d1fb2a9a1db089827c2a8490b34a557ad6f689350d4efd0"
+    },
+    {
+      "agent": "zhouruijia",
+      "detail": "low",
+      "path": "public/models/characters/zhouruijia-low.glb",
+      "bytes": 539772,
+      "sha256": "da2beac870e221d173aaa5f9561ff37dd29c9d570fdd62a4b70aaff0ded0d2cf"
+    },
+    {
+      "agent": "zhouruijia",
+      "path": "public/textures/characters/zhouruijia.png",
+      "bytes": 138189,
+      "sha256": "76938912baf13b374f78321f61691c9de0ac55387d5f34abac315e4f3f4621e7"
+    },
+    {
+      "agent": "daishu",
+      "detail": "low",
+      "path": "public/models/characters/daishu-low.glb",
+      "bytes": 509216,
+      "sha256": "b8d49fe5a102ea64ae5ac08648ad1b32472e1167bc6696d40933fe741abc2858"
+    },
+    {
+      "agent": "daishu",
+      "path": "public/textures/characters/daishu.png",
+      "bytes": 138111,
+      "sha256": "e522f02f2a88ef6eadc000f52834f3bcdcc0c5c86fed6e609eed6fe913ec2610"
+    },
+    {
+      "agent": "cuilv",
+      "detail": "low",
+      "path": "public/models/characters/cuilv-low.glb",
+      "bytes": 508580,
+      "sha256": "32b9b7ee3b4dbeec99a575435786cf90f8851abd0cfc0952d368456a84dd1faa"
+    },
+    {
+      "agent": "cuilv",
+      "path": "public/textures/characters/cuilv.png",
+      "bytes": 136961,
+      "sha256": "5fa40a4f1c8b911aebab14b4aa1ee5ad61cc54f81bb538ed0e00fc5f32c3380c"
+    },
+    {
+      "agent": "sheyue",
+      "detail": "low",
+      "path": "public/models/characters/sheyue-low.glb",
+      "bytes": 459184,
+      "sha256": "23d8d2d3155bdf342e51b919bf15d4d7a8b8b9f04fa4cda6ace52f5ef4bedcef"
+    },
+    {
+      "agent": "sheyue",
+      "path": "public/textures/characters/sheyue.png",
+      "bytes": 138056,
+      "sha256": "f2c0493d4f1eec4933fc8ed8b4ae8bf95cb772cc2ae5a887224c37b25e8d5e66"
+    },
+    {
+      "agent": "jiahui",
+      "detail": "low",
+      "path": "public/models/characters/jiahui-low.glb",
+      "bytes": 511880,
+      "sha256": "f06dbd547a11e0698a1e5393f78efb3e1511f6f79f5d02e3d15a629c6cb58869"
+    },
+    {
+      "agent": "jiahui",
+      "path": "public/textures/characters/jiahui.png",
+      "bytes": 150677,
+      "sha256": "8b1151aab881edd144b9e54789030c7baebadc444d6772da0ad62abd15fab23a"
+    },
+    {
+      "agent": "mingyan",
+      "detail": "low",
+      "path": "public/models/characters/mingyan-low.glb",
+      "bytes": 476440,
+      "sha256": "a6ebfca246ea50a97ae0432e110548e15843e9378fa6d53ed4f52a17d9592893"
+    },
+    {
+      "agent": "mingyan",
+      "path": "public/textures/characters/mingyan.png",
+      "bytes": 138642,
+      "sha256": "515c63b690763d324f0445a8069037eef4af94e9d3ccab0960cd07cff404f750"
+    },
+    {
+      "agent": "zhenshiyin",
+      "detail": "low",
+      "path": "public/models/characters/zhenshiyin-low.glb",
+      "bytes": 541716,
+      "sha256": "37b973bd408997d1738e60f13496b2faf0fa4ec97be9fbe608c3c9de5f124730"
+    },
+    {
+      "agent": "zhenshiyin",
+      "path": "public/textures/characters/zhenshiyin.png",
+      "bytes": 144554,
+      "sha256": "a41457ec9235fd2359ef15b45f0a329253b067d146103a622b2263148c960610"
+    },
+    {
+      "agent": "jiayucun",
+      "detail": "low",
+      "path": "public/models/characters/jiayucun-low.glb",
+      "bytes": 530688,
+      "sha256": "670ab8537f74daa3b841c8ed141d4e9222b88fce02016c8b2c312aaa15a9fb66"
+    },
+    {
+      "agent": "jiayucun",
+      "path": "public/textures/characters/jiayucun.png",
+      "bytes": 146592,
+      "sha256": "1171fd15dd24d52c38068e26c9bd1a1945670958cf73cb1a8b556932898432bb"
+    },
+    {
+      "agent": "lengzixing",
+      "detail": "low",
+      "path": "public/models/characters/lengzixing-low.glb",
+      "bytes": 511028,
+      "sha256": "2a43cab0ffaa47a5552e25dce6f6879960a945e0a9b918854249cc32f8786789"
+    },
+    {
+      "agent": "lengzixing",
+      "path": "public/textures/characters/lengzixing.png",
+      "bytes": 146517,
+      "sha256": "8777394432ea52e4e7b54903f439c464a7bb3fc424801451cc8dba1da2b54c84"
+    },
+    {
+      "agent": "lingguan",
+      "detail": "low",
+      "path": "public/models/characters/lingguan-low.glb",
+      "bytes": 515768,
+      "sha256": "122740f82fc2028f7ea29f9bc6830c18906a0750c76876b9e98102223103911d"
+    },
+    {
+      "agent": "lingguan",
+      "path": "public/textures/characters/lingguan.png",
+      "bytes": 141677,
+      "sha256": "5bc2dad0279a6c12e6043b48091a8f17c17979d789153ea43203160290b724a4"
+    },
+    {
+      "agent": "jiaqiang",
+      "detail": "low",
+      "path": "public/models/characters/jiaqiang-low.glb",
+      "bytes": 464756,
+      "sha256": "416c4b917cade3b2368511a1329026d33ad652c499f6a851a2dd3a37e9a533e3"
+    },
+    {
+      "agent": "jiaqiang",
+      "path": "public/textures/characters/jiaqiang.png",
+      "bytes": 143409,
+      "sha256": "d77791ff4e5958b320fea90091024ff0c00c64058e73bc946ad1f25c8b6caace"
+    },
+    {
+      "agent": "liuxianglian",
+      "detail": "low",
+      "path": "public/models/characters/liuxianglian-low.glb",
+      "bytes": 511564,
+      "sha256": "5d25a475af6854c7c5bd46287f8fb9e626a56b74fb44affce87389ebe1191c5c"
+    },
+    {
+      "agent": "liuxianglian",
+      "path": "public/textures/characters/liuxianglian.png",
+      "bytes": 144351,
+      "sha256": "892812e46a7c609746f3073a571d2bee1246258daed4cb33493b68455f53cf0e"
+    },
+    {
+      "agent": "youerjie",
+      "detail": "low",
+      "path": "public/models/characters/youerjie-low.glb",
+      "bytes": 523772,
+      "sha256": "95cbf650a59d58b1ffcc4d1274ce560fe2ddcd6b004e4aea9c86aa23e7b6138f"
+    },
+    {
+      "agent": "youerjie",
+      "path": "public/textures/characters/youerjie.png",
+      "bytes": 138152,
+      "sha256": "279c6dbd8d95cface6dda929d6d6aebd17c0398483ea3c6f653be4db4049264f"
+    },
+    {
+      "agent": "yousanjie",
+      "detail": "low",
+      "path": "public/models/characters/yousanjie-low.glb",
+      "bytes": 472776,
+      "sha256": "0904eaa00d05eb0d920bded1cdfc5ebea7b04d458f94a55a0de1b9a2ca6c840a"
+    },
+    {
+      "agent": "yousanjie",
+      "path": "public/textures/characters/yousanjie.png",
+      "bytes": 145947,
+      "sha256": "efea9629ab2f58bd89dd2fdeed52ece2b18bf0a38abb36fa67d158cd6011198e"
+    },
+    {
+      "agent": "jiashe",
+      "detail": "low",
+      "path": "public/models/characters/jiashe-low.glb",
+      "bytes": 514420,
+      "sha256": "7a287fe646cd9a4ae6d0922a40b30bb62453c7c749805788bb57d7c9fc26a624"
+    },
+    {
+      "agent": "jiashe",
+      "path": "public/textures/characters/jiashe.png",
+      "bytes": 155517,
+      "sha256": "3287e09cfc56c94855446f9532c3ee2ad97495a4785a3752774f2a650b1cf97c"
+    },
+    {
+      "agent": "lishier",
+      "detail": "low",
+      "path": "public/models/characters/lishier-low.glb",
+      "bytes": 513900,
+      "sha256": "3265e3d79a7adbf9f5dd48d6dcf97c9cd94ca6f8382a50b18c8a857d53b4925b"
+    },
+    {
+      "agent": "lishier",
+      "path": "public/textures/characters/lishier.png",
+      "bytes": 134496,
+      "sha256": "0d7f0dd73ece58d68a2c5010b325e2813cfcfcad43a7df9d0b5c7ef81d6c40bd"
+    },
+    {
+      "agent": "hupo",
+      "detail": "low",
+      "path": "public/models/characters/hupo-low.glb",
+      "bytes": 518620,
+      "sha256": "c6ec7d02e88f18bf1c3c6ddabb28db5b6a2f40b2279ee8183041a6498c9a83ea"
+    },
+    {
+      "agent": "hupo",
+      "path": "public/textures/characters/hupo.png",
+      "bytes": 135430,
+      "sha256": "edc7d7b96a7b26fafebbb3f602be8e965abd5d472b6b457d2f8ce02292ba7221"
+    },
+    {
+      "agent": "qinzhong",
+      "detail": "low",
+      "path": "public/models/characters/qinzhong-low.glb",
+      "bytes": 496800,
+      "sha256": "1a49f3b7389b3a08c97636953ae1ded47c81d05a980b8185a26d05557670cc8e"
+    },
+    {
+      "agent": "qinzhong",
+      "path": "public/textures/characters/qinzhong.png",
+      "bytes": 147843,
+      "sha256": "e97886973850c806b0d01bda9da37833dc08f55c7acea45699c52fec69cd5e58"
+    },
+    {
+      "agent": "menzi",
+      "detail": "low",
+      "path": "public/models/characters/menzi-low.glb",
+      "bytes": 465228,
+      "sha256": "cae1a685f1a76fec85bd68e0dd8460210dc151f09ee24769b8b6230dd0c7902e"
+    },
+    {
+      "agent": "menzi",
+      "path": "public/textures/characters/menzi.png",
+      "bytes": 134083,
+      "sha256": "6f04fca41472d5f5ea4cc39b4fb9b900adbde4e625292f00aa186e9d725e4442"
+    },
+    {
+      "agent": "yinger",
+      "detail": "low",
+      "path": "public/models/characters/yinger-low.glb",
+      "bytes": 522884,
+      "sha256": "5ddcd9caa77b4e6869df9e37610ac730cc56a451983d5517d5f40593df2d1469"
+    },
+    {
+      "agent": "yinger",
+      "path": "public/textures/characters/yinger.png",
+      "bytes": 142937,
+      "sha256": "90e229cd1b4c2de6bb1f5417049d4c6cbda9dd6f31dce7b14a75580fb36f3003"
+    },
+    {
+      "agent": "zhangyoushi",
+      "detail": "low",
+      "path": "public/models/characters/zhangyoushi-low.glb",
+      "bytes": 535544,
+      "sha256": "461792bd855fde01c2e700b86bcaa08ec646ec07d469fa10fe7f3fdf87fc992a",
+      "sourceTexts": [
+        {
+          "chapter": 10,
+          "path": "data/canon/corpus/chapters/010.txt",
+          "sha256": "34f7b469cd4fb24b99dfe9ca381e954177a81be0ea9386ea881872db07fecd36"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "zhangyoushi",
+      "path": "public/textures/characters/zhangyoushi.png",
+      "bytes": 147724,
+      "sha256": "17aed2ecf66585c310d01e6f178ec8de27ffcb578a8fb6bfbff46ae361304a56"
+    },
+    {
+      "agent": "jiarong",
+      "detail": "low",
+      "path": "public/models/characters/jiarong-low.glb",
+      "bytes": 474608,
+      "sha256": "99f850133bb055a1eb54fbc1cb50cee82dbc463d019a9359a6c12ae585f6338b",
+      "sourceTexts": [
+        {
+          "chapter": 10,
+          "path": "data/canon/corpus/chapters/010.txt",
+          "sha256": "34f7b469cd4fb24b99dfe9ca381e954177a81be0ea9386ea881872db07fecd36"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "jiarong",
+      "path": "public/textures/characters/jiarong.png",
+      "bytes": 145426,
+      "sha256": "68a262f8dbafc169b11f2b4de7477e6ded993456ecd4ec565c1187d58a8ee8a0"
+    },
+    {
+      "agent": "jiarui",
+      "detail": "low",
+      "path": "public/models/characters/jiarui-low.glb",
+      "bytes": 479624,
+      "sha256": "984a27bf51f3a4dfa30310b82d7f982046f61b674f370d6921bf13d050337c83",
+      "sourceTexts": [
+        {
+          "chapter": 11,
+          "path": "data/canon/corpus/chapters/011.txt",
+          "sha256": "3353c41d3d107ae711b5ace831e74bcb8a7e5d308f244b8709223909eb1d6aab"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "jiarui",
+      "path": "public/textures/characters/jiarui.png",
+      "bytes": 139575,
+      "sha256": "0372088ec4befbd58b5e9e6a9976e1ee1fdb28e1778fca1b253d084c1f577c0f"
+    },
+    {
+      "agent": "shuirong",
+      "detail": "low",
+      "path": "public/models/characters/shuirong-low.glb",
+      "bytes": 500508,
+      "sha256": "575ee61ca6b0f3d8a446927a92d1985b78464b065181b83fbbc2a0bca0edff61",
+      "sourceTexts": [
+        {
+          "chapter": 15,
+          "path": "data/canon/corpus/chapters/015.txt",
+          "sha256": "6ea7b167e487706f1b6ae8498f02095c57bc732ef46109cd8785fb6cbb00c463"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "shuirong",
+      "path": "public/textures/characters/shuirong.png",
+      "bytes": 165621,
+      "sha256": "bfab935ed7e15062534d6b42b297ece0468c95efeaa15bc458d57460d4e2f343"
+    },
+    {
+      "agent": "yuchuan",
+      "detail": "low",
+      "path": "public/models/characters/yuchuan-low.glb",
+      "bytes": 509632,
+      "sha256": "28ee54fb7332973b520ce79912da3f13ac8c49fefa984572c91490c438b6f320",
+      "sourceTexts": [
+        {
+          "chapter": 35,
+          "path": "data/canon/corpus/chapters/035.txt",
+          "sha256": "30e90c9240b1bb2f64ddafebc7caab8ded1fe34dd7460c43a4ae376ebb81cbc5"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "yuchuan",
+      "path": "public/textures/characters/yuchuan.png",
+      "bytes": 137118,
+      "sha256": "2a6df85fcf7bccc81493cc6c909797e132645f0ed45e5bf8085c3b9d70bdcc7c"
+    },
+    {
+      "agent": "nier",
+      "detail": "low",
+      "path": "public/models/characters/nier-low.glb",
+      "bytes": 485068,
+      "sha256": "7aa54bb3ae193208836e05ef938906efd75e496a638487a3326e0788388a5a9f",
+      "sourceTexts": [
+        {
+          "chapter": 24,
+          "path": "data/canon/corpus/chapters/024.txt",
+          "sha256": "997974b76162e7e2aa621036b73f0270ec7d5ff227c145e79f9fbd3693d61371"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "nier",
+      "path": "public/textures/characters/nier.png",
+      "bytes": 147731,
+      "sha256": "27cb9bbc7a0e002a0e8d3bdef8aadcc374eee531bad5fdfe4eecde55f709a75c"
+    },
+    {
+      "agent": "xueyan",
+      "detail": "low",
+      "path": "public/models/characters/xueyan-low.glb",
+      "bytes": 457720,
+      "sha256": "3311952e757b3c8c07731f2fcc2be713bbb680c1adb5144bfdc831ca7fd242e3",
+      "sourceTexts": [
+        {
+          "chapter": 3,
+          "path": "data/canon/corpus/chapters/003.txt",
+          "sha256": "07437b38a60c535189011ee27a7a74a6abc44fe8953d5b76773bd6f02a61fbcd"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "xueyan",
+      "path": "public/textures/characters/xueyan.png",
+      "bytes": 147495,
+      "sha256": "ef3b39ad1eeaf18fa515d6d47651eac214fcf61b178ac72e41e3f1101ac59d88"
+    },
+    {
+      "agent": "jinchuan",
+      "detail": "low",
+      "path": "public/models/characters/jinchuan-low.glb",
+      "bytes": 515180,
+      "sha256": "2a614ec0a86354b958601764f2ee60b0ed5399af6213c1d830224a762b03cda2",
+      "sourceTexts": [
+        {
+          "chapter": 7,
+          "path": "data/canon/corpus/chapters/007.txt",
+          "sha256": "f8b0feacea7167481328286ca34eba6112bd33dd59d79e402a14897cd6e931dc"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "jinchuan",
+      "path": "public/textures/characters/jinchuan.png",
+      "bytes": 141904,
+      "sha256": "c073a97fab989c7e8ede7522d4512cbc082168bf12d67108858eaa11cef96765"
+    },
+    {
+      "agent": "qiguan",
+      "detail": "low",
+      "path": "public/models/characters/qiguan-low.glb",
+      "bytes": 458052,
+      "sha256": "d7bc88e4ec9959471e13feacc94de13212b13d84efdb85080beef0725ad8690d",
+      "sourceTexts": [
+        {
+          "chapter": 28,
+          "path": "data/canon/corpus/chapters/028.txt",
+          "sha256": "c11d2310b53e9717f9b999298eb5dc4bafa541c11be94a468f7aa558d26e2d46"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "qiguan",
+      "path": "public/textures/characters/qiguan.png",
+      "bytes": 138886,
+      "sha256": "8494ad0c3eac981e38ef39adc2a933ea3dc30b4cb3f513b736e518c0945106f6"
+    },
+    {
+      "agent": "liuwuer",
+      "detail": "low",
+      "path": "public/models/characters/liuwuer-low.glb",
+      "bytes": 517852,
+      "sha256": "d98c169e5be4e37cdb9bdc6b596776c1e5e8eb085eee9d38e3d4371d66287c35",
+      "sourceTexts": [
+        {
+          "chapter": 109,
+          "path": "data/canon/corpus/chapters/109.txt",
+          "sha256": "d5a273d353d4c53993e2e289d7f96e16b7a6a03edff6a3a3b374172e1bfe1471"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "liuwuer",
+      "path": "public/textures/characters/liuwuer.png",
+      "bytes": 134931,
+      "sha256": "7a9095abc3af62afdbfddbae7f4a2c98744dad453870277f53d934d5384c88ee"
+    },
+    {
+      "agent": "jialan",
+      "detail": "low",
+      "path": "public/models/characters/jialan-low.glb",
+      "bytes": 448432,
+      "sha256": "99d2ef4f5d086b11937e761200989f5899f47cb4db0cf878e8fc955988a2d31c",
+      "sourceTexts": [
+        {
+          "chapter": 9,
+          "path": "data/canon/corpus/chapters/009.txt",
+          "sha256": "2decda2bfd2f9e50227cab65536930e04cf28d596773e0184d09d66c76af7306"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "jialan",
+      "path": "public/textures/characters/jialan.png",
+      "bytes": 148341,
+      "sha256": "34da7cfdf7d40dd2554ce01d591fe4fcb31fb16895dbe9399f1f1380cfd05339"
+    },
+    {
+      "agent": "jiajun",
+      "detail": "low",
+      "path": "public/models/characters/jiajun-low.glb",
+      "bytes": 456716,
+      "sha256": "e5eb79562c46b002cd520bf7467e63a420326a76d83ffcd82dd57be72acafed6",
+      "sourceTexts": [
+        {
+          "chapter": 9,
+          "path": "data/canon/corpus/chapters/009.txt",
+          "sha256": "2decda2bfd2f9e50227cab65536930e04cf28d596773e0184d09d66c76af7306"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "jiajun",
+      "path": "public/textures/characters/jiajun.png",
+      "bytes": 149077,
+      "sha256": "aaecd735006a0cd3d8758aad89d53c34d88bb7e0e4e2d11acefe687dab29a6bb"
+    },
+    {
+      "agent": "jinrong",
+      "detail": "low",
+      "path": "public/models/characters/jinrong-low.glb",
+      "bytes": 444660,
+      "sha256": "fe10ac874308b517eeef4f228c785aca11c20eb5f7d4ba39f3ae0fa2a80afb08",
+      "sourceTexts": [
+        {
+          "chapter": 9,
+          "path": "data/canon/corpus/chapters/009.txt",
+          "sha256": "2decda2bfd2f9e50227cab65536930e04cf28d596773e0184d09d66c76af7306"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "jinrong",
+      "path": "public/textures/characters/jinrong.png",
+      "bytes": 143774,
+      "sha256": "950e9a2596397037a96bf8f285009da62bf6685b3c2162f59acb59fd79198eff"
+    },
+    {
+      "agent": "xiagui",
+      "detail": "low",
+      "path": "public/models/characters/xiagui-low.glb",
+      "bytes": 529220,
+      "sha256": "58d97a01382cd358a070e3454e7ef7a863a8010a8b60b6d2a12e84a41e8a2e73",
+      "sourceTexts": [
+        {
+          "chapter": 80,
+          "path": "data/canon/corpus/chapters/080.txt",
+          "sha256": "cf748ec7de96a261983cdf72bf5ee9d21392cbd92336eb3eaed56af74f167884"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "xiagui",
+      "path": "public/textures/characters/xiagui.png",
+      "bytes": 155901,
+      "sha256": "d817716ea50d0cd1cfe13c8c6adc49085e2c1d0752fbe6c0786802bde618d343"
+    },
+    {
+      "agent": "jinghuan",
+      "detail": "low",
+      "path": "public/models/characters/jinghuan-low.glb",
+      "bytes": 523120,
+      "sha256": "afd5630aa4bd589a3fc72072507e4e8a774fff3783dc615aafeccddc3589991b",
+      "sourceTexts": [
+        {
+          "chapter": 5,
+          "path": "data/canon/corpus/chapters/005.txt",
+          "sha256": "6ce3cdc2fa0f5718e421be3029f96b201c3ace0184cf951c8dd57a70d908be69"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "jinghuan",
+      "path": "public/textures/characters/jinghuan.png",
+      "bytes": 173720,
+      "sha256": "6c971ac57d4fceee93913dedf97ab0fbacd98d6b291a940478ffed63ecedcd72"
+    },
+    {
+      "agent": "nuni",
+      "detail": "low",
+      "path": "public/models/characters/nuni-low.glb",
+      "bytes": 446452,
+      "sha256": "042ce04f00c9fec8332ee06bfe4210a0da4f53fdafcdfcc990a9bbe094c9ccc1",
+      "sourceTexts": [
+        {
+          "chapter": 112,
+          "path": "data/canon/corpus/chapters/112.txt",
+          "sha256": "5a9d7d377e480308611176774567bab611070cc720f723ce0548873ee4841d93"
+        }
+      ],
+      "basis": "本回为角色出场依据。身量、面貌、服饰与纹样均为舞台改编。"
+    },
+    {
+      "agent": "nuni",
+      "path": "public/textures/characters/nuni.png",
+      "bytes": 141479,
+      "sha256": "069440f5a4bff388c3462afdbbc4e70f3ff9692e1ada16dc775b759642f1e4e0"
+    },
+    {
+      "agent": "ruhua",
+      "detail": "low",
+      "path": "public/models/characters/ruhua-low.glb",
+      "bytes": 506468,
+      "sha256": "74c8b8d27b38b48fb340a659e54b5b77e7fe01712514004cdb4182e1c87d0aa0",
+      "sourceTexts": [
+        {
+          "chapter": 74,
+          "path": "data/canon/corpus/chapters/074.txt",
+          "sha256": "4ac7f4fe8a55a00105c5705b4379eeb7f775f6c148d6ee2a0d46f9a43948527b"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 74,
+          "paragraph": 10,
+          "quote": "入畫箱中尋出一大包金銀錁子"
+        }
+      ]
+    },
+    {
+      "agent": "ruhua",
+      "path": "public/textures/characters/ruhua.png",
+      "bytes": 134025,
+      "sha256": "769911065ba721530e2df3301501ef81c4980ed486285dfbbb239839b7ef3a34"
+    },
+    {
+      "agent": "wenguan",
+      "detail": "low",
+      "path": "public/models/characters/wenguan-low.glb",
+      "bytes": 474416,
+      "sha256": "29e31b85f79b7de794fa802429d371bb720f81871d4f0268174b570450cf44ca",
+      "sourceTexts": [
+        {
+          "chapter": 27,
+          "path": "data/canon/corpus/chapters/027.txt",
+          "sha256": "0fa2491284db797c17e7d8ec7d3be9ff9ae9e2a390bb3faba81500e4d468cd11"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 27,
+          "paragraph": 7,
+          "quote": "文官，香菱，司棋，待書等上亭子來了"
+        }
+      ]
+    },
+    {
+      "agent": "wenguan",
+      "path": "public/textures/characters/wenguan.png",
+      "bytes": 138167,
+      "sha256": "d58ffd63fab3f049a621741ac05cb942f7917456f7a974a33b6a10acba8f92a3"
+    },
+    {
+      "agent": "huoqi",
+      "detail": "low",
+      "path": "public/models/characters/huoqi-low.glb",
+      "bytes": 486032,
+      "sha256": "9a8e81bc78fe888bf5a0f6212e755267a374d0e708095f8ec0cd52098913f42e",
+      "sourceTexts": [
+        {
+          "chapter": 1,
+          "path": "data/canon/corpus/chapters/001.txt",
+          "sha256": "a703714d8c9a865b91d79c72717ff94a9f50dd057b22c0f27bf83ca098659e97"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 1,
+          "paragraph": 27,
+          "quote": "家人霍啟抱了英蓮去看社火花燈"
+        }
+      ]
+    },
+    {
+      "agent": "huoqi",
+      "path": "public/textures/characters/huoqi.png",
+      "bytes": 142756,
+      "sha256": "5ec2ef941556e49fa59f691e1273c7e9f7333a422943f034af9f4edb77ef39b4"
+    },
+    {
+      "agent": "baner",
+      "detail": "low",
+      "path": "public/models/characters/baner-low.glb",
+      "bytes": 430916,
+      "sha256": "821dd5b95ba5e68942ef630517f4cc7836d09b39915b8ab433af361537fd307a",
+      "sourceTexts": [
+        {
+          "chapter": 6,
+          "path": "data/canon/corpus/chapters/006.txt",
+          "sha256": "5a03d5fee7f46bc3a8c2044478edb74d144fa6038cdc87d27a86393db78bc80d"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 6,
+          "paragraph": 8,
+          "quote": "板兒才五六歲的孩子"
+        }
+      ]
+    },
+    {
+      "agent": "baner",
+      "path": "public/textures/characters/baner.png",
+      "bytes": 152818,
+      "sha256": "a96e861a8ed804fde967aecbdfdb34686ce7d85179774a2b1cacc7278e4efe29"
+    },
+    {
+      "agent": "caiming",
+      "detail": "low",
+      "path": "public/models/characters/caiming-low.glb",
+      "bytes": 444508,
+      "sha256": "93f7fe3b429f9322289f34508609a5b4a8637580cae214d6a00d6834fbbadd64",
+      "sourceTexts": [
+        {
+          "chapter": 14,
+          "path": "data/canon/corpus/chapters/014.txt",
+          "sha256": "6605595da4a88fb8845406a992079828247125e858e27d167ebd2844b7e263ae"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 14,
+          "paragraph": 8,
+          "quote": "鳳姐命彩明念道"
+        }
+      ]
+    },
+    {
+      "agent": "caiming",
+      "path": "public/textures/characters/caiming.png",
+      "bytes": 142311,
+      "sha256": "dc6a850bb4dbad9c31e518a9fe39c226a40220e9222cf5b1c87f80a119983eca"
+    },
+    {
+      "agent": "xiashouzhong",
+      "detail": "low",
+      "path": "public/models/characters/xiashouzhong-low.glb",
+      "bytes": 488340,
+      "sha256": "05afc66459fe5b499a21ed2e98f78dc96b4152ae97a543dc7f1b523b7900c0b6",
+      "sourceTexts": [
+        {
+          "chapter": 16,
+          "path": "data/canon/corpus/chapters/016.txt",
+          "sha256": "6c98391d612cabad05d7ed400f85a7f17c754814d0db8c5dbb1f8ce15f8d73ed"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 16,
+          "paragraph": 3,
+          "quote": "六宮都太監夏守忠乘馬而至"
+        }
+      ]
+    },
+    {
+      "agent": "xiashouzhong",
+      "path": "public/textures/characters/xiashouzhong.png",
+      "bytes": 149478,
+      "sha256": "2ea6c053a611d575ec50a2085f68a54093d5f45e37c6a1ec3d50b1022a2acad3"
+    },
+    {
+      "agent": "chunxian",
+      "detail": "low",
+      "path": "public/models/characters/chunxian-low.glb",
+      "bytes": 468408,
+      "sha256": "42d97741a3e8a74877b03fd114c0297d4972e88dc655cb4a22487fa963e1172f",
+      "sourceTexts": [
+        {
+          "chapter": 34,
+          "path": "data/canon/corpus/chapters/034.txt",
+          "sha256": "6a8bbef5fb4d59750fa44d2fbb20d31035495581daa8da29c41f1bd9257fe069"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 34,
+          "paragraph": 8,
+          "quote": "春纖正在欄杆上晾手帕子"
+        }
+      ]
+    },
+    {
+      "agent": "chunxian",
+      "path": "public/textures/characters/chunxian.png",
+      "bytes": 135955,
+      "sha256": "8513c2ed45f072363a48f47de512e5a3018cbc604cb51789339ec7a74a43de52"
+    },
+    {
+      "agent": "jiajing",
+      "detail": "low",
+      "path": "public/models/characters/jiajing-low.glb",
+      "bytes": 495000,
+      "sha256": "aeb397a756255b33ff8aa4e1dea9e5eaaebba6249c4ae223d035b4bcf03ead37",
+      "sourceTexts": [
+        {
+          "chapter": 53,
+          "path": "data/canon/corpus/chapters/053.txt",
+          "sha256": "c22b9cc55cffa4a136cce59d275008c78ee4ba900a8c829be7dcd23af69eebdf"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 53,
+          "paragraph": 17,
+          "quote": "賈敬主祭，賈赦陪祭"
+        }
+      ]
+    },
+    {
+      "agent": "jiajing",
+      "path": "public/textures/characters/jiajing.png",
+      "bytes": 155925,
+      "sha256": "9f0b171dbccd7fbd4a772bf82bf92fcd2e61301240907c420e2f4ab92a0835a4"
+    },
+    {
+      "agent": "jiacong",
+      "detail": "low",
+      "path": "public/models/characters/jiacong-low.glb",
+      "bytes": 469428,
+      "sha256": "33e1ecc51e1c0aa36e438aef791ce5e38a41dda100dbf329b83d49670cf7edbd",
+      "sourceTexts": [
+        {
+          "chapter": 53,
+          "path": "data/canon/corpus/chapters/053.txt",
+          "sha256": "c22b9cc55cffa4a136cce59d275008c78ee4ba900a8c829be7dcd23af69eebdf"
+        },
+        {
+          "chapter": 24,
+          "path": "data/canon/corpus/chapters/024.txt",
+          "sha256": "997974b76162e7e2aa621036b73f0270ec7d5ff227c145e79f9fbd3693d61371"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 53,
+          "paragraph": 17,
+          "quote": "賈璉賈琮獻帛"
+        },
+        {
+          "chapter": 24,
+          "paragraph": 5,
+          "quote": "弄的黑眉烏嘴的"
+        }
+      ]
+    },
+    {
+      "agent": "jiacong",
+      "path": "public/textures/characters/jiacong.png",
+      "bytes": 151484,
+      "sha256": "9cc5e63f690ff589dc3f516390ae14cd45f3d5ff814814dfe6deb5e78b1e3e6b"
+    },
+    {
+      "agent": "wuxindengjia",
+      "detail": "low",
+      "path": "public/models/characters/wuxindengjia-low.glb",
+      "bytes": 483432,
+      "sha256": "383d0da68ba74ccfaed27e9975524bcc665b525b12db3c702db6c986713f163e",
+      "sourceTexts": [
+        {
+          "chapter": 55,
+          "path": "data/canon/corpus/chapters/055.txt",
+          "sha256": "f251e265e7c061f6b955e967ae1747edaea8a6a83ca6c2437e3d490c6867a788"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 55,
+          "paragraph": 6,
+          "quote": "吳新登家的聽了，忙答應了是"
+        }
+      ]
+    },
+    {
+      "agent": "wuxindengjia",
+      "path": "public/textures/characters/wuxindengjia.png",
+      "bytes": 138022,
+      "sha256": "baa204216790e730816009785665ea47cb23f95ed0c5054b05cbb4508ad626e5"
+    },
+    {
+      "agent": "ouguan",
+      "detail": "low",
+      "path": "public/models/characters/ouguan-low.glb",
+      "bytes": 474208,
+      "sha256": "37c8e396fbb07ce37074d276dca56b7dda7275ffeda02de655ac3eb03c6c4d98",
+      "sourceTexts": [
+        {
+          "chapter": 58,
+          "path": "data/canon/corpus/chapters/058.txt",
+          "sha256": "3248ef2bca232d2ceb24f74b6e0693eca85fcfd18ab2931b5c199c285ced3931"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 58,
+          "paragraph": 4,
+          "quote": "小生藕官指與了黛玉"
+        }
+      ]
+    },
+    {
+      "agent": "ouguan",
+      "path": "public/textures/characters/ouguan.png",
+      "bytes": 138806,
+      "sha256": "ea0d81139087e248d630c8abd2e402e6250fb44f661eaa859709bef95bcc99cd"
+    },
+    {
+      "agent": "fangguan",
+      "detail": "low",
+      "path": "public/models/characters/fangguan-low.glb",
+      "bytes": 466476,
+      "sha256": "9781c91a8f51245a279ba2c09405a9e2800084e09e99e2291cb31db154c7a0e6",
+      "sourceTexts": [
+        {
+          "chapter": 60,
+          "path": "data/canon/corpus/chapters/060.txt",
+          "sha256": "b95a0a98f8855134d2cee0c27cf0e482ef67b9008c542665c0efdd54edeb580f"
+        },
+        {
+          "chapter": 63,
+          "path": "data/canon/corpus/chapters/063.txt",
+          "sha256": "87bc054193baf2a4f6508a23e6dc2ddbcee2ab0dcf2266492302959ec9e8e750"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 60,
+          "paragraph": 5,
+          "quote": "芳官出來，春燕方悄悄的說"
+        },
+        {
+          "chapter": 63,
+          "paragraph": 3,
+          "quote": "玉色紅青酡絨三色緞子斗的水田小夾襖"
+        },
+        {
+          "chapter": 63,
+          "paragraph": 3,
+          "quote": "束著一條柳綠汗巾，底下水紅撒花夾褲"
+        },
+        {
+          "chapter": 63,
+          "paragraph": 3,
+          "quote": "右耳眼內只塞著米粒大小的一個小玉塞子，左耳上單帶著一個白果大小的硬紅鑲金大墜子"
+        },
+        {
+          "chapter": 63,
+          "paragraph": 28,
+          "quote": "周圍的短髮剃了去"
+        }
+      ]
+    },
+    {
+      "agent": "fangguan",
+      "path": "public/textures/characters/fangguan.png",
+      "bytes": 141798,
+      "sha256": "ab25e30951b0fb59ea6c239cf809bb4055745f744c076caac2d423e276c27d3b"
+    },
+    {
+      "agent": "xinger",
+      "detail": "low",
+      "path": "public/models/characters/xinger-low.glb",
+      "bytes": 441052,
+      "sha256": "ddf882987892cf4fa76a3f05aa7d1697100fb88c14953d021b11e8aaba1041db",
+      "sourceTexts": [
+        {
+          "chapter": 65,
+          "path": "data/canon/corpus/chapters/065.txt",
+          "sha256": "9b51efc26cd9042e5a5a6cbfa193ec60ce8f014e3ddfa1fd2b29b6e2b28ccfe7"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 65,
+          "paragraph": 7,
+          "quote": "心腹小廝興兒走來請賈璉"
+        }
+      ]
+    },
+    {
+      "agent": "xinger",
+      "path": "public/textures/characters/xinger.png",
+      "bytes": 136130,
+      "sha256": "52bde5c1a95b89a13d723f864f7b05eef817205523ce2031bfc48053dc04abe7"
+    },
+    {
+      "agent": "xiuju",
+      "detail": "low",
+      "path": "public/models/characters/xiuju-low.glb",
+      "bytes": 461052,
+      "sha256": "ea839b02ab754b2f539f0796027f96ac190bb9bd338b7965134c91c076c1f54f",
+      "sourceTexts": [
+        {
+          "chapter": 73,
+          "path": "data/canon/corpus/chapters/073.txt",
+          "sha256": "3bc75551e017b8749a24d1f561ed3cc10dd1fbe8b66aebcefa21ff4b10799c3d"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 73,
+          "paragraph": 6,
+          "quote": "繡桔因說道"
+        }
+      ]
+    },
+    {
+      "agent": "xiuju",
+      "path": "public/textures/characters/xiuju.png",
+      "bytes": 133919,
+      "sha256": "775d21f8ac752d59ac713ebe23292ef9915d60f5b84d7c7e0d6274002d2603ed"
+    },
+    {
+      "agent": "liwen",
+      "detail": "low",
+      "path": "public/models/characters/liwen-low.glb",
+      "bytes": 511628,
+      "sha256": "77ec8c508457e5e2df4359dd5a3bd622e58db23739799fe1b06ebea010fb1c58",
+      "sourceTexts": [
+        {
+          "chapter": 81,
+          "path": "data/canon/corpus/chapters/081.txt",
+          "sha256": "637ce06d3dc94b8e937e78b030e8b86df6e94d0194a4f0e9006cdeb167672c0a"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 81,
+          "paragraph": 4,
+          "quote": "好似李紋的語音"
+        }
+      ]
+    },
+    {
+      "agent": "liwen",
+      "path": "public/textures/characters/liwen.png",
+      "bytes": 135584,
+      "sha256": "6d607b1d3cde5393a58088c1921e36547908733737f1758b40d83fb304142157"
+    },
+    {
+      "agent": "liqi",
+      "detail": "low",
+      "path": "public/models/characters/liqi-low.glb",
+      "bytes": 469180,
+      "sha256": "fdfaa6f2b138baff66ded9fcb29821fb81a4c3807a7a1ecfe75584c031df3fae",
+      "sourceTexts": [
+        {
+          "chapter": 81,
+          "path": "data/canon/corpus/chapters/081.txt",
+          "sha256": "637ce06d3dc94b8e937e78b030e8b86df6e94d0194a4f0e9006cdeb167672c0a"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 81,
+          "paragraph": 4,
+          "quote": "這兩個是李綺邢岫煙的聲兒"
+        }
+      ]
+    },
+    {
+      "agent": "liqi",
+      "path": "public/textures/characters/liqi.png",
+      "bytes": 138635,
+      "sha256": "d7e374a17e1130e1ecde08a55fa9fee50d06e78f1e612519dd5ff2ae4c423db1"
+    },
+    {
+      "agent": "xingxiuyan",
+      "detail": "low",
+      "path": "public/models/characters/xingxiuyan-low.glb",
+      "bytes": 476800,
+      "sha256": "dcf1c671afa2823497c99cdf123099350f82c79c0357a261690f902fb24e9d04",
+      "sourceTexts": [
+        {
+          "chapter": 90,
+          "path": "data/canon/corpus/chapters/090.txt",
+          "sha256": "4dedff7d92e498713d39167b93e140dc1b5dc3d5e329257249aa28aa93edab32"
+        },
+        {
+          "chapter": 49,
+          "path": "data/canon/corpus/chapters/049.txt",
+          "sha256": "d89cd19c99c20d001ddadbd42c7f2b5e45b4c99d83430742765424cda4bca226"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 90,
+          "paragraph": 6,
+          "quote": "邢岫煙赶忙出來"
+        },
+        {
+          "chapter": 49,
+          "paragraph": 15,
+          "quote": "邢岫煙仍是家常舊衣，并無避雪之衣"
+        }
+      ]
+    },
+    {
+      "agent": "xingxiuyan",
+      "path": "public/textures/characters/xingxiuyan.png",
+      "bytes": 127444,
+      "sha256": "9fe0025a11793f0e193d14158e5e4d9fa5ce0cf477ab24ad117ca27b03b0c5a0"
+    },
+    {
+      "agent": "jiadairu",
+      "detail": "low",
+      "path": "public/models/characters/jiadairu-low.glb",
+      "bytes": 522316,
+      "sha256": "fd7e7a95abc932fd638efe494ed1fb23c171e774a54161853977a80ed0664440",
+      "sourceTexts": [
+        {
+          "chapter": 89,
+          "path": "data/canon/corpus/chapters/089.txt",
+          "sha256": "457a695b6fc6167f20c0a17fc03c16f4f6607100b7f0c99a3c5f3f3545a72cca"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 89,
+          "paragraph": 3,
+          "quote": "代儒本來上年紀的人"
+        }
+      ]
+    },
+    {
+      "agent": "jiadairu",
+      "path": "public/textures/characters/jiadairu.png",
+      "bytes": 145049,
+      "sha256": "fa6c78b2b7d2f56cb4ca84f6a00795e1da90541ee1d72415f01c7171dc253c34"
+    },
+    {
+      "agent": "fenger",
+      "detail": "low",
+      "path": "public/models/characters/fenger-low.glb",
+      "bytes": 531224,
+      "sha256": "f52852d2a3a73276b7fd1d6137482116bf2dc6b1a8e649b201b489943db9fc5b",
+      "sourceTexts": [
+        {
+          "chapter": 90,
+          "path": "data/canon/corpus/chapters/090.txt",
+          "sha256": "4dedff7d92e498713d39167b93e140dc1b5dc3d5e329257249aa28aa93edab32"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 90,
+          "paragraph": 8,
+          "quote": "丰兒送衣服過來"
+        }
+      ]
+    },
+    {
+      "agent": "fenger",
+      "path": "public/textures/characters/fenger.png",
+      "bytes": 138715,
+      "sha256": "69409c9f45bc5b42ecfbf3480fc28501942bb257c1ff28616129089092f32a12"
+    },
+    {
+      "agent": "shadajie",
+      "detail": "low",
+      "path": "public/models/characters/shadajie-low.glb",
+      "bytes": 449548,
+      "sha256": "6874a45d8f28babb1fa5dad5e3dde9b81a955ffb6074ce1aea38b9ea2a45d981",
+      "sourceTexts": [
+        {
+          "chapter": 96,
+          "path": "data/canon/corpus/chapters/096.txt",
+          "sha256": "2066961807a703bee1608b6ff3b7847556953e573022b5dd47364dd00d03ae4a"
+        },
+        {
+          "chapter": 73,
+          "path": "data/canon/corpus/chapters/073.txt",
+          "sha256": "3bc75551e017b8749a24d1f561ed3cc10dd1fbe8b66aebcefa21ff4b10799c3d"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 96,
+          "paragraph": 7,
+          "quote": "我叫傻大姐兒"
+        },
+        {
+          "chapter": 73,
+          "paragraph": 6,
+          "quote": "傻大姐年方十四五歲"
+        },
+        {
+          "chapter": 73,
+          "paragraph": 6,
+          "quote": "他生得体肥面闊，兩只大腳"
+        }
+      ]
+    },
+    {
+      "agent": "shadajie",
+      "path": "public/textures/characters/shadajie.png",
+      "bytes": 135620,
+      "sha256": "6f48a6639963a366c4f0d1560b27f673407fb236f49706f7b13c3602f94bae4f"
+    },
+    {
+      "agent": "xiping",
+      "detail": "low",
+      "path": "public/models/characters/xiping-low.glb",
+      "bytes": 501344,
+      "sha256": "ce8e68c132cdd0006c33f8c08a18f13effb560c84425589db39a24b6b525e5e9",
+      "sourceTexts": [
+        {
+          "chapter": 105,
+          "path": "data/canon/corpus/chapters/105.txt",
+          "sha256": "ca8e4b6f5ee6412fc806246d446bc1202bbd9944fcfafa96d75753daa5568f62"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 105,
+          "paragraph": 1,
+          "quote": "西平郡王用兩手扶起"
+        }
+      ]
+    },
+    {
+      "agent": "xiping",
+      "path": "public/textures/characters/xiping.png",
+      "bytes": 165193,
+      "sha256": "0b082e9167679aada9fe600c6f987b17e1d32d55c56e80491719177b6172e4d0"
+    },
+    {
+      "agent": "qiuwen",
+      "detail": "low",
+      "path": "public/models/characters/qiuwen-low.glb",
+      "bytes": 464504,
+      "sha256": "e91cd2446025866bfab82ec07d7f961d317da86d55df3d651d0cad946a822738",
+      "sourceTexts": [
+        {
+          "chapter": 108,
+          "path": "data/canon/corpus/chapters/108.txt",
+          "sha256": "6471e067c6c3362bfb86b5ac5858120eccf8e3441ce47f963f1cb4d7d21a4181"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 108,
+          "paragraph": 8,
+          "quote": "秋紋帶著些人赶來"
+        }
+      ]
+    },
+    {
+      "agent": "qiuwen",
+      "path": "public/textures/characters/qiuwen.png",
+      "bytes": 131605,
+      "sha256": "4b693e29d9f048b7913c06415badf7d8af2783757fa8fcc4dce43704487468b2"
+    },
+    {
+      "agent": "baoyong",
+      "detail": "low",
+      "path": "public/models/characters/baoyong-low.glb",
+      "bytes": 469132,
+      "sha256": "1d6bcc720c6ff436f4b9c4de74f00a9dff6812696298438a762860bfd84500a9",
+      "sourceTexts": [
+        {
+          "chapter": 111,
+          "path": "data/canon/corpus/chapters/111.txt",
+          "sha256": "b7b42475d728529985ae042e42b12530b22449ea3f06cb9a83f401e393bd590a"
+        },
+        {
+          "chapter": 93,
+          "path": "data/canon/corpus/chapters/093.txt",
+          "sha256": "39697d933f2f1f0890bb8d1ade6e62a3bb1da0f36089436dfb62f91197eee824"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 111,
+          "paragraph": 7,
+          "quote": "包勇自被賈政吆喝派去看園"
+        },
+        {
+          "chapter": 93,
+          "paragraph": 9,
+          "quote": "肩背寬肥，濃眉爆眼，磕額長髯，氣色粗黑"
+        }
+      ]
+    },
+    {
+      "agent": "baoyong",
+      "path": "public/textures/characters/baoyong.png",
+      "bytes": 145309,
+      "sha256": "f0100708be533437eb033595f1bcb2dbf9543c3d36005472f3f0aafb240ff604"
+    },
+    {
+      "agent": "daopo",
+      "detail": "low",
+      "path": "public/models/characters/daopo-low.glb",
+      "bytes": 486328,
+      "sha256": "c2dad977c0d5aba994c5c84d6238dc9a418e193d8adece3bed076c0a24401c46",
+      "sourceTexts": [
+        {
+          "chapter": 111,
+          "path": "data/canon/corpus/chapters/111.txt",
+          "sha256": "b7b42475d728529985ae042e42b12530b22449ea3f06cb9a83f401e393bd590a"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 111,
+          "paragraph": 7,
+          "quote": "帶了一個道婆來到園內腰門"
+        }
+      ]
+    },
+    {
+      "agent": "daopo",
+      "path": "public/textures/characters/daopo.png",
+      "bytes": 136400,
+      "sha256": "b8385ca2fed7fa2f490c80f9bbb60424662387704c5ecdf6031f296ef64ef82e"
+    },
+    {
+      "agent": "zhenbaoyu",
+      "detail": "low",
+      "path": "public/models/characters/zhenbaoyu-low.glb",
+      "bytes": 506092,
+      "sha256": "e37d809a04a21be76451bc69889e0fb0fcb2cb9d3e77fb4a91476becc039f447",
+      "sourceTexts": [
+        {
+          "chapter": 115,
+          "path": "data/canon/corpus/chapters/115.txt",
+          "sha256": "4c532f4098927c9d5bbcc0246aec316d0e152fa2aada6af990758bac334db9a7"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 115,
+          "paragraph": 8,
+          "quote": "賈寶玉的相貌身材與他兒子一般"
+        }
+      ]
+    },
+    {
+      "agent": "zhenbaoyu",
+      "path": "public/textures/characters/zhenbaoyu.png",
+      "bytes": 142165,
+      "sha256": "9beda7d6c6b5f9211a9c7b7864facab54c50ca3c86b5a5d860c1d2ea79991c46"
+    },
+    {
+      "agent": "changshi",
+      "detail": "low",
+      "path": "public/models/characters/changshi-low.glb",
+      "bytes": 475208,
+      "sha256": "2e1c46d8834ae491052889e509846058d477744bb32401bd74f2e702d73f6ae7",
+      "sourceTexts": [
+        {
+          "chapter": 33,
+          "path": "data/canon/corpus/chapters/033.txt",
+          "sha256": "4ea16812c718de3939f4a59df5d849ec9188faf2f4f36da95250dc253ebda831"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 33,
+          "paragraph": 2,
+          "quote": "忠順府長史官，忙接進廳上"
+        }
+      ]
+    },
+    {
+      "agent": "changshi",
+      "path": "public/textures/characters/changshi.png",
+      "bytes": 150689,
+      "sha256": "19bedd5a85410e9f1d292c280a373e9083a04cc7e8b2ce43129661da4e8a45fa"
+    },
+    {
+      "agent": "youlaoniang",
+      "detail": "low",
+      "path": "public/models/characters/youlaoniang-low.glb",
+      "bytes": 547512,
+      "sha256": "8b248207d9a81066502302e1ad450ba5e1560e887ed0988950c13e3039b2e8b0",
+      "sourceTexts": [
+        {
+          "chapter": 64,
+          "path": "data/canon/corpus/chapters/064.txt",
+          "sha256": "54feefae8922a08027a11c43d6bff96c8db74c6e7267d2a84748ee42c332162c"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 64,
+          "paragraph": 30,
+          "quote": "不由得尤老娘不肯"
+        }
+      ]
+    },
+    {
+      "agent": "youlaoniang",
+      "path": "public/textures/characters/youlaoniang.png",
+      "bytes": 139312,
+      "sha256": "9dffb946f99a45eca4d02eafb2e6991b7675a77ddf247b659a38d3fe4f5c1eee"
+    },
+    {
+      "agent": "wangr",
+      "detail": "low",
+      "path": "public/models/characters/wangr-low.glb",
+      "bytes": 525300,
+      "sha256": "28e455a0f8d3e39412a2e195ef356fee2e92a0db48547d41475bfd8c929a9dbd",
+      "sourceTexts": [
+        {
+          "chapter": 67,
+          "path": "data/canon/corpus/chapters/067.txt",
+          "sha256": "d8bc5ddf773e922f113ca87b9fec9cb8e2778cde8c88e9dbc544f88ae18909e7"
+        }
+      ],
+      "basis": "首条章回记录为场次中的人物依据。引文记录身份、相貌或服饰线索，造型与跨回取材均为舞台改编。",
+      "appearanceEvidence": [
+        {
+          "chapter": 67,
+          "paragraph": 16,
+          "quote": "旺兒才來了"
+        }
+      ]
+    },
+    {
+      "agent": "wangr",
+      "path": "public/textures/characters/wangr.png",
+      "bytes": 146511,
+      "sha256": "aafe9bf1706adb9a519eb2cd149912c8e4d2dce0e0928a94ff68e6986672c1ff"
+    }
+  ],
+  "geometry": [
+    {
+      "agent": "qingwen",
+      "detail": "low",
+      "triangles": 34656,
+      "meshes": 21,
+      "bytes": 463608
+    },
+    {
+      "agent": "xiangling",
+      "detail": "low",
+      "triangles": 36022,
+      "meshes": 21,
+      "bytes": 479520
+    },
+    {
+      "agent": "tanchun",
+      "detail": "low",
+      "triangles": 37708,
+      "meshes": 21,
+      "bytes": 486636
+    },
+    {
+      "agent": "xiaohong",
+      "detail": "low",
+      "triangles": 35294,
+      "meshes": 21,
+      "bytes": 469160
+    },
+    {
+      "agent": "zhuier",
+      "detail": "low",
+      "triangles": 35136,
+      "meshes": 21,
+      "bytes": 466800
+    },
+    {
+      "agent": "xiren",
+      "detail": "low",
+      "triangles": 33730,
+      "meshes": 21,
+      "bytes": 464424
+    },
+    {
+      "agent": "zijuan",
+      "detail": "low",
+      "triangles": 35938,
+      "meshes": 21,
+      "bytes": 473072
+    },
+    {
+      "agent": "xiangyun",
+      "detail": "low",
+      "triangles": 37620,
+      "meshes": 21,
+      "bytes": 486180
+    },
+    {
+      "agent": "jiamu",
+      "detail": "low",
+      "triangles": 50856,
+      "meshes": 22,
+      "bytes": 581020
+    },
+    {
+      "agent": "wangfuren",
+      "detail": "low",
+      "triangles": 39728,
+      "meshes": 22,
+      "bytes": 500844
+    },
+    {
+      "agent": "liulaolao",
+      "detail": "low",
+      "triangles": 33658,
+      "meshes": 17,
+      "bytes": 476552
+    },
+    {
+      "agent": "yuanyang",
+      "detail": "low",
+      "triangles": 33990,
+      "meshes": 21,
+      "bytes": 464176
+    },
+    {
+      "agent": "liwan",
+      "detail": "low",
+      "triangles": 29464,
+      "meshes": 19,
+      "bytes": 433156
+    },
+    {
+      "agent": "yingchun",
+      "detail": "low",
+      "triangles": 37562,
+      "meshes": 21,
+      "bytes": 492352
+    },
+    {
+      "agent": "xichun",
+      "detail": "low",
+      "triangles": 34704,
+      "meshes": 21,
+      "bytes": 462940
+    },
+    {
+      "agent": "miaoyu",
+      "detail": "low",
+      "triangles": 26658,
+      "meshes": 18,
+      "bytes": 410044
+    },
+    {
+      "agent": "pinger",
+      "detail": "low",
+      "triangles": 32784,
+      "meshes": 20,
+      "bytes": 456512
+    },
+    {
+      "agent": "jiazheng",
+      "detail": "low",
+      "triangles": 35337,
+      "meshes": 20,
+      "bytes": 483416
+    },
+    {
+      "agent": "wangshanbaojia",
+      "detail": "low",
+      "triangles": 29126,
+      "meshes": 18,
+      "bytes": 436004
+    },
+    {
+      "agent": "xueyima",
+      "detail": "low",
+      "triangles": 38486,
+      "meshes": 22,
+      "bytes": 494552
+    },
+    {
+      "agent": "yuanchun",
+      "detail": "low",
+      "triangles": 45310,
+      "meshes": 22,
+      "bytes": 527004
+    },
+    {
+      "agent": "qiaojie",
+      "detail": "low",
+      "triangles": 36688,
+      "meshes": 21,
+      "bytes": 471780
+    },
+    {
+      "agent": "qinkeqing",
+      "detail": "low",
+      "triangles": 40150,
+      "meshes": 22,
+      "bytes": 501868
+    },
+    {
+      "agent": "jialian",
+      "detail": "low",
+      "triangles": 32513,
+      "meshes": 21,
+      "bytes": 458692
+    },
+    {
+      "agent": "jiahuan",
+      "detail": "low",
+      "triangles": 31733,
+      "meshes": 18,
+      "bytes": 453648
+    },
+    {
+      "agent": "zhaoyiniang",
+      "detail": "low",
+      "triangles": 33654,
+      "meshes": 21,
+      "bytes": 460892
+    },
+    {
+      "agent": "jiayun",
+      "detail": "low",
+      "triangles": 31983,
+      "meshes": 18,
+      "bytes": 453340
+    },
+    {
+      "agent": "jiazhen",
+      "detail": "low",
+      "triangles": 33309,
+      "meshes": 20,
+      "bytes": 465148
+    },
+    {
+      "agent": "youshi",
+      "detail": "low",
+      "triangles": 37008,
+      "meshes": 21,
+      "bytes": 487472
+    },
+    {
+      "agent": "xuepan",
+      "detail": "low",
+      "triangles": 34611,
+      "meshes": 20,
+      "bytes": 478028
+    },
+    {
+      "agent": "baoqin",
+      "detail": "low",
+      "triangles": 40460,
+      "meshes": 21,
+      "bytes": 502448
+    },
+    {
+      "agent": "siqi",
+      "detail": "low",
+      "triangles": 33868,
+      "meshes": 21,
+      "bytes": 463840
+    },
+    {
+      "agent": "zhouruijia",
+      "detail": "low",
+      "triangles": 40856,
+      "meshes": 21,
+      "bytes": 539772
+    },
+    {
+      "agent": "daishu",
+      "detail": "low",
+      "triangles": 37942,
+      "meshes": 21,
+      "bytes": 509216
+    },
+    {
+      "agent": "cuilv",
+      "detail": "low",
+      "triangles": 37556,
+      "meshes": 21,
+      "bytes": 508580
+    },
+    {
+      "agent": "sheyue",
+      "detail": "low",
+      "triangles": 34112,
+      "meshes": 20,
+      "bytes": 459184
+    },
+    {
+      "agent": "jiahui",
+      "detail": "low",
+      "triangles": 38628,
+      "meshes": 21,
+      "bytes": 511880
+    },
+    {
+      "agent": "mingyan",
+      "detail": "low",
+      "triangles": 32477,
+      "meshes": 17,
+      "bytes": 476440
+    },
+    {
+      "agent": "zhenshiyin",
+      "detail": "low",
+      "triangles": 40153,
+      "meshes": 19,
+      "bytes": 541716
+    },
+    {
+      "agent": "jiayucun",
+      "detail": "low",
+      "triangles": 39253,
+      "meshes": 19,
+      "bytes": 530688
+    },
+    {
+      "agent": "lengzixing",
+      "detail": "low",
+      "triangles": 38781,
+      "meshes": 20,
+      "bytes": 511028
+    },
+    {
+      "agent": "lingguan",
+      "detail": "low",
+      "triangles": 39682,
+      "meshes": 21,
+      "bytes": 515768
+    },
+    {
+      "agent": "jiaqiang",
+      "detail": "low",
+      "triangles": 33483,
+      "meshes": 21,
+      "bytes": 464756
+    },
+    {
+      "agent": "liuxianglian",
+      "detail": "low",
+      "triangles": 37513,
+      "meshes": 21,
+      "bytes": 511564
+    },
+    {
+      "agent": "youerjie",
+      "detail": "low",
+      "triangles": 39390,
+      "meshes": 21,
+      "bytes": 523772
+    },
+    {
+      "agent": "yousanjie",
+      "detail": "low",
+      "triangles": 35868,
+      "meshes": 21,
+      "bytes": 472776
+    },
+    {
+      "agent": "jiashe",
+      "detail": "low",
+      "triangles": 40053,
+      "meshes": 20,
+      "bytes": 514420
+    },
+    {
+      "agent": "lishier",
+      "detail": "low",
+      "triangles": 35845,
+      "meshes": 18,
+      "bytes": 513900
+    },
+    {
+      "agent": "hupo",
+      "detail": "low",
+      "triangles": 38692,
+      "meshes": 21,
+      "bytes": 518620
+    },
+    {
+      "agent": "qinzhong",
+      "detail": "low",
+      "triangles": 35997,
+      "meshes": 19,
+      "bytes": 496800
+    },
+    {
+      "agent": "menzi",
+      "detail": "low",
+      "triangles": 32453,
+      "meshes": 18,
+      "bytes": 465228
+    },
+    {
+      "agent": "yinger",
+      "detail": "low",
+      "triangles": 39644,
+      "meshes": 21,
+      "bytes": 522884
+    },
+    {
+      "agent": "zhangyoushi",
+      "detail": "low",
+      "triangles": 38951,
+      "meshes": 20,
+      "bytes": 535544
+    },
+    {
+      "agent": "jiarong",
+      "detail": "low",
+      "triangles": 34743,
+      "meshes": 21,
+      "bytes": 474608
+    },
+    {
+      "agent": "jiarui",
+      "detail": "low",
+      "triangles": 34417,
+      "meshes": 19,
+      "bytes": 479624
+    },
+    {
+      "agent": "shuirong",
+      "detail": "low",
+      "triangles": 39401,
+      "meshes": 21,
+      "bytes": 500508
+    },
+    {
+      "agent": "yuchuan",
+      "detail": "low",
+      "triangles": 37250,
+      "meshes": 21,
+      "bytes": 509632
+    },
+    {
+      "agent": "nier",
+      "detail": "low",
+      "triangles": 36313,
+      "meshes": 17,
+      "bytes": 485068
+    },
+    {
+      "agent": "xueyan",
+      "detail": "low",
+      "triangles": 35056,
+      "meshes": 21,
+      "bytes": 457720
+    },
+    {
+      "agent": "jinchuan",
+      "detail": "low",
+      "triangles": 37836,
+      "meshes": 21,
+      "bytes": 515180
+    },
+    {
+      "agent": "qiguan",
+      "detail": "low",
+      "triangles": 33665,
+      "meshes": 19,
+      "bytes": 458052
+    },
+    {
+      "agent": "liuwuer",
+      "detail": "low",
+      "triangles": 39756,
+      "meshes": 21,
+      "bytes": 517852
+    },
+    {
+      "agent": "jialan",
+      "detail": "low",
+      "triangles": 32855,
+      "meshes": 18,
+      "bytes": 448432
+    },
+    {
+      "agent": "jiajun",
+      "detail": "low",
+      "triangles": 34293,
+      "meshes": 18,
+      "bytes": 456716
+    },
+    {
+      "agent": "jinrong",
+      "detail": "low",
+      "triangles": 31075,
+      "meshes": 17,
+      "bytes": 444660
+    },
+    {
+      "agent": "xiagui",
+      "detail": "low",
+      "triangles": 45516,
+      "meshes": 21,
+      "bytes": 529220
+    },
+    {
+      "agent": "jinghuan",
+      "detail": "low",
+      "triangles": 45314,
+      "meshes": 22,
+      "bytes": 523120
+    },
+    {
+      "agent": "nuni",
+      "detail": "low",
+      "triangles": 31006,
+      "meshes": 20,
+      "bytes": 446452
+    },
+    {
+      "agent": "ruhua",
+      "detail": "low",
+      "triangles": 37316,
+      "meshes": 21,
+      "bytes": 506468
+    },
+    {
+      "agent": "wenguan",
+      "detail": "low",
+      "triangles": 36536,
+      "meshes": 21,
+      "bytes": 474416
+    },
+    {
+      "agent": "huoqi",
+      "detail": "low",
+      "triangles": 36425,
+      "meshes": 18,
+      "bytes": 486032
+    },
+    {
+      "agent": "baner",
+      "detail": "low",
+      "triangles": 30115,
+      "meshes": 17,
+      "bytes": 430916
+    },
+    {
+      "agent": "caiming",
+      "detail": "low",
+      "triangles": 32833,
+      "meshes": 18,
+      "bytes": 444508
+    },
+    {
+      "agent": "xiashouzhong",
+      "detail": "low",
+      "triangles": 35369,
+      "meshes": 20,
+      "bytes": 488340
+    },
+    {
+      "agent": "chunxian",
+      "detail": "low",
+      "triangles": 35248,
+      "meshes": 21,
+      "bytes": 468408
+    },
+    {
+      "agent": "jiajing",
+      "detail": "low",
+      "triangles": 36639,
+      "meshes": 21,
+      "bytes": 495000
+    },
+    {
+      "agent": "jiacong",
+      "detail": "low",
+      "triangles": 35217,
+      "meshes": 21,
+      "bytes": 469428
+    },
+    {
+      "agent": "wuxindengjia",
+      "detail": "low",
+      "triangles": 32714,
+      "meshes": 18,
+      "bytes": 483432
+    },
+    {
+      "agent": "ouguan",
+      "detail": "low",
+      "triangles": 36054,
+      "meshes": 21,
+      "bytes": 474208
+    },
+    {
+      "agent": "fangguan",
+      "detail": "low",
+      "triangles": 34506,
+      "meshes": 20,
+      "bytes": 466476
+    },
+    {
+      "agent": "xinger",
+      "detail": "low",
+      "triangles": 31535,
+      "meshes": 17,
+      "bytes": 441052
+    },
+    {
+      "agent": "xiuju",
+      "detail": "low",
+      "triangles": 33974,
+      "meshes": 21,
+      "bytes": 461052
+    },
+    {
+      "agent": "liwen",
+      "detail": "low",
+      "triangles": 37576,
+      "meshes": 21,
+      "bytes": 511628
+    },
+    {
+      "agent": "liqi",
+      "detail": "low",
+      "triangles": 35216,
+      "meshes": 21,
+      "bytes": 469180
+    },
+    {
+      "agent": "xingxiuyan",
+      "detail": "low",
+      "triangles": 32454,
+      "meshes": 19,
+      "bytes": 476800
+    },
+    {
+      "agent": "jiadairu",
+      "detail": "low",
+      "triangles": 37061,
+      "meshes": 19,
+      "bytes": 522316
+    },
+    {
+      "agent": "fenger",
+      "detail": "low",
+      "triangles": 40512,
+      "meshes": 21,
+      "bytes": 531224
+    },
+    {
+      "agent": "shadajie",
+      "detail": "low",
+      "triangles": 32096,
+      "meshes": 20,
+      "bytes": 449548
+    },
+    {
+      "agent": "xiping",
+      "detail": "low",
+      "triangles": 38209,
+      "meshes": 21,
+      "bytes": 501344
+    },
+    {
+      "agent": "qiuwen",
+      "detail": "low",
+      "triangles": 34306,
+      "meshes": 21,
+      "bytes": 464504
+    },
+    {
+      "agent": "baoyong",
+      "detail": "low",
+      "triangles": 35621,
+      "meshes": 17,
+      "bytes": 469132
+    },
+    {
+      "agent": "daopo",
+      "detail": "low",
+      "triangles": 32850,
+      "meshes": 18,
+      "bytes": 486328
+    },
+    {
+      "agent": "zhenbaoyu",
+      "detail": "low",
+      "triangles": 36335,
+      "meshes": 21,
+      "bytes": 506092
+    },
+    {
+      "agent": "changshi",
+      "detail": "low",
+      "triangles": 33637,
+      "meshes": 20,
+      "bytes": 475208
+    },
+    {
+      "agent": "youlaoniang",
+      "detail": "low",
+      "triangles": 41760,
+      "meshes": 21,
+      "bytes": 547512
+    },
+    {
+      "agent": "wangr",
+      "detail": "low",
+      "triangles": 38117,
+      "meshes": 18,
+      "bytes": 525300
+    }
+  ]
+}

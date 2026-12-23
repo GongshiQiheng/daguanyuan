@@ -1,3 +1,4 @@
+import {ensembleCues,ensembleIssues,ensembleStates} from './ensemble.mjs';
 // The writer, editor and recovery pass share one machine-readable contract.
 // Shape checks never replace literary, source or character-knowledge checks.
 export const reviewCategories = ['chronology', 'knowledge', 'motivation', 'continuity', 'branch', 'edition', 'staging'];
@@ -20,6 +21,13 @@ export function continuationSchema(operation, payload) {
     consequences: array(object({agent: enumeration(ids), fact: string(500)}), 4),
     staging: array(object({agent: enumeration(ids), place: enumeration(payload.places.map(p => p.id)), action: enumeration(['read', 'write', 'rest', 'observe']), caption: string(120)}), 2),
   };
+  if (payload.ensemble && payload.ensemble.focus!=='none') {
+    properties.ensembleActions=array(object({
+      id:enumeration([payload.ensemble.focus]),state:enumeration(ensembleStates),
+      quote:string(160,4),entry:string(100,0),learned:string(80,0),intention:string(80,0),
+      to:enumeration(['none',...ids]),place:enumeration(['none',...payload.places.map(p=>p.id)]),cue:enumeration(ensembleCues),
+    }),1);
+  }
   const required = Object.keys(properties);
   // Provenance comes from the server, never from a generated citation.
   if (payload.mode === 'playback') properties.sourceChapter = object({chapter: {type: 'integer', const: payload.nextChapter}, title: string(200), sourceEdition: string(80), sha256: {type: 'string', pattern: '^[a-f0-9]{64}$'}});
@@ -58,6 +66,7 @@ export function schemaIssues(schema, value, path = '$') {
 export function continuationIssues(operation, result, payload) {
   const issues = schemaIssues(continuationSchema(operation, payload), result);
   if (operation === 'story-read' || result === null || typeof result !== 'object') return issues;
+  if (!issues.length) issues.push(...ensembleIssues(result,payload));
   if (Array.isArray(result.characterStates)) {
     if (new Set(result.characterStates.map(s => s?.agent)).size !== 4) issues.push('$.characterStates: each of the four characters must occur exactly once');
     if (result.characterStates.some(s => s?.alive && !payload.stageActors.some(a => a.id === s.agent && a.alive))) issues.push('$.characterStates: a deceased character cannot be resurrected');

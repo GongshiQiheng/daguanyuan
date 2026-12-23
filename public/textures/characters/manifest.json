@@ -1,6 +1,6 @@
 {
-  "revision": "garden-players-ming-20260928-v11",
-  "origin": "MPFB/MakeHuman CC0 anatomy; adapted Style3D CC BY Ming womenswear; original male tailoring, hair and ornaments",
+  "revision": "garden-players-silk-v13",
+  "origin": "MPFB/MakeHuman CC0 anatomy, individual painted faces, original Ming-inspired costumes and jewellery; three standing outfits adapted from Style3D CG CC BY 4.0",
   "basis": "Fictional individual character designs from CC0 anatomical bases, without a singled-out ethnicity preset. Ming-inspired clothing and hair; garden architecture unchanged.",
   "externalAssets": [
     {
@@ -13,7 +13,7 @@
       "assetId": "mpfb-asian-character-bases",
       "license": "CC0-1.0",
       "provenance": "assets/characters/mpfb/provenance.json",
-      "sha256": "0af05cf611bc5eeadda0b3e80917b440be88bc4838d923bf6adaab533e8719d9"
+      "sha256": "f7e2113f7414c9a3a9bf7aa3788f07ac9eb4c7e741421c4c4a8773c33f382d3c"
     },
     {
       "assetId": "style3d-ming-clothing",
@@ -23,15 +23,15 @@
     }
   ],
   "generator": "blender/build_simulation_characters.py",
-  "generatorSha256": "5cf109c3eacb4a8b419490ccef70690b67263ca2c3e800f0334087c89be3bf7e",
+  "generatorSha256": "3a0bf018d72e654010ac4539e1104a8b40e8378797a20f56cda93b35cce94314",
   "generatorDependencies": [
     {
       "path": "blender/character_anatomy.py",
-      "sha256": "2dee77d824cae69f4a5ea484f9c084a26ad4644dd47068e6360314b7ee006c02"
+      "sha256": "d44606104e9f4d77ef8d0ae483bd00e3cadb70dbb1e807deba06ae270c72ce12"
     },
     {
       "path": "blender/style3d_clothing.py",
-      "sha256": "d0f7d56e0078b0f978fc086a511b7e02233239e73834fd242d44de00ed1a42c8"
+      "sha256": "624d7578c833b055810c7b256baa9e2deb523f487e2857c9bd5100f397626eed"
     },
     {
       "path": "blender/prepare_character_bases.py",
@@ -43,145 +43,145 @@
     }
   ],
   "configuration": "config/simulation.characters.json",
-  "configurationSha256": "8323122463759433d71eca08bfe00af1c4b790529d5f38497ff7b612ef7a8f45",
+  "configurationSha256": "68932016632d68f8eac67f693cae4eb6a9cd57c2c30c46e1adf479f4c26e5012",
   "files": [
     {
       "agent": "baoyu",
       "detail": "high",
       "path": "public/models/characters/baoyu.glb",
-      "bytes": 1633100,
-      "sha256": "1f46c8a27776aae994f84c616f9e764fc69b2e353811cc4c1034d948dd382c4a"
+      "bytes": 1259524,
+      "sha256": "9e433826171d2ed713b2fc4daa326804cfc7bc0d66ef3959859fc86d539dface"
     },
     {
       "agent": "baoyu",
       "path": "public/textures/characters/baoyu.png",
-      "bytes": 137255,
-      "sha256": "2ec8fab87b9ba47519b1c00bb11b9c7c05f3617fe7031c4d21d949b00c80119d"
+      "bytes": 153762,
+      "sha256": "ebfd37185580b1a3368fe2a7e15bc50a00085c2a21a8c7dfaf83924568d39b00"
     },
     {
       "agent": "baoyu",
       "detail": "low",
       "path": "public/models/characters/baoyu-low.glb",
-      "bytes": 774940,
-      "sha256": "126ae2bb1f9a2c0470c2344a7195c03bea14ab6ccc6ec5e265428c0903001c70"
+      "bytes": 516248,
+      "sha256": "37a0861107b1e7f1901e441c75446a85efdea15f4fff0e6ec0b4dda0ada20b3c"
     },
     {
       "agent": "daiyu",
       "detail": "high",
       "path": "public/models/characters/daiyu.glb",
-      "bytes": 3418812,
-      "sha256": "6ceebacdb578836baab0cd973c2662100fbc349ea41a52930411a23aaf1c3802"
+      "bytes": 2855124,
+      "sha256": "a62f88e0fc470eb97bd4736965796692407520c6b80c31268a6bb18f6fad8c9a"
     },
     {
       "agent": "daiyu",
       "path": "public/textures/characters/daiyu.png",
-      "bytes": 126081,
-      "sha256": "b5399486a8134e77144af4738bee6d46bc814f21bbfb73ca1c58b1ddc43f22f0"
+      "bytes": 160616,
+      "sha256": "d49a9c8c1d57a23892fb2cad3321569a0bf1249b15032b9c19d25cbcd1e5fae2"
     },
     {
       "agent": "daiyu",
       "detail": "low",
       "path": "public/models/characters/daiyu-low.glb",
-      "bytes": 2030976,
-      "sha256": "9ba7898b16e2407469940bb3a93cc6cee578f25e89c8b49d850b5861925169cc"
+      "bytes": 685948,
+      "sha256": "073bb9d77fd58e0c15bec8c9cb8adc3e20bd6fc399be2d590ad429bd54f32b4b"
     },
     {
       "agent": "baochai",
       "detail": "high",
       "path": "public/models/characters/baochai.glb",
-      "bytes": 3428064,
-      "sha256": "95676d5c69226e91b626b08eef516d06fc29a29220f6ea063ff801b60988a2f5"
+      "bytes": 2845660,
+      "sha256": "8448057b3ff691373a017b05d74c077201adf8ee693d59abf3fd872e89e287e2"
     },
     {
       "agent": "baochai",
       "path": "public/textures/characters/baochai.png",
-      "bytes": 127756,
-      "sha256": "272eb3067ea3804e43b927d0d47fd75e5a15a89aae80d6d3ac329e33ddb5ff74"
+      "bytes": 155032,
+      "sha256": "034f5ce1be091be78ce1df6cb1b6956a70721c27acd27c72cd557d99f07c9dd7"
     },
     {
       "agent": "baochai",
       "detail": "low",
       "path": "public/models/characters/baochai-low.glb",
-      "bytes": 2041580,
-      "sha256": "a7c22e8166fc45aa0c9d2545dc6ad9a67233dbb13cdee75b3a39339390e103e3"
+      "bytes": 684072,
+      "sha256": "4d3e79dd3066fb407bedc1cc5e567ac5efd1019c568f2775207d50332b13ef8e"
     },
     {
       "agent": "wangxifeng",
       "detail": "high",
       "path": "public/models/characters/wangxifeng.glb",
-      "bytes": 3289444,
-      "sha256": "470a3e18c97a937b316999ea9d2b13d1190f6b05152d3c8582c04f24ed14b26c"
+      "bytes": 2732764,
+      "sha256": "5870490a489eec086df72fb34bbd3ead67bac46fbe05757a3c08ee17aad27934"
     },
     {
       "agent": "wangxifeng",
       "path": "public/textures/characters/wangxifeng.png",
-      "bytes": 130506,
-      "sha256": "1d0039388847a6c8a56680779ceb529862d88b38d3c07ca3534a457e54b6ff04"
+      "bytes": 165025,
+      "sha256": "889c34f3728f10642709f4f36a4fbc9e52a8c04aff6fc49d1da2ae581a2b9933"
     },
     {
       "agent": "wangxifeng",
       "detail": "low",
       "path": "public/models/characters/wangxifeng-low.glb",
-      "bytes": 1931256,
-      "sha256": "66967d9c877ca42bededcc1a66ab79e648d8c4360f5622a3d9089402923c0f40"
+      "bytes": 661860,
+      "sha256": "034699a4cf3cbdbbe36f506e8d7ce51e52601189ea127eed0e71271dd69a8a9f"
     }
   ],
   "geometry": [
     {
       "agent": "baoyu",
       "detail": "high",
-      "triangles": 97492,
-      "meshes": 19,
-      "bytes": 1633100
+      "triangles": 102158,
+      "meshes": 23,
+      "bytes": 1259524
     },
     {
       "agent": "baoyu",
       "detail": "low",
-      "triangles": 43608,
-      "meshes": 19,
-      "bytes": 774940
+      "triangles": 43617,
+      "meshes": 23,
+      "bytes": 516248
     },
     {
       "agent": "daiyu",
       "detail": "high",
-      "triangles": 154822,
-      "meshes": 55,
-      "bytes": 3418812
+      "triangles": 172609,
+      "meshes": 24,
+      "bytes": 2855124
     },
     {
       "agent": "daiyu",
       "detail": "low",
-      "triangles": 59715,
-      "meshes": 55,
-      "bytes": 2030976
+      "triangles": 54765,
+      "meshes": 24,
+      "bytes": 685948
     },
     {
       "agent": "baochai",
       "detail": "high",
-      "triangles": 149602,
-      "meshes": 57,
-      "bytes": 3428064
+      "triangles": 160943,
+      "meshes": 24,
+      "bytes": 2845660
     },
     {
       "agent": "baochai",
       "detail": "low",
-      "triangles": 57665,
-      "meshes": 57,
-      "bytes": 2041580
+      "triangles": 51838,
+      "meshes": 24,
+      "bytes": 684072
     },
     {
       "agent": "wangxifeng",
       "detail": "high",
-      "triangles": 149588,
-      "meshes": 55,
-      "bytes": 3289444
+      "triangles": 167491,
+      "meshes": 24,
+      "bytes": 2732764
     },
     {
       "agent": "wangxifeng",
       "detail": "low",
-      "triangles": 57639,
-      "meshes": 55,
-      "bytes": 1931256
+      "triangles": 54702,
+      "meshes": 24,
+      "bytes": 661860
     }
   ]
 }

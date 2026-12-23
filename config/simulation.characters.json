@@ -1,5 +1,5 @@
 {
-  "revision": "garden-players-ming-20260928-v11",
+  "revision": "garden-players-silk-v13",
   "basis": "Fictional individual character designs from CC0 anatomical bases, without a singled-out ethnicity preset. Ming-inspired clothing and hair; garden architecture unchanged.",
   "characters": {
     "baoyu": {
@@ -9,7 +9,7 @@
       "trim": "#D5AD65",
       "lining": "#8BAE99",
       "skin": "#DFB494",
-      "hair": "#292B31",
+      "hair": "#252532",
       "scale": 1,
       "motif": "红衣玉佩，少年公子",
       "face": {
@@ -17,8 +17,8 @@
         "scale": 0.1,
         "width": 1,
         "morphs": {},
-        "lip": "#A75C58",
-        "brow": "#493C32",
+        "lip": "#A55752",
+        "brow": "#473632",
         "browThickness": 1.15
       },
       "anatomy": {
@@ -52,7 +52,15 @@
         "neckDrop": 0.025
       },
       "clothing": "ming-daopao",
-      "hairStyle": "full-hair-topknot"
+      "hairStyle": "full-hair-topknot",
+      "portrait": {
+        "taper": 0.087,
+        "shorten": 0.012,
+        "slant": 0.044,
+        "browTilt": 0.038,
+        "smile": 0.003,
+        "drop": 0.01
+      }
     },
     "daiyu": {
       "name": "林黛玉",
@@ -61,7 +69,7 @@
       "trim": "#DFCAA0",
       "lining": "#E2A9B2",
       "skin": "#E9C9B4",
-      "hair": "#262A30",
+      "hair": "#292735",
       "scale": 1,
       "motif": "柳绿披帛，素簪书卷",
       "face": {
@@ -69,8 +77,8 @@
         "scale": 0.1,
         "width": 1,
         "morphs": {},
-        "lip": "#AD6565",
-        "brow": "#796761",
+        "lip": "#AE414A",
+        "brow": "#5D4842",
         "browThickness": 0.82
       },
       "anatomy": {
@@ -104,7 +112,15 @@
         "neckDrop": 0.025
       },
       "clothing": "ming-ao-mamianqun",
-      "hairStyle": "paired-low-buns"
+      "hairStyle": "paired-low-buns",
+      "portrait": {
+        "taper": 0.17,
+        "shorten": 0.006,
+        "slant": 0.051,
+        "browTilt": -0.109,
+        "smile": 0.0002,
+        "drop": 0.01
+      }
     },
     "baochai": {
       "name": "薛宝钗",
@@ -113,7 +129,7 @@
       "trim": "#C99F59",
       "lining": "#C49EAA",
       "skin": "#E4C1A6",
-      "hair": "#2E2B2B",
+      "hair": "#372B2A",
       "scale": 1,
       "motif": "米金衣缘，青裙金锁",
       "face": {
@@ -121,8 +137,8 @@
         "scale": 0.1,
         "width": 1,
         "morphs": {},
-        "lip": "#AA615D",
-        "brow": "#6D5949",
+        "lip": "#B95450",
+        "brow": "#705442",
         "browThickness": 1
       },
       "anatomy": {
@@ -159,7 +175,15 @@
         "neckDrop": 0.042
       },
       "clothing": "ming-ao-mamianqun",
-      "hairStyle": "coiled-back-bun"
+      "hairStyle": "coiled-back-bun",
+      "portrait": {
+        "taper": 0.114,
+        "shorten": 0.008,
+        "slant": 0.02,
+        "browTilt": 0.019,
+        "smile": 0.0025,
+        "drop": 0.003
+      }
     },
     "wangxifeng": {
       "name": "王熙凤",
@@ -168,7 +192,7 @@
       "trim": "#D5AA56",
       "lining": "#567D82",
       "skin": "#DEB398",
-      "hair": "#2D292F",
+      "hair": "#241C28",
       "scale": 1,
       "motif": "绛紫锦衣，金钗高髻",
       "face": {
@@ -176,8 +200,8 @@
         "scale": 0.1,
         "width": 1,
         "morphs": {},
-        "lip": "#A14448",
-        "brow": "#40312B",
+        "lip": "#9C2C35",
+        "brow": "#392427",
         "browThickness": 1.1
       },
       "anatomy": {
@@ -214,7 +238,15 @@
         "neckDrop": 0.034
       },
       "clothing": "ming-ao-mamianqun",
-      "hairStyle": "ming-diji-bun"
+      "hairStyle": "ming-diji-bun",
+      "portrait": {
+        "taper": 0.127,
+        "shorten": 0.007,
+        "slant": 0.138,
+        "browTilt": 0.13,
+        "smile": 0.002,
+        "drop": 0.004
+      }
     }
   },
   "geometryBudget": {

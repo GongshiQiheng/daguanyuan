@@ -22,10 +22,10 @@ test('articulated actors follow real paths, pause, roll back and show a reading 
   page.on('request',request=>requests.push(new URL(request.url()).pathname));
   await page.goto('/');
   await page.waitForFunction(() => (window as any).__gardenTest?.state().loaded);
-  expect(requests.filter(url=>url.startsWith('/models/characters/'))).toEqual([]);
+  expect(requests.filter(url=>url.startsWith('/models/characters-stream/')&&url.endsWith('.glb'))).toEqual([]);
   await button(page,'世界推演').click();
   await page.waitForFunction(() => (window as any).__simulationTest?.poses().wangxifeng[0]);
-  expect(new Set(requests.filter(url=>url.startsWith('/models/characters/'))).size).toBe(4);
+  expect(new Set(requests.filter(url=>url.startsWith('/models/characters-stream/')&&url.endsWith('.glb'))).size).toBe(4);
   await cameraAction(page, '临场');
   const before = await state(page);
   await button(page,'继续故事').click();
@@ -67,9 +67,15 @@ test('articulated actors follow real paths, pause, roll back and show a reading 
   await button(page,'暂停').click();
   const book = await page.evaluate(() => {
     const scene=(window as any).__gardenTest.scene;
-    return {visible:scene.getObjectByName('baoyu_book').visible, brush:scene.getObjectByName('baoyu_brush').visible, bow:scene.getObjectByName('baoyu_head').rotation.x, arm:scene.getObjectByName('baoyu_leftArm').rotation.x};
+    const volume=scene.getObjectByName('baoyu_book');
+    const gap=['left','right'].map((side,i)=>{
+      const fore=scene.getObjectByName('baoyu_'+side+'Forearm');
+      const palm=fore.localToWorld(fore.position.clone().set(0,fore.userData.handAnchorY,0));
+      return palm.distanceTo(volume.localToWorld(fore.position.clone().set(i?.154:-.154,-.017,.006)));
+    });
+    return {visible:volume.visible, brush:scene.getObjectByName('baoyu_brush').visible, bow:scene.getObjectByName('baoyu_head').rotation.x, gap:Math.max(...gap)};
   });
-  expect(book).toMatchObject({visible:true,brush:false});expect(book.bow).toBeGreaterThan(.1);expect(book.arm).toBeLessThan(-.3);
+  expect(book).toMatchObject({visible:true,brush:false});expect(book.bow).toBeGreaterThan(.1);expect(book.gap).toBeLessThan(.012);
   await expect(page.getByLabel('当前人物行动')).toContainText('展卷细读');
   await page.screenshot({path:`${output}/verified-reading.png`});
   await button(page,'继续本步').click();
@@ -134,7 +140,7 @@ test('phone play entry records a conversation, completes an invitation, and keep
 
 test('a failed character download can be retried without losing the garden or saved world', async ({page}) => {
   let attempts = 0;
-  await page.route('**/models/characters/baoyu.glb*',route=>++attempts===1?route.abort('failed'):route.continue());
+  await page.route('**/models/characters-stream/baoyu-low.glb*',route=>++attempts===1?route.abort('failed'):route.continue());
   await page.goto('/');await page.waitForFunction(() => (window as any).__gardenTest?.state().loaded);
   await button(page,'世界推演').click();
   const retry=button(page,'人物暂未载入 · 重试');

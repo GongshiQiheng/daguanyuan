@@ -1,0 +1,18 @@
+.replay .story-links{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 var(--pad);border-bottom:1px solid var(--line);padding-block:3px;flex:none}
+.replay .story-links label,.replay .story-links button{min-height:34px;display:flex;align-items:center;gap:4px;min-width:0;position:relative;color:var(--seal);font-size:13px}
+.replay .story-links label{flex:none;max-width:52%}
+.replay .story-links label svg{position:absolute;pointer-events:none;left:3px}
+.replay .story-links label svg:last-child{left:auto;right:0}
+.replay .story-links select{cursor:pointer;appearance:none;background:none;border:0;border-radius:3px;padding:0 17px 0 21px;height:34px;max-width:100%;font:inherit;color:inherit;text-overflow:ellipsis}
+.replay .story-links :is(select,button):hover{background:#99692714}
+.replay .story-links button{padding:0 2px;color:var(--quiet)}
+.replay .story-links button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.replay .story-links button svg{flex:none}
+.replay .story-links small{color:var(--quiet)}
+.replay .thread-restore{display:flex;align-items:center;justify-content:space-between;font-size:13px;min-height:36px;margin:0 var(--pad);color:var(--seal);border-bottom:1px solid var(--line)}
+@media(max-width:470px){
+ .replay .story-links{gap:4px;padding-block:0}
+ .replay .story-links :is(label,button){font-size:12px}
+}
+.replay .chapter-coverage{color:var(--seal);line-height:1.7;font-size:13px;padding:5px 0 9px;display:flex;gap:0 12px;flex-wrap:wrap}
+.replay .chapter-coverage span{color:var(--quiet)}

@@ -6,6 +6,7 @@ const revision=JSON.parse(readFileSync('config/garden.layout.json','utf8')).asse
 const vegetation=JSON.parse(readFileSync('public/scene-manifest.json','utf8')).vegetation as {position:number[]}[];
 const focalRoots=(JSON.parse(readFileSync('assets/processed/grounding-r21/plan.json','utf8')).focalRoots as {position:number[]}[]).map(({position:p})=>({position:[p[0],p[2],-p[1]]}));
 
+test.beforeAll(()=>{mkdirSync('reports/acceptance/garden-streaming',{recursive:true})});
 test('root gardens connect soft ground, low planting and retained courts in the delivered scene',async({page})=>{
  test.setTimeout(150000);
  const errors:string[]=[],failed:string[]=[];
@@ -13,6 +14,7 @@ test('root gardens connect soft ground, low planting and retained courts in the 
  await page.goto('/');await page.waitForFunction(()=>(window as any).__gardenTest?.state().loaded);
  await page.waitForLoadState('networkidle');
  await viewAction(page, '切换地点名签');
+ await page.waitForFunction(()=>!!(window as any).__gardenTest.scene.getObjectByName('Overview Sunwen21_Root_Surface'));
  const layer=await page.evaluate(()=>{
   const meshes:any[]=[];(window as any).__gardenTest.scene.traverse((o:any)=>{
    if(o.isMesh&&o.name.includes('Sunwen21_'))meshes.push({name:o.name,vertices:o.geometry.attributes.position.count,colors:o.geometry.attributes.color?.count??0});
@@ -20,9 +22,14 @@ test('root gardens connect soft ground, low planting and retained courts in the 
  });
  expect(layer.some(m=>m.name.includes('Root_Surface')&&m.colors>0)).toBe(true);
  expect(layer.filter(m=>!m.name.includes('Root_Surface')).length).toBeGreaterThanOrEqual(5);
- const rootCoverage=await page.evaluate(async roots=>{
-  const response=await fetch('/textures/ground/garden-ground-zones.png');
-  const bitmap=await createImageBitmap(await response.blob());
+ const rootCoverage=await page.evaluate(roots=>{
+  // Use the decoded mask bound to the rendered surface. Fetching the old
+  // full-size PNG would check the source instead of the delivered WebP.
+  const surface=(window as any).__gardenTest.scene.getObjectByName('Overview Sunwen21_Root_Surface');
+  const shader={uniforms:{} as any,vertexShader:'',fragmentShader:''};
+  surface.material.onBeforeCompile(shader);
+  const bitmap=shader.uniforms.gardenZones.value.image as HTMLImageElement;
+  if(!new URL(bitmap.src).pathname.endsWith('/garden-ground-zones-fast.webp'))throw Error('Unexpected root mask');
   const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;
   const context=canvas.getContext('2d')!;context.drawImage(bitmap,0,0);
   const pixels=context.getImageData(0,0,bitmap.width,bitmap.height).data;
@@ -32,7 +39,7 @@ test('root gardens connect soft ground, low planting and retained courts in the 
   });
  },[...vegetation,...focalRoots]);
  expect(rootCoverage.every(value=>value>200)).toBe(true);
- const folder=`reports/browser/${revision}`;mkdirSync(folder,{recursive:true});
+ const folder=`reports/browser/garden-streaming/${revision}/grounding`;mkdirSync(folder,{recursive:true});
  const views=[
   {name:'ground-overview',eye:[170,165,218],target:[0,0,0]},
   {name:'connected-west-groves',eye:[-52,18,114],target:[-72,1.2,90]},
@@ -47,5 +54,5 @@ test('root gardens connect soft ground, low planting and retained courts in the 
   await page.waitForTimeout(1400);await shot(page,`${folder}/${view.name}.png`);
  }
  expect(errors).toEqual([]);expect(failed).toEqual([]);
- writeArtifact(`reports/acceptance/${revision}-grounding-browser.json`,JSON.stringify({layer,rootCount:vegetation.length,builtInCourtRoots:focalRoots.length,minimumRootMask:Math.min(...rootCoverage),views,errors,failed},null,2));
+ writeArtifact(`reports/acceptance/garden-streaming/${revision}-grounding-browser.json`,JSON.stringify({layer,rootCount:vegetation.length,builtInCourtRoots:focalRoots.length,minimumRootMask:Math.min(...rootCoverage),views,errors,failed},null,2));
 });

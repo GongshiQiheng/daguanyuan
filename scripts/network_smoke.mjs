@@ -1,13 +1,14 @@
 import {chromium} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
-const url=process.env.APP_URL||'https://daguanyuan-rumeng.zeabur.app/';
-const output=process.env.NETWORK_REPORT_DIR||'reports/acceptance/network-20260924';
+const url=process.env.APP_URL||'http://127.0.0.1:4273/';
+const channel=process.env.GARDEN_BROWSER_CHANNEL||'chromium';
+const output=process.env.NETWORK_REPORT_DIR||'reports/acceptance/garden-streaming/network';
 mkdirSync(output,{recursive:true});
 const modes=process.env.GARDEN_SYSTEM_MOBILE==='1'?[{name:'system-mobile',mobile:true}]:[{name:'system'},...(process.env.GARDEN_TEST_PROXY?[{name:'explicit-proxy',mobile:true,proxy:{server:process.env.GARDEN_TEST_PROXY}}]:[])];
 const checks=[];
 for(const mode of modes){
- const browser=await chromium.launch({channel:process.env.GARDEN_BROWSER_CHANNEL||'msedge',headless:true,...(mode.proxy?{proxy:mode.proxy}:{})});
- const result={mode:mode.name,dnsOverride:false,tlsVerified:new URL(url).protocol==='https:'?true:null,httpVersionOverride:false,failures:[],passed:false};checks.push(result);
+ const browser=await chromium.launch({channel,headless:true,...(mode.proxy?{proxy:mode.proxy}:{})});
+ const result={mode:mode.name,os:process.platform,channel,actualMobileHardware:false,dnsOverride:false,tlsVerified:new URL(url).protocol==='https:'?true:null,httpVersionOverride:false,failures:[],passed:false};checks.push(result);
  try{
   const context=await browser.newContext({viewport:mode.mobile?{width:390,height:844}:{width:1440,height:900},...(mode.mobile?{isMobile:true,hasTouch:true}:{})});
   const page=await context.newPage();const pending=new Set();
@@ -19,7 +20,7 @@ for(const mode of modes){
   const start=Date.now();
   try{
    await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
-   await page.locator('.canvas-wrap[data-scene-ready="true"]').waitFor({timeout:Number(process.env.GARDEN_SCENE_TIMEOUT_MS)||120000});
+   await page.locator('.canvas-wrap[data-scene-ready="true"] canvas').waitFor({timeout:Number(process.env.GARDEN_SCENE_TIMEOUT_MS)||120000});
    result.readyMs=Date.now()-start;
    result.health=await page.evaluate(()=>fetch('/healthz',{signal:AbortSignal.timeout(10000)}).then(r=>r.json()));
    result.passed=result.health.status==='ok'&&!result.failures.length;

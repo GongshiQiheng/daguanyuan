@@ -1,0 +1,1656 @@
+{
+  "models": [
+    {
+      "source": "public/models/characters/baoyu.glb",
+      "sourceSha256": "9e433826171d2ed713b2fc4daa326804cfc7bc0d66ef3959859fc86d539dface",
+      "target": "public/models/characters-stream/baoyu.glb",
+      "sha256": "a7536839439bc39d97ed23a0b5a2b6877a7108af989e29e998e5d2786aba61be",
+      "sourceBytes": 1259524,
+      "geometryBytes": 1194496,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/baoyu-low.glb",
+      "sourceSha256": "37a0861107b1e7f1901e441c75446a85efdea15f4fff0e6ec0b4dda0ada20b3c",
+      "target": "public/models/characters-stream/baoyu-low.glb",
+      "sha256": "bfa27ff9e07c5fef550fda883ed6090a8462580af6a307bd79e8059032de5d34",
+      "sourceBytes": 516248,
+      "geometryBytes": 451224,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/daiyu.glb",
+      "sourceSha256": "a62f88e0fc470eb97bd4736965796692407520c6b80c31268a6bb18f6fad8c9a",
+      "target": "public/models/characters-stream/daiyu.glb",
+      "sha256": "2e518fbf796f252ddb3f8b1cfff53f5c7e50ecbbb8f0bfa24b1a61a8d04a5f7a",
+      "sourceBytes": 2855124,
+      "geometryBytes": 1532428,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/5cee4ae4a0108bbfec0920c2f14ab36fe109ff7295062caa45a6cb59e7794577.webp",
+        "public/textures/characters-shared/22bcbdfc957cb24c9ef3e2b30a5e96c29d98648005f0e4cdfcb5d64cc9419b02.webp",
+        "public/textures/characters-shared/3d61b653e7ae70d49b90a27846e2fdef7133e1292b5d45b89c01117a996299be.webp",
+        "public/textures/characters-shared/344e3a04c4f4ecbbd3bf3d68600edd478dae91eb3f5b86340c7a5fa60cfb38d7.webp",
+        "public/textures/characters-shared/289282e6bf125579c610eb1c44c3b44d248c775d25e13f91b9e66b5234846c02.webp",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/daiyu-low.glb",
+      "sourceSha256": "073bb9d77fd58e0c15bec8c9cb8adc3e20bd6fc399be2d590ad429bd54f32b4b",
+      "target": "public/models/characters-stream/daiyu-low.glb",
+      "sha256": "5c3a9928e32159a0b00f52cd4b914bffd42223970cf16d4d402a8582078336bf",
+      "sourceBytes": 685948,
+      "geometryBytes": 533396,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/f73cab2fc39b551493a6e29df81d4a92cff9aafec54f357f9112ac756668e2f1.webp",
+        "public/textures/characters-shared/b41b0a4c03431fd33fc129b611fa287f12632f79111a65f6dce6bbeb14552b83.webp",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/baochai.glb",
+      "sourceSha256": "8448057b3ff691373a017b05d74c077201adf8ee693d59abf3fd872e89e287e2",
+      "target": "public/models/characters-stream/baochai.glb",
+      "sha256": "249801b321150b4bbb3e070b07af6aaca20f7e4b6eb5943d0cdd10f2788346f4",
+      "sourceBytes": 2845660,
+      "geometryBytes": 1501140,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/5cee4ae4a0108bbfec0920c2f14ab36fe109ff7295062caa45a6cb59e7794577.webp",
+        "public/textures/characters-shared/22bcbdfc957cb24c9ef3e2b30a5e96c29d98648005f0e4cdfcb5d64cc9419b02.webp",
+        "public/textures/characters-shared/d1a4395c0892a5197249d5aaa00e29729777b1c85b36d47cb34b99723df9fa3d.webp",
+        "public/textures/characters-shared/344e3a04c4f4ecbbd3bf3d68600edd478dae91eb3f5b86340c7a5fa60cfb38d7.webp",
+        "public/textures/characters-shared/f2b86099ab1a448863734e43bc8e6892ed2ce7db10d20008fc0bddcb9d3446d3.webp",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/baochai-low.glb",
+      "sourceSha256": "4d3e79dd3066fb407bedc1cc5e567ac5efd1019c568f2775207d50332b13ef8e",
+      "target": "public/models/characters-stream/baochai-low.glb",
+      "sha256": "6f35ad540d17bcb3ae5302f0820695cbe72eb29edd21c57dbd399b5d78c2a2dc",
+      "sourceBytes": 684072,
+      "geometryBytes": 526264,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/5cfd7c6d2a50a26cd449a41b2146b7a00bb4462c375c96d86728ccb50851c410.webp",
+        "public/textures/characters-shared/1ada47f83893f782bbe31abbe259e661edf7b13e61ba84474a3f45f15139fb28.webp",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/wangxifeng.glb",
+      "sourceSha256": "5870490a489eec086df72fb34bbd3ead67bac46fbe05757a3c08ee17aad27934",
+      "target": "public/models/characters-stream/wangxifeng.glb",
+      "sha256": "7d49696981d59a2ad06b5c6add3b0db3852d3f2215745e2d5441b9c62972bfda",
+      "sourceBytes": 2732764,
+      "geometryBytes": 1511068,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/5cee4ae4a0108bbfec0920c2f14ab36fe109ff7295062caa45a6cb59e7794577.webp",
+        "public/textures/characters-shared/22bcbdfc957cb24c9ef3e2b30a5e96c29d98648005f0e4cdfcb5d64cc9419b02.webp",
+        "public/textures/characters-shared/349c7a47437f483610599f48a69c504c6e423a76803bf2625c9cc89f57fe1836.webp",
+        "public/textures/characters-shared/344e3a04c4f4ecbbd3bf3d68600edd478dae91eb3f5b86340c7a5fa60cfb38d7.webp",
+        "public/textures/characters-shared/ed48b5df71414cee96dc8b4927cbfc5bbb37ab7b6525821074cb7d6ba0b7f699.webp",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/wangxifeng-low.glb",
+      "sourceSha256": "034699a4cf3cbdbbe36f506e8d7ce51e52601189ea127eed0e71271dd69a8a9f",
+      "target": "public/models/characters-stream/wangxifeng-low.glb",
+      "sha256": "c61030c15428fd80514e5568fc5f3ff2fd83538f617e7667a3757cd7af6d3129",
+      "sourceBytes": 661860,
+      "geometryBytes": 532740,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/56bdb6456f83c016fe87e73fd49880846e0af10099872b75eaba0c63c45461f0.webp",
+        "public/textures/characters-shared/a85568e6b83ad26c4af3bcde08c302d073c6a7abdbf87a1c9bd0f95e4ee91bc8.webp",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/qingwen-low.glb",
+      "sourceSha256": "795b5234228ebd072d7a18710f213f287713153e36f34240e4353db494b74a4f",
+      "target": "public/models/characters-stream/qingwen-low.glb",
+      "sha256": "55c8ee81200e2e0b95bbaab7777722f9f1d86b401eb60392879bda9d84f059f8",
+      "sourceBytes": 463608,
+      "geometryBytes": 398640,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xiangling-low.glb",
+      "sourceSha256": "6f308499466036731c1628d7bcfa94bb13810630ab151ead2f885ecd2019318e",
+      "target": "public/models/characters-stream/xiangling-low.glb",
+      "sha256": "efff851138dec99d4a72d48c9b4c5555200c4ae4344b00fe5f29e7271db089e7",
+      "sourceBytes": 479520,
+      "geometryBytes": 414556,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/tanchun-low.glb",
+      "sourceSha256": "9b248c927aa08e5aed06b6989b0c24499127e99b8c8707407cd539267a3ad553",
+      "target": "public/models/characters-stream/tanchun-low.glb",
+      "sha256": "3e1105c6f54e0f66c8da7bd0fd888216750af5f7bec91b8777887dc9f3cfee7f",
+      "sourceBytes": 486636,
+      "geometryBytes": 421668,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xiaohong-low.glb",
+      "sourceSha256": "69db64e4a51e2be0febce7536ccce02ac0db3705f55cf387f03c03c760df384f",
+      "target": "public/models/characters-stream/xiaohong-low.glb",
+      "sha256": "965b891a098e8efa225ac3b31480d3bf90711fc8b2f7dddc9355f319f1e947b8",
+      "sourceBytes": 469160,
+      "geometryBytes": 404196,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/zhuier-low.glb",
+      "sourceSha256": "3dd89b2b312981bbec606ba6ba19230404e043cc6067e23066918b7897bd6424",
+      "target": "public/models/characters-stream/zhuier-low.glb",
+      "sha256": "2d059244457ec70dcb19d7b8129fd5a2e6289689c7b3df08cfbdc618ccf695a9",
+      "sourceBytes": 466800,
+      "geometryBytes": 401836,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xiren-low.glb",
+      "sourceSha256": "ad3be6ad061646668fc1fbe3c2136719544db681ac9f9c1243ab1465ac5dfeca",
+      "target": "public/models/characters-stream/xiren-low.glb",
+      "sha256": "bc744be2f9036227d4df20c503b444ef238b462c93646705d34e5b82e3eddc5e",
+      "sourceBytes": 464424,
+      "geometryBytes": 399460,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/zijuan-low.glb",
+      "sourceSha256": "b61fad4636594cec35cf703b81254d31cda450683e18ba30f36867cca490128d",
+      "target": "public/models/characters-stream/zijuan-low.glb",
+      "sha256": "1b757c2e2cb9fbc570bf1a5b11bc31b4c5b77aee06d5673baa190847bc50c1d0",
+      "sourceBytes": 473072,
+      "geometryBytes": 408108,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xiangyun-low.glb",
+      "sourceSha256": "292ab049ff90d8fd75de40756ba8dd73fa82f4af07e367be75f0eebd87071e71",
+      "target": "public/models/characters-stream/xiangyun-low.glb",
+      "sha256": "9269b782fcc10a3a4d0bcd9c1499b98220a056f212b12905ad53adcaffeac5d8",
+      "sourceBytes": 486180,
+      "geometryBytes": 421212,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiamu-low.glb",
+      "sourceSha256": "b685f8db98bdbd97ecea8a620fc535a98f8f38df910065774bbe9246137fe0b6",
+      "target": "public/models/characters-stream/jiamu-low.glb",
+      "sha256": "8880ee6e0b6f09051396a3311571a7bbce7edd7f4cb1765508bf6e6f2b211639",
+      "sourceBytes": 581020,
+      "geometryBytes": 516056,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/wangfuren-low.glb",
+      "sourceSha256": "c9c7d538519870398e9764047c16d010737b2e1b15c513eb8230cc0e5b553cc7",
+      "target": "public/models/characters-stream/wangfuren-low.glb",
+      "sha256": "82bd2a8aca04f96eb064cb1c1ff061f45db438cafb402c3e7dd9b66b0d18b251",
+      "sourceBytes": 500844,
+      "geometryBytes": 435868,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/liulaolao-low.glb",
+      "sourceSha256": "5f2b9dc3f5b5509a576a3fdf80360f0edac37918eb3367cb541007750a036613",
+      "target": "public/models/characters-stream/liulaolao-low.glb",
+      "sha256": "cb25b5ef5c8bfac019d0078be6272cd706479e3ee6c41715ca90e5bb2fd46f34",
+      "sourceBytes": 476552,
+      "geometryBytes": 411580,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/yuanyang-low.glb",
+      "sourceSha256": "53014d7df4488dfcec6e4f8e543153e0f1b93429843758ef60c5b9df8e9765c8",
+      "target": "public/models/characters-stream/yuanyang-low.glb",
+      "sha256": "4655b487dcf99bf5dd08c1fec5dd40f783a633ab887229fa1782d7eb5d0da901",
+      "sourceBytes": 464176,
+      "geometryBytes": 399212,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/liwan-low.glb",
+      "sourceSha256": "f6119203fb253e25c3e896b73465b7c3c6bb1273f88c141cc5370bf77cf0cdf1",
+      "target": "public/models/characters-stream/liwan-low.glb",
+      "sha256": "594f834c0f1f5e5b891227f08ec2fcbbddd59f38f79a115e72f81ac784712869",
+      "sourceBytes": 433156,
+      "geometryBytes": 368192,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/yingchun-low.glb",
+      "sourceSha256": "25916d0f563afe43a8879636cd56415c6687d46c245cdb5f508d7a7be7b03eeb",
+      "target": "public/models/characters-stream/yingchun-low.glb",
+      "sha256": "1cccae8f22e96eb1e8e150f3ae22a0d7f52e27cbffe081e1a99c59ba0fe2620c",
+      "sourceBytes": 492352,
+      "geometryBytes": 427384,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xichun-low.glb",
+      "sourceSha256": "b5385f24dab8ba98612b12a9421ec0de2c8805309821ea68c77812e1478478f5",
+      "target": "public/models/characters-stream/xichun-low.glb",
+      "sha256": "59f0514ebdd8a4f8b66d54173b3658e47dce29110a5ebbe70c57f8a87f87bf9a",
+      "sourceBytes": 462940,
+      "geometryBytes": 397968,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/miaoyu-low.glb",
+      "sourceSha256": "f7ab00aa0aafedc049bb3e3d2a2fd8cf86ee2b2847cd3424720d38afb79c6836",
+      "target": "public/models/characters-stream/miaoyu-low.glb",
+      "sha256": "3446045ffb413f8a70c7a27f67b0efc99c93566f3649ba3281ee001bc19b903c",
+      "sourceBytes": 410044,
+      "geometryBytes": 345080,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/pinger-low.glb",
+      "sourceSha256": "19c84af97aae20d9181a69439c3d17a83f0a0ed4f32350de27d5f52f1614dc5d",
+      "target": "public/models/characters-stream/pinger-low.glb",
+      "sha256": "449a6b2229a68691a4f6bddefcec1cdb7765332ab3a858f80d4dbad93e4a5b0b",
+      "sourceBytes": 456512,
+      "geometryBytes": 391552,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiazheng-low.glb",
+      "sourceSha256": "4e861083ae084e2ce03a94ff29cdc264811347cb3a15418a75b2fcf8553cc867",
+      "target": "public/models/characters-stream/jiazheng-low.glb",
+      "sha256": "bbf74746c6f365d7a1012d08271e219a27496031f9538168a39d880bbc94a262",
+      "sourceBytes": 483416,
+      "geometryBytes": 418456,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/wangshanbaojia-low.glb",
+      "sourceSha256": "aeeaae1aacfeb7ddf2ba419ca0e0faa306f88294a2abe70c5ffd4de4a3e28cc9",
+      "target": "public/models/characters-stream/wangshanbaojia-low.glb",
+      "sha256": "27ff20f6a6f201f9ec08352f26757db4d326b7f9c5bb44193a8b4c92199c782e",
+      "sourceBytes": 436004,
+      "geometryBytes": 371020,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xueyima-low.glb",
+      "sourceSha256": "1ac45159eab8d2e4311fd66a936b3d0eab411615377be6728e3bd1f9ce85799c",
+      "target": "public/models/characters-stream/xueyima-low.glb",
+      "sha256": "575e7d665190af9ee45adc08e0be61124cf46fc0cd55f8c76687000c88697f1f",
+      "sourceBytes": 494552,
+      "geometryBytes": 429576,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/yuanchun-low.glb",
+      "sourceSha256": "b0fe5c563a05d68e51eeb76f96e34cecea5de6f4eaf6ca562e53f0e076b2581c",
+      "target": "public/models/characters-stream/yuanchun-low.glb",
+      "sha256": "d89e658d9f03ba254df4b8b174ead7a8f40dffbdbe9eb070d62bad72f7331c97",
+      "sourceBytes": 527004,
+      "geometryBytes": 462032,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/qiaojie-low.glb",
+      "sourceSha256": "934af96d19c090ce68884ab3ba05d18abfc413ad20e7eb14d17704f6ac6f6c0f",
+      "target": "public/models/characters-stream/qiaojie-low.glb",
+      "sha256": "b00518611b877e96a6c109787549a23cf31e3ecc59203215b0a92699ea6f146d",
+      "sourceBytes": 471780,
+      "geometryBytes": 406816,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/qinkeqing-low.glb",
+      "sourceSha256": "ef741f0ede679d3a438adec674a60025e0865197c4aefd0b02451eefdf7011fb",
+      "target": "public/models/characters-stream/qinkeqing-low.glb",
+      "sha256": "cc48b625c8c272372034e7aa590e469e4a017ae9f5b0b7d38154680f01627ff2",
+      "sourceBytes": 501868,
+      "geometryBytes": 436896,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jialian-low.glb",
+      "sourceSha256": "13c4084e1f2fd14002123f7fce345278719fbf05600517a785e7d2cd6520b4e1",
+      "target": "public/models/characters-stream/jialian-low.glb",
+      "sha256": "2b546ba2b4fa76daf7e4e33e555001972ba6fdda22d9e46b117c364d20d26c90",
+      "sourceBytes": 458692,
+      "geometryBytes": 393728,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiahuan-low.glb",
+      "sourceSha256": "37f203344e7f2d20f11940f620d7f237ab81220122775987e1bbfcc0ed6799e6",
+      "target": "public/models/characters-stream/jiahuan-low.glb",
+      "sha256": "b4610315978b8077e8a10b0ad90a1ef8e2a5570257559dd60069d7c72bf4959e",
+      "sourceBytes": 453648,
+      "geometryBytes": 388688,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/zhaoyiniang-low.glb",
+      "sourceSha256": "ab435c7cddb7fc98c3b4469f2d31f231b69bc4aaa909d5ca870bdede7c93c09d",
+      "target": "public/models/characters-stream/zhaoyiniang-low.glb",
+      "sha256": "937d6731c36db63d99815378df1df2e879f7aa8250a0dc3d9f1e10ed7c79635e",
+      "sourceBytes": 460892,
+      "geometryBytes": 395920,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiayun-low.glb",
+      "sourceSha256": "57a6c8b8a2710d95be6f97faf6fb66325bbf40c9ae454844c5740c1bc5d6f144",
+      "target": "public/models/characters-stream/jiayun-low.glb",
+      "sha256": "51f799b8a1807c667ad3c35cdc538e7e76273cd927d5a853cff0557b824f9395",
+      "sourceBytes": 453340,
+      "geometryBytes": 388376,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiazhen-low.glb",
+      "sourceSha256": "234425c3838e51d84c494ae97488f44ca5b9962339426fa262b9557c674d9818",
+      "target": "public/models/characters-stream/jiazhen-low.glb",
+      "sha256": "d03443cf379029fac8184f0da39045a7737c032b5008390df304d0539c1d7bd4",
+      "sourceBytes": 465148,
+      "geometryBytes": 400180,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/youshi-low.glb",
+      "sourceSha256": "b788ea368201b1d5bdf4fedb5d3b67e036bccfaf4e836b1414700bb57be14785",
+      "target": "public/models/characters-stream/youshi-low.glb",
+      "sha256": "43d7427242658c8277c11ca12f7501245cdc0009544671f27eb3109ee476afe1",
+      "sourceBytes": 487472,
+      "geometryBytes": 422508,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xuepan-low.glb",
+      "sourceSha256": "45585d2caa245f64c61a91524f444ec8c8c03f0861b530c910314e4e760a37a1",
+      "target": "public/models/characters-stream/xuepan-low.glb",
+      "sha256": "340b8988ada0d5c35e955c9c0003e8fa3f3125b820587f10673de522a857c8b6",
+      "sourceBytes": 478028,
+      "geometryBytes": 413064,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/baoqin-low.glb",
+      "sourceSha256": "ef0f152429cde2aeb5cb3e743a2e8258abbf5f551e02bf101bf2eff539a20d63",
+      "target": "public/models/characters-stream/baoqin-low.glb",
+      "sha256": "c65e5886c3c074783a984b30017d26d50f10a5f1ddaeb1d5a4a54079b6cd0c64",
+      "sourceBytes": 502448,
+      "geometryBytes": 437480,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/siqi-low.glb",
+      "sourceSha256": "f04f29e137133a2ff61668bd5d558791870fda55a07323c78cd882f0673befea",
+      "target": "public/models/characters-stream/siqi-low.glb",
+      "sha256": "e01f7c44f17e716f8694791bad1d6ee3027674b905aec00143d430bff141aa85",
+      "sourceBytes": 463840,
+      "geometryBytes": 398880,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/zhouruijia-low.glb",
+      "sourceSha256": "da2beac870e221d173aaa5f9561ff37dd29c9d570fdd62a4b70aaff0ded0d2cf",
+      "target": "public/models/characters-stream/zhouruijia-low.glb",
+      "sha256": "3e3baf37e96e89389edb4d439d6f1138c3a7dcc688ea3e1af9cefd8a41f6a1fc",
+      "sourceBytes": 539772,
+      "geometryBytes": 474764,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/daishu-low.glb",
+      "sourceSha256": "b8d49fe5a102ea64ae5ac08648ad1b32472e1167bc6696d40933fe741abc2858",
+      "target": "public/models/characters-stream/daishu-low.glb",
+      "sha256": "0aa593c7f2993870ad09ec8559ad2c22fd50d6ca6339de916f223db63b8ace19",
+      "sourceBytes": 509216,
+      "geometryBytes": 444204,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/cuilv-low.glb",
+      "sourceSha256": "32b9b7ee3b4dbeec99a575435786cf90f8851abd0cfc0952d368456a84dd1faa",
+      "target": "public/models/characters-stream/cuilv-low.glb",
+      "sha256": "6da917cc7bc6e6391698b98ca07d7efcdc6f78225b29eb6bfe5179bcf99166ff",
+      "sourceBytes": 508580,
+      "geometryBytes": 443584,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/sheyue-low.glb",
+      "sourceSha256": "23d8d2d3155bdf342e51b919bf15d4d7a8b8b9f04fa4cda6ace52f5ef4bedcef",
+      "target": "public/models/characters-stream/sheyue-low.glb",
+      "sha256": "4d6e6d873a1a57c3bce725b0c061f414348a3b65be14e36f1319b47ded5c9c9a",
+      "sourceBytes": 459184,
+      "geometryBytes": 394188,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiahui-low.glb",
+      "sourceSha256": "f06dbd547a11e0698a1e5393f78efb3e1511f6f79f5d02e3d15a629c6cb58869",
+      "target": "public/models/characters-stream/jiahui-low.glb",
+      "sha256": "402ace4942be2a615114f7abc11fe36d2f4d3b497c05b7c045cefe0d52ce9e9d",
+      "sourceBytes": 511880,
+      "geometryBytes": 446876,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/mingyan-low.glb",
+      "sourceSha256": "a6ebfca246ea50a97ae0432e110548e15843e9378fa6d53ed4f52a17d9592893",
+      "target": "public/models/characters-stream/mingyan-low.glb",
+      "sha256": "fdaa597d4334ec14a80ae6fce3428c9f23f9e2666b5e4510ee73a8d05bcaed1e",
+      "sourceBytes": 476440,
+      "geometryBytes": 411420,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/zhenshiyin-low.glb",
+      "sourceSha256": "37b973bd408997d1738e60f13496b2faf0fa4ec97be9fbe608c3c9de5f124730",
+      "target": "public/models/characters-stream/zhenshiyin-low.glb",
+      "sha256": "555334b5d9299f07488d3e159e8e9270021c64b542bb2db34a6580ca144e36b4",
+      "sourceBytes": 541716,
+      "geometryBytes": 476716,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiayucun-low.glb",
+      "sourceSha256": "670ab8537f74daa3b841c8ed141d4e9222b88fce02016c8b2c312aaa15a9fb66",
+      "target": "public/models/characters-stream/jiayucun-low.glb",
+      "sha256": "dac041695c569373fa039129408346ea581a4449eb8de8d3c77d80329f215267",
+      "sourceBytes": 530688,
+      "geometryBytes": 465680,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/lengzixing-low.glb",
+      "sourceSha256": "2a43cab0ffaa47a5552e25dce6f6879960a945e0a9b918854249cc32f8786789",
+      "target": "public/models/characters-stream/lengzixing-low.glb",
+      "sha256": "d0846d69f21727563a0f5d639e9b77dcb41321d83365feb5e8d202a73dd4167f",
+      "sourceBytes": 511028,
+      "geometryBytes": 446008,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/lingguan-low.glb",
+      "sourceSha256": "122740f82fc2028f7ea29f9bc6830c18906a0750c76876b9e98102223103911d",
+      "target": "public/models/characters-stream/lingguan-low.glb",
+      "sha256": "fd549bf171d6e9fcbda63caff4e529699465f3050611c5f7678211732f404eba",
+      "sourceBytes": 515768,
+      "geometryBytes": 450752,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiaqiang-low.glb",
+      "sourceSha256": "416c4b917cade3b2368511a1329026d33ad652c499f6a851a2dd3a37e9a533e3",
+      "target": "public/models/characters-stream/jiaqiang-low.glb",
+      "sha256": "8999c2831849c070ff5685b728498565fc36d98fb60d38b5672cb7c79fe02c70",
+      "sourceBytes": 464756,
+      "geometryBytes": 399748,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/liuxianglian-low.glb",
+      "sourceSha256": "5d25a475af6854c7c5bd46287f8fb9e626a56b74fb44affce87389ebe1191c5c",
+      "target": "public/models/characters-stream/liuxianglian-low.glb",
+      "sha256": "7751c15bfdfc7065fc8bb270d2d71535bb437236e68cb183d12acc0b879bb853",
+      "sourceBytes": 511564,
+      "geometryBytes": 446564,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/youerjie-low.glb",
+      "sourceSha256": "95cbf650a59d58b1ffcc4d1274ce560fe2ddcd6b004e4aea9c86aa23e7b6138f",
+      "target": "public/models/characters-stream/youerjie-low.glb",
+      "sha256": "02eb7a1ab412965364e209c084b5fb1fc6a303ee032ecf62a6a2e7eb468ee6d9",
+      "sourceBytes": 523772,
+      "geometryBytes": 458756,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/yousanjie-low.glb",
+      "sourceSha256": "0904eaa00d05eb0d920bded1cdfc5ebea7b04d458f94a55a0de1b9a2ca6c840a",
+      "target": "public/models/characters-stream/yousanjie-low.glb",
+      "sha256": "cbce893f9b016e59735a8a577afcb1594b3baa379cc7fa37c236fa62499a5319",
+      "sourceBytes": 472776,
+      "geometryBytes": 407772,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiashe-low.glb",
+      "sourceSha256": "7a287fe646cd9a4ae6d0922a40b30bb62453c7c749805788bb57d7c9fc26a624",
+      "target": "public/models/characters-stream/jiashe-low.glb",
+      "sha256": "2b77d962e9d3421e7bc0d21ae1b1a775c8e40934074776033ac6f9a29ab0d9e9",
+      "sourceBytes": 514420,
+      "geometryBytes": 449412,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/lishier-low.glb",
+      "sourceSha256": "3265e3d79a7adbf9f5dd48d6dcf97c9cd94ca6f8382a50b18c8a857d53b4925b",
+      "target": "public/models/characters-stream/lishier-low.glb",
+      "sha256": "1162a72e1c9c4b912408ca3f8f8c28a9242ccf3271512cca07527b0fccf3d0e8",
+      "sourceBytes": 513900,
+      "geometryBytes": 448900,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/hupo-low.glb",
+      "sourceSha256": "c6ec7d02e88f18bf1c3c6ddabb28db5b6a2f40b2279ee8183041a6498c9a83ea",
+      "target": "public/models/characters-stream/hupo-low.glb",
+      "sha256": "ecea95fd382a9123e973862a7218b1dbf58720707720631eefa23864790c6b23",
+      "sourceBytes": 518620,
+      "geometryBytes": 453624,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/qinzhong-low.glb",
+      "sourceSha256": "1a49f3b7389b3a08c97636953ae1ded47c81d05a980b8185a26d05557670cc8e",
+      "target": "public/models/characters-stream/qinzhong-low.glb",
+      "sha256": "f5042249ebf76a2400653b147bdf54f517e054c254bd910f92e98f00be7622a0",
+      "sourceBytes": 496800,
+      "geometryBytes": 431804,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/menzi-low.glb",
+      "sourceSha256": "cae1a685f1a76fec85bd68e0dd8460210dc151f09ee24769b8b6230dd0c7902e",
+      "target": "public/models/characters-stream/menzi-low.glb",
+      "sha256": "2a1c452cdad79235508c2b05e73f6bee1ce663a86a1e452c720ff72bc93c8b90",
+      "sourceBytes": 465228,
+      "geometryBytes": 400232,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/yinger-low.glb",
+      "sourceSha256": "5ddcd9caa77b4e6869df9e37610ac730cc56a451983d5517d5f40593df2d1469",
+      "target": "public/models/characters-stream/yinger-low.glb",
+      "sha256": "cfb13ed1628e20d55b1abc820a9c3d33c81c8c2e8fcf2d55b27290e8f84fa7b4",
+      "sourceBytes": 522884,
+      "geometryBytes": 457884,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/zhangyoushi-low.glb",
+      "sourceSha256": "461792bd855fde01c2e700b86bcaa08ec646ec07d469fa10fe7f3fdf87fc992a",
+      "target": "public/models/characters-stream/zhangyoushi-low.glb",
+      "sha256": "147f8920648d277c745db137b6f5edc94d2eec5b40da027af85648000ceb3b33",
+      "sourceBytes": 535544,
+      "geometryBytes": 470504,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiarong-low.glb",
+      "sourceSha256": "99f850133bb055a1eb54fbc1cb50cee82dbc463d019a9359a6c12ae585f6338b",
+      "target": "public/models/characters-stream/jiarong-low.glb",
+      "sha256": "bb81ba15bd640f7ec64c3862cb5ccd7b2164722b745b7b9975b2f0869b3e3f53",
+      "sourceBytes": 474608,
+      "geometryBytes": 409604,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiarui-low.glb",
+      "sourceSha256": "984a27bf51f3a4dfa30310b82d7f982046f61b674f370d6921bf13d050337c83",
+      "target": "public/models/characters-stream/jiarui-low.glb",
+      "sha256": "ad427d9cda2030d2bd54c575a744a9b816977f4ce0db50c2738ed5831f71919c",
+      "sourceBytes": 479624,
+      "geometryBytes": 414624,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/shuirong-low.glb",
+      "sourceSha256": "575ee61ca6b0f3d8a446927a92d1985b78464b065181b83fbbc2a0bca0edff61",
+      "target": "public/models/characters-stream/shuirong-low.glb",
+      "sha256": "297921417a206babef7b7590e223bdc2adbdf74a30a9e80e1f73488ea0a69cfd",
+      "sourceBytes": 500508,
+      "geometryBytes": 435452,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/yuchuan-low.glb",
+      "sourceSha256": "28ee54fb7332973b520ce79912da3f13ac8c49fefa984572c91490c438b6f320",
+      "target": "public/models/characters-stream/yuchuan-low.glb",
+      "sha256": "2284716faad3c70c5f61fee25f09b063c3b12fe009cde36751424b375e67cb0e",
+      "sourceBytes": 509632,
+      "geometryBytes": 444608,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/nier-low.glb",
+      "sourceSha256": "7aa54bb3ae193208836e05ef938906efd75e496a638487a3326e0788388a5a9f",
+      "target": "public/models/characters-stream/nier-low.glb",
+      "sha256": "d62fe420d98be662e339ae2af27c4f05950d50ce9df2ecdcf9f545c57ac87a72",
+      "sourceBytes": 485068,
+      "geometryBytes": 420044,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xueyan-low.glb",
+      "sourceSha256": "3311952e757b3c8c07731f2fcc2be713bbb680c1adb5144bfdc831ca7fd242e3",
+      "target": "public/models/characters-stream/xueyan-low.glb",
+      "sha256": "7cd545f6cac8bfa29293df10b78d2681ba4c6aee75f52a204853076c251705b3",
+      "sourceBytes": 457720,
+      "geometryBytes": 392712,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jinchuan-low.glb",
+      "sourceSha256": "2a614ec0a86354b958601764f2ee60b0ed5399af6213c1d830224a762b03cda2",
+      "target": "public/models/characters-stream/jinchuan-low.glb",
+      "sha256": "f5688054364eb313ba99e8d13444c0d552fa3f104cc5d339a86351f000897e2c",
+      "sourceBytes": 515180,
+      "geometryBytes": 450176,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/qiguan-low.glb",
+      "sourceSha256": "d7bc88e4ec9959471e13feacc94de13212b13d84efdb85080beef0725ad8690d",
+      "target": "public/models/characters-stream/qiguan-low.glb",
+      "sha256": "8524091f0f70ec0ccd61822a6b42b1197870adfe8e91b98fe4da27583befdf39",
+      "sourceBytes": 458052,
+      "geometryBytes": 393016,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/liuwuer-low.glb",
+      "sourceSha256": "d98c169e5be4e37cdb9bdc6b596776c1e5e8eb085eee9d38e3d4371d66287c35",
+      "target": "public/models/characters-stream/liuwuer-low.glb",
+      "sha256": "ef9d229580a3eedac9f3ac100d70da1ad9648d689995d996f2a08c457dd2a4a5",
+      "sourceBytes": 517852,
+      "geometryBytes": 452852,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jialan-low.glb",
+      "sourceSha256": "99d2ef4f5d086b11937e761200989f5899f47cb4db0cf878e8fc955988a2d31c",
+      "target": "public/models/characters-stream/jialan-low.glb",
+      "sha256": "ac01a8e1821e127e9bfbaefc16ca945998471832a9a71ad3fd99d951f029b444",
+      "sourceBytes": 448432,
+      "geometryBytes": 383424,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiajun-low.glb",
+      "sourceSha256": "e5eb79562c46b002cd520bf7467e63a420326a76d83ffcd82dd57be72acafed6",
+      "target": "public/models/characters-stream/jiajun-low.glb",
+      "sha256": "d2f56b93c7374e998194bdab92f0fe547dde4e5dc1b10c7dd033d94383838f2a",
+      "sourceBytes": 456716,
+      "geometryBytes": 391712,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jinrong-low.glb",
+      "sourceSha256": "fe10ac874308b517eeef4f228c785aca11c20eb5f7d4ba39f3ae0fa2a80afb08",
+      "target": "public/models/characters-stream/jinrong-low.glb",
+      "sha256": "d9e5a3ecb91b55b6d2a4ef7f73dbf0a8bbd4f9bfd5e7134725046f12444a2a8e",
+      "sourceBytes": 444660,
+      "geometryBytes": 379652,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xiagui-low.glb",
+      "sourceSha256": "58d97a01382cd358a070e3454e7ef7a863a8010a8b60b6d2a12e84a41e8a2e73",
+      "target": "public/models/characters-stream/xiagui-low.glb",
+      "sha256": "91a66fc912ad10b27f00dd60ef534f294cfdf2850f4d3fae4b9f90f3094aa55d",
+      "sourceBytes": 529220,
+      "geometryBytes": 464204,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jinghuan-low.glb",
+      "sourceSha256": "afd5630aa4bd589a3fc72072507e4e8a774fff3783dc615aafeccddc3589991b",
+      "target": "public/models/characters-stream/jinghuan-low.glb",
+      "sha256": "d4d5a9d86b527c49d2b3500d8de6d7b69cc96bd53c0168c85c7601a33b73eeea",
+      "sourceBytes": 523120,
+      "geometryBytes": 458072,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/nuni-low.glb",
+      "sourceSha256": "042ce04f00c9fec8332ee06bfe4210a0da4f53fdafcdfcc990a9bbe094c9ccc1",
+      "target": "public/models/characters-stream/nuni-low.glb",
+      "sha256": "fcde39a691c6030e3befe0184245ba4a58ab3f68263a6c8d0062ad1c3ec07f68",
+      "sourceBytes": 446452,
+      "geometryBytes": 381408,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/ruhua-low.glb",
+      "sourceSha256": "74c8b8d27b38b48fb340a659e54b5b77e7fe01712514004cdb4182e1c87d0aa0",
+      "target": "public/models/characters-stream/ruhua-low.glb",
+      "sha256": "40cf9cd57745879503bb56c2cb029a49b6c8ca338f1283f3d0f7987d9a59fafa",
+      "sourceBytes": 506468,
+      "geometryBytes": 441444,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/wenguan-low.glb",
+      "sourceSha256": "29e31b85f79b7de794fa802429d371bb720f81871d4f0268174b570450cf44ca",
+      "target": "public/models/characters-stream/wenguan-low.glb",
+      "sha256": "45224931d19d33ea0934ae51d38cf22ea75f3132869657b977bc25cb94eb696f",
+      "sourceBytes": 474416,
+      "geometryBytes": 409388,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/huoqi-low.glb",
+      "sourceSha256": "9a8e81bc78fe888bf5a0f6212e755267a374d0e708095f8ec0cd52098913f42e",
+      "target": "public/models/characters-stream/huoqi-low.glb",
+      "sha256": "6c5aaa4ce7438551bc1d8ab2019104c8dcfade2a53566edd618a285c964bcbf2",
+      "sourceBytes": 486032,
+      "geometryBytes": 421008,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/baner-low.glb",
+      "sourceSha256": "821dd5b95ba5e68942ef630517f4cc7836d09b39915b8ab433af361537fd307a",
+      "target": "public/models/characters-stream/baner-low.glb",
+      "sha256": "6a161fa19826514e248d35198509a2487808730793f66e22371a1b541c221189",
+      "sourceBytes": 430916,
+      "geometryBytes": 365868,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/caiming-low.glb",
+      "sourceSha256": "93f7fe3b429f9322289f34508609a5b4a8637580cae214d6a00d6834fbbadd64",
+      "target": "public/models/characters-stream/caiming-low.glb",
+      "sha256": "dc0ea33d8af7e99dd6f3a1c1942db9705a4efc4a7be101d529310954094568e8",
+      "sourceBytes": 444508,
+      "geometryBytes": 379492,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xiashouzhong-low.glb",
+      "sourceSha256": "05afc66459fe5b499a21ed2e98f78dc96b4152ae97a543dc7f1b523b7900c0b6",
+      "target": "public/models/characters-stream/xiashouzhong-low.glb",
+      "sha256": "b9cb0ef4b0406469646fbedfcf3067c766398649b5c0cb124b52cdfc30e3db8f",
+      "sourceBytes": 488340,
+      "geometryBytes": 423296,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/chunxian-low.glb",
+      "sourceSha256": "42d97741a3e8a74877b03fd114c0297d4972e88dc655cb4a22487fa963e1172f",
+      "target": "public/models/characters-stream/chunxian-low.glb",
+      "sha256": "463d26f1ff7d51eaae308e9a00456249457982d4d60af68f1c313acd22c0a89a",
+      "sourceBytes": 468408,
+      "geometryBytes": 403388,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiajing-low.glb",
+      "sourceSha256": "aeb397a756255b33ff8aa4e1dea9e5eaaebba6249c4ae223d035b4bcf03ead37",
+      "target": "public/models/characters-stream/jiajing-low.glb",
+      "sha256": "58916ac3a79a4704a02104e5dfc5494504ceb0de7fe806c2922c3f74458900ce",
+      "sourceBytes": 495000,
+      "geometryBytes": 429960,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiacong-low.glb",
+      "sourceSha256": "33e1ecc51e1c0aa36e438aef791ce5e38a41dda100dbf329b83d49670cf7edbd",
+      "target": "public/models/characters-stream/jiacong-low.glb",
+      "sha256": "bb8361a051f2c01eceba2a5f5c1010a64eb678a4307c2d5ce6623bb05f1fcf8a",
+      "sourceBytes": 469428,
+      "geometryBytes": 404408,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/wuxindengjia-low.glb",
+      "sourceSha256": "383d0da68ba74ccfaed27e9975524bcc665b525b12db3c702db6c986713f163e",
+      "target": "public/models/characters-stream/wuxindengjia-low.glb",
+      "sha256": "bda9fc75b6e9bbedd389976210eef44c4106998c46969fa3a1038345fe7fc4ac",
+      "sourceBytes": 483432,
+      "geometryBytes": 418384,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/ouguan-low.glb",
+      "sourceSha256": "37c8e396fbb07ce37074d276dca56b7dda7275ffeda02de655ac3eb03c6c4d98",
+      "target": "public/models/characters-stream/ouguan-low.glb",
+      "sha256": "ae90e33a16ab020d136c2986581cda20f69a6fff2806804a3f1f9d202976f93f",
+      "sourceBytes": 474208,
+      "geometryBytes": 409180,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/fangguan-low.glb",
+      "sourceSha256": "9781c91a8f51245a279ba2c09405a9e2800084e09e99e2291cb31db154c7a0e6",
+      "target": "public/models/characters-stream/fangguan-low.glb",
+      "sha256": "7b81f912cd38bb8ffa47bbb3aa2b51266420a037764b3f8f640ef39c4346923b",
+      "sourceBytes": 466476,
+      "geometryBytes": 401408,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xinger-low.glb",
+      "sourceSha256": "ddf882987892cf4fa76a3f05aa7d1697100fb88c14953d021b11e8aaba1041db",
+      "target": "public/models/characters-stream/xinger-low.glb",
+      "sha256": "1e34a8dcff89497af6307f46c57aef9a761ac496019df5558511da64aebc759d",
+      "sourceBytes": 441052,
+      "geometryBytes": 376028,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xiuju-low.glb",
+      "sourceSha256": "ea839b02ab754b2f539f0796027f96ac190bb9bd338b7965134c91c076c1f54f",
+      "target": "public/models/characters-stream/xiuju-low.glb",
+      "sha256": "e5a34718bd80e90517673a751ae0da7b0d157a673033bf14e7df82d0c3771d65",
+      "sourceBytes": 461052,
+      "geometryBytes": 396020,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/liwen-low.glb",
+      "sourceSha256": "77ec8c508457e5e2df4359dd5a3bd622e58db23739799fe1b06ebea010fb1c58",
+      "target": "public/models/characters-stream/liwen-low.glb",
+      "sha256": "b487fc5d0380f1c81659fb73359d3c737def827bff6329ce94a3a0ce9f08a904",
+      "sourceBytes": 511628,
+      "geometryBytes": 446580,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/liqi-low.glb",
+      "sourceSha256": "fdfaa6f2b138baff66ded9fcb29821fb81a4c3807a7a1ecfe75584c031df3fae",
+      "target": "public/models/characters-stream/liqi-low.glb",
+      "sha256": "0a0b0a1ecfdd9bbe01c34b7a451340bcdc3ce26c48e1b0587d3fb0cd2f8e68bc",
+      "sourceBytes": 469180,
+      "geometryBytes": 404148,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xingxiuyan-low.glb",
+      "sourceSha256": "dcf1c671afa2823497c99cdf123099350f82c79c0357a261690f902fb24e9d04",
+      "target": "public/models/characters-stream/xingxiuyan-low.glb",
+      "sha256": "e30c5627ac50aafd60341e295caed9c9e207fb19b6e89a80d33dc0934db2e212",
+      "sourceBytes": 476800,
+      "geometryBytes": 411772,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jiadairu-low.glb",
+      "sourceSha256": "fd7e7a95abc932fd638efe494ed1fb23c171e774a54161853977a80ed0664440",
+      "target": "public/models/characters-stream/jiadairu-low.glb",
+      "sha256": "43032d9ccbbf137007becd6d223c264e02f96440eb1617c99296a0e14445b951",
+      "sourceBytes": 522316,
+      "geometryBytes": 457284,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/fenger-low.glb",
+      "sourceSha256": "f52852d2a3a73276b7fd1d6137482116bf2dc6b1a8e649b201b489943db9fc5b",
+      "target": "public/models/characters-stream/fenger-low.glb",
+      "sha256": "3311f48b9e96c37fe2bd4373d41777af77b855440e06dbd887bea8c9f5c061eb",
+      "sourceBytes": 531224,
+      "geometryBytes": 466200,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/shadajie-low.glb",
+      "sourceSha256": "6874a45d8f28babb1fa5dad5e3dde9b81a955ffb6074ce1aea38b9ea2a45d981",
+      "target": "public/models/characters-stream/shadajie-low.glb",
+      "sha256": "455c0bf28d989d11e723b069c806f0139040dbe135adc950a15ad88141470502",
+      "sourceBytes": 449548,
+      "geometryBytes": 384496,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xiping-low.glb",
+      "sourceSha256": "ce8e68c132cdd0006c33f8c08a18f13effb560c84425589db39a24b6b525e5e9",
+      "target": "public/models/characters-stream/xiping-low.glb",
+      "sha256": "470c3fd319270146fa7bd9c2bb75e6b9ba49a5ce83f242a3ae279b52d6a43f0b",
+      "sourceBytes": 501344,
+      "geometryBytes": 436300,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/qiuwen-low.glb",
+      "sourceSha256": "e91cd2446025866bfab82ec07d7f961d317da86d55df3d651d0cad946a822738",
+      "target": "public/models/characters-stream/qiuwen-low.glb",
+      "sha256": "ea86409f8609e7db912d141a458e01636dac2622562f1ac37a0baaf76305e34d",
+      "sourceBytes": 464504,
+      "geometryBytes": 399472,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/baoyong-low.glb",
+      "sourceSha256": "1d6bcc720c6ff436f4b9c4de74f00a9dff6812696298438a762860bfd84500a9",
+      "target": "public/models/characters-stream/baoyong-low.glb",
+      "sha256": "6b80e0bf163c77c17e778d4b0ac391ee388407eab9f4986aff1a6c229f1ed8ec",
+      "sourceBytes": 469132,
+      "geometryBytes": 404088,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/daopo-low.glb",
+      "sourceSha256": "c2dad977c0d5aba994c5c84d6238dc9a418e193d8adece3bed076c0a24401c46",
+      "target": "public/models/characters-stream/daopo-low.glb",
+      "sha256": "f8a1e3733d388babe70b5066aca5e70df5cf8b87e573cd77dd5479e630bb0f50",
+      "sourceBytes": 486328,
+      "geometryBytes": 421292,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/zhenbaoyu-low.glb",
+      "sourceSha256": "e37d809a04a21be76451bc69889e0fb0fcb2cb9d3e77fb4a91476becc039f447",
+      "target": "public/models/characters-stream/zhenbaoyu-low.glb",
+      "sha256": "a40eb421453821e83d878ede00a0aa4b90ada5267649dab9732863de6ed6ca59",
+      "sourceBytes": 506092,
+      "geometryBytes": 441032,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/changshi-low.glb",
+      "sourceSha256": "2e1c46d8834ae491052889e509846058d477744bb32401bd74f2e702d73f6ae7",
+      "target": "public/models/characters-stream/changshi-low.glb",
+      "sha256": "db54e90a4c75685e939536248b9ef8901d86feb059f12de8b58968a2d7f48919",
+      "sourceBytes": 475208,
+      "geometryBytes": 410156,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/youlaoniang-low.glb",
+      "sourceSha256": "8b248207d9a81066502302e1ad450ba5e1560e887ed0988950c13e3039b2e8b0",
+      "target": "public/models/characters-stream/youlaoniang-low.glb",
+      "sha256": "0a5636fab682dcc7288c2fef480edeaac2adcc139278347babfa460eeb91c9a2",
+      "sourceBytes": 547512,
+      "geometryBytes": 482468,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/wangr-low.glb",
+      "sourceSha256": "28e455a0f8d3e39412a2e195ef356fee2e92a0db48547d41475bfd8c929a9dbd",
+      "target": "public/models/characters-stream/wangr-low.glb",
+      "sha256": "5fba6ab292ddcc73be1db69214f7fd977b358cfaea1b026e16eea3e34871759f",
+      "sourceBytes": 525300,
+      "geometryBytes": 460272,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/daiyu-early-low.glb",
+      "variant": "daiyu-early",
+      "sourceSha256": "7737050fa5f4459efc3bc7f8b9ff2f4b27f33697528df0083615dbce2ebbd03e",
+      "target": "public/models/characters-stream/daiyu-early-low.glb",
+      "sha256": "d4bc8e59f7bf1b31b4ed1f99d6ef24c2b13b7e499665951cefa94bf2fb37eb7c",
+      "sourceBytes": 656440,
+      "geometryBytes": 503756,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/f73cab2fc39b551493a6e29df81d4a92cff9aafec54f357f9112ac756668e2f1.webp",
+        "public/textures/characters-shared/b41b0a4c03431fd33fc129b611fa287f12632f79111a65f6dce6bbeb14552b83.webp",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/baoyu-formal-low.glb",
+      "variant": "baoyu-formal",
+      "sourceSha256": "9a04eb9a2976bb016db5b9764fc1f401c04d6888415d898a9363781f0a412367",
+      "target": "public/models/characters-stream/baoyu-formal-low.glb",
+      "sha256": "780609a1d6517decd35978c8ec2361edbf9625c8cad9f7bbaee85508bebdcd76",
+      "sourceBytes": 562616,
+      "geometryBytes": 497440,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/baoyu-home-low.glb",
+      "variant": "baoyu-home",
+      "sourceSha256": "1d151bf12fac004e261b518b98654c5264f5d867c67af38704818701122c6fbd",
+      "target": "public/models/characters-stream/baoyu-home-low.glb",
+      "sha256": "02ea8a10642253678ce61e83447cc810b5f9629d33ebf77d7944bbd6b8feae5f",
+      "sourceBytes": 525248,
+      "geometryBytes": 460068,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xiangling-early-low.glb",
+      "variant": "xiangling-early",
+      "sourceSha256": "9c3403c78bbde8dbc9849bfd4e7d298f8dce37ccb839031bbf9be15df12450d6",
+      "target": "public/models/characters-stream/xiangling-early-low.glb",
+      "sha256": "2abd1911edbd7b1ddb1652f4c7ec53e532fa9dc584eaab561bc98840c7985835",
+      "sourceBytes": 466208,
+      "geometryBytes": 401132,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/baoyu-snow-low.glb",
+      "variant": "baoyu-snow",
+      "sourceSha256": "d814f0f2a26596978c206a0adbdee797ad38394066f8e3e82728bd0340c5ea39",
+      "target": "public/models/characters-stream/baoyu-snow-low.glb",
+      "sha256": "c59ff8432ff04fa4ffca4e074a2d219a2d13c038e988c7ea82ca0e993064e643",
+      "sourceBytes": 414960,
+      "geometryBytes": 349856,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/zhenshiyin-dao-low.glb",
+      "variant": "zhenshiyin-dao",
+      "sourceSha256": "83f452b305dfb3c2f51de29bf72fdd3f6d91c8036a0bdaebb43e476539228243",
+      "target": "public/models/characters-stream/zhenshiyin-dao-low.glb",
+      "sha256": "ca0279deba10de56eade798be8f5a5d5451fc8de6c2a7f7390a51d9fe9f50de0",
+      "sourceBytes": 517532,
+      "geometryBytes": 452444,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/baoqin-winter-low.glb",
+      "variant": "baoqin-winter",
+      "sourceSha256": "37c97f1827eb8a16f9cbc7fe21c9d4e9d56800ba256a95e4aa1925fb65590148",
+      "target": "public/models/characters-stream/baoqin-winter-low.glb",
+      "sha256": "28caaf3ab81e39f830f00105713584ad1344d568ca4d947c5540c1272494b63c",
+      "sourceBytes": 550404,
+      "geometryBytes": 485248,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/daiyu-winter-low.glb",
+      "variant": "daiyu-winter",
+      "sourceSha256": "fcf85aae928ce6830d45803141878f231f00523ca2a4ddb8d8a883eeeb2d7917",
+      "target": "public/models/characters-stream/daiyu-winter-low.glb",
+      "sha256": "7c4c075118157eb32e6cf15089c1f240cb511e3ad1551ae12e38b3b824ec6033",
+      "sourceBytes": 686512,
+      "geometryBytes": 533808,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/f73cab2fc39b551493a6e29df81d4a92cff9aafec54f357f9112ac756668e2f1.webp",
+        "public/textures/characters-shared/b41b0a4c03431fd33fc129b611fa287f12632f79111a65f6dce6bbeb14552b83.webp",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/xiangyun-winter-low.glb",
+      "variant": "xiangyun-winter",
+      "sourceSha256": "0f9c3e460def0c4e31d3a6d7b71774a3f7c2f04aaf7e48969e62473077cabeae",
+      "target": "public/models/characters-stream/xiangyun-winter-low.glb",
+      "sha256": "0f84a66af6659540bd42bf8e7556dc16cc97e24a0d8f6ee24d0248aaff4951af",
+      "sourceBytes": 483912,
+      "geometryBytes": 418760,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/baochai-winter-low.glb",
+      "variant": "baochai-winter",
+      "sourceSha256": "ee7baefbda1b83edd2a2ab49b8b02bd13ecfd2d93bbd263bc4c577640afc0914",
+      "target": "public/models/characters-stream/baochai-winter-low.glb",
+      "sha256": "0250fabc8726224735e9d75518ecc3ccf7e2b675f5418ff714f8ae64250cdd75",
+      "sourceBytes": 709984,
+      "geometryBytes": 552036,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/5cfd7c6d2a50a26cd449a41b2146b7a00bb4462c375c96d86728ccb50851c410.webp",
+        "public/textures/characters-shared/1ada47f83893f782bbe31abbe259e661edf7b13e61ba84474a3f45f15139fb28.webp",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/jialian-ceremony-low.glb",
+      "variant": "jialian-ceremony",
+      "sourceSha256": "a87c2dec8838a26250f2378349dbde59ddc68c183fd8fcbc8057afe6cfef5858",
+      "target": "public/models/characters-stream/jialian-ceremony-low.glb",
+      "sha256": "5ef4e0b7cae7821c9145a1cdd6f3e8b5acdcf8b213dc9c770250755e053f291e",
+      "sourceBytes": 443364,
+      "geometryBytes": 378264,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    },
+    {
+      "source": "public/models/characters/youerjie-ceremony-low.glb",
+      "variant": "youerjie-ceremony",
+      "sourceSha256": "5b85b1d4c3b03ca791e98e2171a8fb96a968f37ac8420a3273244733dd644cb4",
+      "target": "public/models/characters-stream/youerjie-ceremony-low.glb",
+      "sha256": "e4ab6f96cf806fe1d185b2b2d7504231bb5257e6b6cd14cbecfbb62cbeac2bb2",
+      "sourceBytes": 580936,
+      "geometryBytes": 515792,
+      "maps": [
+        "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+        "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png"
+      ],
+      "unchangedGeometryMorphsAndSkinBytes": true
+    }
+  ],
+  "sharedMaps": [
+    {
+      "file": "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+      "bytes": 852,
+      "mimeType": "image/png",
+      "sha256": "b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313"
+    },
+    {
+      "file": "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png",
+      "bytes": 64155,
+      "mimeType": "image/png",
+      "sha256": "a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625"
+    },
+    {
+      "file": "public/textures/characters-shared/5cee4ae4a0108bbfec0920c2f14ab36fe109ff7295062caa45a6cb59e7794577.webp",
+      "bytes": 512434,
+      "mimeType": "image/webp",
+      "sha256": "5cee4ae4a0108bbfec0920c2f14ab36fe109ff7295062caa45a6cb59e7794577"
+    },
+    {
+      "file": "public/textures/characters-shared/22bcbdfc957cb24c9ef3e2b30a5e96c29d98648005f0e4cdfcb5d64cc9419b02.webp",
+      "bytes": 68122,
+      "mimeType": "image/webp",
+      "sha256": "22bcbdfc957cb24c9ef3e2b30a5e96c29d98648005f0e4cdfcb5d64cc9419b02"
+    },
+    {
+      "file": "public/textures/characters-shared/3d61b653e7ae70d49b90a27846e2fdef7133e1292b5d45b89c01117a996299be.webp",
+      "bytes": 140948,
+      "mimeType": "image/webp",
+      "sha256": "3d61b653e7ae70d49b90a27846e2fdef7133e1292b5d45b89c01117a996299be"
+    },
+    {
+      "file": "public/textures/characters-shared/344e3a04c4f4ecbbd3bf3d68600edd478dae91eb3f5b86340c7a5fa60cfb38d7.webp",
+      "bytes": 586088,
+      "mimeType": "image/webp",
+      "sha256": "344e3a04c4f4ecbbd3bf3d68600edd478dae91eb3f5b86340c7a5fa60cfb38d7"
+    },
+    {
+      "file": "public/textures/characters-shared/289282e6bf125579c610eb1c44c3b44d248c775d25e13f91b9e66b5234846c02.webp",
+      "bytes": 189784,
+      "mimeType": "image/webp",
+      "sha256": "289282e6bf125579c610eb1c44c3b44d248c775d25e13f91b9e66b5234846c02"
+    },
+    {
+      "file": "public/textures/characters-shared/f73cab2fc39b551493a6e29df81d4a92cff9aafec54f357f9112ac756668e2f1.webp",
+      "bytes": 28992,
+      "mimeType": "image/webp",
+      "sha256": "f73cab2fc39b551493a6e29df81d4a92cff9aafec54f357f9112ac756668e2f1"
+    },
+    {
+      "file": "public/textures/characters-shared/b41b0a4c03431fd33fc129b611fa287f12632f79111a65f6dce6bbeb14552b83.webp",
+      "bytes": 34340,
+      "mimeType": "image/webp",
+      "sha256": "b41b0a4c03431fd33fc129b611fa287f12632f79111a65f6dce6bbeb14552b83"
+    },
+    {
+      "file": "public/textures/characters-shared/d1a4395c0892a5197249d5aaa00e29729777b1c85b36d47cb34b99723df9fa3d.webp",
+      "bytes": 150128,
+      "mimeType": "image/webp",
+      "sha256": "d1a4395c0892a5197249d5aaa00e29729777b1c85b36d47cb34b99723df9fa3d"
+    },
+    {
+      "file": "public/textures/characters-shared/f2b86099ab1a448863734e43bc8e6892ed2ce7db10d20008fc0bddcb9d3446d3.webp",
+      "bytes": 199780,
+      "mimeType": "image/webp",
+      "sha256": "f2b86099ab1a448863734e43bc8e6892ed2ce7db10d20008fc0bddcb9d3446d3"
+    },
+    {
+      "file": "public/textures/characters-shared/5cfd7c6d2a50a26cd449a41b2146b7a00bb4462c375c96d86728ccb50851c410.webp",
+      "bytes": 30640,
+      "mimeType": "image/webp",
+      "sha256": "5cfd7c6d2a50a26cd449a41b2146b7a00bb4462c375c96d86728ccb50851c410"
+    },
+    {
+      "file": "public/textures/characters-shared/1ada47f83893f782bbe31abbe259e661edf7b13e61ba84474a3f45f15139fb28.webp",
+      "bytes": 39912,
+      "mimeType": "image/webp",
+      "sha256": "1ada47f83893f782bbe31abbe259e661edf7b13e61ba84474a3f45f15139fb28"
+    },
+    {
+      "file": "public/textures/characters-shared/349c7a47437f483610599f48a69c504c6e423a76803bf2625c9cc89f57fe1836.webp",
+      "bytes": 134490,
+      "mimeType": "image/webp",
+      "sha256": "349c7a47437f483610599f48a69c504c6e423a76803bf2625c9cc89f57fe1836"
+    },
+    {
+      "file": "public/textures/characters-shared/ed48b5df71414cee96dc8b4927cbfc5bbb37ab7b6525821074cb7d6ba0b7f699.webp",
+      "bytes": 86040,
+      "mimeType": "image/webp",
+      "sha256": "ed48b5df71414cee96dc8b4927cbfc5bbb37ab7b6525821074cb7d6ba0b7f699"
+    },
+    {
+      "file": "public/textures/characters-shared/56bdb6456f83c016fe87e73fd49880846e0af10099872b75eaba0c63c45461f0.webp",
+      "bytes": 23596,
+      "mimeType": "image/webp",
+      "sha256": "56bdb6456f83c016fe87e73fd49880846e0af10099872b75eaba0c63c45461f0"
+    },
+    {
+      "file": "public/textures/characters-shared/a85568e6b83ad26c4af3bcde08c302d073c6a7abdbf87a1c9bd0f95e4ee91bc8.webp",
+      "bytes": 12178,
+      "mimeType": "image/webp",
+      "sha256": "a85568e6b83ad26c4af3bcde08c302d073c6a7abdbf87a1c9bd0f95e4ee91bc8"
+    }
+  ],
+  "uniqueMapBytes": 2302479
+}

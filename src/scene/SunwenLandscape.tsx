@@ -1,25 +1,26 @@
-import {useDeferredValue,useEffect,useMemo} from 'react';
-import {useGLTF,useTexture} from '@react-three/drei';
+import GardenBanks from './GardenBanks';
+import {useLayoutEffect} from 'react';
+import {useTexture} from '@react-three/drei';
 import * as THREE from 'three';
-import {batchOverview} from './batchOverview';
-import {useGarden} from '../state/store';
+import {useSunwenLayer,type LayerProps} from '../loading/useSunwenLayer';
 import {finishMaterials} from './materials';
+import {groundResources} from './groundResources';
 
-/** Connected root gardens and flower layers exported from the native master. */
-export default function SunwenLandscape({fast=false,detailed=true}:{fast?:boolean;detailed?:boolean}){
- const quality=useGarden(s=>s.qualityLevel);
- const low=quality==='low'||!detailed||fast;
- const url=useDeferredValue(import.meta.env.BASE_URL+`models/sunwen-landscape${fast?'-fast':low?'-low':''}.glb`);
- const gltf=useGLTF(url);
- const base=import.meta.env.BASE_URL;
- const [light,soil,zones]=useTexture([base+`textures/landscape-light${quality==='low'?'-low':''}.webp`,base+'textures/ground/garden-ground.webp',base+'textures/ground/garden-ground-zones.png']);
- const scene=useMemo(()=>{
+/** The continuous ground stays resident when its surrounding plant beds swap. */
+export default function SunwenLandscape(props:LayerProps){
+ const {distant,local,replacement}=useSunwenLayer('landscape',props);
+ const [light,soil,zones]=useTexture(groundResources(true));
+ useLayoutEffect(()=>{
   soil.colorSpace=THREE.SRGBColorSpace;
-  const clone=gltf.scene.clone(true);finishMaterials(clone,light,soil,zones);
-  const group=batchOverview(clone);
-  group.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=false;o.receiveShadow=true}});
-  return group;
- },[gltf,light,soil,zones]);
- useEffect(()=>()=>{scene.traverse(o=>{if(o instanceof THREE.BatchedMesh)o.dispose()})},[scene]);
- return <primitive object={scene}/>;
+  for(const scene of [distant,local]){
+   if(!scene)continue;
+   finishMaterials(scene,light,soil,zones);
+   scene.traverse(o=>{
+    if(!(o instanceof THREE.BatchedMesh))return;
+    o.castShadow=scene===local;o.receiveShadow=true;
+    for(const [i,id] of (o.userData.batchPlaceIds as (string|null)[]).entries())o.setVisibleAt(i,scene!==distant||id!==replacement);
+   });
+  }
+ },[distant,local,replacement,light,soil,zones]);
+ return <><GardenBanks/><primitive object={distant}/>{local&&<primitive object={local}/>}</>;
 }

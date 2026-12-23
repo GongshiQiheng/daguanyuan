@@ -1,4 +1,5 @@
-import {BookOpen, Compass, GitBranch, Info, Menu, Settings2, Users, Sparkles} from 'lucide-react';
+import {revisit} from '../repertory/navigation';
+import {BookOpen, Clapperboard, Compass, GitBranch, Info, Menu, Settings2, Users, Sparkles} from 'lucide-react';
 import gardenMark from '../assets/garden-mark.svg?no-inline';
 import {editionFor, fallbackEditions, type EditionId} from '../data/editions';
 import {useGarden, type Tab} from '../state/store';
@@ -50,6 +51,7 @@ export default function WorkspaceHeader() {
     </div>
     <div className="workspace-navline">
       <nav aria-label="主导航">
+        <button aria-label="原著重游" aria-haspopup="dialog" className="replay-entry" onClick={()=>revisit()}><Clapperboard size={17}/><span>原著重游</span></button>
         <button aria-label="世界推演" className={mode === 'main' ? 'active' : 'primary-entry'} aria-pressed={mode === 'main'} disabled={sim.phase !== 'ready' && sim.journal?.active !== 'main'} onClick={() => sim.openWorld('main')}><Sparkles size={17}/><span>世界推演</span></button>
         <button aria-label="IF 世界" className={mode === 'if' ? 'active' : ''} aria-pressed={mode === 'if'} disabled={sim.phase !== 'ready' && sim.journal?.active !== 'if'} onClick={() => sim.openWorld('if')}><GitBranch size={17}/><span>IF 世界</span></button>
         <button aria-label="园林漫游" className={mode === 'garden' ? 'active' : ''} aria-pressed={mode === 'garden'} onClick={() => browse()}><Compass size={17}/><span>园林漫游</span></button>

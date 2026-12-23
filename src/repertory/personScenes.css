@@ -1,0 +1,30 @@
+/* The actor's entrance and the complete scene are sibling controls. */
+.replay .profile-content .role-bio{margin:18px 0}
+.replay .person-info{border-top:1px solid var(--line)}
+.replay .person-info summary{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:42px;font-size:14px;color:var(--ink);list-style:none;
+}
+.replay .person-info summary::-webkit-details-marker{display:none}
+.replay .person-info summary:after{content:"＋";color:var(--seal)}
+.replay .person-info[open] summary:after{content:"−"}
+.replay .person-info p{font:15px/1.8 var(--serif);padding:2px 0 12px}
+.replay .person-info .kinship{margin-bottom:12px}
+.replay .person-info+h3{padding-top:18px;margin-top:0;border-top:1px solid var(--line)}
+.replay .person-groups{display:flex;gap:5px;flex-wrap:wrap;padding-bottom:11px}
+.replay .person-groups button{
+  gap:6px;min-height:40px;padding:0 12px;font-size:14px;
+  background:#456e630d;border:1px solid #426e5838;white-space:nowrap;
+}
+.replay .person-groups button[aria-pressed=true]{background:#2e5148;color:#fff9e9}
+.replay .person-groups span{font:13px/1.6 var(--serif);font-variant-numeric:tabular-nums}
+.replay .person-note{font-size:13px;line-height:1.7;color:var(--quiet);margin-bottom:10px}
+.replay .person-entry{display:flex;align-items:center;border-top:1px solid var(--line)}
+.replay .person-entry .replay-row{flex:1;min-width:0;border:0;gap:8px}
+.replay .person-entry .row-kind{font-size:13px;color:var(--seal);white-space:nowrap}
+.replay .person-whole{min-height:42px;padding:0 11px;border-left:1px solid var(--line);border-radius:0;font-size:14px;color:var(--ink)}
+@media(max-width:420px){
+  .replay .person-groups button{gap:4px;padding:0 8px;font-size:13px}
+  .replay .person-entry .replay-row{grid-template-columns:28px minmax(0,1fr) auto 14px;gap:4px;padding:11px 3px}
+  .replay .person-whole{padding:0 8px}
+}

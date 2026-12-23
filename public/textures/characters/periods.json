@@ -1,0 +1,558 @@
+{
+  "revision": "garden-players-silk-v13",
+  "configuration": "config/character-extras.json",
+  "configurationSha256": "35f8670ed125151ed99e7fde0712c2cdf33c603ce140a0c1113ad731c0033e23",
+  "generator": "blender/build_simulation_characters.py",
+  "generatorSha256": "3a0bf018d72e654010ac4539e1104a8b40e8378797a20f56cda93b35cce94314",
+  "generatorDependencies": [
+    {
+      "path": "config/simulation.characters.json",
+      "sha256": "68932016632d68f8eac67f693cae4eb6a9cd57c2c30c46e1adf479f4c26e5012"
+    },
+    {
+      "path": "blender/character_anatomy.py",
+      "sha256": "d44606104e9f4d77ef8d0ae483bd00e3cadb70dbb1e807deba06ae270c72ce12"
+    },
+    {
+      "path": "blender/style3d_clothing.py",
+      "sha256": "624d7578c833b055810c7b256baa9e2deb523f487e2857c9bd5100f397626eed"
+    },
+    {
+      "path": "blender/prepare_character_bases.py",
+      "sha256": "aef640a7ee4d8e6e966dd7ef50627d560f9e169cf420a5a2ec846c690c55064d"
+    },
+    {
+      "path": "blender/prepare_style3d_clothing.py",
+      "sha256": "d99b2946992843a19c49790ab191e7407c0e4ebca5615562c17ed95733bfe8b9"
+    }
+  ],
+  "basis": "分期戏装与身高为舞台改编，分回文本只作设计依据。",
+  "files": [
+    {
+      "agent": "daiyu",
+      "name": "林黛玉 · 初进荣府",
+      "heightM": 1.285,
+      "chapters": [
+        3,
+        7
+      ],
+      "basis": "初进荣府时的罥烟眉与含露目。第七回送宫花时与宝玉同解九连环。两回沿用相同低鬟、浅青衣与身量为舞台改编。",
+      "variant": "daiyu-early",
+      "detail": "low",
+      "path": "public/models/characters/daiyu-early-low.glb",
+      "bytes": 656440,
+      "sha256": "7737050fa5f4459efc3bc7f8b9ff2f4b27f33697528df0083615dbce2ebbd03e",
+      "sourceTexts": [
+        {
+          "chapter": 3,
+          "path": "data/canon/corpus/chapters/003.txt",
+          "sha256": "07437b38a60c535189011ee27a7a74a6abc44fe8953d5b76773bd6f02a61fbcd"
+        },
+        {
+          "chapter": 7,
+          "path": "data/canon/corpus/chapters/007.txt",
+          "sha256": "f8b0feacea7167481328286ca34eba6112bd33dd59d79e402a14897cd6e931dc"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases",
+        "style3d-ming-clothing"
+      ]
+    },
+    {
+      "agent": "baoyu",
+      "name": "贾宝玉 · 金冠绣服",
+      "heightM": 1.36,
+      "chapters": [
+        3,
+        7
+      ],
+      "basis": "第三回初见时的冠带、抹额、红袖和石青褂。第七回换衣出门，秦钟见到宝玉金冠绣服。两回共用同一款式、配色与身量为舞台改编。",
+      "variant": "baoyu-formal",
+      "detail": "low",
+      "path": "public/models/characters/baoyu-formal-low.glb",
+      "bytes": 562616,
+      "sha256": "9a04eb9a2976bb016db5b9764fc1f401c04d6888415d898a9363781f0a412367",
+      "sourceTexts": [
+        {
+          "chapter": 3,
+          "path": "data/canon/corpus/chapters/003.txt",
+          "sha256": "07437b38a60c535189011ee27a7a74a6abc44fe8953d5b76773bd6f02a61fbcd"
+        },
+        {
+          "chapter": 7,
+          "path": "data/canon/corpus/chapters/007.txt",
+          "sha256": "f8b0feacea7167481328286ca34eba6112bd33dd59d79e402a14897cd6e931dc"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "baoyu",
+      "name": "贾宝玉 · 居家换装",
+      "heightM": 1.36,
+      "chapters": [
+        3,
+        7
+      ],
+      "basis": "第三回回房换装后的红丝束辫、四颗大珠、银红袄、松花色裤与红鞋。第七回在宝玉房中解九连环，沿用居家装、衣纹与身量为舞台改编。",
+      "variant": "baoyu-home",
+      "detail": "low",
+      "path": "public/models/characters/baoyu-home-low.glb",
+      "bytes": 525248,
+      "sha256": "1d151bf12fac004e261b518b98654c5264f5d867c67af38704818701122c6fbd",
+      "sourceTexts": [
+        {
+          "chapter": 3,
+          "path": "data/canon/corpus/chapters/003.txt",
+          "sha256": "07437b38a60c535189011ee27a7a74a6abc44fe8953d5b76773bd6f02a61fbcd"
+        },
+        {
+          "chapter": 7,
+          "path": "data/canon/corpus/chapters/007.txt",
+          "sha256": "f8b0feacea7167481328286ca34eba6112bd33dd59d79e402a14897cd6e931dc"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "xiangling",
+      "name": "英莲 · 香菱",
+      "heightM": 1.44,
+      "chapters": [
+        4,
+        7
+      ],
+      "basis": "门子说及的眉心胭脂痣和十二三岁模样，及送宫花时的香菱。双鬟、衣色与身量为舞台改编。",
+      "variant": "xiangling-early",
+      "detail": "low",
+      "path": "public/models/characters/xiangling-early-low.glb",
+      "bytes": 466208,
+      "sha256": "9c3403c78bbde8dbc9849bfd4e7d298f8dce37ccb839031bbf9be15df12450d6",
+      "sourceTexts": [
+        {
+          "chapter": 4,
+          "path": "data/canon/corpus/chapters/004.txt",
+          "sha256": "aee44a2b154f75c99a679fdab142b4e4440c6d9ef5d7ebd0e3a02f1467b50eb1"
+        },
+        {
+          "chapter": 7,
+          "path": "data/canon/corpus/chapters/007.txt",
+          "sha256": "f8b0feacea7167481328286ca34eba6112bd33dd59d79e402a14897cd6e931dc"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "baoyu",
+      "name": "贾宝玉 · 雪中四拜",
+      "heightM": 1.7,
+      "chapters": [
+        120
+      ],
+      "basis": "原文写光头、赤脚，披大红猩猩毡斗篷。剃发造型、斗篷裁片和身量为舞台改编。",
+      "variant": "baoyu-snow",
+      "detail": "low",
+      "path": "public/models/characters/baoyu-snow-low.glb",
+      "bytes": 414960,
+      "sha256": "d814f0f2a26596978c206a0adbdee797ad38394066f8e3e82728bd0340c5ea39",
+      "sourceTexts": [
+        {
+          "chapter": 120,
+          "path": "data/canon/corpus/chapters/120.txt",
+          "sha256": "457b8e91f83d88374bad31edd27d83258f9e09a850c6c79ecd7619adc5f69cd6"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "zhenshiyin",
+      "name": "甄士隐 · 草庐道者",
+      "heightM": 1.71,
+      "chapters": [
+        103,
+        120
+      ],
+      "basis": "草庐道士面色如旧，第 120 回与雨村再见，说明当初缘由。道袍、发髻与用色为舞台改编。",
+      "variant": "zhenshiyin-dao",
+      "detail": "low",
+      "path": "public/models/characters/zhenshiyin-dao-low.glb",
+      "bytes": 517532,
+      "sha256": "83f452b305dfb3c2f51de29bf72fdd3f6d91c8036a0bdaebb43e476539228243",
+      "sourceTexts": [
+        {
+          "chapter": 103,
+          "path": "data/canon/corpus/chapters/103.txt",
+          "sha256": "099961373555579e5feb20fa418a030060a41728985dcc1b3d4c59867f6e984a"
+        },
+        {
+          "chapter": 120,
+          "path": "data/canon/corpus/chapters/120.txt",
+          "sha256": "457b8e91f83d88374bad31edd27d83258f9e09a850c6c79ecd7619adc5f69cd6"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "baoqin",
+      "name": "薛宝琴 · 凫靥裘",
+      "heightM": 1.56,
+      "chapters": [
+        49,
+        50
+      ],
+      "basis": "第四十九回宝琴披金翠斗篷，湘云称野鸭头毛所制，后写宝琴披凫靥裘。第五十回雪坡明写此裘。联句及手炉场次沿用，翠羽、金线与剪裁为舞台改编。",
+      "clothingEvidence": [
+        {
+          "chapter": 49,
+          "paragraph": 13,
+          "quote": "金翠輝煌"
+        },
+        {
+          "chapter": 49,
+          "paragraph": 20,
+          "quote": "寶琴披著鳧靨裘"
+        },
+        {
+          "chapter": 50,
+          "paragraph": 114,
+          "quote": "寶琴披著鳧靨裘站在山坡上遙等"
+        }
+      ],
+      "variant": "baoqin-winter",
+      "detail": "low",
+      "path": "public/models/characters/baoqin-winter-low.glb",
+      "bytes": 550404,
+      "sha256": "37c97f1827eb8a16f9cbc7fe21c9d4e9d56800ba256a95e4aa1925fb65590148",
+      "sourceTexts": [
+        {
+          "chapter": 49,
+          "path": "data/canon/corpus/chapters/049.txt",
+          "sha256": "d89cd19c99c20d001ddadbd42c7f2b5e45b4c99d83430742765424cda4bca226"
+        },
+        {
+          "chapter": 50,
+          "path": "data/canon/corpus/chapters/050.txt",
+          "sha256": "9ad92adbb32426b73639b3ee37f95b9a0b69f8e21792dd7e21817402e7c26267"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "daiyu",
+      "name": "林黛玉 · 羽纱鹤氅",
+      "heightM": 1.6,
+      "chapters": [
+        49
+      ],
+      "basis": "第四十九回踏雪赴稻香村，红羽纱面白狐里鹤氅、青金闪绿双环四合如意绦、雪帽和红靴。帽色和剪裁为舞台改编，室内联句不沿用。",
+      "clothingEvidence": [
+        {
+          "chapter": 49,
+          "paragraph": 15,
+          "quote": "大紅羽紗面白狐狸里的鶴氅"
+        }
+      ],
+      "variant": "daiyu-winter",
+      "detail": "low",
+      "path": "public/models/characters/daiyu-winter-low.glb",
+      "bytes": 686512,
+      "sha256": "fcf85aae928ce6830d45803141878f231f00523ca2a4ddb8d8a883eeeb2d7917",
+      "sourceTexts": [
+        {
+          "chapter": 49,
+          "path": "data/canon/corpus/chapters/049.txt",
+          "sha256": "d89cd19c99c20d001ddadbd42c7f2b5e45b4c99d83430742765424cda4bca226"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases",
+        "style3d-ming-clothing"
+      ]
+    },
+    {
+      "agent": "xiangyun",
+      "name": "史湘云 · 昭君套与秋香短袄",
+      "heightM": 1.62,
+      "chapters": [
+        49,
+        50
+      ],
+      "basis": "第四十九回脱去外褂后取秋香短袄、水红内层与五色宫绦。保留大红昭君套，纹样简化，次日烤鹿肉和第五十回联句观梅沿用此装，均属舞台改编。",
+      "clothingEvidence": [
+        {
+          "chapter": 49,
+          "paragraph": 15,
+          "quote": "挖雲鵝黃片金里大紅猩猩氈昭君套"
+        },
+        {
+          "chapter": 49,
+          "paragraph": 15,
+          "quote": "秋香色盤金五色繡龍窄褙小袖掩衿銀鼠短襖"
+        }
+      ],
+      "variant": "xiangyun-winter",
+      "detail": "low",
+      "path": "public/models/characters/xiangyun-winter-low.glb",
+      "bytes": 483912,
+      "sha256": "0f9c3e460def0c4e31d3a6d7b71774a3f7c2f04aaf7e48969e62473077cabeae",
+      "sourceTexts": [
+        {
+          "chapter": 49,
+          "path": "data/canon/corpus/chapters/049.txt",
+          "sha256": "d89cd19c99c20d001ddadbd42c7f2b5e45b4c99d83430742765424cda4bca226"
+        },
+        {
+          "chapter": 50,
+          "path": "data/canon/corpus/chapters/050.txt",
+          "sha256": "9ad92adbb32426b73639b3ee37f95b9a0b69f8e21792dd7e21817402e7c26267"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "baochai",
+      "name": "薛宝钗 · 莲青鹤氅",
+      "heightM": 1.64,
+      "chapters": [
+        49,
+        50
+      ],
+      "basis": "第四十九回稻香村写宝钗身穿莲青斗纹鹤氅。莲青色阶、斗纹及滚边为舞台改编，第五十回联句沿用，未据服装推断地点或行止。",
+      "clothingEvidence": [
+        {
+          "chapter": 49,
+          "paragraph": 15,
+          "quote": "薛寶釵穿一件蓮青斗紋錦上添花洋線番羓絲的鶴氅"
+        }
+      ],
+      "variant": "baochai-winter",
+      "detail": "low",
+      "path": "public/models/characters/baochai-winter-low.glb",
+      "bytes": 709984,
+      "sha256": "ee7baefbda1b83edd2a2ab49b8b02bd13ecfd2d93bbd263bc4c577640afc0914",
+      "sourceTexts": [
+        {
+          "chapter": 49,
+          "path": "data/canon/corpus/chapters/049.txt",
+          "sha256": "d89cd19c99c20d001ddadbd42c7f2b5e45b4c99d83430742765424cda4bca226"
+        },
+        {
+          "chapter": 50,
+          "path": "data/canon/corpus/chapters/050.txt",
+          "sha256": "9ad92adbb32426b73639b3ee37f95b9a0b69f8e21792dd7e21817402e7c26267"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases",
+        "style3d-ming-clothing"
+      ]
+    },
+    {
+      "agent": "jialian",
+      "name": "贾琏 · 五更素服",
+      "heightM": 1.73,
+      "chapters": [
+        65
+      ],
+      "basis": "第六十五回写五更天迎来二姐，贾琏素服乘轿而来，拜过天地。灰白交领袍、青灰束带与素巾束发为舞台改编。",
+      "clothingEvidence": [
+        {
+          "chapter": 65,
+          "paragraph": 1,
+          "quote": "賈璉素服坐了小轎而來，拜過天地，焚了紙馬"
+        }
+      ],
+      "variant": "jialian-ceremony",
+      "detail": "low",
+      "path": "public/models/characters/jialian-ceremony-low.glb",
+      "bytes": 443364,
+      "sha256": "a87c2dec8838a26250f2378349dbde59ddc68c183fd8fcbc8057afe6cfef5858",
+      "sourceTexts": [
+        {
+          "chapter": 65,
+          "path": "data/canon/corpus/chapters/065.txt",
+          "sha256": "9b51efc26cd9042e5a5a6cbfa193ec60ce8f014e3ddfa1fd2b29b6e2b28ccfe7"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    },
+    {
+      "agent": "youerjie",
+      "name": "尤二姐 · 簪花新衣",
+      "heightM": 1.61,
+      "chapters": [
+        65
+      ],
+      "basis": "第六十五回尤老娘看见二姐衣装和头饰焕然一新。原文未指定衣色和首饰式样，绯红花衣、金线滚边与簪花高髻为舞台改编。",
+      "clothingEvidence": [
+        {
+          "chapter": 65,
+          "paragraph": 1,
+          "quote": "那尤老見二姐身上頭上煥然一新不是在家模樣"
+        }
+      ],
+      "variant": "youerjie-ceremony",
+      "detail": "low",
+      "path": "public/models/characters/youerjie-ceremony-low.glb",
+      "bytes": 580936,
+      "sha256": "5b85b1d4c3b03ca791e98e2171a8fb96a968f37ac8420a3273244733dd644cb4",
+      "sourceTexts": [
+        {
+          "chapter": 65,
+          "path": "data/canon/corpus/chapters/065.txt",
+          "sha256": "9b51efc26cd9042e5a5a6cbfa193ec60ce8f014e3ddfa1fd2b29b6e2b28ccfe7"
+        }
+      ],
+      "assetIds": [
+        "makehuman-hm08-anatomy",
+        "mpfb-asian-character-bases"
+      ]
+    }
+  ],
+  "geometry": [
+    {
+      "agent": "daiyu",
+      "variant": "daiyu-early",
+      "detail": "low",
+      "triangles": 49807,
+      "meshes": 24,
+      "bytes": 656440
+    },
+    {
+      "agent": "baoyu",
+      "variant": "baoyu-formal",
+      "detail": "low",
+      "triangles": 47877,
+      "meshes": 23,
+      "bytes": 562616
+    },
+    {
+      "agent": "baoyu",
+      "variant": "baoyu-home",
+      "detail": "low",
+      "triangles": 46153,
+      "meshes": 21,
+      "bytes": 525248
+    },
+    {
+      "agent": "xiangling",
+      "variant": "xiangling-early",
+      "detail": "low",
+      "triangles": 34424,
+      "meshes": 21,
+      "bytes": 466208
+    },
+    {
+      "agent": "baoyu",
+      "variant": "baoyu-snow",
+      "detail": "low",
+      "triangles": 26861,
+      "meshes": 16,
+      "bytes": 414960
+    },
+    {
+      "agent": "zhenshiyin",
+      "variant": "zhenshiyin-dao",
+      "detail": "low",
+      "triangles": 35735,
+      "meshes": 19,
+      "bytes": 517532
+    },
+    {
+      "agent": "baoqin",
+      "variant": "baoqin-winter",
+      "detail": "low",
+      "triangles": 48788,
+      "meshes": 20,
+      "bytes": 550404
+    },
+    {
+      "agent": "daiyu",
+      "variant": "daiyu-winter",
+      "detail": "low",
+      "triangles": 53439,
+      "meshes": 23,
+      "bytes": 686512
+    },
+    {
+      "agent": "xiangyun",
+      "variant": "xiangyun-winter",
+      "detail": "low",
+      "triangles": 38264,
+      "meshes": 20,
+      "bytes": 483912
+    },
+    {
+      "agent": "baochai",
+      "variant": "baochai-winter",
+      "detail": "low",
+      "triangles": 54102,
+      "meshes": 23,
+      "bytes": 709984
+    },
+    {
+      "agent": "jialian",
+      "variant": "jialian-ceremony",
+      "detail": "low",
+      "triangles": 30865,
+      "meshes": 17,
+      "bytes": 443364
+    },
+    {
+      "agent": "youerjie",
+      "variant": "youerjie-ceremony",
+      "detail": "low",
+      "triangles": 49740,
+      "meshes": 21,
+      "bytes": 580936
+    }
+  ],
+  "externalAssets": [
+    {
+      "assetId": "makehuman-hm08-anatomy",
+      "license": "CC0-1.0",
+      "provenance": "assets/characters/makehuman/provenance.json",
+      "sha256": "a7e4c974d4ce968b1954254a1f8a484d1c8f28522f1ffe49ad845f267642e0b6"
+    },
+    {
+      "assetId": "mpfb-asian-character-bases",
+      "license": "CC0-1.0",
+      "provenance": "assets/characters/mpfb/provenance.json",
+      "sha256": "f7e2113f7414c9a3a9bf7aa3788f07ac9eb4c7e741421c4c4a8773c33f382d3c"
+    },
+    {
+      "assetId": "style3d-ming-clothing",
+      "license": "CC-BY-4.0",
+      "provenance": "assets/characters/style3d/provenance.json",
+      "sha256": "d34babd605a6bdb456c8b209d157956700108b615e5041c29b48b4e359f04f33"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {validEnsembleInput} from './ensemble.mjs';
 // Narrative continuation: source-grounded reading + durable story memory.
 // The earlier character planning workflow was adapted from OpenStory;
 // see third_party/openstory for upstream attribution and Apache-2.0 terms.
@@ -26,7 +27,8 @@ const ids=['baoyu','daiyu','baochai','wangxifeng'];
 const limits={original80:80,cheng120:120,guiyou108:108};
 export function validContinuationInput(op,p){
  if(!obj(p)||!obj(p.edition)||!Object.hasOwn(limits,p.edition.id))return false;
- if(op==='story-read')return str(p.text,18000,1)&&str(p.previous,10000)&&Number.isInteger(p.part)&&p.part>=1;
+ if(op==='story-read')return p.ensemble===undefined&&str(p.text,18000,1)&&str(p.previous,10000)&&Number.isInteger(p.part)&&p.part>=1;
+ if(!validEnsembleInput(p))return false;
  if(p.mode!==undefined&&(p.source?.through!==80||!['creative','playback'].includes(p.mode)))return false;
  if(p.mode==='creative'&&p.nextChapter!==undefined)return false;
  if(p.mode==='playback'&&(p.edition.id==='original80'||p.source.imported||p.branchCondition!==''||!Number.isInteger(p.nextChapter)||p.nextChapter<81||p.nextChapter>limits[p.edition.id]))return false;

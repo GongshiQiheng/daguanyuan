@@ -1,16 +1,17 @@
-import {useEffect, useMemo, useRef, useState} from 'react';
-import {Html, Line, useGLTF} from '@react-three/drei';
+import {lazy,Suspense,useEffect, useMemo, useRef, useState} from 'react';
+import {Html, Line} from '@react-three/drei';
 import {useFrame, useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {agentIds, type AgentId} from '../simulation/types';
-import {displayedWorld, useSimulation} from '../simulation/store';
+import {displayedWorld, useSimulation, useWorldHidden} from '../simulation/store';
 import {agentColors, currentWorld} from '../simulation/world';
 import {prepareRoute, routePoint, turnToward} from '../simulation/presentation';
 import {useGarden} from '../state/store';
-import GardenCharacter from './GardenCharacter';
+import {RenderGuard} from '../repertory/RenderGuard';
 import {applyLens, characterFrame,subjectBounds} from './cameraFraming';
-import {characterAsset, characterPortraitHeight} from './characterPresentation';
+import {characterPortraitHeight} from './characterPresentation';
 
+const GardenCharacter=lazy(()=>import('./GardenCharacter'));
 const actionLabels: Record<string, string> = {read: '读书', write: '写字', rest: '歇息', observe: '观望', wait: '等候', move: '行走', talk: '交谈'};
 
 function Figure({id, motion}: {id: AgentId; motion: boolean}) {
@@ -61,12 +62,20 @@ function Figure({id, motion}: {id: AgentId; motion: boolean}) {
     if (progress >= 1) {completed.current = true; active.done();}
   }, -4);
   if (!actor || !actor.alive) return null;
+  const gathering=world?.gathering;
+  const tea=!!(gathering?.kind==='tea' && gathering.participants.includes(id) &&
+    actor.location===gathering.place && actor.spot==='court' && (gathering.status==='pending' ||
+      gathering.status==='completed'&&gathering.finishedTick===world?.tick));
   return <group ref={group} name={`simulation-${id}`} userData={{simulationAgent: id}}>
     <group ref={visual} onClick={e => {if (!state.open) return; e.stopPropagation(); state.inspect(id);}}>
-      <GardenCharacter id={id} pose={pose} paused={state.paused} motion={motion} rate={state.playbackRate}/>
+      <RenderGuard fallback={<Html position={[0,1.1,0]} center><span className="sim-character-loading" role="alert">造型未能打开，请刷新。</span></Html>}>
+        <Suspense fallback={null}>
+          <GardenCharacter id={id} pose={pose} tea={tea} paused={state.paused} motion={motion} rate={state.playbackRate}/>
+        </Suspense>
+      </RenderGuard>
     </group>
     {state.focused === id && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0,.035,0]}><ringGeometry args={[.43,.455,48]}/><meshBasicMaterial color="#F2E9D8" transparent opacity={.65} side={THREE.DoubleSide} depthWrite={false}/></mesh>}
-    {state.open && <Html position={[0,2.16,0]} center zIndexRange={[15,1]}><button ref={label} className="sim-person-label" data-agent={id} data-nearby={agentIds.some(other => other !== id && world?.agents[other].location === actor.location)} aria-pressed={state.focused === id} onClick={() => state.inspect(id)}><i style={{background:agentColors[id]}}/>{actor.name}<small>{active ? actionLabels[active.command.action.action] : ''}</small></button></Html>}
+    {state.open && (state.focused!==id || state.cameraMode==='follow') && <Html position={[0,2.16,0]} center zIndexRange={[15,1]}><button ref={label} className="sim-person-label" data-agent={id} data-nearby={agentIds.some(other => other !== id && world?.agents[other].location === actor.location)} aria-pressed={state.focused === id} onClick={() => state.inspect(id)}><i style={{background:agentColors[id]}}/>{actor.name}<small>{active ? actionLabels[active.command.action.action] : ''}</small></button></Html>}
   </group>;
 }
 
@@ -112,24 +121,18 @@ function FollowCamera() {
 }
 
 export default function SimulationActors(){
+  const hidden=useWorldHidden();
   const state=useSimulation(),loaded=useGarden(s=>s.loaded),gardenMotion=useGarden(s=>s.motion),root=useThree(),{invalidate,gl}=root;
   const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [visited,setVisited]=useState(false);
   const motion=gardenMotion&&!reduced;
-  useEffect(()=>{
-    if(!loaded) return;
-    const timer=setTimeout(()=>{for(const id of agentIds)useGLTF.preload(characterAsset(id,'low',import.meta.env.BASE_URL),import.meta.env.BASE_URL+'draco/');},300);
-    return()=>clearTimeout(timer);
-  },[loaded]);
   useEffect(()=>{const mq=window.matchMedia('(prefers-reduced-motion: reduce)'),change=()=>setReduced(mq.matches);mq.addEventListener('change',change);return()=>mq.removeEventListener('change',change);},[]);
-  useEffect(()=>{if(state.open)setVisited(true);},[state.open]);
   useEffect(()=>{useSimulation.setState({sceneReady:loaded});return()=>{useSimulation.setState({sceneReady:false});};},[loaded]);
   useEffect(()=>{invalidate();},[state.preview,state.playback,state.focusRevision,state.sceneRevision,state.paused,invalidate]);
   useEffect(()=>{
-    if(!state.open||!motion)return;
+    if(hidden||!state.open||!motion)return;
     const timer=setInterval(()=>{if(!document.hidden&&!useSimulation.getState().paused)invalidate();},50);
     return()=>clearInterval(timer);
-  },[state.open,motion,invalidate]);
+  },[state.open,motion,invalidate,hidden]);
   useFrame(({scene})=>{
     if(state.playback&&!state.paused&&!document.hidden){gl.shadowMap.needsUpdate=true;invalidate();}
     if(import.meta.env.MODE==='test')(window as any).__simulationTest={
@@ -140,6 +143,6 @@ export default function SimulationActors(){
     };
   });
   const path=state.playback?.command.path;
-  if((!state.open&&!visited)||!state.journal)return null;
-  return <><group visible={state.open}>{agentIds.map(id=><Figure key={id} id={id} motion={motion}/>)}{path&&path.length>1&&<Line points={path.map(p=>[p[0],p[1]+.04,p[2]])} lineWidth={1.3} color="#E3D5B6" transparent opacity={.42}/>}</group>{state.open&&<FollowCamera/>}</>;
+  if(!state.open||hidden||!state.journal)return null;
+  return <><group>{agentIds.map(id=><Figure key={id} id={id} motion={motion}/>)}{path&&path.length>1&&<Line points={path.map(p=>[p[0],p[1]+.04,p[2]])} lineWidth={1.3} color="#E3D5B6" transparent opacity={.42}/>}</group><FollowCamera/></>;
 }
