@@ -1,7 +1,7 @@
 import {finishSet} from './finishSet';
 export {finishSet};
 import {prepareSetPose} from './setPose';
-import {Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject} from 'react';
+import {Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject} from 'react';
 import {Canvas, useFrame, useThree} from '@react-three/fiber';
 import {useGLTF} from '@react-three/drei';
 import * as THREE from 'three';
@@ -116,7 +116,7 @@ function LostContext({fail}:{fail:()=>void}) {
   return null;
 }
 
-function Stage({score,inscription,phase:clock,playing,still,lens,onReady,onInterruption}: ShowProps & {onInterruption:()=>void}) {
+function Stage({score,inscription,phase:clock,playing,still,lens,onReady,onInterruption,opening}: ShowProps & {onInterruption:()=>void;opening?:ReactNode}) {
   const quality=useGarden(s=>s.qualityLevel);
   const [revision,bump]=useState(0);
   // A fast A → B → A seek may be coalesced by the canvas renderer. Tie
@@ -126,7 +126,15 @@ function Stage({score,inscription,phase:clock,playing,still,lens,onReady,onInter
   const [failure,setFailed]=useState<typeof ticket>();
   const failed=failure===ticket;
   const [ready,markReady]=useState<typeof ticket>();
+  const [waiting,showWait]=useState<typeof ticket>();
   const [available]=useState(supportsStage);
+  // First entry needs a readable cue immediately. A cut between two
+  // resident frames should pass straight through without flashing a card.
+  useEffect(()=>{
+    if(!available||failed||!ready||ready===ticket)return;
+    const timer=window.setTimeout(()=>showWait(ticket),240);
+    return ()=>window.clearTimeout(timer);
+  },[available,failed,ready,ticket]);
   const live=useRef(ticket);
   live.current=ticket;
   const report=useCallback((id:string)=>{
@@ -159,7 +167,7 @@ function Stage({score,inscription,phase:clock,playing,still,lens,onReady,onInter
           <Camera {...props}/>
         </Suspense>
       </Canvas>
-      {ready!==ticket&&<p className="stage-notice" role="status">正在布置{score.scene.location}…</p>}
+      {ready!==ticket&&(!ready||waiting===ticket)&&(opening??<p className="stage-notice" role="status">正在布置{score.scene.location}…</p>)}
     </RenderGuard> : <div className="stage-notice"><p>{available?'画面未能载入，已停在这一镜。':'当前设备无法显示三维演出。'}</p>
       <small>{score.scene.id==='garden.morning'?'可切换分镜或返回园中。':'可继续读原文或分镜。'}{available&&'多次重试无效时请刷新页面。'}</small>
       {available&&<button onClick={()=>{retryStage(urls);onReady('');bump(i=>i+1)}}>重试画面</button>}</div>}

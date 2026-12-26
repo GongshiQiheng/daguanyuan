@@ -7,7 +7,7 @@ import {parseShot,resolveShot,shotFragment} from '../src/repertory/address';
 import type {Repertory,RepertoryScene} from '../src/repertory/data';
 import {gardenDestination} from '../src/repertory/GardenLink';
 import {lineIndex,Passage} from '../src/repertory/Passages';
-import {allowedRepertory,splitChapter} from '../src/repertory/reading';
+import {allowedRepertory,buildTimeline,entranceOffset,momentAt,splitChapter} from '../src/repertory/reading';
 import type {SavedStage} from '../src/repertory/saved';
 
 const canon=(name:string)=>JSON.parse(readFileSync('data/canon/'+name+'.json','utf8'));
@@ -16,6 +16,17 @@ const forks:NonNullable<Repertory['fiction']>=canon('repertory-variations');
 type Chapter={chapter:number;path:string;sha256:string;paragraphs:{id:string;text:string}[]};
 const corpus:{chapters:Chapter[]}=canon('corpus/manifest');
 const scene=book.scenes.find(s=>s.id==='original80.026.closed-door')!;
+it('starts each prompt on its last frame, one millisecond before the original continues',()=>{
+  for(const fork of forks.variations){
+    const {beats}=book.scenes.find(s=>s.id===fork.sceneId)!;
+    const index=beats.findIndex(b=>b.id===fork.after);
+    const cut=buildTimeline(beats).starts[index]+entranceOffset(beats,index,true);
+    expect(momentAt(beats,cut).beat.id).toBe(fork.after);
+    expect(momentAt(beats,cut+1).index).toBe(index+1);
+    expect(entranceOffset(beats,index,false)).toBe(0);
+    expect(entranceOffset(beats,index,false,510)).toBe(510);
+  }
+});
 // Even a local record with a copied public identity and certainty has no
 // authority to open public lines or the garden.
 const saved:SavedStage={...scene,origin:'saved',shots:{}};

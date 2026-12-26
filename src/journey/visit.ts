@@ -4,6 +4,7 @@ import {useGarden} from '../state/store';
 import {enterCourt,leaveCourt,useCourt,type SiteShot} from '../repertory/court';
 import {useSimulation} from '../simulation/store';
 import {closeReplay,useReplay} from '../repertory/navigation';
+import {parseShot} from '../repertory/address';
 import {actFor,bookmark,decodeLedger,enterPage,firstAt,forScene,ledgerKey,mergeLedgers,openingVolume,visible,volumeOf,volumes,
   type Ledger,type Station,type Volume} from './volumes';
 
@@ -76,17 +77,45 @@ export function routePosition(id?:string){
   return {volume,step,index:volume.steps.indexOf(step)};
 }
 
-export function openRouteFragment(fragment:string){
-  // The static title screen works before the application has arrived.
-  // Honour its selection only at the entrance, never over a live session.
-  if(fragment==='#entry-map'||fragment==='#entry-book'){
-    if(useReplay.getState().request||useCourt.getState().session||useSimulation.getState().open)return false;
-    showBook(undefined,fragment==='#entry-map'?'map':'volumes');
-    return true;
-  }
+function bookLink(fragment:string,limit:number|null):{volume?:Volume;tab:Shelf['tab']}|undefined{
+  if(fragment==='#entry-map')return {tab:'map'};
+  if(fragment==='#entry-book')return {tab:'volumes'};
   const hit=fragment.match(/^#journey=([a-z-]+)$/);
   const v=hit&&volumes.find(x=>x.id===hit[1]);
-  if(!v||!visible(v.steps[0],useGarden.getState().spoilerLimit))return false;
-  showBook(v);
+  if(v&&visible(v.steps[0],limit))return {volume:v,tab:'volumes'};
+}
+
+export function openRouteFragment(fragment:string){
+  const request=bookLink(fragment,useGarden.getState().spoilerLimit);
+  if(!request)return false;
+  // The static title screen should never replace a live session.
+  if(!request.volume&&(useReplay.getState().request||useCourt.getState().session||useSimulation.getState().open))return false;
+  showBook(request.volume,request.tab);
   return true;
+}
+
+export function replyVisible(limit:number|null){return limit===null||limit>=26;}
+
+/** Resolve the initial destination without opening a panel or changing any
+ * reading state. Only an actual garden visit needs the overview transfer. */
+export function firstPanel(fragment:string,limit:number|null){
+  if(bookLink(fragment,limit))return 'book';
+  if(parseShot(fragment)||(fragment==='#if=reply'&&replyVisible(limit)))return 'replay';
+}
+
+/** The first fragment is consumed by a sibling effect. Closing the book can
+ * also synchronously open a replay (and vice versa). Read both stores after
+ * that handoff, and never unload an already mounted garden. */
+export function afterFirstPanel(enter:()=>void){
+  let active=true;
+  function stop(){active=false;unbook();unplay();}
+  function check(){
+    if(!active||useVisit.getState().opened||useReplay.getState().request)return;
+    stop();
+    enter();
+  }
+  const inspect=()=>queueMicrotask(check);
+  const unbook=useVisit.subscribe(inspect),unplay=useReplay.subscribe(inspect);
+  inspect();
+  return stop;
 }

@@ -1,4 +1,5 @@
 import {createReadStream} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {readFile,readdir,stat} from 'node:fs/promises';
 import {join,extname,relative,sep} from 'node:path';
 import {pipeline} from 'node:stream/promises';
@@ -104,8 +105,11 @@ export async function createSite(root) {
     return metadata.get(path);
   };
   const json=async(path,fallback)=>files.has(path)?JSON.parse(await readFile(join(root,path),'utf8')):fallback;
-  const [aliases,index,scene]=await Promise.all([
+  const [aliases,index,scene,homeHash]=await Promise.all([
     json('asset-aliases.json',{}),json('asset-index.json',{entries:{}}),json('scene-manifest.json',{}),
+    // An equal-length change to a script URL must invalidate the page even
+    // when two releases were copied with the same modification time.
+    files.has('index.html')&&readFile(join(root,'index.html')).then(body=>createHash('sha256').update(body).digest('hex')),
   ]);
   const health=JSON.stringify({status:'ok',application:'daguanyuan-rumeng',revision:scene.assetRevision??'2',
     featureRevision:'honglou-silk-20260917-v6',simulationRevision:'personal-reasoning-20260924-v2'});
@@ -150,10 +154,16 @@ export async function createSite(root) {
     const entry=sha256?{sha256}:Object.hasOwn(index.entries,name)?index.entries[name]:null;
     const versioned=entry&&requested===entry.sha256.slice(0,20);
     const immutable=versioned||name.startsWith('assets/')||shared.test(name);
-    const etag='"'+(entry?.sha256??size.toString(16)+'-'+Math.round(mtimeMs).toString(16))+'-'+encoding+'"';
+    // A normal return can reuse the public shell in this browser. Keep
+    // explicit reload links with a query and all other documents strict.
+    const home=resource==='index.html'&&(req.url==='/'||req.url==='/index.html');
+    const digest=resource==='index.html'?homeHash:entry?.sha256;
+    const etag='"'+(digest??size.toString(16)+'-'+Math.round(mtimeMs).toString(16))+'-'+encoding+'"';
+    const cacheControl=home?'private, max-age=60, stale-while-revalidate=120':
+      immutable?'public, max-age=31536000, immutable':'public, max-age=0, must-revalidate';
     const headers={
       'Content-Type':types[ext]??'application/octet-stream',ETag:etag,Vary:'Accept-Encoding',
-      'Cache-Control':immutable?'public, max-age=31536000, immutable':'public, max-age=0, must-revalidate',
+      'Cache-Control':cacheControl,
       'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':policy,
     };
     if(encoding!=='identity')headers['Content-Encoding']=encoding;

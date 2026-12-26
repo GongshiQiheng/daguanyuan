@@ -1,5 +1,6 @@
 import {afterAll,beforeAll,describe,expect,it,vi} from 'vitest';
 import {createServer,request} from 'node:http';
+import {createHash} from 'node:crypto';
 import {once} from 'node:events';
 import {mkdtemp,writeFile,rm,mkdir,symlink,unlink} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -26,6 +27,7 @@ describe('garden website · read-only release',()=>{
     await Promise.all(Object.entries({
       'scene-manifest.json':'{"assetRevision":"web-test"}',
       'index.html':'<html lang="zh">入园</html>',
+      'reading.html':'<html lang="zh">阅读</html>',
       'asset-index.json':JSON.stringify({entries:{'actor.glb':{sha256:version}}}),
       'asset-aliases.json':JSON.stringify({'other.glb':'actor.glb'}),
       'actor.glb.br':brotliCompressSync(glb),
@@ -102,13 +104,48 @@ describe('garden website · read-only release',()=>{
     expect((await read(name,'gzip',conditional)).code).toBe(304);
     expect((await read(name,'br',conditional)).code).toBe(200);
     expect((await read('/actor.glb?v=old')).headers['cache-control']).toContain('must-revalidate');
-    expect((await read('/')).headers['cache-control']).toContain('must-revalidate');
     const asset=await read('/assets/page.js','gzip');
     expect(gunzipSync(asset.body).toString()).toBe('const name="桃花"');
     expect(asset.headers['cache-control']).toContain('immutable');
     expect((await read('/large.png')).body.length).toBe(2*1024*1024+123);
     expect((await read('/blank.txt')).body.length).toBe(0);
     expect((await read('/','gzip')).headers['server-timing']).toMatch(/^app;dur=\d+/);
+  });
+  it('allows short private reuse only for the two plain home URLs',async()=>{
+    const policy='private, max-age=60, stale-while-revalidate=120';
+    const home=await read('/');
+    expect(home.headers['cache-control']).toBe(policy);
+    const digest=createHash('sha256').update(home.body).digest('hex');
+    expect(home.headers.etag).toBe('"'+digest+'-identity"');
+    for(const path of ['/','/index.html']){
+      const page=await read(path,'gzip');
+      expect(gunzipSync(page.body)).toEqual(home.body);
+      expect(page.headers.etag).toBe('"'+digest+'-gzip"');
+      const head=await read(path,'gzip',{},'HEAD');
+      const cached=await read(path,'gzip',{'if-none-match':'W/'+page.headers.etag});
+      expect(cached.code).toBe(304);
+      for(const {headers} of [page,head,cached]){
+        expect(headers['cache-control']).toBe(policy);
+        expect(headers.vary).toBe('Accept-Encoding');
+        expect(headers.etag).toBe(page.headers.etag);
+      }
+      expect((await read(path,'gzip',{'if-none-match':home.headers.etag})).code).toBe(200);
+    }
+  });
+  it('revalidates explicit reloads, noncanonical routes and mutable documents',async()=>{
+    const policy='public, max-age=0, must-revalidate';
+    const home=await read('/');
+    for(const path of ['/?refresh=1','/index.html?refresh=1','/?x','/index%2ehtml']){
+      const fresh=await read(path);
+      expect(fresh.body).toEqual(home.body);
+      expect(fresh.headers['cache-control']).toBe(policy);
+      const cached=await read(path,'identity',{'if-none-match':fresh.headers.etag});
+      expect(cached.code).toBe(304);
+      expect(cached.headers['cache-control']).toBe(policy);
+    }
+    for(const path of ['/reading.html','/asset-index.json','/data/repertory.json','/actor.glb']){
+      expect((await read(path)).headers['cache-control']).toBe(policy);
+    }
   });
   it('serves health from the running build without waiting on the disk',async()=>{
     await unlink(join(root,'scene-manifest.json'));

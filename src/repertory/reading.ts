@@ -121,6 +121,11 @@ export function subtitleAt(parts:string[],fraction:number) {
   return parts.at(-1)??'';
 }
 
+/** A choice opens just before the cut. A reading link or bookmark keeps
+ * its own offset. This value belongs only to the initial clock position. */
+export function entranceOffset(beats:RepertoryBeat[],start:number,choice:boolean,offset=0){
+  return choice&&beats[start]&&beats[start+1]?beats[start].durationMs-1:offset;
+}
 export function buildTimeline(beats: RepertoryBeat[]) {
   let duration = 0;
   const starts = beats.map(b => {const start = duration; duration += b.durationMs; return start;});

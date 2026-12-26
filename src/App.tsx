@@ -1,4 +1,4 @@
-import {closeBook,openRouteFragment,showBook,useVisit} from './journey/visit';
+import {afterFirstPanel,closeBook,firstPanel,openRouteFragment,replyVisible,showBook,useVisit} from './journey/visit';
 import Entrance from './journey/Entrance';
 import Postcard from './journey/Postcard';
 import {photoMode} from './journey/photo';
@@ -42,13 +42,17 @@ const CourtPerformance=retryChunk(()=>{
  void import('./scene/CourtCast').catch(()=>{});
  return import('./panels/CourtPerformance');
 });
-function CourtEntry({session}:{session:SiteSession}){
- const [attempt,retry]=useState(0);
+function useWarmCatalogue(active:boolean,attempt=0){
  useEffect(()=>{
+   if(!active)return;
    const task=new AbortController();
    void fetchRepertory(task.signal).catch(()=>{});
    return ()=>task.abort();
- },[attempt]);
+ },[active,attempt]);
+}
+function CourtEntry({session}:{session:SiteSession}){
+ const [attempt,retry]=useState(0);
+ useWarmCatalogue(true,attempt);
  return <CourtPerformance key={attempt} args={{session}} onFailure={()=>useCourt.setState({cast:undefined})}
    loading={<button className="scene-loading replay-loading" onClick={leaveCourt}>正在入园 · 返回院落</button>}
    fallback={<div className="scene-loading replay-loading" role="alert">
@@ -57,52 +61,55 @@ function CourtEntry({session}:{session:SiteSession}){
      <button onClick={leaveCourt}>返回院落</button>
    </div>}/>;
 }
-const VisitBook=retryChunk(()=>import('./journey/VisitBook'));
+const loadBook=()=>import('./journey/VisitBook');
+const loadDialog=()=>import('./repertory/RepertoryDialog');
+const VisitBook=retryChunk(loadBook);
 function ReadingBook(){
  const active=useVisit(s=>!!s.opened);
  return active?<VisitBook args={{}} loading={<button className="scene-loading replay-loading" onClick={closeBook}>正在铺开卷册 · 返回</button>} fallback={<div className="scene-loading replay-loading" role="alert">卷册未能打开，请检查网络。<button onClick={closeBook}>返回</button></div>}/>:null;
 }
 const BookIndex=lazy(()=>import('./panels/BookIndex'));
 
-// Start Three alongside the public reading data. A direct replay link still
-// avoids loading an independent garden until the visitor closes the scene.
+// The title screen accepts a choice even before the first module arrives.
 async function openGarden(){
  if(!supportsStage())return import('./journey/PaperGarden');
  const [module,path]=await Promise.all([import('./scene/GardenScene'),selectOverview()]);
  module.preloadGarden(path);
  return module;
 }
+const destination=()=>firstPanel(location.hash,useGarden.getState().spoilerLimit);
 export function warmApproach(){
- if(!parseShot(location.hash))void openGarden().catch(()=>{});
+ const panel=destination();
+ if(panel==='book')void loadBook().catch(()=>{});
+ if(panel==='replay')void loadDialog().catch(()=>{});
+ if(!panel||!supportsStage())void openGarden().catch(()=>{});
 }
 const GardenScene=lazy(openGarden);
-const RepertoryDialog=lazy(()=>import('./repertory/RepertoryDialog'));
+const RepertoryDialog=lazy(loadDialog);
 function OpeningNotice({failed=false}:{failed?:boolean}){
  return <div className="scene-loading replay-loading" role={failed?'alert':'status'}>
    <p>{failed?'剧场暂时无法开启，请联网后刷新。':'正在翻开回目…'}</p>
    <button onClick={closeReplay}>返回园林</button>
  </div>;
 }
-// Someone opening a reading link may only want one shot. Defer the
-// independent garden canvas until that first performance is closed. Once
-// mounted, keep the same orbit, selection and decoded scenery across visits.
+// A reader can stay in the book or theatre without loading the garden.
+// PaperGarden still mounts immediately to offer its text-only controls.
 function GardenEntry({manifest}:{manifest:CanonData['manifest']}){
- const [defer,hold]=useState(()=>!!parseShot(location.hash));
+ const [defer,hold]=useState(()=>!!destination()&&supportsStage());
  useEffect(()=>{
-   if(!defer)return;
-   if(!parseShot(location.hash)&&!useReplay.getState().request){hold(false);return}
-   return useReplay.subscribe(({request})=>{if(!request)hold(false)});
+   if(defer)return afterFirstPanel(()=>hold(false));
  },[defer]);
  return defer?null:<GardenScene manifest={manifest}/>;
 }
 
 function OpenRepertory(){
  const request=useReplay(s=>s.request);
+ useWarmCatalogue(!!request&&!request.episode&&!request.sketch);
  useEffect(()=>{
    const follow=()=>{
      if(location.hash==='#if=reply'&&!useSimulation.getState().open&&!useCourt.getState().session&&!useReplay.getState().request){
        const limit=useGarden.getState().spoilerLimit;
-       if(limit===null||limit>=26){
+       if(replyVisible(limit)){
          closeBook();
          revisit({shot:{sceneId:'original80.026.closed-door',beatId:'call-2'},choices:true,reply:true});
        }

@@ -36,6 +36,26 @@ async function match(path,hash,encoding='br'){
 try {
   const health=await read('healthz');
   assert.equal((await health.json()).status,'ok');
+  assert.equal(health.headers.get('cache-control'),'no-store');
+  // Exercise the deployed server, including conditional navigations. The
+  // refresh link must never reuse the ordinary entry's freshness window.
+  const pageHash=digest(await readFile(resolve(root,'index.html')));
+  const home='private, max-age=60, stale-while-revalidate=120';
+  const refresh='public, max-age=0, must-revalidate';
+  for(const [path,policy] of [['',home],['index.html',home],['?refresh=1',refresh],['index.html?refresh=1',refresh]]){
+    for(const mode of ['br','gzip','identity']){
+      const headers=await match(path,pageHash,mode);
+      const tag='"'+pageHash+'-'+mode+'"';
+      assert.equal(headers.get('etag'),tag,path);
+      const cached=await read(path,mode,{'if-none-match':tag});
+      assert.equal(cached.status,304,path);
+      for(const h of [headers,cached.headers]){
+        assert.equal(h.get('cache-control'),policy,path);
+        assert.equal(h.get('vary'),'Accept-Encoding',path);
+        assert.equal(h.get('etag'),tag,path);
+      }
+    }
+  }
   const entries=Object.entries(index.entries);
   assert(entries.length>0);
   for(const [path,{sha256}] of entries){

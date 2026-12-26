@@ -1,4 +1,6 @@
 import {StoryDoors} from '../journey/StoryBridge';
+import StageLeaf from './StageLeaf';
+import {chapterLabel} from './chapter';
 import {StoryLinks} from './StoryLinks';
 import {chapterSelection,chapterStarts,entranceLens,unseenVoice,previewLine} from './readingChapter';
 import {personScenes} from './personScenes';
@@ -18,7 +20,7 @@ import {isSaved, placeForBeat, type StageScene} from './saved';
 import {fromSide,viewpoints} from './viewpoint';
 import {costume,type Lens} from './staging';
 import {type Onlooker, type RepertoryScene, type Repertory, type MotifRun,type VariationTake} from './data';
-import {allowedRepertory, fetchRepertory, firstScene, formatTime, loadChapter, locationNames, observationNames, sourceNumber, subtitleAt, subtitlePhrases} from './reading';
+import {allowedRepertory, entranceOffset, fetchRepertory, firstScene, formatTime, loadChapter, locationNames, observationNames, sourceNumber, subtitleAt, subtitlePhrases} from './reading';
 import {retryChunk} from '../loading/retryChunk';
 import {RenderGuard,stageUnavailable,supportsStage} from './RenderGuard';
 import {canPerform, stagePlan} from './stagePlan';
@@ -256,7 +258,10 @@ function Screen({excerpt,fromChoices,fromText,inbound,offsetMs,initialSide,playL
   const smallGroup=compact&&!withAll;
   const castPrefix=smallGroup?'small:':'';
   const prefix=castPrefix+(side?side+':':'');
-  const clock=useTimeline(clip,start,blocked,!fromChoices&&!inbound&&!still&&!reading,take,prefix,offsetMs);
+  // Start on the final frame before the choice. Seeking in a layout effect
+  // would seek again whenever crossing a cut changes the clock's callbacks.
+  const initialOffset=entranceOffset(clip.beats,start,fromChoices,offsetMs);
+  const clock=useTimeline(clip,start,blocked,!fromChoices&&!inbound&&!still&&!reading,take,prefix,initialOffset);
   const lines=useLines(data.scenes,scene);
   const [subtitles,showSubtitles]=useState(true);
   const {at,ready,track,jump,toggle,seek,setPlay}=clock;
@@ -341,9 +346,6 @@ function Screen({excerpt,fromChoices,fromText,inbound,offsetMs,initialSide,playL
     schedule();document.addEventListener('visibilitychange',schedule);
     return ()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',schedule)};
   },[blocked,reading,continuous,!!next,clock.finished,scene.id]);
-  useLayoutEffect(()=>{
-    if(fromChoices&&track.starts[start+1]!==undefined)seek(track.starts[start+1]-1);
-  },[fromChoices,track,start,take,seek]);
   useEffect(()=>{
     if(episode||blocked||option||panel==='choices'||fromChoices)return;
     savePage(scene.id,sourceIndex,beat.id,path,pausedOffset);
@@ -382,6 +384,8 @@ function Screen({excerpt,fromChoices,fromText,inbound,offsetMs,initialSide,playL
   const title=option?.title??scene.title;
   const location=placeForBeat(scene,beat).location;
   const caption=cut?.text??beat.text;
+  const leaf={title,heading:(episode?'推演回放':option?'如果 · 虚构试演':chapterLabel(scene.chapter))+' · '+location,
+    line:subtitles?caption:undefined,still};
   const speakers=(cut?.actors??beat.actors).filter(a=>a.cue==='talk').map(a=>a.id);
   const line=beat.highlight&&chapter?.paragraphs[beat.highlight.paragraphId]?.slice(beat.highlight.start,beat.highlight.end);
   const wording=panel==='text'&&line&&line.length<=64?line:caption;
@@ -393,8 +397,8 @@ function Screen({excerpt,fromChoices,fromText,inbound,offsetMs,initialSide,playL
   return <div inert={blocked} className={'replay-main'+(focus&&stage?' replay-focus':'')+(reading?' replay-reading':'')} data-scene={scene.id} data-variation={option?.id} data-current-beat={beat.id} data-side={side}>
     <section className="replay-film" aria-label="回放画面">
       <div className="replay-projection">
-        {stage&&plan?<RenderGuard onFailure={()=>{disableStage(true);focusStage(false)}} fallback={<div className="stage-notice" role="alert">三维组件未能载入。请切到阅读继续。</div>}><Suspense fallback={<p className="stage-notice">正在打开园中舞台…</p>}>
-          <Playhouse score={plan} inscription={inscription} phase={clock.phase} playing={clock.playing} still={still} lens={actualLens} onReady={reportStage} onInterruption={interrupt}/>
+        {stage&&plan?<RenderGuard onFailure={()=>{disableStage(true);focusStage(false)}} fallback={<div className="stage-notice" role="alert">三维组件未能载入。请切到阅读继续。</div>}><Suspense fallback={<StageLeaf {...leaf}/>}>
+          <Playhouse opening={<StageLeaf {...leaf} building/>} score={plan} inscription={inscription} phase={clock.phase} playing={clock.playing} still={still} lens={actualLens} onReady={reportStage} onInterruption={interrupt}/>
         </Suspense></RenderGuard>:<div className="folio">
           <div className="folio-leaf">
             <span>{episode?'推演正文':option?'如果 · 虚构试演':'第 '+scene.chapter+' 回'}</span><h2>{title}</h2>
