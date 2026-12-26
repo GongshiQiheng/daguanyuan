@@ -1,5 +1,6 @@
 import {ArrowRight,ChevronLeft,ChevronRight,LocateFixed,Pause,Play,RotateCcw,Volume2,VolumeX,X} from 'lucide-react';
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
+import {useStore} from 'zustand';
 import {allowedRepertory,fetchRepertory,formatTime} from '../repertory/reading';
 import {courtProgram,type CourtProgram} from '../repertory/courtProgram';
 import {placementFor} from '../scene/sitePlacements';
@@ -7,6 +8,8 @@ import type {Performance} from '../repertory/director';
 import {continueCourt,nextAtSite,siteTitles,leaveCourt,liveShot,shotKey,useCourt,type SiteSession,type SiteShot} from '../repertory/court';
 import {revisit,useReplay} from '../repertory/navigation';
 import {useTimeline} from '../repertory/useTimeline';
+import {useNextStage} from '../repertory/resources';
+import {courtAssets} from '../scene/courtAssets';
 import {useStageAudio,useStageSound,type StageSound} from '../repertory/sound';
 import {stagePhase} from '../repertory/stagePhase';
 import {useGarden} from '../state/store';
@@ -26,11 +29,18 @@ export function useCourtPlayback(session:SiteSession,first:Performance,run?:Cour
   const [revision,revise]=useState(0),[failed,fail]=useState<'script'|'actor'|null>(null),[mounted,show]=useState('');
   const clip=useMemo(()=>({id:first.scene.id,beats:run?.scores.map(s=>s.beat)??[first.beat],
     cueIds:run?.scores.map(s=>s.id)}),[first,run]);
-  const clock=useTimeline(clip,run?.start??0,blocked||guessing||!!failed||graphics!=='ready',!session.paused&&!still,0,'',session.offset);
+  const clock=useTimeline(clip,run?.start??0,blocked||guessing||!!failed||graphics!=='ready',!session.paused&&!still,0,'',session.offset,'controls');
   const score=run?.scores[clock.at.index]??first;
   const shot=run?.shots[clock.at.index]??session.shot;
   const loaded=graphics==='ready'&&mounted===score.id&&!failed;
   const {at,ready,phase,playing,setPlay}=clock;
+  const assets=useMemo(()=>courtAssets(score,shot),[score,shot]);
+  const next=useMemo(()=>{
+    const upcoming=run?.shots[at.index+1];
+    if(!run||!upcoming||upcoming.sceneId!==shot.sceneId||upcoming.fiction?.optionId!==shot.fiction?.optionId)return;
+    return courtAssets(run.scores[at.index+1],upcoming);
+  },[run,shot,at.index]);
+  useNextStage(assets,next,loaded&&playing&&!clock.reviewing);
   const stage=useMemo(()=>stagePhase(score,phase,still),[phase,score,still]);
   const report=useCallback((ok:boolean)=>{
     // An abandoned R3F root may unmount after the new cast is ready.
@@ -67,6 +77,21 @@ export function useCourtPlayback(session:SiteSession,first:Performance,run?:Cour
   return {clock,shot,score,graphics,stage,revision,loaded,failed,retry,still,freeze};
 }
 
+function CourtProgress({clock,frozen,loaded,label,scrub}:{
+  clock:ReturnType<typeof useTimeline>;frozen?:number;loaded:boolean;label?:string;scrub:(ms:number)=>void;
+}){
+  const value=useStore(clock.progress,ms=>frozen??Math.round(ms));
+  const placeholder=frozen!==undefined?'静帧':formatTime(value)+' / '+formatTime(clock.track.duration);
+  return <>
+    <input type="range" min="0" max={clock.track.duration} step="1" value={value}
+      disabled={!loaded} aria-label="园中演出进度" aria-valuetext={label?label+'，'+placeholder:placeholder}
+      onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();scrub((frozen??Math.round(clock.currentTime()))+(e.key==='ArrowRight'?500:-500));
+      }}} onChange={e=>scrub(+e.target.value)}/>
+    <small>{placeholder}</small>
+  </>;
+}
+
 type Options={sound:StageSound;caption:boolean;toggleCaption:()=>void};
 function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSession;run:CourtProgram}){
   const [guessing,cover]=useState(()=>{
@@ -91,8 +116,7 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
   const play=()=>{freeze(false);toggle()};
   const scrub=(n:number)=>{freeze(false);seek(n)};
   const button=at.done?'重播':clock.play?'暂停':'播放';
-  const value=Math.round(clock.track.starts[at.index]+stage.current*score.beat.durationMs);
-  const placeholder=still?'静帧':formatTime(value)+' / '+formatTime(clock.track.duration);
+  const frozen=still?Math.round(clock.track.starts[at.index]+stage.current*score.beat.durationMs):undefined;
   const many=run.shots.length>1;
   const advance=(i:number)=>{
     if(!run.shots[i])return;
@@ -109,7 +133,7 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
         event.preventDefault();
         if(!event.repeat)play();
       }else if(key==='arrowleft'||key==='arrowright'){
-        event.preventDefault();scrub(value+(key==='arrowleft'?-1500:1500));
+        event.preventDefault();scrub((frozen??Math.round(clock.currentTime()))+(key==='arrowleft'?-1500:1500));
       }
     };
     window.addEventListener('keydown',keyboard);
@@ -158,12 +182,7 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
         <button disabled={!loaded} aria-label={button} onClick={play}>
           {at.done?<RotateCcw size={18}/>:clock.play?<Pause size={18}/>:<Play size={18}/>}
         </button>
-        <input type="range" min="0" max={clock.track.duration} step="1" value={value}
-          disabled={!loaded} aria-label="园中演出进度" aria-valuetext={many?(covered||shot.label)+'，'+placeholder:placeholder}
-          onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-            e.preventDefault();scrub(value+(e.key==='ArrowRight'?500:-500));
-          }}} onChange={e=>scrub(+e.target.value)}/>
-        <small>{placeholder}</small>
+        <CourtProgress clock={clock} frozen={frozen} loaded={loaded} label={many?covered||shot.label:undefined} scrub={scrub}/>
         {reply?<button className="court-full" onClick={()=>{setPlay(false);backToDoor(reply);}}>重选<ArrowRight size={15}/></button>:
         trial?<button className="court-full" onClick={()=>{setPlay(false);showChoice(trial.fork);}}>换个如果<ArrowRight size={15}/></button>:
         <button className="court-full" onClick={()=>{

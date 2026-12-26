@@ -143,6 +143,39 @@ it('starts only relevant packs while the selected building is downloading, and c
   for(const [request] of raw.mock.calls)expect(request.signal.aborted).toBe(true);
 });
 
+it('releases outstanding texture preloads when the building has already finished before leaving',async()=>{
+  const {raw,prioritizeAsset}=await install();
+  raw.mockImplementation(r=>pathOf(r)===suite?Promise.resolve(new Response(payload(suite))):new Promise<Response>((_,reject)=>{
+    r.signal.addEventListener('abort',()=>reject(r.signal.reason),{once:true});
+  }));
+  vi.spyOn(console,'warn').mockImplementation(()=>{});
+  prioritizeAsset(suite);
+  await fetch(origin+suite);
+  await vi.waitFor(()=>expect(raw.mock.calls.length).toBeGreaterThan(1));
+  prioritizeAsset('models/places/daoxiangcun.glb');
+  await vi.waitFor(()=>expect((window as any).__gardenDownloads()).toEqual({active:0,pending:[],running:[]}));
+  for(const [request] of raw.mock.calls.slice(1))expect(request.signal.aborted).toBe(true);
+});
+
+it('keeps a previously speculative pack when an active material has joined it before a switch',async()=>{
+  const {raw,prioritizeAsset}=await install(),held=gate();
+  const {registerCourtTextures}=await import('../src/loading/courtTextures');
+  registerCourtTextures([group]);
+  raw.mockImplementation(async request=>{
+    if(pathOf(request)===group.path)await held.pending;
+    return new Response(payload(pathOf(request)));
+  });
+  prioritizeAsset(suite);
+  await fetch(origin+suite);
+  await vi.waitFor(()=>expect(raw).toHaveBeenCalledTimes(2));
+  const image=fetch(origin+jpg(group.members[0]));
+  prioritizeAsset('models/places/daoxiangcun.glb');
+  held.release();
+  expect(sha(Buffer.from(await (await image).arrayBuffer()))).toBe(group.members[0]);
+  expect(raw.mock.calls[1][0].signal.aborted).toBe(false);
+  expect(raw).toHaveBeenCalledTimes(2);
+});
+
 it.each([{saving:true},{bitmaps:false}])('skips speculative texture loading for %j',async options=>{
   const {raw,prioritizeAsset}=await install(options);
   prioritizeAsset(suite);await fetch(origin+suite);

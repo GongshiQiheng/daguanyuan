@@ -1,8 +1,9 @@
 import {actorLoads} from '../loading/threeDelivery';
 import {reserveStageModel,savesData} from '../loading/assetDelivery';
+import {slowArrival} from '../loading/arrival';
 import {prepareDecoder} from '../loading/modelDelivery';
 import {releaseActorImages} from '../loading/actorImages';
-import {useLayoutEffect} from 'react';
+import {useEffect,useLayoutEffect} from 'react';
 import {useGLTF,useProgress} from '@react-three/drei';
 import type {Object3D} from 'three';
 import {characterAsset,characterRevision,type CharacterDetail} from '../scene/characterPresentation';
@@ -45,16 +46,53 @@ function capacity(kind:Kind) {
 // Suspense can be abandoned before any model commits. Register the request
 // outside that boundary. A simulation, a daily encounter and a performance
 // may all have the same decoded rig in use at once.
-export function reserveStage(urls:string[]) {
+export function reserveStage(urls:string[],prefetch=false) {
   const release=[...new Set(urls)].map((url,index)=>{
-    const done=pool(url).reserve(url),releaseModel=reserveStageModel(url);
+    const done=pool(url).reserve(url),releaseModel=reserveStageModel(url,prefetch);
     useGLTF.preload(url,base+'draco/');
     // Direct performances bypass the entire garden bootstrap. Start the
     // shared decoder with the first requested stage GLB, not after its body.
-    if(index===0&&releaseModel&&!savesData())prepareDecoder();
+    if(!prefetch&&index===0&&releaseModel&&!savesData())prepareDecoder();
     return ()=>{done();releaseModel?.()};
   });
   return ()=>{for (const done of release)done()};
+}
+
+/** Only the current programme can choose the following shot. Do not
+ * discover other scenes here or warm the detailed portrait LOD. */
+export function prepareNextStage(current:readonly string[],next:readonly string[]){
+  const urls:string[]=[];
+  let actors=0,sets=0;
+  for(const url of new Set(next)){
+    if(current.includes(url)||!url.startsWith(base))continue;
+    const path=url.slice(base.length);
+    if(actors<2&&/^models\/characters-stream\/[\w-]+-low\.glb\?v=[\w.-]+$/.test(path)){
+      urls.push(url);actors++;
+    }else if(sets<1&&/^models\/playhouses\/[\w-]+\.glb$/.test(path)){
+      urls.push(url);sets++;
+    }
+  }
+  if(!urls.length)return;
+  let timer:number|undefined,release:(()=>void)|undefined;
+  const stop=()=>{
+    window.clearTimeout(timer);
+    release?.();release=undefined;
+  };
+  const schedule=()=>{
+    stop();
+    if(!document.hidden&&!savesData())timer=window.setTimeout(()=>{
+      if(!document.hidden&&!slowArrival())release=reserveStage(urls,true);
+    },450);
+  };
+  schedule();
+  document.addEventListener('visibilitychange',schedule);
+  return ()=>{stop();document.removeEventListener('visibilitychange',schedule)};
+}
+
+export function useNextStage(current:readonly string[],next:readonly string[]|undefined,enabled:boolean){
+  useEffect(()=>{
+    if(enabled&&next&&typeof window!=='undefined')return prepareNextStage(current,next);
+  },[current,next,enabled]);
 }
 
 // A deferred render may start loading the next rig and then be abandoned

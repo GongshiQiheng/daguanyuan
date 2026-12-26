@@ -23,7 +23,9 @@ export function useFinder(trip:Trip,ready:boolean,covered:boolean){
   const count=allowed.filter(v=>found.includes(v.placeId)).length;
   const mark=sightTargets[trip.id];
   const track=useMemo(()=>walkLine(walkingLines[trip.id]),[trip.id]);
-  const pose=useStore(trip.cursor);
+  // Ordinary walking needs no live reticle. A sight hunt still samples
+  // the exact camera on every movement, including turns without travel.
+  const pose=useStore(trip.cursor,s=>active&&ready&&!covered?s:null)??trip.cursor.getState();
   const [ratio,resize]=useState(aspect),[moving,move]=useState(false),[pending,wait]=useState(false);
   const [card,preview]=useState<Blob>();
   const [shelf,open]=useState(false),[failed,warn]=useState(false);

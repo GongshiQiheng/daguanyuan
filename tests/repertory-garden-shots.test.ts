@@ -25,7 +25,7 @@ describe('in-garden performances',()=>{
     'src/scene/towerShots.ts','src/scene/pictureShots.ts','src/scene/festivalShots.ts','src/repertory/festival.ts',
     'src/repertory/pictureCamera.ts','src/repertory/studyVisitsCamera.ts','src/repertory/studyVisitsActions.ts','src/repertory/studyVisitsPen.ts',
     'src/repertory/creekArrival.ts','src/repertory/manuscript.ts',
-    'src/scene/CourtCast.tsx','src/scene/interiorSets.ts','src/scene/studyScale.ts','src/scene/studyObjects.ts',
+    'src/scene/CourtCast.tsx','src/scene/courtAssets.ts','src/scene/interiorSets.ts','src/scene/studyScale.ts','src/scene/studyObjects.ts',
     'src/repertory/courtProgram.ts'])
       expect(report).toContain('| '+f+' | '+hash(file(f))+' |');
     expect(summary).toContain('、'+siteShots.length+' 镜');

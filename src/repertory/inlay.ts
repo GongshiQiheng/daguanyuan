@@ -14,7 +14,12 @@ export class Inlay {
     const part=g.index?g.toNonIndexed():g;
     if(part!==g)g.dispose();
     part.deleteAttribute('uv');
-    part.rotateX(rot[0]).rotateY(rot[1]).rotateZ(rot[2]).translate(...at);
+    // Most pieces of joinery are axis aligned. Applying three identity
+    // matrices still walks every position and normal on each piece.
+    if(rot[0])part.rotateX(rot[0]);
+    if(rot[1])part.rotateY(rot[1]);
+    if(rot[2])part.rotateZ(rot[2]);
+    if(at[0]||at[1]||at[2])part.translate(...at);
     const tint=new T.Color(c),colors=new Float32Array(part.attributes.position.count*3);
     for(let i=0;i<colors.length;i+=3)tint.toArray(colors,i);
     part.setAttribute('color',new T.BufferAttribute(colors,3));

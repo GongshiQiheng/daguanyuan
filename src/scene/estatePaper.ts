@@ -4,7 +4,7 @@ type Colour=[number,number,number];
 
 // A single continuous landscape crosses all six folded leaves. Coordinates
 // in this small painted atlas start at the bottom of the silk.
-export function riverScreen(night:boolean){
+export function* riverScreen(night:boolean){
  const w=576,h=256;
  const pixels=new Uint8Array(w*h*4);
  let seed=1785;
@@ -31,6 +31,7 @@ export function riverScreen(night:boolean){
    pixels[k]=236*wash;pixels[k+1]=209*wash;pixels[k+2]=155*wash;pixels[k+3]=255;
    if((x-366)**2+(y-199)**2<15**2)dab(x,y,carmine,.87);
  }
+ yield;
  const pine=(x:number,y:number,size:number)=>{
    const bend=(random()-.5)*size*.33;
    stroke(x,y,x+bend,y+size,size*.031+1,ink,.86);
@@ -44,8 +45,9 @@ export function riverScreen(night:boolean){
      }
    }
  };
- const ridge=(layer:number,at:number,bottom:number,col:Colour)=>{
+ function* ridge(layer:number,at:number,bottom:number,col:Colour){
    for(let x=0;x<w;x++){
+     if(x%128===0)yield;
      const u=x/49+layer*2.92;
      const l=at+Math.sin(u)*19+13*Math.sin(u*2.3)+9*Math.cos(u*3.8)+5*Math.sin(14*u)+random()*4;
      for(let y=bottom;y<=l;y++){
@@ -57,9 +59,10 @@ export function riverScreen(night:boolean){
      if(layer>0&&random()<.085)pine(x,l-3,2.6+layer*3*random());
    }
  };
- ridge(0,146,69,[104,128,124]);
- ridge(1,120,59,[46,118,127]);
- ridge(2,91,42,[26,84,89]);
+ yield* ridge(0,146,69,[104,128,124]);
+ yield* ridge(1,120,59,[46,118,127]);
+ yield* ridge(2,91,42,[26,84,89]);
+ yield;
  for(let j=0;j<160;j++){
    const x=random()*w,y=random()*63;
    stroke(x,y,x+3+random()*49,y+.25,1,random()<.53?ink:gold,.36);
@@ -76,6 +79,7 @@ export function riverScreen(night:boolean){
      if(x%13===1)pine(m,h-1,8+random()*44*(1-x/207));
    }
  }
+ yield;
  // A low boat in the negative space, with its single raised oar.
  stroke(343,30,367,30,1.82,ink);stroke(339,33,343,30,1.45,ink);
  stroke(366,30,372,34,1.55,ink);stroke(350,32,350,38,1.59,carmine);

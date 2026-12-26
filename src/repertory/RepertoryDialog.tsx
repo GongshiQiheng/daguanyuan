@@ -20,11 +20,12 @@ import {isSaved, placeForBeat, type StageScene} from './saved';
 import {fromSide,viewpoints} from './viewpoint';
 import {costume,type Lens} from './staging';
 import {type Onlooker, type RepertoryScene, type Repertory, type MotifRun,type VariationTake} from './data';
-import {allowedRepertory, entranceOffset, fetchRepertory, firstScene, formatTime, loadChapter, locationNames, observationNames, sourceNumber, subtitleAt, subtitlePhrases} from './reading';
+import {allowedRepertory, entranceOffset, fetchRepertory, firstScene, loadChapter, locationNames, observationNames, sourceNumber, subtitlePhrases} from './reading';
 import {retryChunk} from '../loading/retryChunk';
 import {RenderGuard,stageUnavailable,supportsStage} from './RenderGuard';
 import {canPerform, stagePlan} from './stagePlan';
 import {useTimeline} from './useTimeline';
+import {PlaybackTrack,StageSubtitle} from './PlaybackTrack';
 import Library, {edition, type Shelf} from './Library';
 import {Portrait} from './Portrait';
 import './repertory.css';
@@ -261,10 +262,10 @@ function Screen({excerpt,fromChoices,fromText,inbound,offsetMs,initialSide,playL
   // Start on the final frame before the choice. Seeking in a layout effect
   // would seek again whenever crossing a cut changes the clock's callbacks.
   const initialOffset=entranceOffset(clip.beats,start,fromChoices,offsetMs);
-  const clock=useTimeline(clip,start,blocked,!fromChoices&&!inbound&&!still&&!reading,take,prefix,initialOffset);
+  const clock=useTimeline(clip,start,blocked,!fromChoices&&!inbound&&!still&&!reading,take,prefix,initialOffset,'controls');
   const lines=useLines(data.scenes,scene);
   const [subtitles,showSubtitles]=useState(true);
-  const {at,ready,track,jump,toggle,seek,setPlay}=clock;
+  const {at,ready,jump,toggle,setPlay}=clock;
   const reportStage=useCallback((id:string)=>ready(id?castPrefix+id:''),[ready,castPrefix]);
   const interrupt=useCallback(()=>setPlay(false),[setPlay]);
   const {index,beat}=at;
@@ -285,6 +286,13 @@ function Screen({excerpt,fromChoices,fromText,inbound,offsetMs,initialSide,playL
   const [brokenChunk,disableStage]=useState(false);
   // A closer look borrows this WebGL slot. Keep the story clock mounted.
   const stage=!!plan&&!reading&&!brokenChunk&&!studying&&supportsStage();
+  // Stay inside the approved clip, selected take and viewpoint. In
+  // particular a one-shot motif never warms the rest of that scene.
+  const upcoming=useMemo(()=>{
+    const next=clip.beats[index+1];
+    if(!stage||!clock.playing||!next)return null;
+    return fromSide(stagePlan(scene,next,available,smallGroup),side,available);
+  },[stage,clock.playing,clip,index,scene,available,smallGroup,side]);
   const allowPortrait=plan&&!['gate','pavilion','bamboo'].includes(plan.set);
   const actualLens=lens==='portrait'&&!allowPortrait?'director':lens;
   // A text-only visitor has no dependency on choreography or footsteps.
@@ -398,7 +406,7 @@ function Screen({excerpt,fromChoices,fromText,inbound,offsetMs,initialSide,playL
     <section className="replay-film" aria-label="回放画面">
       <div className="replay-projection">
         {stage&&plan?<RenderGuard onFailure={()=>{disableStage(true);focusStage(false)}} fallback={<div className="stage-notice" role="alert">三维组件未能载入。请切到阅读继续。</div>}><Suspense fallback={<StageLeaf {...leaf}/>}>
-          <Playhouse opening={<StageLeaf {...leaf} building/>} score={plan} inscription={inscription} phase={clock.phase} playing={clock.playing} still={still} lens={actualLens} onReady={reportStage} onInterruption={interrupt}/>
+          <Playhouse opening={<StageLeaf {...leaf} building/>} score={plan} upcoming={upcoming} inscription={inscription} phase={clock.phase} playing={clock.playing} still={still} lens={actualLens} onReady={reportStage} onInterruption={interrupt}/>
         </Suspense></RenderGuard>:<div className="folio">
           <div className="folio-leaf">
             <span>{episode?'推演正文':option?'如果 · 虚构试演':'第 '+scene.chapter+' 回'}</span><h2>{title}</h2>
@@ -414,25 +422,12 @@ function Screen({excerpt,fromChoices,fromText,inbound,offsetMs,initialSide,playL
             <button className="replay-icon" aria-label={focus?'退出大画面':'大画面'} onClick={()=>focusStage(!focus)}>{focus?<Minimize2 size={17}/>:<Expand size={17}/>}</button></div>}
         </div>
         {stage&&subtitles&&<div className="stage-caption" aria-live="polite" aria-atomic="true">
-          <span>{subtitleAt(phrases,at.fraction)}</span>
+          <StageSubtitle clock={clock} phrases={phrases}/>
         </div>}
       </div>
       <div className="replay-controls">
         <div className="track-line">
-          <small>{formatTime(at.time)}</small>
-          <div className="track-bar">
-            <input type="range" min={0} max={track.duration} step={1} value={Math.round(at.time)} aria-label="回放进度" aria-valuetext={formatTime(at.time)}
-              onKeyDown={e=>{
-                if(e.ctrlKey||e.altKey||e.metaKey)return;
-                const sign=e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:e.key==='ArrowRight'||e.key==='ArrowUp'?1:0;
-                if(!sign)return;
-                e.preventDefault();
-                seek(at.time+(e.shiftKey?5000:500)*sign);
-              }} onChange={e=>seek(Number(e.target.value))}
-              style={{backgroundSize:(100*at.time/track.duration)+'% 4px,100% 4px'}}/>
-            {track.starts.slice(1).map(t=><i aria-hidden="true" key={t} style={{left:(100*t/track.duration)+'%'}}/>)}
-          </div>
-          <small>{formatTime(track.duration)}</small>
+          <PlaybackTrack clock={clock}/>
         </div>
         <div className="track-actions">
           <div>

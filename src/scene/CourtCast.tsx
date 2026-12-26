@@ -16,8 +16,8 @@ import {Flutter} from '../repertory/JadeButterfly';
 import {Pebble} from '../repertory/StageObjects';
 import {waterLevel} from './waterGeometry';
 import {RenderGuard} from '../repertory/RenderGuard';
-import {costume} from '../repertory/staging';
-import {actorURL,reserveStage,retryStage,setURL,useStageResource} from '../repertory/resources';
+import {courtAssets,usesFurniture} from './courtAssets';
+import {reserveStage,retryStage,setURL,useStageResource} from '../repertory/resources';
 import {useCourt,type SiteCast,type SiteShot} from '../repertory/court';
 import {placementFor,toGarden} from './sitePlacements';
 import {TableEffects} from '../repertory/StageEffects';
@@ -36,12 +36,6 @@ import {viewResources} from '../repertory/viewResources';
 
 const movable=['desk','brush_rest','paperwork','poetry','timer','supper','chest_lid','lockbox','folds',
   'daybed','pillow','cell_service','ladder'];
-function usesFurniture({shot,score}:SiteCast){
-  // The painter's free-standing frame carries its own workbench.
-  if(score.scene.id==='original80.048.picture'||score.scene.id==='original80.050.urge')return false;
-  return !!placementFor(shot).indoor&&['study','chamber','hall','temple','plain','rest','green','cell'].includes(score.set);
-}
-
 // Carry only the named furniture and its animation across from the set.
 // Doors, walls, ground and the room itself come from the garden model.
 function Furnish({cast}:{cast:SiteCast}){
@@ -128,6 +122,12 @@ function OnStage({cast,anchor,windows}:{cast:SiteCast;anchor:THREE.Matrix4;windo
   const invalidate=useThree(s=>s.invalidate);
   useLayoutEffect(()=>{report(true);return()=>report(false)},[report]);
   useLayoutEffect(()=>invalidate(),[paint,playing,still,invalidate]);
+  useLayoutEffect(()=>{
+    if(!playing)return;
+    const resume=()=>{if(!document.hidden)invalidate()};
+    document.addEventListener('visibilitychange',resume);
+    return ()=>document.removeEventListener('visibilitychange',resume);
+  },[playing,invalidate]);
   useFrame(()=>{if(playing&&!document.hidden)invalidate()});
   return <>
     <group matrixAutoUpdate={false} matrix={anchor} name="court-props">
@@ -153,7 +153,7 @@ function OnStage({cast,anchor,windows}:{cast:SiteCast;anchor:THREE.Matrix4;windo
   </>;
 }
 
-function Company({place,shot,cast}:{place:ScenePlace;shot:SiteShot;cast:SiteCast}){
+function Company({place,shot,cast,ready}:{place:ScenePlace;shot:SiteShot;cast:SiteCast;ready:boolean}){
   const {score,revision}=cast;
   const {anchor,windows}=useMemo(()=>{
     const fixed=(s:SiteShot)=>{
@@ -167,20 +167,20 @@ function Company({place,shot,cast}:{place:ScenePlace;shot:SiteShot;cast:SiteCast
       fixed({...shot,beatId:shot.fiction.after,fiction:undefined}):anchor;
     return {anchor,windows};
   },[place,shot]);
-  const urls=useMemo(()=>[
-    ...score.set==='gate'||usesFurniture(cast)?[setURL(score.set)]:[],
-    ...score.visible.map(a=>actorURL(costume(score.scene,score.beat.id,a.id),score.detail))
-  ],[score,shot]);
+  const urls=useMemo(()=>courtAssets(score,shot),[score,shot]);
   useLayoutEffect(()=>reserveStage(urls),[urls,revision]);
+  // Reserve the cast while the courtyard is streaming. The clock still
+  // starts only after both the room and the actors are on stage.
+  if(!ready)return null;
   return <RenderGuard key={revision} fallback={null} onFailure={()=>{retryStage(urls);cast.fail()}}>
     <Suspense fallback={null}><OnStage cast={cast} anchor={anchor} windows={windows}/></Suspense>
   </RenderGuard>;
 }
 
-export default function CourtCast({place,shot}:{place:ScenePlace;shot:SiteShot}){
+export default function CourtCast({place,shot,ready}:{place:ScenePlace;shot:SiteShot;ready:boolean}){
   const cast=useCourt(s=>s.cast);
   return cast?<>
-    {placementFor(shot).indoor&&<group position={place.position}><InteriorDress placeId={place.id}/></group>}
-    <Company place={place} shot={shot} cast={cast}/>
+    {ready&&placementFor(shot).indoor&&<group position={place.position}><InteriorDress placeId={place.id}/></group>}
+    <Company place={place} shot={shot} cast={cast} ready={ready}/>
   </>:null;
 }

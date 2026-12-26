@@ -1,4 +1,5 @@
-import {useEffect,useLayoutEffect,useRef,useCallback,useState,type PointerEvent} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useCallback,useState,type PointerEvent} from 'react';
+import {useStore} from 'zustand';
 import {ArrowLeft,ArrowRight,BookImage,Camera,ChevronDown,Footprints,LocateFixed,Map as MapIcon,Moon,Play,Sun} from 'lucide-react';
 import {useGarden} from '../state/store';
 import type {GardenSeason} from '../scene/seasonMaterials';
@@ -99,6 +100,25 @@ function useControls(trip:Trip,active:boolean,photo:boolean){
   });
   return {look,hold,advancing};
 }
+function WalkPath({trip,track,station,mark,set,nudge}:{
+  trip:Trip;track:ReturnType<typeof walkLine>;station:string;mark?:number;
+  set:(distance:number)=>void;nudge:(forward:boolean)=>void;
+}){
+  const cm=useStore(trip.cursor,s=>Math.round(s.distance*100));
+  const length=Math.round(track.length*100);
+  return <div className="walk-path">
+    <div><strong>{station}</strong><span>{(cm/100).toFixed(1)} / {(length/100).toFixed(1)} 米</span></div>
+    <label>
+      <input type="range" aria-label="步游进度" aria-valuetext={station+'，共走了'+(cm/100).toFixed(1)+'米'} min={0} max={length} value={cm} step={1}
+        onChange={e=>set(Number(e.target.value)/100)} onKeyDown={e=>{
+          if(e.key.startsWith('Arrow')){e.preventDefault();nudge(['ArrowUp','ArrowRight'].includes(e.key));}
+        }} style={{backgroundSize:100*cm/length+'% 3px,100% 3px'}}/>
+      {mark!==undefined&&<i className="sight-station" aria-hidden style={{left:'calc(7px + (100% - 14px) * '+clamp(mark/track.length,0,1)+')'}}/>}
+      {track.nodes.slice(1,-1).map(({at})=><i key={at} style={{left:(100*at/track.length)+'%'}}/>)}
+    </label>
+  </div>;
+}
+
 export default function WalkPanel({trip}:{trip:Trip}){
   const line=walkingLines[trip.id];
   const paths=useGarden(s=>s.data!.manifest.places);
@@ -112,19 +132,24 @@ export default function WalkPanel({trip}:{trip:Trip}){
   const blocked=modal||replay||finder.locked;
   const {look,hold,advancing}=useControls(trip,ready&&!blocked,photo);
   const {track}=finder;
-  const cm=Math.round(finder.pose.distance*100);
   const marks=useVisit(s=>s.ledger.solved);
-  const list=routes.filter(s=>firstAt(s).placeId===trip.id&&visible(s,limit));
-  const episode=list.find(s=>!marks.includes(s.sceneId))??list[0];
+  const episode=useMemo(()=>{
+    const list=routes.filter(s=>firstAt(s).placeId===trip.id&&visible(s,limit));
+    return list.find(s=>!marks.includes(s.sceneId))??list[0];
+  },[trip.id,limit,marks]);
   const position=paths.findIndex(p=>p.id===trip.id);
   const next=paths[(position+1)%paths.length];
   const length=Math.round(track.length*100);
-  const {station}=sight(track,{turn:0,tilt:0,distance:cm/100});
+  // Rebuild the controls only at a named stop or the end of the path.
+  // The slider alone needs centimetre updates while walking.
+  const station=useStore(trip.cursor,s=>sight(track,{turn:0,tilt:0,distance:Math.round(s.distance*100)/100}).station.name);
+  const atEnd=useStore(trip.cursor,s=>Math.round(s.distance*100)>=length-1);
   useLayoutEffect(()=>{
     if(useRamble.getState().trip===trip)useRamble.setState({line});
   },[trip,line]);
   const set=(n:number)=>trip.cursor.setState({distance:clamp(n,0,track.length)});
   const nudge=(forward:boolean)=>{
+    const cm=Math.round(trip.cursor.getState().distance*100);
     const nodes=forward?track.nodes:[...track.nodes].reverse();
     const target=nodes.find(n=>forward?n.at>cm/100+.03:n.at<cm/100-.03);
     if(target)set(target.at);
@@ -136,7 +161,7 @@ export default function WalkPanel({trip}:{trip:Trip}){
       {forward?<ArrowRight size={19}/>:<ArrowLeft size={19}/>}<span>{forward?'前行':'退后'}</span>
     </button>;
   };
-  return <section className="walk-panel" aria-label="园中步游" data-place={trip.id} data-ready={ready} data-seeking={finder.hunting} data-stop={station.name}>
+  return <section className="walk-panel" aria-label="园中步游" data-place={trip.id} data-ready={ready} data-seeking={finder.hunting} data-stop={station}>
     <div className="walk-look" {...look} aria-hidden="true" onWheel={e=>{
       if(!ready||blocked||e.ctrlKey)return;
       const dy=e.deltaY*(e.deltaMode===0?1:32);
@@ -171,20 +196,10 @@ export default function WalkPanel({trip}:{trip:Trip}){
           {finder.active?<div className="walk-hint"><small>游园编排</small>
             {finder.failed?'画面未能保存，请重试':finder.aim.aligned?finder.settled?'景已入框，可以留景':'正在等水景铺开…':finder.aim.near?'拖动画面，将金点移入框内':'走近步道上的金菱标记'}
           </div>:<div className="walk-hint"><small>游园编排</small><span>拖动环看</span><i>·</i><span>按住前行</span><span className="walk-keys"> 或用方向键</span></div>}
-          <div className="walk-path">
-            <div><strong>{station.name}</strong><span>{(cm/100).toFixed(1)} / {(length/100).toFixed(1)} 米</span></div>
-            <label>
-              <input type="range" aria-label="步游进度" aria-valuetext={station.name+'，共走了'+(cm/100).toFixed(1)+'米'} min={0} max={length} value={cm} step={1}
-                onChange={e=>set(Number(e.target.value)/100)} onKeyDown={e=>{
-                  if(e.key.startsWith('Arrow')){e.preventDefault();nudge(['ArrowUp','ArrowRight'].includes(e.key));}
-                }} style={{backgroundSize:100*cm/length+'% 3px,100% 3px'}}/>
-              {finder.active&&<i className="sight-station" aria-hidden style={{left:'calc(7px + (100% - 14px) * '+clamp(finder.mark.distance/track.length,0,1)+')'}}/>}
-              {track.nodes.slice(1,-1).map(({at})=><i key={at} style={{left:(100*at/track.length)+'%'}}/>)}
-            </label>
-          </div>
+          <WalkPath trip={trip} track={track} station={station} mark={finder.active?finder.mark.distance:undefined} set={set} nudge={nudge}/>
           <div className="walk-actions">
             {control(false)}
-            {!finder.active&&!advancing&&cm>=length-1?<button key="next" className="walk-next" aria-label={'下一景 · '+next.name} onClick={()=>beginWalk(next.id)}><span>下一景</span><ArrowRight size={17}/></button>:control(true)}
+            {!finder.active&&!advancing&&atEnd?<button key="next" className="walk-next" aria-label={'下一景 · '+next.name} onClick={()=>beginWalk(next.id)}><span>下一景</span><ArrowRight size={17}/></button>:control(true)}
           </div>
           {finder.active?<SightTrigger finder={finder}/>:episode?<button className="walk-episode" onClick={()=>startStep(episode)}>
             <Play size={16} fill="currentColor"/><span><small>{firstAt(episode).chapter>80?'程高续回':'入戏'} · 第{firstAt(episode).chapter}回</small>{titleAt(episode,marks.includes(episode.sceneId))}</span>

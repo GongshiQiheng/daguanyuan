@@ -77,16 +77,20 @@ function beginOperation(journal: Journal, advancing = false) {
     if (controller === active) controller = null;
   }};
 }
-function persist(journal: Journal) {
+function persist(journal: Journal, publish=false) {
   const editionId = journal.editionId ?? 'original80';
-  useSimulation.setState(s => ({editionJournals: {...s.editionJournals, [editionId]: journal}}));
-  try { useSimulation.setState({storageNotice: writeLocalJournal(journal)}); }
-  catch (error) { useSimulation.setState({storageNotice: error instanceof SaveError ? error.message : storageFailure}); }
+  let storageNotice:string;
+  try { storageNotice=writeLocalJournal(journal); }
+  catch (error) { storageNotice=error instanceof SaveError ? error.message : storageFailure; }
+  // Publish the new world, its edition and its actual save result together.
+  useSimulation.setState(s=>({
+    editionJournals:{...s.editionJournals,[editionId]:journal},storageNotice,
+    ...(publish?{journal}:{}),
+    ...(publish&&!s.open&&s.phase!=='ready'?{backgroundNotice:storageNotice?'本次任务已完成，存档未写入，请返回导出':'本次任务已完成，已存到本机'}:{}),
+  }));
 }
 function commit(journal: Journal) {
-  const state = useSimulation.getState();
-  useSimulation.setState({journal}); persist(journal);
-  if (!state.open && state.phase !== 'ready') useSimulation.setState({backgroundNotice: useSimulation.getState().storageNotice ? '本次任务已完成，存档未写入，请返回导出' : '本次任务已完成，已存到本机'});
+  persist(journal,true);
 }
 function execute(command: SceneCommand, signal: AbortSignal): Promise<void> {
   throwIfAborted(signal);
@@ -110,10 +114,12 @@ function execute(command: SceneCommand, signal: AbortSignal): Promise<void> {
       useSimulation.setState({playback: null}); resolve();
     }};
     const timer = setInterval(() => {
-      if (settled) return;
+      const state=useSimulation.getState();
+      if (settled||state.paused) return;
       const value = progress();
       if (value >= 1) playback.done();
-      else if (Math.floor(value * 10) !== Math.floor(useSimulation.getState().playbackProgress * 10)) useSimulation.setState({playbackProgress: value});
+      else if (state.open&&!globalThis.document?.hidden&&Math.floor(value*10)!==Math.floor(state.playbackProgress*10))
+        useSimulation.setState({playbackProgress:value});
     }, 100);
     signal.addEventListener('abort', abort, {once: true});
     if (signal.aborted) { abort(); return; }

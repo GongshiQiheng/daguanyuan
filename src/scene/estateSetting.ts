@@ -8,7 +8,7 @@ import {Contacts,teaSetting} from './teaVessels';
 // carry no inscription, owner, or claim about the contents of the novel.
 const floor=.59;
 
-function screen(g:Cabinet,shade:Contacts,night:boolean){
+function screen(g:Cabinet,shade:Contacts,map:T.DataTexture){
  const leaves:T.BufferGeometry[]=[];
  const w=.812,h=1.988,t=.058;
  const angle=.17;
@@ -33,7 +33,6 @@ function screen(g:Cabinet,shade:Contacts,night:boolean){
    for(let j=0;j<4;j++)uv.setX(j,(i+.006+uv.getX(j)*.988)/6);
    leaves.push(paper);
  }
- const map=riverScreen(night);
  const painting=new T.Mesh(mergeGeometries(leaves),new T.MeshBasicMaterial({map,toneMapped:false}));
  painting.name='river-and-pines';
  for(const p of leaves)p.dispose();
@@ -161,21 +160,25 @@ function cushion(g:Cabinet,shade:Contacts,x:number,z:number){
  shade.add(x,floor+.003,z,.51,.46,.65);
 }
 
-export function estateSetting(placeId:string,low:boolean,night:boolean){
+// During a visit, yield between construction passes. Walking and geometry
+// validation can still request the exact same complete object synchronously.
+export function* furnishEstate(placeId:string,low:boolean,night:boolean){
  const root=new T.Group();
  root.name='visit-'+placeId;
  const g=new Cabinet(),shade=new Contacts();
  let art:ReturnType<typeof screen>|undefined;
  let tea:ReturnType<typeof teaSetting>=null;
  if(placeId==='daguanyuan_gate'){
-   entranceSteps(g);portal(g,false,low);
+   entranceSteps(g);yield* portal(g,false,low);
    for(const s of sides)shade.add(s*1.77,floor+.007,2.75,.56,.41,.46);
  }else if(placeId==='daguanlou'){
-   portal(g,true,low);
-   art=screen(g,shade,night);root.add(art);
+   yield* portal(g,true,low);
+   art=screen(g,shade,yield* riverScreen(night));root.add(art);
+   yield;
    carpet(g,shade);
    const z=2.278,top=table(g,shade,0,z,3.283,.922,.782);
-   for(const s of sides)plumVase(g,shade,s*1.143,top,z,s,low);
+   for(const s of sides){yield;plumVase(g,shade,s*1.143,top,z,s,low)}
+   yield;
    bronze(g,shade,0,top,z);
  }else if(placeId==='longcuian'){
    const top=table(g,shade,-.72,-10.23,3.426,.792,.631);
@@ -189,6 +192,7 @@ export function estateSetting(placeId:string,low:boolean,night:boolean){
    const bench=table(g,shade,2.68,-6.913,1.187,.554,.866);
    plumVase(g,shade,2.621,bench,-6.96,1,low);
  }else return null;
+ yield;
  const joinery=g.mesh('estate-joinery',.743,.07);
  joinery.receiveShadow=true;
  const contacts=shade.mesh();
@@ -200,4 +204,11 @@ export function estateSetting(placeId:string,low:boolean,night:boolean){
    joinery.geometry.dispose();joinery.material.dispose();
    contacts.geometry.dispose();contacts.material.dispose();
  }};
+}
+
+export function estateSetting(placeId:string,low:boolean,night:boolean){
+ const work=furnishEstate(placeId,low,night);
+ let step=work.next();
+ while(!step.done)step=work.next();
+ return step.value;
 }

@@ -501,7 +501,8 @@
 | src/repertory/studyVisitsPen.ts | d0dcc6da00b7057223768725261a815a801cfca42c36c47c07e1cc667e3053f0 |
 | src/repertory/creekArrival.ts | 60dbc20c20c655c17a13261ef2e421189fc8b9a82900e0e078e87ea3775fd656 |
 | src/repertory/manuscript.ts | 18e336dc248ab952ca6c3682d12a375f4c2d79606eddf107d979343506fee515 |
-| src/scene/CourtCast.tsx | 536387624f908dfa111425e72b967244ee59a9845c924edc5dd7fbbe3345e3fc |
+| src/scene/CourtCast.tsx | 85c3282647b7c1d74d35a588b1775ac9726624d989795c3a2e40848ecc10a1e2 |
+| src/scene/courtAssets.ts | 975e4684926133e55a2d756ae6b08387f2784bd7ab5ea341112e8f6a8f438358 |
 | src/scene/interiorSets.ts | 75a3e94ec228c990795e08d97a6c35866d8e95d47fee0fc941b2b312724be96e |
 | src/scene/studyScale.ts | 3ee731fcf25d5b0d9f4f5b2eb02c0980865a83e620e09dae425badafa579ed86 |
 | src/scene/studyObjects.ts | 835991868d239c81848965d75e91fe4230eec0ecb1cb9d1dd4911f3a0ea95cb0 |

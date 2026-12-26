@@ -1,4 +1,5 @@
-import {lazy,Suspense,useEffect, useMemo, useRef, useState} from 'react';
+import {lazy,Suspense,useEffect, useMemo, useRef, useState,type RefObject} from 'react';
+import {useShallow} from 'zustand/react/shallow';
 import {Html, Line} from '@react-three/drei';
 import {useFrame, useThree} from '@react-three/fiber';
 import * as THREE from 'three';
@@ -18,7 +19,12 @@ const actionLabels: Record<string, string> = {read: '读书', write: '写字', r
 function Figure({id, motion}: {id: AgentId; motion: boolean}) {
   const visual = useRef<THREE.Group>(null);
   const group = useRef<THREE.Group>(null), label = useRef<HTMLButtonElement>(null);
-  const state = useSimulation(), world = state.preview ?? (state.journal ? currentWorld(state.journal) : null);
+  const state=useSimulation(useShallow(s=>({
+    world:s.preview??(s.journal?currentWorld(s.journal):null),playback:s.playback,sceneRevision:s.sceneRevision,
+    phase:s.phase,actor:s.actor,focused:s.focused,paused:s.paused,playbackRate:s.playbackRate,
+    open:s.open,inspect:s.inspect,cameraMode:s.cameraMode,
+  })));
+  const {world}=state;
   const actor = world?.agents[id];
   const active = state.playback?.command.action.agent === id ? state.playback : null;
   const route = useMemo(() => prepareRoute(active?.command.path ?? []), [active]);
@@ -57,7 +63,10 @@ function Figure({id, motion}: {id: AgentId; motion: boolean}) {
   },[answer,conversing,active,route.length,state.playback?.id]);
   useFrame(({camera}, delta) => {
     if (!group.current || !actor) return;
-    if (label.current) label.current.style.visibility = state.focused === id || camera.position.distanceTo(group.current.position) < 18 ? 'visible' : 'hidden';
+    if (label.current) {
+      const visibility=state.focused===id||camera.position.distanceToSquared(group.current.position)<18*18?'visible':'hidden';
+      if(label.current.style.visibility!==visibility)label.current.style.visibility=visibility;
+    }
     // The authored entrance road node sits below its cut-stone landing (GLB top y=.494).
     if(visual.current) {const p=group.current.position;visual.current.position.y=Math.abs(p.x)<1.5&&p.z>140&&p.z<142.9?Math.max(0,.50-p.y):0;}
     if (state.paused || document.hidden) return;
@@ -115,8 +124,11 @@ function Figure({id, motion}: {id: AgentId; motion: boolean}) {
   </group>;
 }
 
-function FollowCamera() {
- const {controls,camera,invalidate,size}=useThree(),state=useSimulation();
+function FollowCamera({company}:{company:RefObject<THREE.Group|null>}) {
+ const {controls,camera,invalidate,size}=useThree();
+ const state=useSimulation(useShallow(s=>({
+   focused:s.focused,cameraMode:s.cameraMode,focusRevision:s.focusRevision,sceneRevision:s.sceneRevision,
+ })));
  const initialized=useRef(false),previous=useRef<THREE.Vector3|null>(null),cancelled=useRef(false);
  const offset=useRef(new THREE.Vector3()),aim=useRef(new THREE.Vector3());
  const safe=useRef({top:0,bottom:0});
@@ -131,19 +143,22 @@ function FollowCamera() {
  },[controls,invalidate]);
  useEffect(()=>{initialized.current=false;cancelled.current=false;previous.current=null;invalidate();},[state.focused,state.cameraMode,state.focusRevision,state.sceneRevision,size.width,size.height,controls,invalidate]);
  useEffect(()=>{const c=controls as unknown as {addEventListener?:(name:string,fn:()=>void)=>void;removeEventListener?:(name:string,fn:()=>void)=>void};const release=()=>{cancelled.current=true;};c?.addEventListener?.('controlstart',release);return()=>c?.removeEventListener?.('controlstart',release);},[controls]);
- useFrame(({scene})=>{
+ useFrame(()=>{
   if(!state.focused||!controls||cancelled.current||!(camera instanceof THREE.PerspectiveCamera))return;
-  const object=scene.getObjectByName(`simulation-${state.focused}`);if(!object)return;
-  // A loaded LOD replacement has the same anatomical frame; do not jump the
-  // camera each time a focus change finishes loading another level of detail.
-  if(!object.getObjectByName(`${state.focused}_face`))return;
+  // Only these direct children are actors. A scene-wide lookup also
+  // traverses the entire garden and every preceding rig on each frame.
+  const object=company.current?.children.find(child=>child.userData.simulationAgent===state.focused);
+  if(!object)return;
   const position=object.position,c=controls as unknown as {setLookAt:(x:number,y:number,z:number,tx:number,ty:number,tz:number,smooth:boolean)=>void};
   if(!initialized.current){
+   // A loaded LOD replacement has the same anatomical frame. Only wait
+   // for a face while computing a new shot, then follow the group itself.
+   let subject=object.getObjectByName(`${state.focused}_face`);
+   if(!subject)return;
    const portrait=state.cameraMode==='portrait';applyLens(camera,size.width,size.height,portrait?'portrait':'character');
    // A moving shadow lives under the same root, but the framing box belongs
    // to the actor alone. Its projected shadow can extend several metres.
    object.updateMatrixWorld(true);
-   let subject=object.getObjectByName(`${state.focused}_face`)!;
    while(subject.parent&&subject!==object&&subject.userData.simulationSubject!==state.focused)subject=subject.parent;
    const box=subjectBounds(subject);
    if(box.isEmpty())box.set(position.clone().add(new THREE.Vector3(-.55,0,-.4)),position.clone().add(new THREE.Vector3(.55,1.9,.4)));
@@ -161,19 +176,33 @@ function FollowCamera() {
 
 export default function SimulationActors(){
   const hidden=useWorldHidden();
-  const state=useSimulation(),loaded=useGarden(s=>s.loaded),gardenMotion=useGarden(s=>s.motion),root=useThree(),{invalidate}=root;
+  const company=useRef<THREE.Group>(null);
+  const state=useSimulation(useShallow(s=>({
+    open:s.open,journal:!!s.journal,preview:s.preview,playback:s.playback,paused:s.paused,
+    focusRevision:s.focusRevision,sceneRevision:s.sceneRevision,
+  })));
+  const loaded=useGarden(s=>s.loaded),gardenMotion=useGarden(s=>s.motion),invalidate=useThree(s=>s.invalidate);
   const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const motion=gardenMotion&&!reduced;
   useEffect(()=>{const mq=window.matchMedia('(prefers-reduced-motion: reduce)'),change=()=>setReduced(mq.matches);mq.addEventListener('change',change);return()=>mq.removeEventListener('change',change);},[]);
   useEffect(()=>{useSimulation.setState({sceneReady:loaded});return()=>{useSimulation.setState({sceneReady:false});};},[loaded]);
   useEffect(()=>{invalidate();},[state.preview,state.playback,state.focusRevision,state.sceneRevision,state.paused,invalidate]);
   useEffect(()=>{
-    if(hidden||!state.open||!motion)return;
-    const timer=setInterval(()=>{if(!document.hidden&&!useSimulation.getState().paused)invalidate();},50);
-    return()=>clearInterval(timer);
-  },[state.open,motion,invalidate,hidden]);
-  useFrame(({scene})=>{
-    if(state.playback&&!state.paused&&!document.hidden)invalidate();
+    if(hidden||!state.open||state.paused)return;
+    let timer:ReturnType<typeof setInterval>|undefined;
+    const wake=()=>{
+      clearInterval(timer);
+      if(document.hidden)return;
+      invalidate();
+      if(motion&&!state.playback)timer=setInterval(()=>invalidate(),50);
+    };
+    document.addEventListener('visibilitychange',wake);
+    wake();
+    return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',wake)};
+  },[state.open,state.paused,state.playback,motion,invalidate,hidden]);
+  useFrame(root=>{
+    const {scene}=root;
+    if(state.open&&!hidden&&state.playback&&!state.paused&&!document.hidden)invalidate();
     if(import.meta.env.MODE==='test')(window as any).__simulationTest={
       state:()=>useSimulation.getState(),world:displayedWorld,
       positions:()=>Object.fromEntries(agentIds.map(id=>[id,scene.getObjectByName(`simulation-${id}`)?.position.toArray()])),
@@ -183,5 +212,5 @@ export default function SimulationActors(){
   });
   const path=state.playback?.command.path;
   if(!state.open||hidden||!state.journal)return null;
-  return <><group>{agentIds.map(id=><Figure key={id} id={id} motion={motion}/>)}{path&&path.length>1&&<Line points={path.map(p=>[p[0],p[1]+.04,p[2]])} lineWidth={1.3} color="#E3D5B6" transparent opacity={.42}/>}</group><FollowCamera/></>;
+  return <><group ref={company}>{agentIds.map(id=><Figure key={id} id={id} motion={motion}/>)}{path&&path.length>1&&<Line points={path.map(p=>[p[0],p[1]+.04,p[2]])} lineWidth={1.3} color="#E3D5B6" transparent opacity={.42}/>}</group><FollowCamera company={company}/></>;
 }

@@ -23,6 +23,7 @@ export function finishModel(core:string){
 }
 const priorities=new Set<string>();
 const courtyardJobs=new Map<string,AbortController>();
+const warmingCourts=new Map<string,AbortController>();
 let clearInterruptedModel:(path:string)=>void=()=>{};
 /** The lazy scene registers the GLTF cache invalidator without importing Three in the boot bundle. */
 export function onModelInterrupted(clear:(path:string)=>void){clearInterruptedModel=clear;}
@@ -31,8 +32,13 @@ export function prioritizeAsset(...paths:string[]){
  priorities.clear();
  for(const path of paths)priorities.add(path.split('?')[0].replace(/^\.\//,''));
  for(const path of old){
+  if(priorities.has(path))continue;
+  // The building bytes may have arrived before its optional image packs.
+  // Release only our speculative reader, never an active material parser.
+  warmingCourts.get(path)?.abort();
+  warmingCourts.delete(path);
   const controller=courtyardJobs.get(path);
-  if(!controller||priorities.has(path))continue;
+  if(!controller)continue;
   courtyardJobs.delete(path);
   controller.abort(new DOMException('已切换院落','AbortError'));
   clearInterruptedModel(path);
@@ -46,27 +52,47 @@ export function versionAsset(url:string){
  if(Object.hasOwn(entries,path))u.searchParams.set('v',entries[path].sha256.slice(0,20));
  return u.href;
 }
-type Job={path:string;run:()=>Promise<Response>;resolve:(r:Response)=>void;reject:(e:unknown)=>void;signal?:AbortSignal;order:number;shared:boolean;leaving?:boolean};
+type Job={path:string;run:()=>Promise<Response>;resolve:(r:Response)=>void;reject:(e:unknown)=>void;signal?:AbortSignal;order:number;shared:boolean;leaving?:boolean;preview?:boolean};
 const stageModel=/^models\/(?:characters-stream|playhouses)\/[\w-]+\.glb$/;
 // Supplemental models mount together the moment the first shell is ready.
 // Keep a slot for the next click, even if the visitor is still on a slow link.
 const scenery=/^(?:textures\/forest_grove\.hdr|models\/(?:overview-fast-accents|urban-context|sunwen-(?:landscape|architecture)-fast|vegetation\/[\w-]+)\.glb)$/;
 const bootstrap=/^(?:models\/overview(?:-shell)?-fast\.glb|draco\/|data\/|scene-manifest\.json$)/;
+type GardenDemand={covered?:boolean;walking?:string;performing?:boolean;conserve?:boolean};
+const trailLayers=new Set(['models/overview-fast-accents.glb','models/sunwen-architecture-fast.glb','models/sunwen-landscape-fast.glb']);
 /** Prioritize the current view, with bounded network/body downloads. API calls are excluded. */
 export class DownloadQueue{
  private jobs:Job[]=[];private active=0;private order=0;
  private running=new Set<Job>();
  private stageUsers=new Map<string,number>();
+ private prefetchUsers=new Map<string,number>();
+ private demand:GardenDemand={};
  private opening?:Set<string>;
  constructor(private limit=3){}
  prepareOpening(paths:string[]){
   if(this.limit===2&&paths.length===3)this.opening=new Set(paths);
  }
  snapshot(){return {active:this.active,running:[...this.running].map(j=>j.path),pending:this.jobs.map(j=>j.path)};}
- reserveModel(path:string){
+ setGardenDemand(next:GardenDemand){
+  this.demand=next;
+  this.pump();
+ }
+ reserveModel(path:string,prefetch=false){
   if(!stageModel.test(path))return;
   this.stageUsers.set(path,(this.stageUsers.get(path)??0)+1);
+  if(prefetch)this.prefetchUsers.set(path,(this.prefetchUsers.get(path)??0)+1);
+  // FileLoader shares the existing promise. A real cut joining a queued
+  // preview will not call enqueue again to take the reserved slot.
+  else if(this.jobs.some(j=>j.path===path))this.pump();
+  let released=false;
   return ()=>{
+   if(released)return;
+   released=true;
+   if(prefetch){
+    const next=this.prefetchUsers.get(path)!-1;
+    if(next)this.prefetchUsers.set(path,next);
+    else this.prefetchUsers.delete(path);
+   }
    const users=this.stageUsers.get(path)!-1;
    if(users){this.stageUsers.set(path,users);return}
    this.stageUsers.delete(path);
@@ -104,7 +130,7 @@ export class DownloadQueue{
    // Serve a verified disk hit even when every network slot is busy. If this
    // job has since started, run() owns the same lookup and response stream.
    if(cached&&this.jobs.includes(job))void cached.then(hit=>{
-    if(!hit||job.leaving)return;
+    if(!hit||job.leaving||this.background(path))return;
     const i=this.jobs.indexOf(job);
     if(i<0)return;
     this.jobs.splice(i,1);
@@ -112,10 +138,28 @@ export class DownloadQueue{
    });
   });
  }
+ private preview(path:string){
+  return this.prefetchUsers.has(path)&&this.prefetchUsers.get(path)===this.stageUsers.get(path);
+ }
+ // The walking camera requires both the near sector and its continuous
+ // surrounding surfaces. Only the entrance route crosses the street.
+ private trail(path:string){
+  const {walking}=this.demand;
+  return !!walking&&(trailLayers.has(path)||path==='models/sunwen-fast/'+walking+'.glb'||
+    (walking==='daguanyuan_gate'&&path==='models/urban-context.glb'));
+ }
+ private paused(path:string){
+  return !!this.demand.covered&&(scenery.test(path)||path.startsWith('models/sunwen-fast/'));
+ }
+ background(path:string){
+  return this.preview(path)||this.paused(path)||(scenery.test(path)&&!this.trail(path));
+ }
  private rank(path:string){
   if(bootstrap.test(path))return 0;
+  if(this.preview(path))return 7;
   if(this.stageUsers.has(path)||priorities.has(path)&&!path.startsWith('models/sunwen-fast/'))return 1;
   if(path.startsWith('textures/characters-shared/')||path.startsWith('models/characters-stream/')&&path.endsWith('-low.glb'))return 2;
+  if(this.trail(path))return 3;
   if(scenery.test(path))return path==='models/overview-fast-accents.glb'?5:6;
   if(path.startsWith('textures/')||path.startsWith('assets/court-'))return 3;
   return 4;
@@ -130,18 +174,32 @@ export class DownloadQueue{
   if(pending.size===1)return pending.values().next().value;
  }
  private pump(){
+  if(!this.jobs.length||(this.active>=this.limit&&!this.opening))return;
   this.jobs.sort((a,b)=>this.rank(a.path)-this.rank(b.path)||b.order-a.order);
   while(this.jobs.length){
    const extra=this.active>=this.limit?this.missingPart():undefined;
    if(this.active>=this.limit&&!extra)return;
    // A slot may open before the abandonment timer runs. Skip the stale
    // download without holding up other pending work.
+   // Never interrupt a loader already consuming a response. Pause only
+   // queued garden extras, independently of scripts, images or actors that
+   // a foreground scene may need. The idle deadline starts in run().
    const room=this.limit===1||this.active<this.limit-1;
-   const i=this.jobs.findIndex(job=>(!extra||job.path===extra)&&(!job.leaving||this.stageUsers.has(job.path))&&(room||!scenery.test(job.path)));
+   // A speculative transfer still occupies bandwidth after a cut changes.
+   // Remember how it started, even after its last reservation is gone.
+   const pendingPreview=[...this.running].some(j=>j.preview);
+   const busy=(this.demand.conserve||this.demand.performing)&&(pendingPreview||[...this.running].some(j=>this.background(j.path)));
+   const i=this.jobs.findIndex(({path,leaving})=>{
+    if((extra&&path!==extra)||(leaving&&!this.stageUsers.has(path))||this.paused(path))return false;
+    if(!this.background(path))return true;
+    if(!room||busy)return false;
+    return !pendingPreview||!this.preview(path);
+   });
    if(i<0)return;
    const [job]=this.jobs.splice(i,1);
    if(job.signal?.aborted){job.reject(abortReason(job.signal));continue;}
    if(extra)this.opening=undefined;
+   job.preview=this.preview(job.path);
    this.active++;this.running.add(job);
    void this.run(job);
   }
@@ -249,7 +307,12 @@ export class PublicAssetCache{
     if(!cache)return;
     await this.indexForWrite(cache);
     this.metadata.delete(url);let total=[...this.metadata.values()].reduce((n,m)=>n+m.bytes,0);
-    for(const [old,meta] of [...this.metadata].sort((a,b)=>a[1].used-b[1].used)){if(total+bytes<=this.budget)break;await cache.delete(old);this.metadata.delete(old);total-=meta.bytes;}
+    // Do not sort the entire cache on each texture write unless eviction
+    // is actually necessary.
+    if(total+bytes>this.budget)for(const [old,meta] of [...this.metadata].sort((a,b)=>a[1].used-b[1].used)){
+     if(total+bytes<=this.budget)break;
+     await cache.delete(old);this.metadata.delete(old);total-=meta.bytes;
+    }
     const headers=new Headers(response.headers);headers.set('x-garden-bytes',String(bytes));
     // In split builds a returning visitor can write before actor or court
     // modules register. This key never leaves CacheStorage. URL hits from
@@ -349,15 +412,30 @@ export async function readAsset(request:Request,entry:Entry,fetcher:typeof fetch
 }
 let deliveryQueue:DownloadQueue|undefined;
 let deliveryCache:PublicAssetCache|undefined;
+/** Published by the mounted garden only. The book and theatre can also
+ * start independently, without importing the renderer to configure a queue. */
+export function setGardenDemand(next:GardenDemand){deliveryQueue?.setGardenDemand(next);}
 type CourtDelivery={
  read:(path:string,request:Request,cache:PublicAssetCache,fallback:()=>Promise<Response>)=>Promise<Response>|undefined;
- warm:(path:string,cache:PublicAssetCache,signal:AbortSignal)=>void;
+ warm:(path:string,cache:PublicAssetCache,signal:AbortSignal)=>Promise<void>|void;
 };
 let courtDelivery:CourtDelivery|undefined;
 /** The lazy garden chunk supplies only the checked public texture groups. */
 export function installCourtDelivery(packs:Array<Entry&{path:string}>,handler:CourtDelivery){
  for(const pack of packs)entries[pack.path]=pack;
  courtDelivery=handler;
+}
+async function warmCourt(path:string,cache:PublicAssetCache,signal:AbortSignal){
+ if(!courtDelivery||signal.aborted||!priorities.has(path)||warmingCourts.has(path))return;
+ const owner=new AbortController(),cancel=()=>owner.abort();
+ warmingCourts.set(path,owner);
+ signal.addEventListener('abort',cancel,{once:true});
+ try{await courtDelivery.warm(path,cache,owner.signal);}
+ catch{/* A later material request can still load its individual image. */}
+ finally{
+  signal.removeEventListener('abort',cancel);
+  if(warmingCourts.get(path)===owner)warmingCourts.delete(path);
+ }
 }
 type Opening={response:Promise<Response>;timer?:ReturnType<typeof setTimeout>};
 const opening=new Map<string,Opening>();
@@ -399,11 +477,11 @@ export async function cachedAssetAvailable(path:string){
   return await deliveryCache.has(versionAsset(path));
  }catch{return false;}
 }
-export function reserveStageModel(url:string){
+export function reserveStageModel(url:string,prefetch=false){
  if(!deliveryQueue||typeof location==='undefined')return;
  const base=new URL(import.meta.env.BASE_URL,location.href),model=new URL(url,location.href);
  if(model.origin===base.origin&&model.pathname.startsWith(base.pathname))
-  return deliveryQueue.reserveModel(model.pathname.slice(base.pathname.length));
+  return deliveryQueue.reserveModel(model.pathname.slice(base.pathname.length),prefetch);
 }
 export function installAssetDelivery(){
  if(deliveryQueue||typeof window==='undefined')return;
@@ -417,14 +495,17 @@ export function installAssetDelivery(){
   // before any pending model or decoder, even without Cache Storage. Keep
   // the same body, SHA-256, retry and cancellation checks as other assets.
   if(canonBundle&&path===canonBundle.path)return readAsset(request,canonBundle,raw,cache);
-  const lookup=cache.get(request.url);
+  // Limit background cache reads too. A burst of cache hits can otherwise
+  // dispatch every queued GLB to a parser in the same animation frame.
+  const lookup=queue.background(path)?undefined:cache.get(request.url);
   return queue.enqueue(path,()=>{
    // Packs are optional. On failure, immediately fall back to the original
    // JPGs with the usual idle deadline and retry policy.
    const pack=path.startsWith('assets/court-');
-   const result=readAsset(request,entries[path],raw,cache,pack?8000:undefined,lookup,pack?1:3);
-   if(priorities.has(path)&&!connection?.saveData&&path.startsWith('models/places')){
-    void lookup.then(hit=>{if(!hit&&!request.signal.aborted)courtDelivery?.warm(path,cache,request.signal)});
+   const job=queue.background(path)?new Request(request,{priority:'low'}):request;
+   const result=readAsset(job,entries[path],raw,cache,pack?8000:undefined,lookup,pack?1:3);
+   if(lookup&&priorities.has(path)&&!connection?.saveData&&path.startsWith('models/places')){
+    void lookup.then(hit=>{if(!hit)return warmCourt(path,cache,request.signal)});
    }
    return result;
   },request.signal,shared,lookup);

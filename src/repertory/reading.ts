@@ -131,8 +131,7 @@ export function buildTimeline(beats: RepertoryBeat[]) {
   const starts = beats.map(b => {const start = duration; duration += b.durationMs; return start;});
   return {starts, duration};
 }
-export function momentAt(beats: RepertoryBeat[], elapsed: number) {
-  const {starts, duration} = buildTimeline(beats);
+export function momentAt(beats: RepertoryBeat[], elapsed: number, {starts,duration}=buildTimeline(beats)) {
   const time = Math.max(0, Math.min(elapsed, duration));
   let index = 0;
   while (index + 1 < beats.length && starts[index+1] <= time) ++index;

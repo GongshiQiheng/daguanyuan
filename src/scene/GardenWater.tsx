@@ -3,7 +3,8 @@ import {useSceneryMotion} from './useSceneryMotion';
 import {courtSeconds,liveShot,useCourt} from '../repertory/court';
 import {sitePoint} from './sitePlacements';
 import {pondResources} from './groundResources';
-import {useEffect,useMemo} from 'react';
+import {useEffect,useMemo,useRef,type ReactNode} from 'react';
+import {usePrepared} from './warmSurface';
 import {useFrame,useLoader,useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Water} from 'three/addons/objects/Water.js';
@@ -106,8 +107,9 @@ void main(){
  #include <fog_fragment>
 }`;
 
-export default function GardenWater({manifest}:{manifest:Manifest}){
- const quality=useGarden(s=>s.qualityLevel),night=useGarden(s=>s.timeOfDay==='night'),motion=useSceneryMotion(160);
+export default function GardenWater({manifest,children,fallback}:{manifest:Manifest;children?:ReactNode;fallback?:ReactNode}){
+ const visible=useRef(true);
+ const quality=useGarden(s=>s.qualityLevel),night=useGarden(s=>s.timeOfDay==='night'),motion=useSceneryMotion(160,visible);
  const season=useGarden(s=>s.season);
  const {invalidate}=useThree();
  const shot=useCourt(liveShot);
@@ -155,8 +157,9 @@ export default function GardenWater({manifest}:{manifest:Manifest}){
    render.call(this,renderer,scene,camera,geometry,material,group);
    lastCamera.copy(camera.matrixWorld);lastLens.copy(camera.projectionMatrix);last=now;dirty=false;lastShade=shaded;
   };
-  return {water,normals,cancel,refresh:()=>{dirty=true}};
+  return {water,normals,cancel,inView,refresh:()=>{dirty=true}};
  },[manifest,quality,source,zones,invalidate]);
+ const prepared=usePrepared(surface.water,surface.water.material.uniforms.mirrorSampler.value.renderTarget);
  useEffect(()=>{
   surface.water.material.uniforms.waterColor.value.set(night?'#2e4651':pondTints[season]);
   surface.water.material.uniforms.sunColor.value.set(night?'#b2c7d2':'#ffe8c4');
@@ -164,7 +167,11 @@ export default function GardenWater({manifest}:{manifest:Manifest}){
   surface.water.material.uniforms.night.value=night?1:0;
   surface.refresh();invalidate();
  },[surface,night,mid,season,invalidate,creek,ripple]);
- useFrame((_,dt)=>{
+ useFrame(({camera},dt)=>{
+  // A water clock should not drive a whole courtyard in a dry view.
+  // Read the current camera, including the most recent control movement.
+  camera.updateMatrixWorld();
+  visible.current=surface.inView(camera,surface.water.matrixWorld);
   const {wake,time}=surface.water.material.uniforms;
   const cast=useCourt.getState().cast;
   // An independent stone at the visitor's feet. Never advance, interrupt
@@ -204,5 +211,5 @@ export default function GardenWater({manifest}:{manifest:Manifest}){
   else reflection?.dispose();
   surface.water.material.dispose();surface.normals.dispose();
  },[surface]);
- return <primitive object={surface.water}/>;
+ return prepared===surface.water?<><primitive object={surface.water}/>{children}</>:<>{fallback}</>;
 }

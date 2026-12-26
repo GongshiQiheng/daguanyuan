@@ -9,7 +9,7 @@ import {useGarden} from '../state/store';
 import StageEffects from './StageEffects';
 import {ArticulatedActor} from './ArticulatedActor';
 import {RenderGuard,supportsStage} from './RenderGuard';
-import {actorURL, setURL, useStageResource, reserveStage, retryStage, stageCacheSnapshot} from './resources';
+import {actorURL, setURL, useStageResource, reserveStage, retryStage, stageCacheSnapshot, useNextStage} from './resources';
 import {costume} from './staging';
 import {viewAt, type Lens, type Performance} from './director';
 import {portraitJoint} from './portraitFraming';
@@ -95,6 +95,12 @@ function Camera({score, phase, lens, still, playing, onReady}: ShowProps) {
   };
   useLayoutEffect(()=>{update();invalidate();});
   useLayoutEffect(()=>{onReady(score.id);},[onReady,score.id]);
+  useEffect(()=>{
+    if(!playing||still)return;
+    const resume=()=>{if(!document.hidden)invalidate()};
+    document.addEventListener('visibilitychange',resume);
+    return ()=>document.removeEventListener('visibilitychange',resume);
+  },[playing,still,invalidate]);
   useLayoutEffect(()=>()=>{
     if(import.meta.env.MODE==='test'&&(window as any).__playhouse?.scene===scene)delete (window as any).__playhouse;
   },[scene]);
@@ -116,7 +122,9 @@ function LostContext({fail}:{fail:()=>void}) {
   return null;
 }
 
-function Stage({score,inscription,phase:clock,playing,still,lens,onReady,onInterruption,opening}: ShowProps & {onInterruption:()=>void;opening?:ReactNode}) {
+const stageURLs=(score:Performance)=>[setURL(score.set),...score.visible.map(a=>actorURL(costume(score.scene,score.beat.id,a.id),score.detail))];
+
+function Stage({score,upcoming,inscription,phase:clock,playing,still,lens,onReady,onInterruption,opening}: ShowProps & {upcoming?:Performance|null;onInterruption:()=>void;opening?:ReactNode}) {
   const quality=useGarden(s=>s.qualityLevel);
   const [revision,bump]=useState(0);
   // A fast A → B → A seek may be coalesced by the canvas renderer. Tie
@@ -145,11 +153,13 @@ function Stage({score,inscription,phase:clock,playing,still,lens,onReady,onInter
     if(live.current!==ticket)return;
     onInterruption();setFailed(ticket);report(ticket.id);
   },[ticket,report,onInterruption]);
-  const urls = useMemo(()=>[setURL(score.set),...score.visible.map(a=>actorURL(costume(score.scene,score.beat.id,a.id),score.detail))],[score]);
+  const urls=useMemo(()=>stageURLs(score),[score]);
+  const next=useMemo(()=>upcoming?stageURLs(upcoming):undefined,[upcoming]);
   useLayoutEffect(()=>{
     if(!available || failed){report(score.id);return}
     return reserveStage(urls);
   },[available,failed,report,score.id,urls,revision]);
+  useNextStage(urls,next,playing&&available&&!failed&&ready===ticket);
   const phase=useMemo(()=>stagePhase(score,clock,still),[score,clock,still]);
   const props={score,phase,playing,still,lens,onReady:report};
   const high=quality==='high';

@@ -56,12 +56,13 @@ export function entranceSteps(g:Cabinet){
  }
 }
 
-export function portal(g:Cabinet,palace:boolean,low:boolean){
+export function* portal(g:Cabinet,palace:boolean,low:boolean){
  const z=palace?5.26:2.602,c=palace?'#842e1f':wood,edge=palace?gold:rim;
  const w=palace?4.23:3.99;
  // The original opening is retained on its full width. Recessed frames
  // enclose the vertical timbers that used to end halfway up the wall.
  for(const s of sides){
+   yield;
    const x=s*1.756;
    g.box([x,2.04,z-.058],[.202,2.94,palace?.43:.266],c);
    g.box([x,2.07,z+.149],[.176,2.86,.078],wood);
@@ -86,6 +87,7 @@ export function portal(g:Cabinet,palace:boolean,low:boolean){
      }
    }
    for(const b of (palace?[6.2,12.4]:[4.4,8.8])){
+     yield;
      g.lattice(s*b,2.432,z+(palace?-.05:.132),2.753,2.386,c,5);
      g.box([s*b,1.178,z],[2.876,.108,.365],wood);
      g.box([s*b,1.095,z-.085],[2.677,.062,.223],edge);

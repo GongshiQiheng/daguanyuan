@@ -77,11 +77,9 @@ export function registerCourtTextures(packs:CourtPack[]){
   }
 
   installCourtDelivery(packs,{
-    warm(path,cache,signal){
+    async warm(path,cache,signal){
       if(!useBitmap)return;
-      for(const pack of byCourt.get(path)??[]){
-        void acquire(pack,cache,signal,true).catch(()=>{});
-      }
+      await Promise.allSettled((byCourt.get(path)??[]).map(pack=>acquire(pack,cache,signal,true)));
     },
     read(path,request,cache,fallback){
       const map=maps.get(path);
