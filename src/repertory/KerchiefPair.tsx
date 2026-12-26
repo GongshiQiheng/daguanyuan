@@ -5,6 +5,7 @@ import {actorMark,type Performance} from './director';
 import {carryFolds,deliverShot,layFolds,poemShot,railingShot,tableCorner,type Folds} from './oldKerchiefs';
 import type {StageShot} from './stagePhase';
 import {ease,mix} from './staging';
+import {inscribeSilk} from './silkInk';
 
 // Two pieces of washed silk. The narrow woven stripes let the viewer follow
 // each handkerchief even after the cut to Daiyu's writing desk.
@@ -77,10 +78,12 @@ export function oldKerchiefs(score:Performance){
   geometry.setAttribute('color',new T.Float32BufferAttribute(tones,3));
   geometry.setIndex(faces);
   const silk=new T.MeshStandardMaterial({vertexColors:true,roughness:.827,side:T.DoubleSide});
+  const ink=write?inscribeSilk(silk):undefined;
   const mesh=new T.Mesh(geometry,silk);
   mesh.name='两方旧帕';
   let previous=-1;
   function update(t:number){
+    ink?.update(t);
     if(!rail&&!deliver&&previous===1)return;
     const mark=qingwen&&(rail||deliver)?actorMark(score,qingwen,t):null;
     const folds=mark?(rail?carryFolds(mark,t):layFolds(mark,t)):rest;
@@ -104,7 +107,7 @@ export function oldKerchiefs(score:Performance){
   // the speakers can then skip the desk entirely.
   geometry.computeBoundingSphere();
   if(deliver)geometry.boundingSphere!.union(new T.Box3().setFromArray(laid).getBoundingSphere(new T.Sphere()));
-  return {mesh,update,dispose(){geometry.dispose();silk.dispose()}};
+  return {mesh,update,dispose(){ink?.dispose();geometry.dispose();silk.dispose()}};
 }
 
 export default function OldKerchiefs({score,phase}:StageShot){

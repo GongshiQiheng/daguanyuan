@@ -70,7 +70,7 @@ export function versionAsset(url:string){
  return u.href;
 }
 type Job={path:string;run:()=>Promise<Response>;resolve:(r:Response)=>void;reject:(e:unknown)=>void;signal?:AbortSignal;order:number;shared:boolean;leaving?:boolean;preview?:boolean};
-const stageModel=/^models\/(?:characters-stream|playhouses)\/[\w-]+\.glb$/;
+const stageModel=/^(?:models\/(?:characters-stream|playhouses)\/[\w-]+\.glb|assets\/actor-head-[a-z]+-[a-f0-9]{20}\.bin)$/;
 const finishLayer=/^models\/places(?:-low)?\/fast\/[\w-]+-finish\.glb$/;
 const courtDetail=(path:string)=>path.startsWith('models/sunwen-fast/')||finishLayer.test(path);
 // Supplemental models mount together the moment the first shell is ready.

@@ -41,9 +41,9 @@ export function decodeSights(raw:string|null):string[]{
     return Array.isArray(seen)?[...new Set<string>(seen.filter(id=>names.has(id)))]:[];
   }catch{return [];}
 }
-const key='garden.sights.1';
+export const sightsKey='garden.sights.1';
 function prior(){
-  try{return decodeSights(localStorage.getItem(key));}
+  try{return decodeSights(localStorage.getItem(sightsKey));}
   catch{return [];}
 }
 // Keep the little index only. The WebGL photo stays in memory until the
@@ -53,6 +53,6 @@ export function markSight(view:LiteraryView,limit:ReadingLimit){
   if(limit!==null&&view.shot.chapter>limit||!sights.includes(view))return;
   const found=[...new Set([...useSights.getState().found,...prior(),view.placeId])];
   let temporary=false;
-  try{localStorage.setItem(key,JSON.stringify(found));}catch{temporary=true;}
+  try{localStorage.setItem(sightsKey,JSON.stringify(found));}catch{temporary=true;}
   useSights.setState({found,temporary});
 }

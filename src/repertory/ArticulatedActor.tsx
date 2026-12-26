@@ -3,11 +3,13 @@ import {PulseProps} from './PulseProps';
 import {isPulse} from './pulse';
 import {viewResources} from './viewResources';
 import {bangleAt,promise} from './household';
-import {useLayoutEffect, useMemo, useRef, type RefObject} from 'react';
+import {useEffect, useLayoutEffect, useMemo, useRef, type RefObject} from 'react';
 import {useGLTF} from '@react-three/drei';
 import {useFrame} from '@react-three/fiber';
 import * as THREE from 'three';
 import {cloneActorRig,disposeActorRig} from './actorRig';
+import {actorFocus} from './actorFocus';
+import {ActorCloseUp} from './ActorCloseUp';
 import {demoActorDetail,demoAvailable} from './demoCast';
 import {idleClock} from './demoActing';
 import {fallFold,inFall,prepareFallFolds} from './demoFall';
@@ -23,7 +25,7 @@ import {propState,type Performance} from './director';
 import {useStageResource, actorURL} from './resources';
 import {drapeSeated,foldedLegs,holdsVolume,seatDrop,sits} from './movement';
 import {rigOf} from './rig';
-import {costume,ease} from './staging';
+import {costume,ease,type Lens} from './staging';
 import {bedSeat,inSedan,lyingDown} from './blocking';
 import {prepareRider} from './riding';
 import {floorPose,kneeFrame,prepareFolds} from './floorPose';
@@ -44,8 +46,8 @@ export const actorStool={
   scale:(id:string)=>id==='jialan'?.655:1,
 };
 
-export function ArticulatedActor({score,actor,phase,still,anchor,demo=false,ambient}: {
-  score: Performance;actor: RepertoryActor;phase: RefObject<number>;still: boolean;anchor?:THREE.Matrix4;demo?:boolean;ambient?:RefObject<number>;
+export function ArticulatedActor({score,actor,phase,still,anchor,demo=false,ambient,lens}: {
+  score: Performance;actor: RepertoryActor;phase: RefObject<number>;still: boolean;anchor?:THREE.Matrix4;demo?:boolean;ambient?:RefObject<number>;lens?:Lens;
 }) {
   const role=costume(score.scene,score.beat.id,actor.id);
   const featured=demoAvailable&&demo&&demoActorDetail(role);
@@ -55,10 +57,11 @@ export function ArticulatedActor({score,actor,phase,still,anchor,demo=false,ambi
   const seated=sits(score,actor);
   const stoolScale=actorStool.scale(actor.id);
   const drop=foldedLegs(score,actor);
-  const fallen=featured&&inFall(score,actor.id);
+  const fallen=score.id==='thread.028.hillside/fall'&&actor.id==='baoyu'||featured&&inFall(score,actor.id);
   const mode=fallen?'salute':floorPose(score,actor.id);
   const rider=score.set==='crossing'&&actor.id==='xuepan';
-  const pair=!demo&&(!!pairedRole(score,actor.id)||!!variantDialogue(score,actor.id)||
+  const pair=!demo&&(score.scene.id==='original80.026.closed-door'||score.scene.id==='original80.027.farewell'||
+    !!pairedRole(score,actor.id)||!!variantDialogue(score,actor.id)||
     actor.cue==='talk'&&!seated&&!mode&&!holdsVolume(score,actor)&&speakingGestures.has(score.id));
   const {model,dispose,folds,portrait,finish} = useMemo(()=>{
     const model=cloneActorRig(src);
@@ -82,7 +85,10 @@ export function ArticulatedActor({score,actor,phase,still,anchor,demo=false,ambi
     };
     return {model,dispose,folds,portrait,finish};
   },[src,drop,actor.id,mode,rider,role,demo,featured,fallen,pair]);
-  useLayoutEffect(()=>dispose,[dispose]);
+  // The new cast links in its layout effect. Retire the outgoing private
+  // materials afterwards so Three can retain identical GPU programs. A
+  // Suspense fallback can also hide (and later reuse) this same costume.
+  useEffect(()=>dispose,[dispose]);
   // A courtyard keeps a static shadow atlas for the architecture. Never
   // bake a moving actor's first pose into a later frame.
   const rig = useMemo(()=>rigOf(model,actor.id,!anchor),[model,actor.id,anchor]);
@@ -104,7 +110,8 @@ export function ArticulatedActor({score,actor,phase,still,anchor,demo=false,ambi
       anchor?waterLevel-anchor.elements[13]:undefined,featured,idle);
     portrait?.update(score,t,still,idle);
     if(finish){
-      const tear=actor.id==='daiyu'&&score.set==='gate'&&score.beat.id==='laughter'?ease(t,.21,.876):0;
+      const tear=actor.id==='daiyu'&&score.set==='gate'&&score.beat.id==='laughter'?
+        ease(t,.21,.812)*(1-.83*ease(t,.833,.968)):0;
       finish.update(t*score.beat.durationMs*.001,still,tear);
     }
     // poseActor resets the complete root transform on every seek. Solve
@@ -128,6 +135,8 @@ export function ArticulatedActor({score,actor,phase,still,anchor,demo=false,ambi
   const reading=holdsVolume(score,actor);
   return <><group ref={holder} name={'player-'+actor.id}>
     <primitive object={model} dispose={null}/>
+    {finish&&role===actor.id&&actorFocus(score,lens)===actor.id&&
+      <ActorCloseUp id={actor.id} source={src} model={model} rig={rig} finish={finish}/>}
     {score.id==='original80.076.flute/tears'&&actor.id==='jiamu'&&<MoonTears head={rig.head} phase={phase}/>}
     {isPulse(score.id)&&actor.id==='qingwen'&&<PulseProps hand={rig.rightHand} phase={phase}/> }
     {score.scene.id===promise&&actor.id==='wangxifeng'&&<group ref={bangle} name="golden-bangle">

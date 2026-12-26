@@ -14,6 +14,9 @@ import {clone, currentBranch, currentWorld, forkWorld, queueDirective, restoreTi
 import {evidenceReport} from './insights';
 import {editionIdSchema, type EditionId} from '../data/editions';
 import {forkStory} from './story';
+import {isThreadEncounter,isThreadWorld,threadReply,threadTurn} from './threadEncore';
+import {carryThread} from '../fate/echoWorld';
+import type {Progress as ThreadProgress} from '../fate/save';
 import {useDreams} from '../dreams/store';
 import {captureMoment} from '../dreams/moments';
 import {PlaybackTimeline} from './playback';
@@ -28,7 +31,9 @@ export interface ComicCue {nodeId: string; serial: number; kind: 'story' | 'if';
 interface Playback {id: number; command: SceneCommand; progress: () => number; done: () => void}
 interface SimulationState {
   editionId: EditionId; editionJournals: Partial<Record<EditionId, Journal>>;
+  unsavedEditions: EditionId[];
   libraryOpen: boolean; libraryFocus?:string; comicCue: ComicCue | null; comicAutomatic: boolean;
+  enterThread:(progress:ThreadProgress,beforeOpen:()=>void)=>boolean;
   selectEdition: (id: EditionId) => void; enterStory: (id: string, play?: boolean, beforeOpen?: () => void) => void;
   openComic: (id: string, kind?: 'story' | 'if', text?: string) => void; closeComic: () => void;
   open: boolean; ifComposerOpen: boolean; openWorld: (branch: 'main' | 'if') => void; journal: Journal | null; preview: WorldState | null;
@@ -81,14 +86,18 @@ function beginOperation(journal: Journal, advancing = false) {
 }
 function persist(journal: Journal, publish=false) {
   const editionId = journal.editionId ?? 'original80';
-  let storageNotice:string;
+  let storageNotice:string,failed=false;
   try { storageNotice=writeLocalJournal(journal); }
-  catch (error) { storageNotice=error instanceof SaveError ? error.message : storageFailure; }
+  catch (error) { failed=true;storageNotice=error instanceof SaveError ? error.message : storageFailure; }
   // Publish the new world, its edition and its actual save result together.
   useSimulation.setState(s=>({
     editionJournals:{...s.editionJournals,[editionId]:journal},storageNotice,
+    // A successful write for a different edition must never clear an
+    // in-memory fork. A mere read or an empty migration fallback is clean.
+    unsavedEditions:failed?(publish&&!s.unsavedEditions.includes(editionId)?
+      [...s.unsavedEditions,editionId]:s.unsavedEditions):s.unsavedEditions.filter(id=>id!==editionId),
     ...(publish?{journal}:{}),
-    ...(publish&&!s.open&&s.phase!=='ready'?{backgroundNotice:storageNotice?'本次任务已完成，存档未写入，请返回导出':'本次任务已完成，已存到本机'}:{}),
+    ...(publish&&!s.open&&s.phase!=='ready'?{backgroundNotice:failed?'本次任务已完成，存档未写入，请返回导出':'本次任务已完成，已存到本机'}:{}),
   }));
 }
 function commit(journal: Journal) {
@@ -135,7 +144,7 @@ export function useWorldHidden(){
 }
 
 export const useSimulation = create<SimulationState>((set, get) => ({
-  editionId: 'original80', editionJournals: {}, libraryOpen: false, comicCue: null, comicAutomatic: true,
+  editionId: 'original80', editionJournals: {}, unsavedEditions: [], libraryOpen: false, comicCue: null, comicAutomatic: true,
   open: false, ifComposerOpen: false, journal: null, preview: null, phase: 'ready', actor: null,
   paused: false, automatic: false, playback: null, playbackProgress: 0, director: true, sceneReady: false,
   focused: null, focusRevision: 0, sceneRevision: 0, provider: 'remote', remoteLabel: '故事推演', accessToken: savedAccess(), error: '', storageNotice: '',
@@ -169,7 +178,7 @@ export const useSimulation = create<SimulationState>((set, get) => ({
       if (get().journal) return;
     }
     const {journal, storageNotice} = readLocalJournal(data, editionId);
-    set({journal, editionId, storageNotice, editionJournals: {[editionId]: journal}});
+    set({journal, editionId, storageNotice, unsavedEditions: [], editionJournals: {[editionId]: journal}});
   },
   selectEdition: async id => {
     const data = useGarden.getState().data;
@@ -187,6 +196,22 @@ export const useSimulation = create<SimulationState>((set, get) => ({
     useGarden.setState({selectedEventId: null, selectedChapter: null, panelOpen: false});
     persist(journal);
     if (storageNotice && !get().storageNotice) set({storageNotice});
+  },
+  enterThread:(progress,beforeOpen)=>{
+    const {data,spoilerLimit}=useGarden.getState(),s=get();
+    if(!data||!s.journal||s.phase!=='ready'||s.open||s.preview||spoilerLimit!==null&&spoilerLimit<37)return false;
+    try{
+      const next=carryThread(s.journal,data,progress);
+      beforeOpen();
+      s.toggle();
+      commit(next);
+      // This handoff is entirely local. No automatic drawing, comic or
+      // model request is implicitly authorised by starting an IF line.
+      set({libraryOpen:false,libraryFocus:undefined,ifComposerOpen:false,comicCue:null,automatic:false,
+        error:'',focused:'daiyu',director:false,cameraMode:'follow',recordView:'participate',participationView:'choice',
+        sceneRevision:s.sceneRevision+1,focusRevision:s.focusRevision+1});
+      return true;
+    }catch(error){set({error:(error as Error).message});return false}
   },
   enterStory: (id, play = true, beforeOpen) => {
     const data = useGarden.getState().data, garden = useGarden.getState(), journal = get().journal;
@@ -228,7 +253,12 @@ export const useSimulation = create<SimulationState>((set, get) => ({
     }
     if (!get().open) get().toggle();
     if (get().journal?.[branch]) get().switchBranch(branch);
-    set({ifComposerOpen: branch === 'if' && !get().journal?.if, immersive: false, recordView: 'events', automatic: false});
+    const current=get().journal!;
+    const world=currentWorld(current);
+    if(branch==='if'&&current.active==='if'&&isThreadWorld(world)){
+      set({ifComposerOpen:false,immersive:false,recordView:'participate',participationView:'choice',automatic:false,
+        focused:threadTurn(world)??'daiyu',director:false,cameraMode:'follow',focusRevision:get().focusRevision+1});
+    }else set({ifComposerOpen:branch==='if'&&!current.if,immersive:false,recordView:'events',automatic:false});
   },
   next: async () => {
     const {journal, phase} = get(), data = useGarden.getState().data;
@@ -322,6 +352,18 @@ export const useSimulation = create<SimulationState>((set, get) => ({
     const journal = get().journal, data = useGarden.getState().data;
     if (!journal || !data || get().phase !== 'ready') return false;
     if (hiddenWorld(journal, null, useGarden.getState().spoilerLimit)) {set({error:'当前故事超出阅读进度。'}); return false;}
+    const world=currentWorld(journal);
+    if (isThreadWorld(world)) {
+      try {
+        const context=conversationContext(world,id,message,tone,data);
+        const answer=threadReply(context);
+        if(answer){
+          commit(recordConversation(journal,context,answer,'本地另演'));
+          set({automatic:false,error:''});
+          return true;
+        }
+      } catch(error){set({error:(error as Error).message});return false}
+    }
     if (!get().accessToken.trim() && get().provider === 'remote') {set({error:'请先在页面顶部解锁访问口令。'});return false;}
     const {active, finish} = beginOperation(journal);
     set({phase: 'conversing', actor: id, automatic: false, error: ''});
@@ -337,7 +379,14 @@ export const useSimulation = create<SimulationState>((set, get) => ({
   choose: (agent, encounter, choice) => {
     const journal = get().journal, data = useGarden.getState().data;
     if (!journal || !data || get().phase !== 'ready') return;
-    try { const next = chooseEncounter(journal, data, agent, encounter, choice); commit(next); set({automatic: false, error: ''}); const world = currentWorld(next); useDreams.getState().offer(captureMoment(next, data, 'choice', agent)); if (get().comicAutomatic && world.storyNodeId && !(useDreams.getState().config?.configured && useDreams.getState().accessToken && useDreams.getState().automatic)) get().openComic(world.storyNodeId, 'if', world.events.find(e => e.kind === 'choice')?.text); }
+    if(hiddenWorld(journal,null,useGarden.getState().spoilerLimit)){set({error:'当前故事超出阅读进度。'});return}
+    try {
+      const next = chooseEncounter(journal, data, agent, encounter, choice);
+      commit(next);
+      set({automatic: false, error: ''});
+      if(isThreadEncounter(encounter))return;
+      const world = currentWorld(next);
+      useDreams.getState().offer(captureMoment(next, data, 'choice', agent)); if (get().comicAutomatic && world.storyNodeId && !(useDreams.getState().config?.configured && useDreams.getState().accessToken && useDreams.getState().automatic)) get().openComic(world.storyNodeId, 'if', world.events.find(e => e.kind === 'choice')?.text); }
     catch (error) { set({error: (error as Error).message}); }
   },
   forkHere: () => {

@@ -1,6 +1,7 @@
 // Saves share a small browser quota. Long journals repeat most memories, source
 // material and recent episodes across snapshots. Exports remain ordinary JSON.
 const prefix = 'daguanyuan.gzip.v1,';
+export {prefix as journalPrefix};
 export const MAX_JOURNAL_BYTES = 64 * 1024 * 1024;
 
 let codec: typeof import('./journalCompression') | undefined;

@@ -10,6 +10,10 @@ export type SetId = keyof typeof playhouses.sets;
 export type Performance = {
   scene: StageScene | typeof morning; detail?:boolean; beat: RepertoryBeat; set: SetId; night: boolean; id: string;
   visible: RepertoryActor[]; away: string[]; second: boolean; side?:Onlooker;
+  siteMark?:(actor:RepertoryActor,t:number)=>PoseMark|undefined;
+  siteInscription?:string;
+  siteRecord?:'wangxifeng'|'xiaohong'|'filed';
+  siteGate?:(t:number)=>number;
   demoLine?:string;
   demoVoice?:string|null;
   demoBlocking?:(actor:RepertoryActor,t:number)=>PoseMark|undefined;

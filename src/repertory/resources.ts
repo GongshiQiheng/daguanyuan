@@ -14,7 +14,7 @@ import {useReplay} from './navigation';
 const base = import.meta.env.BASE_URL;
 // Drei appends every FileLoader cancellation (also reported by GLTFLoader).
 // Bound only the history of our GLBs, leaving other items and callbacks intact.
-const stageError=(url:string)=>/^(?:.*\/)?models\/(characters-stream|playhouses)\/[\w-]+\.glb(?:\?|$)/.test(url);
+const stageError=(url:string)=>/^(?:.*\/)?(?:models\/(characters-stream|playhouses)\/[\w-]+\.glb|assets\/actor-head-[a-z]+-[a-f0-9]{20}\.bin)(?:\?|$)/.test(url);
 useProgress.subscribe(({errors},previous)=>{
   if(errors===previous.errors||errors.length<=32)return;
   let excess=errors.filter(stageError).length-32;

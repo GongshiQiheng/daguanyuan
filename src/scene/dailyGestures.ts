@@ -118,8 +118,8 @@ export function poseDailyHands(rig: Rig, root: Object3D, object: Object3D, stop:
     attend(rig,focus,.035+.52*stitch.point.x);
     return;
   }
-  if (item==='volume'||item==='cup') {
-    const book=item==='volume';
+  if (item==='volume'||item==='cup'||item==='fold'||item==='inked') {
+    const book=item!=='cup';
     const raise=book?.012*Math.sin(t*1.7):voice*.09;
     place(point(0,-.225+raise,book?.36:.308));
     object.rotation.x=book?-.31+.027*Math.sin(t*1.5):0;

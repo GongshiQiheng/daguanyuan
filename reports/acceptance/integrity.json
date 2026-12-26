@@ -1,8 +1,9 @@
 {
-  "timestamp": "2026-12-26T16:07:07.849Z",
-  "passed": 15283,
+  "timestamp": "2026-12-26T19:31:50.666Z",
+  "passed": 15284,
   "checks": [
     "object trails and original text offsets",
+    "garden thread and encore source passages",
     "distinct garden shots",
     "original garden shot original80.017.naming-path/moment",
     "original garden shot original80.018.guide/lead",

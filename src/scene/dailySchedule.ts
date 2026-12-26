@@ -7,10 +7,10 @@ export const dailyNotice = '取意第37至38回秋日园居。相遇与时段为
 // each spelling with its reviewed repertory card without loading the library.
 const guests:Record<string,string>={
   xueyan:'雪雁',yinger:'莺儿',yingchun:'贾迎春',daishu:'待书',jialan:'贾兰',
-  wangfuren:'王夫人',pinger:'平儿',xiaohong:'小红',
+  wangfuren:'王夫人',pinger:'平儿',xiaohong:'小红',zhuier:'坠儿',
 };
 export const dailyGuestName=(id:string)=>Object.hasOwn(guests,id)?guests[id]:undefined;
-export type DailyObject='fan'|'lantern'|'volume'|'leaf'|'cup'|'none'|'sprig'|'basin'|'hoop';
+export type DailyObject='fan'|'lantern'|'volume'|'leaf'|'cup'|'none'|'sprig'|'basin'|'hoop'|'fold'|'inked';
 
 type Time = 'day' | 'night';
 export type Station = {
@@ -130,6 +130,39 @@ export function dailyFrame(manifest: Manifest, placeId: string|null, width: numb
   return {position,target};
 }
 
+// The gate and casement share the performance marks. The small writing
+// table stands on the study floor, in the clear space used for delivery.
+export const lifeMarks={yihongyuan:[0,.226,13.026],dicuiting:[0,.6,1.1],xiaoxiangguan:[.28,.588,-8.32]} satisfies Record<string,Vec3>;
+export function lifeFrame(manifest:Manifest,id:string|null,width:number,height:number,fov:number,detail:boolean) {
+  if(!id||!Object.hasOwn(lifeMarks,id))return null;
+  const place=manifest.places.find(p=>p.id===id);
+  if(!place||width<=0||height<=0||fov<=0)return null;
+  const origin=lifeMarks[id as keyof typeof lifeMarks];
+  const table=id==='xiaoxiangguan',gate=id==='yihongyuan';
+  const tan=Math.tan(fov*Math.PI/360);
+  if(!detail){
+    if(width/height>=.74)return dailyFrame(manifest,id,width,height,fov,'day');
+    // A tall viewport can clip the leading shoulder at the walking mark.
+    // Fit the projected lane, leaving clearance under the pavilion eaves.
+    const lane=dailyStop(id,'day')!,angle=table?.076:lane.angle;
+    const s=Math.sin(angle),c=Math.cos(angle),marks=[lane.start,lane.end,lane.companion!];
+    const across=marks.map(([x,,z])=>x*c-z*s),along=marks.map(([x,,z])=>x*s+z*c);
+    const centre=(a:number[])=>(Math.min(...a)+Math.max(...a))*.5;
+    const u=centre(across),v=centre(along);
+    const eye=Math.max(v+5.24,...along.map((z,i)=>z+(.291+Math.abs(across[i]-u))*height/(tan*width)));
+    const point=(depth:number,rise:number):Vec3=>[place.position[0]+u*c+depth*s,
+      place.position[1]+lane.start[1]+rise,place.position[2]-u*s+depth*c];
+    // Make room below Qingwen's hands for the day/night panel on short phones.
+    const raise=gate?Math.max(0,Math.min(.452,(764-height)*.00253)):0;
+    return {position:point(eye,1.66),target:point(v,1.03-raise)};
+  }
+  const distance=Math.min(table?2.52:3.94,Math.max((table?.344:.725)/tan,(table?.408:.722)*height/(width*tan)));
+  const target:Vec3=[place.position[0]+origin[0],place.position[1]+origin[1]+(table?.823:gate?1.246:1.315),
+    place.position[2]+origin[2]+(table?.044:gate?-.29:0)];
+  const position:Vec3=[target[0]+distance*.094,target[1]+distance*(table?.794:.126),target[2]+distance*(table?.601:-.988)];
+  return {position,target};
+}
+
 const seasonPace: Record<GardenSeason,number> = {spring:1.04, summer:.92, autumn:1, winter:.82};
 export const dailyStep=(delta:number,season:GardenSeason)=>Math.max(0,Math.min(delta,.1))*seasonPace[season];
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -139,7 +172,7 @@ const turn = (from: number,to: number,v: number) => from+Math.atan2(Math.sin(to-
 
 /** The two figures share the same clock. The walker stops before turning,
  * and the listener waits for the speaker to finish. No simulation state. */
-export function dailyPose(stop: Station, seconds: number, index: number, motion: boolean) {
+export function dailyPose(stop: Station, seconds: number, index: number, motion: boolean, reply=0) {
   const {start,end,companion} = stop;
   const deltaX=end[0]-start[0], deltaZ=end[2]-start[2], length=Math.hypot(deltaX,deltaZ);
   const travel = Math.max(1.45,length/.61);
@@ -167,7 +200,11 @@ export function dailyPose(stop: Station, seconds: number, index: number, motion:
   if(t>=back-1.1) yaw = turn(restYaw,direction+Math.PI,(t-back+1.1)/1.1);
   if(t>=back+travel) yaw = turn(direction+Math.PI,direction,(t-back-travel)/1.34);
   if(index===1) yaw = turn(company+Math.PI,stop.angle,passes?.115:.28);
-  const speed = index===1 ? 0 : first.speed + second.speed;
+  // During a question the walking clock is held exactly where the visitor
+  // stopped the pair. Keep the hearer still while the speaker turns to us.
+  const attentionToGuest=reply?fade(Math.abs(reply)/.74):0;
+  if(!index&&attentionToGuest)yaw=turn(yaw,stop.angle,attentionToGuest);
+  const speed = index===1 ? 0 : (first.speed + second.speed)*(1-attentionToGuest);
   // Alternate planted feet. Each stance slides back in *local* coordinates at
   // the same speed as the body advances, with lift only on the swinging shoe.
   const steps = Math.max(2,Math.round(length/.35));
@@ -177,10 +214,12 @@ export function dailyPose(stop: Station, seconds: number, index: number, motion:
   const stride = speed*(leftSwing?1:-1)*(2*step-1);
   const reach = stride*length/(2*steps);
   const lift = speed*Math.sin(Math.PI*step)**2*.038;
-  const voice = companion && motion ? pulse(t-travel,index===0?1.04:4.06,index===0?3.82:6.8) : 0;
+  const voice = reply ? (!index&&motion?pulse(reply,.36,4.21):0) :
+    companion && motion ? pulse(t-travel,index===0?1.04:4.06,index===0?3.82:6.8) : 0;
   const attention = companion ? index===1 ? 1 : pulse(t-travel,.44,rest-.69) : 0;
   const facing = company + index*Math.PI - yaw;
-  const look = attention*Math.sin(facing)*.74;
-  const nod = companion && motion ? pulse(t-travel,index===1?3.28:6.22,index===1?4.19:7.13) : 0;
+  const look = attention*Math.sin(facing)*.74*(index?1:1-attentionToGuest);
+  const nod = reply ? (index&&motion?pulse(reply,3.34,4.3):0) :
+    companion && motion ? pulse(t-travel,index===1?3.28:6.22,index===1?4.19:7.13) : 0;
   return {position,yaw,speed,stride,voice,reach,leftSwing,lift,restTime:t-travel,look,nod};
 }

@@ -57,7 +57,7 @@ export function viewResources(){
   const planes=new WeakMap<Material,Vector4>();
   return {
     geometry:meshes.get,
-    prepare(model:Object3D){
+    prepare(model:Object3D,torso: Object3D=model){
       const heads:Mesh<BufferGeometry,MeshStandardMaterial>[]=[];
       model.traverse(m=>{
         if(!(m instanceof Mesh))return;
@@ -87,7 +87,7 @@ export function viewResources(){
             fitted.set(m.geometry,face);
           }
           m.material=face;
-          const cloth=model.getObjectByName(m.name.slice(0,-4)+'body_Woven_silk');
+          const cloth=torso.getObjectByName(m.name.slice(0,-4)+'body_Woven_silk');
           if(cloth instanceof Mesh&&cloth.geometry.boundingBox){
             const plane=planes.get(face)??new Vector4(0,0,0,1);
             planes.set(face,plane);

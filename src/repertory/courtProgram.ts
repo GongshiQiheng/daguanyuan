@@ -37,6 +37,18 @@ export type CourtProgram={
   fiction?:{fork:Variation;option:VariationTake;resume:SiteShot};
 };
 
+// Only warm a shot in the already selected programme. A chosen alternate
+// can return to the very next original beat after its verified anchor.
+export function nextInCourt(run:CourtProgram,index:number){
+  const shot=run.shots[index],next=run.shots[index+1];
+  if(!shot||!next||shot.sceneId!==next.sceneId||shot.chapter!==next.chapter||shot.placeId!==next.placeId)return;
+  if(shot.fiction?.optionId===next.fiction?.optionId)return next;
+  if(!shot.fiction||next.fiction)return;
+  const scene=run.scores[index+1].scene;
+  const anchor=scene.beats.findIndex(b=>b.id===shot.fiction!.after);
+  if(scene.id===next.sceneId&&anchor>=0&&scene.beats[anchor+1]?.id===next.beatId)return next;
+}
+
 /** No alternate beat is inserted into the quotation sequence. Re-resolve the
  * anchor and the continuation against the current, progress-filtered book. */
 function trial(book:Repertory,first:SiteShot):CourtProgram{

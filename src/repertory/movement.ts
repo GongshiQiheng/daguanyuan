@@ -8,7 +8,8 @@ import * as THREE from 'three';
 import {actorMark, between, clamp, ease, mix, type Performance, type XYZ} from './director';
 import {bedSeat, inSedan, lyingDown, tracing, writingAtDesk} from './blocking';
 import {sceneCode} from './staging';
-import {carryFolds,deliverShot,grip,layFolds,railingShot} from './oldKerchiefs';
+import {carryFolds,deliverShot,grip,layFolds,poemShot,railingShot} from './oldKerchiefs';
+import {silkBrush} from './actorInscription';
 import type {RepertoryActor} from './data';
 
 const held = (f:number) => Math.sin(Math.PI*clamp(f));
@@ -290,6 +291,7 @@ export function crease(t:number){
 }
 
 export function brushTip(p:Performance,t:number):XYZ {
+  if(p.id===poemShot)return silkBrush(t).tip;
   if(p.id===titleShot)return titleStroke(p,t);
   const z=p.set==='snow'?.92:p.set==='bridge'?.84:.748;
   const handwriting=t*11;
@@ -298,6 +300,7 @@ export function brushTip(p:Performance,t:number):XYZ {
 }
 
 export function brushHold(p:Performance,t:number):XYZ {
+  if(p.id===poemShot)return silkBrush(t).hold;
   const [x,y,z]=brushTip(p,t);
   const d=.11;
   return [x+d*Math.sin(.176),y+d*Math.cos(.176)*Math.cos(.036),z+d*Math.cos(.176)*Math.sin(.036)];

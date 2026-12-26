@@ -520,6 +520,6 @@
 |---|---|
 | data/canon/corpus/manifest.json | 8ce1dd7beb4c4bc18329c0bdb6e4054a6496fd48db69f6ddb6285cb22d4f7a20 |
 | data/canon/repertory.json | 4f0cc8287de9b40f5ee538f14646e00f0244f3dc327b0d7ca157525cd2957cbe |
-| src/repertory/director.ts | adf52ddf42cb3d101d59ddc19a3fbb33eef94bf8e007e0a052b0789959788777 |
-| src/repertory/stagePlan.ts | 7f2f6604e1c7a52af4ef09bb28c7f02d68f93f4d6411493966feb37444c4944d |
+| src/repertory/director.ts | 635332ce434a0b2f50837c9d8aeab2cb4e43e82e261b0e947d254010938ebb77 |
+| src/repertory/stagePlan.ts | 9938403eaac7dba479d86935b203b9a2d8278bcfdad72690f4e49fc6769dfbef |
 | config/playhouses.json | 7ef361329fae5ee759f227d08503bfdd8fcfd713f6a2ddecfdfbccd6114563e5 |

@@ -15,6 +15,14 @@ const portraits=new Map<string,Portrait>([
   ['wangxifeng',{lips:[17.55,-.73,1.56,   1],nose:[6.92,2.36,15.6,8.37],compactShift: .42,lowerLid:4.48,lift:1.27}],
   ['baochai',   {lips:[16.25, .91,2.06, .26],nose:[7.83,1.82,16.4,6.9 ],compactShift:-.06,lowerLid:4.44,lift:1.23}],
   ['baoyu',     {lips:[15.74, .64,2.12,-.61],nose:[8.25,1.44,17.9,6.67],compactShift:-.04,lowerLid:6.23,lift:1.43}],
+  // Measurements after fitting the web jaw. These performers have
+  // one head mesh each. Keep the existing height, side-part and pupils.
+  ['qingwen',   {lips:[15.08, .04,2.67, .61],nose:[7.41,1.97,15.7,10.1],compactShift:0,lowerLid:4.75,lift:1.42}],
+  ['xiren',     {lips:[18.20, .52,1.84, .12],nose:[8.20,2.04,16.2,5.69],compactShift:0,lowerLid:4.12,lift:1.04}],
+  ['sheyue',    {lips:[13.09, .64,2.13, .18],nose:[6.72,3.36,14.1,9.47],compactShift:0,lowerLid:4.53,lift:1.16}],
+  ['zijuan',    {lips:[15.77, .79,1.61, .16],nose:[6.63,1.64,14.6,8.84],compactShift:0,lowerLid:4.65,lift:1.21}],
+  ['xiaohong',  {lips:[15.63,1.31,1.58, .38],nose:[6.26,3.01,14.2,10.8],compactShift:0,lowerLid:4.71,lift:1.24}],
+  ['zhuier',    {lips:[12.97,1.29,1.34,-.28],nose:[6.12,2.61,13.8,9.02],compactShift:0,lowerLid:4.44,lift:1.09}],
 ]);
 
 const profile=`
@@ -120,6 +128,15 @@ const pigment=`
     diffuseColor.rgb*=1.-vec3(.119,.158,.145)*light;
     diffuseColor.rgb*=1.+vec3(-.079,.045,.089)*cheek*definition;
     roughnessFactor=min(1.,roughnessFactor+.066*light+.036*cheek*definition);
+    // The lower lid bunches with the cheek in a smile. Shift a little
+    // warmth towards the nose when holding back tears. Keep this in the
+    // expression's moving skin, never on the iris or reflective tear.
+    float flush=cheek*samplerFeeling.x+.51*ridge*samplerFeeling.x;
+    vec2 roll=(eye-vec2(2.,-10.6))/vec2(15.6,3.36);
+    roll.y-=.62*roll.x*roll.x;
+    float smile=wash(roll)*samplerSmile;
+    diffuseColor.rgb*=1.+definition*(flush*vec3(.094,-.087,-.071)+smile*vec3(.095,.132,.091));
+    roughnessFactor=max(.38,roughnessFactor-.061*definition*(smile+flush));
   }
   if(definition>0.&&x<24.&&abs(vRestFace.y-5.)<13.){
     // The two corners of the nostril rise toward the wing. A front
@@ -152,8 +169,10 @@ const pigment=`
     float turn=wash(vec2((eye.x-.62)/14.,(lower+2.36)/(1.12+.39*pixel)));
     diffuseColor.rgb*=1.-awake*turn*vec3(.083,.098,.091);
     float light=definition*(1.-samplerFeeling.z)*lid;
-    diffuseColor.rgb+=light*vec3(.072,.049,.042);
-    roughnessFactor=max(.36,roughnessFactor-.11*light);
+    float pool=wash(vec2((eye.x+6.2)/5.3,(lower-.27)/(.57+.31*pixel)));
+    float wet=(.23+samplerFeeling.x)*(1.-samplerFeeling.z)*pool*definition;
+    diffuseColor.rgb+=light*vec3(.072,.049,.042)+wet*vec3(.23,.19,.155);
+    roughnessFactor=max(.32,roughnessFactor-.11*light-.22*wet);
   }
   float u=x/lipProfile.x;
   float d=vRestFace.y-features.x-lipSeam(x);
@@ -197,7 +216,7 @@ const reflected=`
   }
 `;
 
-function defineFeatures(material:MeshStandardMaterial,fit:Portrait,compact:boolean){
+function defineFeatures(material:MeshStandardMaterial,fit:Portrait,compact:boolean,smile:{value:number}){
   const previous=material.onBeforeCompile,key=material.customProgramCacheKey();
   const arc=new Vector4(...fit.lips),nose=new Vector4(...fit.nose);
   if(compact)arc.y+=fit.compactShift;
@@ -207,14 +226,15 @@ function defineFeatures(material:MeshStandardMaterial,fit:Portrait,compact:boole
     shader.uniforms.lipProfile={value:arc};
     shader.uniforms.noseProfile={value:nose};
     shader.uniforms.lowerLid={value:fit.lowerLid};
+    shader.uniforms.samplerSmile=smile;
     const morph='#include <morphtarget_vertex>',lights='#include <lights_physical_fragment>';
     const normal='#include <defaultnormal_vertex>',output='#include <transmission_fragment>';
     shader.vertexShader=profile+relief+'uniform float samplerJaw;\n'+shader.vertexShader
       .replace(normal,contour+'\n'+normal).replace(morph,morph+'\n'+form);
-    shader.fragmentShader=profile+'uniform float lowerLid;\n'+shader.fragmentShader
+    shader.fragmentShader=profile+'uniform float lowerLid,samplerSmile;\n'+shader.fragmentShader
       .replace(lights,pigment+'\n'+lights).replace(output,reflected+'\n'+output);
   };
-  material.customProgramCacheKey=()=>key+'|portrait-profile-v2';
+  material.customProgramCacheKey=()=>key+'|portrait-profile-v3';
 }
 
 // The two eyes share one atlas and the same fitted material. Let the
@@ -271,13 +291,18 @@ export function finishExpression(model:Object3D,id:string,outfit:string){
   if(!(face instanceof Mesh)||!(lashes instanceof Mesh)||!(face.material instanceof MeshStandardMaterial))return;
   const eye=model.getObjectByName(id+'_rightEye');
   if(eye instanceof Mesh&&eye.material instanceof MeshStandardMaterial)irisContrast(eye.material);
-  defineFeatures(face.material,fit,face.geometry.attributes.position.count<10000);
-  const open={value:0};
+  const open={value:0},smile={value:0};
+  defineFeatures(face.material,fit,face.geometry.attributes.position.count<10000,smile);
   liftLid(face,open);liftLid(lashes,open);
   const amount=(shape:string)=>face.morphTargetInfluences?.[face.morphTargetDictionary?.[shape]??-1]??0;
   return ()=>{
     const ease=1-Math.min(1,Math.max(0,amount('blink')));
-    const expression=1-.53*amount('surprise')-.61*amount('sorrow')-.42*amount('smile');
-    open.value=.001*fit.lift*ease*ease*Math.max(0,expression);
+    smile.value=amount('smile');
+    const expression=1-.53*amount('surprise')-.61*amount('sorrow')-.42*smile.value;
+    // The upper eyelid follows the iris down to a letter, book or hem.
+    // Use exactly the same travel for skin and lashes, fading to the
+    // authored closure at a full blink. The actual optical axes stay put.
+    const pitch=Math.max(-.124,Math.min(.287,eye?.rotation.x??0));
+    open.value=.001*ease*ease*(fit.lift*Math.max(0,expression)-pitch*(pitch>0?7.9:3.1));
   };
 }

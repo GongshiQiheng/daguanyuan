@@ -1,3 +1,4 @@
+import {threadInputs,validateGardenThread} from './validate-garden-thread.mjs';
 import {createHash} from 'node:crypto';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {runnerImport} from 'vite';
@@ -180,6 +181,7 @@ for (const {chapter,paragraphs} of corpus.chapters) {
     sourceParagraphs.set(id,text);
   });
 }
+const thread=validateGardenThread(data);
 const sourceHashes = paths => [
   '| 文件 | SHA-256 |',
   '|---|---|',
@@ -662,6 +664,14 @@ const summary = [
     'src/repertory/creekArrival.ts','src/repertory/manuscript.ts',
     'src/scene/CourtCast.tsx','src/scene/courtAssets.ts','src/scene/interiorSets.ts','src/scene/studyScale.ts','src/scene/studyObjects.ts',
     'src/repertory/courtProgram.ts']),
+  '',
+  '## 网站亲历与另演',
+  '',
+  '《一声叩门》《留一扇门》、回园复访与《散社以后》共核对 '+thread.anchors+' 个剧情取材位置，连同第五十一回袭人衣色的参照共涉及 '+thread.chapters+' 回正文。复演、借景、玩家分支与后果不另计入原著场次、镜数和园中镜数。原文偏移、章节摘要值与暂借舞台的地点性质由 `npm run verify` 逐项核验。',
+  '',
+  ...sourceHashes([...threadInputs,'scripts/validate-garden-thread.mjs',
+    'src/fate/program.ts','src/fate/burial.ts','src/fate/slope.ts','src/fate/laterProgram.ts','src/fate/witnessProgram.ts',
+    'src/repertory/actorMaidSilk.ts','src/fate/sequel.ts','src/fate/echoWorld.ts','src/simulation/threadEncore.ts','src/journey/life/encounters.ts']),
   '',
   '## 原创小景的独立记录',
   '',

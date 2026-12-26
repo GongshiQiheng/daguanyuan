@@ -24,7 +24,7 @@ export {stagePlan, setFor, canPerform, type Performance, type SetId} from './sta
 export function propState(p: Performance, t: number) {
   const name = p.beat.id;
   return {
-    gate: p.id==='cheng120.111.revisit/moment'?ease(t,.644,.797):doorPosition(p,t)??(p.set === 'gate' && name === 'part' ? 1-ease(t, .75, 1) : 0),
+    gate: p.id==='cheng120.111.revisit/moment'?ease(t,.644,.797):p.siteGate?.(t)??doorPosition(p,t)??(p.set === 'gate' && name === 'part' ? 1-ease(t, .75, 1) : 0),
     window: altWindow(p,t)??(name === 'open' && p.set === 'pavilion' ? ease(t, .28, .88) :
       p.id==='original80.027.visitors/moment'||p.set === 'bamboo' || name === 'pretend' || name === 'believe' ? 1 : 0),
     chest: name === 'open' && p.scene.id.endsWith('search-chest') ? ease(t, .3, .85) : name === 'empty' ? 1 : 0,
@@ -51,7 +51,7 @@ function ordinaryPosition(p: Performance, a: RepertoryActor): [number, number] {
 }
 /** Pure blocking: reconstruct any frame without reversing a world command. */
 export function actorMark(p: Performance, a: RepertoryActor, t: number): PoseMark {
-  const mark=p.demoBlocking?.(a,t);
+  const mark=p.siteMark?.(a,t)??p.demoBlocking?.(a,t);
   if(mark)return mark;
   const b = p.beat.id;
   if(p.scene.id===morning.id)return morningMark(b,t);
@@ -134,8 +134,10 @@ export function actorMark(p: Performance, a: RepertoryActor, t: number): PoseMar
   if (p.set === 'gate') {
     if (b === 'part') {
       if (a.id === 'daiyu') return forward(1.70, 1.32, -1.85, 0, -.24);
-      if (a.id === 'baoyu') return forward(-.44, -.27, .36);
-      if (a.id === 'xiren') return forward(.61, -.43, -.48);
+      // Retreat clear of the inward swing once the guest crosses the
+      // threshold. The leaves are just over a metre from pivot to edge.
+      if (a.id === 'baoyu') return forward(-.44, -.27-1.042*ease(t,.314,.766), .36,between(t,.314,.766));
+      if (a.id === 'xiren') return forward(.61-.128*ease(t,.396,.772), -.43-.87*ease(t,.396,.772), -.48,between(t,.396,.772));
       return forward(-1.96*ease(t,.42,.94), -.08+1.91*ease(t,.02,.78), -.51, between(t,0,.94));
     }
     if (b === 'call-2') return forward(-.39, -.78, .90, 0, .21-.35*ease(t), .04);

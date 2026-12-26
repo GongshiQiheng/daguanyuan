@@ -25,6 +25,27 @@ function SilkLantern() {
   </>;
 }
 
+// Rolled hems are visible from the courtyard. The individual inked verses
+// are painted only on the full-size unfolded silk at the writing desk.
+function FoldedSilk({ink}:{ink:boolean}){
+  return <group name={ink?'silk-inscribed':'silk-plain'}>
+    {[-1,1].map(s=><group key={s} position={[s*.007,s*.011,0]} rotation-y={s*.047}>
+      <mesh><boxGeometry args={[.304,.021,.187]}/><meshStandardMaterial color={s>0?'#fff2da':'#dcc8ad'}/></mesh>
+      <mesh position={[0,.005,.096]} rotation-z={Math.PI/2}>
+        <cylinderGeometry args={[.006,.006,.304,7]}/><meshStandardMaterial color={s>0?'#c3937e':'#899f94'}/>
+      </mesh>
+    </group>)}
+    {ink&&<mesh position-y={.023} rotation-x={-Math.PI/2}>
+      <planeGeometry args={[.229,.132]}/><SilkInk/>
+    </mesh>}
+  </group>;
+}
+
+function SilkInk(){
+  const map=usePaper(false);
+  return <meshStandardMaterial map={map}/>;
+}
+
 export function HeldObject({item,holder,elapsed,motion}: Timing & {item:DailyObject; holder:RefObject<Group|null>}) {
   const phase=useRef(0);
   useFrame(()=>{
@@ -41,6 +62,7 @@ export function HeldObject({item,holder,elapsed,motion}: Timing & {item:DailyObj
     {item==='sprig' && <Osmanthus/>}
     {item==='basin' && <WashBasin/>}
     {item==='hoop' && <Needlework elapsed={elapsed} motion={motion}/>}
+    {(item==='fold'||item==='inked')&&<FoldedSilk ink={item==='inked'}/>}
   </group>;
 }
 

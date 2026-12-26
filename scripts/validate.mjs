@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {z} from 'zod';
 import {editionCatalogSchema, editionIds} from '../src/data/editions.ts';
 import {ensembleCards} from './ensemble-cards.mjs';
+import {validateGardenThread} from './validate-garden-thread.mjs';
 import {validateEnsemble80} from './validate-ensemble80.mjs';
 import {validateVariations} from './validate-repertory-variations.mjs';
 import {validateMorning,validateRepertory} from './validate-repertory.mjs';
@@ -24,6 +25,8 @@ const motifData=read('data/canon/repertory-motifs.json');
 const motifReport=validateRepertoryMotifs(motifData);
 assert(motifReport.motifs>=12&&motifReport.nodes>=67,'object trails and original text offsets');
 const book=read('data/canon/repertory.json'),fiction=read('data/canon/repertory-variations.json');
+const thread=validateGardenThread(book);
+assert(thread.anchors===21&&thread.chapters===11,'garden thread and encore source passages');
 const {shots:gardenShots,programs:gardenPrograms}=z.strictObject({
  reviewStatus:z.literal('staging_checked'),kind:z.literal('interpretive'),
  programs:z.record(ids,ids.max(12)),

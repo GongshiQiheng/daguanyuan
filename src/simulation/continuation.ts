@@ -8,6 +8,7 @@ import {sceneSource, validContinuationResult} from '../../server/continuation.mj
 import {continuationResultSchema, type NarrativeProvider, type StorySource} from './continuationTypes';
 import {agentIds, type Agent, type AgentId, type Journal, type Memory, type SceneExecutor, type WorldState} from './types';
 import {addMemory, appendSnapshot, branchOrigin, clockLabel, clone, currentBranch, currentWorld, createWorld} from './world';
+import {threadContinuation} from './threadEncore';
 import {perceive} from './perception';
 import {validateAction} from './rules';
 
@@ -81,7 +82,7 @@ export function continuationPayload(journal:Journal,data:CanonData){
  const id=journal.editionId??'original80',scene=currentScene(data,id,world);
  const playback=isBookPlayback(journal),branch=currentBranch(journal),origin=branchOrigin(branch);
  if(c.source.sceneId!==scene?.id||c.source.through!==(scene?.chapter??80)||scene&&(journal.active!=='if'||c.source.imported||c.playbackChapter||c.ensemble||c.episodes.some(e=>e.sourceChapter)))throw Error('前情与当前画卷不符。请从对应画卷重新入局，原进度会保留。');
- const inactive=scene?.seed.inactiveAgents??[];
+ const inactive=scene?.seed.inactiveAgents??[],table=scene?threadContinuation(world):undefined;
  const edition=editionFor(id,data.editionCatalog);
  return {edition:scene?{id,title:edition.title}:edition,source:scene?sceneSource(scene):c.source.imported?{...c.source,label:'自选私人前情'}:c.source,mode:playback?'playback' as const:'creative' as const,...(playback?{nextChapter:(c.playbackChapter??80)+1}:{}),direction:playback?'':c.direction,memory:c.memory,threads:c.threads,history:c.episodes.map(({number,title,narrative,causality,sourceChapter})=>({number,title,narrative,causality,...(sourceChapter?{sourceChapter}:{})})),
  ...(c.ensemble?{ensemble:clone(c.ensemble)}:{}),branchCondition:scene&&!branch.intervention?`从第${scene.chapter}回画卷当下另作选择`:branch.prompt,
@@ -89,8 +90,10 @@ export function continuationPayload(journal:Journal,data:CanonData){
  householdState:world.world,
  stageActors:agentIds.map(id=>{
    const a=world.agents[id],goal=scene&&!c.sequence?scene.seed.agents.find(seed=>seed.id===id)?.goal:'';
+   const promise=!c.sequence&&table?.goals[id];
    return {id,name:a.name,alive:!inactive.includes(id)&&a.alive,personality:a.personality,mood:a.mood,
-     memories:actorMemories(a,scene,c.sequence),task:scene||c.sequence?a.story?.task||goal||'':'',
+     memories:[...actorMemories(a,scene,c.sequence),...(table?.memories(id)??[])],
+     task:scene||c.sequence?promise||a.story?.task||goal||'':'',
      directives:world.directives.filter(d=>d.agent===id)};
  }),
  places:data.places.filter(p=>data.manifest.pathNodes.some(n=>n.id===p.id)).map(p=>({id:p.id,name:p.name}))};

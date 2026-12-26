@@ -24,7 +24,7 @@ import {poseDailyHands} from './dailyGestures';
 
 type Stop = NonNullable<ReturnType<typeof dailyStop>>;
 type Pose = ReturnType<typeof dailyPose>;
-type Props = {manifest: Manifest; season: GardenSeason};
+type Props = {manifest: Manifest; season: GardenSeason;station?:Stop;answering?:boolean};
 
 function prepareFigure(source: THREE.Object3D, id: string,empty:boolean) {
   const model = cloneActorRig(source), rig: Record<string,THREE.Object3D> = {};
@@ -105,14 +105,34 @@ function prepareFigure(source: THREE.Object3D, id: string,empty:boolean) {
   return {model,rig,animate,headY,scale,dispose(){finish.dispose();surfaces.dispose();disposeActorRig(model)}};
 }
 
+/** The two labels share a traversal only for this render. The list is
+ * local to the visiting group and cannot retain a previous courtyard. */
+export function labelWalls(){
+  const walls:THREE.Mesh[]=[];
+  let lastFrame:number|undefined;
+  return ({scene,gl}:RootState)=>{
+    const frame=gl?.info.render.frame;
+    if(frame!==undefined&&frame===lastFrame)return walls;
+    lastFrame=frame;
+    walls.length = 0;
+    scene.traverseVisible(o=>{
+      if (!(o instanceof THREE.Mesh) || o instanceof THREE.InstancedMesh) return;
+      const m = o.material;
+      if (o instanceof THREE.BatchedMesh && (!m.userData?.architecturalRole || m.userData.deliveryPigment)) return;
+      if ((m.userData?.referenceFinished || m.userData?.architecturalRole) && /wood|plaster|tile|roof|wall|screen|stone|paper|thatch|brick|jade/i.test(m.name)) walls.push(o);
+    });
+    return walls;
+  };
+}
+
 /** Hide the DOM button behind walls and screens when the visitor orbits.
  * Skip instanced vegetation, the batched overview and all character rigs. */
-export function labelSightline(headY:number) {
+export function labelSightline(headY:number,walls=labelWalls()) {
   const origin = new THREE.Vector3(),head = new THREE.Vector3(),screen = new THREE.Vector3();
-  const ray = new THREE.Raycaster(), walls: THREE.Mesh[] = [];
+  const ray = new THREE.Raycaster(), hits:THREE.Intersection[]=[];
   let checked = -Infinity, visible = false;
   return (state: RootState, figure: THREE.Group, label: HTMLButtonElement, neighbor?: Vec3) => {
-    const {camera,scene,size} = state;
+    const {camera,size} = state;
     figure.getWorldPosition(head);
     head.y += headY;
     camera.getWorldPosition(origin);
@@ -121,22 +141,16 @@ export function labelSightline(headY:number) {
     const now=performance.now();
     if (now-checked>=250 || origin.distanceToSquared(ray.ray.origin)>.01) {
       checked = now;
-      walls.length = 0;
-      scene.traverseVisible(o=>{
-        if (!(o instanceof THREE.Mesh) || o instanceof THREE.InstancedMesh) return;
-        const m = o.material;
-        if (o instanceof THREE.BatchedMesh && (!m.userData?.architecturalRole || m.userData.deliveryPigment)) return;
-        if ((m.userData?.referenceFinished || m.userData?.architecturalRole) && /wood|plaster|tile|roof|wall|screen|stone|paper|thatch|brick|jade/i.test(m.name)) walls.push(o);
-      });
       ray.far = origin.distanceTo(head)-.06;
       ray.set(origin,screen.copy(head).sub(origin).normalize());
-      visible = ray.intersectObjects(walls,false).length===0;
+      visible = !walls(state).some(wall=>ray.intersectObject(wall,false,hits).length>0);
+      hits.length=0;
     }
     screen.copy(head).project(camera);
     const x = screen.x;
     let offset = 0;
     if (neighbor) {
-      const otherX = screen.copy(head).add(new THREE.Vector3(...neighbor)).project(camera).x;
+      const otherX = screen.fromArray(neighbor).add(head).project(camera).x;
       const separation = (x-otherX)*size.width*.5;
       offset = Math.sign(separation || 1)*Math.max(0,39-Math.abs(separation)/2);
     }
@@ -147,8 +161,8 @@ export function labelSightline(headY:number) {
   };
 }
 
-type FigureProps = {stop: Stop; index: number; motion: boolean; elapsed: RefObject<number>};
-function Figure({stop,index,motion,elapsed}: FigureProps) {
+type FigureProps = {stop: Stop; index: number; motion: boolean; elapsed: RefObject<number>;walk:RefObject<number>;reply:RefObject<number>;walls:ReturnType<typeof labelWalls>};
+function Figure({stop,index,motion,elapsed,walk,reply,walls}: FigureProps) {
   const id = stop.people[index],url = actorURL(id);
   const source = useGLTF(url,import.meta.env.BASE_URL+'draco/').scene;
   useStageResource(url,source,'actor');
@@ -158,11 +172,11 @@ function Figure({stop,index,motion,elapsed}: FigureProps) {
   const holder = useRef<THREE.Group>(null);
   const name = useGarden(s=>s.data?.characters.find(p=>p.id===id)?.name) ?? dailyGuestName(id);
   const labels = useGarden(s=>s.labels);
-  const updateLabel = useMemo(()=>labelSightline(figure.headY),[figure.headY]);
+  const updateLabel = useMemo(()=>labelSightline(figure.headY,walls),[figure.headY,walls]);
   const inspect = ()=>revisit({personId:id,library:true});
   const update = () => {
-    const pose = dailyPose(stop,elapsed.current,index,motion);
-    const other=stop.companion&&dailyPose(stop,elapsed.current,1-index,motion);
+    const pose = dailyPose(stop,walk.current,index,motion,reply.current);
+    const other=stop.companion&&dailyPose(stop,walk.current,1-index,motion,reply.current);
     if (group.current) {
       group.current.position.fromArray(pose.position);
       group.current.rotation.y = pose.yaw;
@@ -205,8 +219,9 @@ class Arrival extends Component<{stop: Stop; children: ReactNode},{failed:boolea
   }
 }
 
-function DailyGroup({stop,season}:{stop: Stop;season: GardenSeason}) {
-  const elapsed = useRef(0);
+function DailyGroup({stop,season,answering}:{stop: Stop;season: GardenSeason;answering:boolean}) {
+  const elapsed = useRef(0),walk=useRef(0),reply=useRef(0);
+  const walls=useMemo(labelWalls,[]);
   const motionSetting = useGarden(s=>s.motion);
   const [reduced,setReduced] = useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const motion = motionSetting && !reduced;
@@ -225,17 +240,23 @@ function DailyGroup({stop,season}:{stop: Stop;season: GardenSeason}) {
     return ()=>window.clearInterval(timer);
   },[invalidate,motion]);
   useFrame((_,delta)=>{
-    if (motion && !document.hidden && !useReplay.getState().request) elapsed.current += dailyStep(delta,season);
+    if(!motion){reply.current=answering?1:0;return;}
+    if(document.hidden||useReplay.getState().request)return;
+    const step=dailyStep(delta,season);
+    elapsed.current+=step;
+    if(answering)reply.current=Math.abs(reply.current)+step;
+    else if(reply.current)reply.current=Math.min(0,-Math.min(.74,Math.abs(reply.current))+step);
+    else walk.current+=step;
   },-4);
   return <>
-    {stop.people.map((id,index)=><Figure key={id} {...{stop,index,motion,elapsed}}/>)}
+    {stop.people.map((id,index)=><Figure key={id} {...{stop,index,motion,elapsed,walk,reply,walls}}/>)}
     {stop.objects[0]==='leaf' && <PoemSheet {...{stop,elapsed,motion}}/>}
   </>;
 }
 
-export default function GardenDaily({manifest,season}:Props) {
+export default function GardenDaily({manifest,season,station,answering=false}:Props) {
   const id = useGarden(s=>s.selectedPlaceId), time = useGarden(s=>s.timeOfDay);
-  const place = manifest.places.find(p=>p.id===id), stop = dailyStop(id,time);
+  const place = manifest.places.find(p=>p.id===id), stop = station??dailyStop(id,time);
   const key=stop?.people.join(',')??'';
   useLayoutEffect(()=>{
     if(key)return reserveStage(key.split(',').map(id=>actorURL(id)));
@@ -243,7 +264,7 @@ export default function GardenDaily({manifest,season}:Props) {
   if (!place || !stop) return null;
   return <group position={place.position} name={'garden-daily-'+id}>
     <Arrival key={id+'-'+time} stop={stop}>
-      <Suspense fallback={null}><DailyGroup stop={stop} season={season}/></Suspense>
+      <Suspense fallback={null}><DailyGroup stop={stop} season={season} answering={answering}/></Suspense>
     </Arrival>
   </group>;
 }

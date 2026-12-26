@@ -10,6 +10,7 @@ import {StoryButton,DreamButton} from './StoryHost';
 import {GalleryButton} from './ReferenceExperience';
 import AccessGate from './AccessGate';
 import Disclosure from './Disclosure';
+import ProgressEntry from '../progress/entry';
 
 export default function WorkspaceHeader() {
   const garden = useGarden(), sim = useSimulation();
@@ -50,7 +51,7 @@ export default function WorkspaceHeader() {
         <AccessGate/>
         <p>游园、循迹和原著重游可直接打开。在线推演、互动与作画共用此口令。</p>
       </Disclosure>
-      <Disclosure className="workspace-more" label={<><Menu size={18}/><span>更多</span></>}>
+      <Disclosure className="workspace-more" name="更多" label={<><Menu size={18}/><span>更多</span></>}>
         <section aria-label="资料与设置">
           <button onClick={()=>showBook()}><ScrollText size={17}/>循迹入戏</button>
           <p className="menu-label">红楼资料</p>
@@ -59,6 +60,7 @@ export default function WorkspaceHeader() {
           <StoryButton/><DreamButton/><GalleryButton/>
           <p className="menu-label">偏好与帮助</p>
           <button onClick={() => useGarden.setState({settingsOpen: true, sourcesOpen: false})}><Settings2 size={17}/>游园设置</button>
+          <ProgressEntry/>
           <button onClick={() => useGarden.setState({sourcesOpen: true, settingsOpen: false})}><Info size={17}/>来源与说明</button>
           <a href="./reading.html"><BookOpen size={17}/>轻量阅读</a>
           <p className="version-boundary">{edition.boundary}<br/>不同版本分别存档，推演内容为虚构。</p>

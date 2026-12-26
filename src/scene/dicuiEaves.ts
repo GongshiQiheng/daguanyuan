@@ -46,15 +46,17 @@ export function dicuiEaves(g:Inlay,compact:boolean){
       [1.677*cos(a),4.887,1.677*sin(a)],[0,-a,0]);
   }
   g.box([0,5.022,0],[10.46,.162,10.46],'#623322');
-  // Secure the jade loops which otherwise stop short of both sides of
-  // the original Sunwen rail. Retain the four open bays and the lake view.
+  // The Sunwen layer (including its posts) streams independently after a
+  // cut. Give the screen its own continuous frame, sleeved just outside
+  // those posts. The original jade loops still fit into the four open bays.
   for(const s of [-1,1]){
     const x=s*3.1;
-    g.box([x,1.289,0],[.154,.029,5.32],cedar);
-    g.box([x,1.264,0],[.141,.012,5.27],brass);
+    g.box([x,1.243,0],[.154,.121,5.32],cedar);
+    g.box([x,1.264,0],[.16,.012,5.27],brass);
+    g.box([x,.631,0],[.133,.09,5.28],pine);
     for(const j of [-2,-1,0,1,2]){
       const z=1.3*j;
-      g.box([x,.67,z],[.141,.14,.158],pine);
+      g.box([x,.901,z],[.128,.619,.136],pine);
       g.box([x,1.152,z],[.134,.075,.172],cedar);
       if(!compact)g.box([x,1.116,z],[.138,.016,.179],brass);
       for(const t of [-1,1])if(Math.abs(j+t)<=2){

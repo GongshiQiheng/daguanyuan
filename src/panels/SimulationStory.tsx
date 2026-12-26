@@ -8,6 +8,7 @@ import {isBookPlayback,playbackComplete} from '../simulation/continuation';
 import {branchOrigin,currentBranch} from '../simulation/world';
 import {editionFor} from '../data/editions';
 import {useGarden} from '../state/store';
+import {isThreadWorld,threadHistory,threadTurn} from '../simulation/threadEncore';
 import {useSimulation} from '../simulation/store';
 import type {Journal,WorldState} from '../simulation/types';
 
@@ -95,7 +96,17 @@ export default function SimulationStory({world,busy}:{world:WorldState;busy:bool
    <p>旧版在本幕挂接了第 80 回的私人前情。它将留在原档中，不会在本幕发送。可另开一条画卷分支。</p>
    <button type="button" className="sim-export" disabled={busy} onClick={()=>s.enterStory(scene!,false)}>保留本线，重新入局</button>
   </div>}
-  {branch&&!episodes.length&&!lockedSource&&<div className="sim-branch-empty"><h3>分支已开启，新的故事还未发生</h3><p>点击「推演这个如果」，看这个改变怎样影响人物的选择。</p><span>不会改写主故事，也不预设这个如果的结局。</span></div>}
+  {branch&&!episodes.length&&!lockedSource&&isThreadWorld(world)&&<div className="sim-branch-empty">
+    <h3>散社以后 · 已走 {threadHistory(world).length} / 4 轮</h3>
+    <p>「本地对话」可免口令玩完。选择在线推演会使用当前分支的前情，请先确认访问口令和推演设置。</p>
+    {threadTurn(world)&&<p>在线推演进入下一段后，这一席话会结束。想保留这个时点，可以先另开一线。</p>}
+    <button type="button" className="sim-branch-button" disabled={busy} onClick={()=>{
+      s.focus(threadTurn(world)??'daiyu');
+      useSimulation.setState({recordView:'participate',participationView:'choice'});
+    }}>回到本地对话</button>
+    {threadHistory(world).map((e,i)=><p key={e.id}>{i+1} · {e.outcome}</p>)}
+  </div>}
+  {branch&&!episodes.length&&!lockedSource&&!isThreadWorld(world)&&<div className="sim-branch-empty"><h3>分支已开启，新的故事还未发生</h3><p>点击「推演这个如果」，看这个改变怎样影响人物的选择。</p><span>不会改写主故事，也不预设这个如果的结局。</span></div>}
   {canReplay&&s.journal&&<StoryHistory journal={s.journal}/>}
   {!playback&&<EnsemblePicker world={world} fork={origin?.sequence} busy={busy||!!s.preview}/>}
   {episodes.slice().reverse().map((r,i)=><article ref={i===0?newest:undefined} key={r.number}><small>{branch?`IF 分支${origin?.sequence!==undefined?` · 第${r.number-origin.sequence}段`:''}`:r.sourceChapter?`原文演绎 · 第${r.sourceChapter.chapter}回`:`第${r.number}段`}</small><h4>{r.title}</h4><div className="sim-narrative">{r.narrative.split(/\n+/).map((p,i)=><p key={i}>{p}</p>)}</div>{(r.shots?.length||r.ensembleActions?.length)&&canReplay&&s.journal?<SavedReplayButton journal={s.journal} number={r.number}/>:null}

@@ -179,10 +179,8 @@ function WrittenLeaf(props:Shot){
   });
   const z=brushTip(props.score,0)[2]+.076;
   return <group name="writing-paper">
-    {props.score.id!==poemShot&&<>
-      <mesh position={[.046,.775,z]}><boxGeometry args={[.401,.008,.246]}/><meshStandardMaterial color="#f7e8cb"/></mesh>
-      {[-1,1].map(i=><mesh key={i} position={[.046,.779,z+.111*i]}><boxGeometry args={[.38,.001,.003]}/><meshStandardMaterial color="#b49a71"/></mesh>)}
-    </>}
+    <mesh position={[.046,.775,z]}><boxGeometry args={[.401,.008,.246]}/><meshStandardMaterial color="#f7e8cb"/></mesh>
+    {[-1,1].map(i=><mesh key={i} position={[.046,.779,z+.111*i]}><boxGeometry args={[.38,.001,.003]}/><meshStandardMaterial color="#b49a71"/></mesh>)}
     <instancedMesh key={props.score.id} ref={strokes} args={[undefined,undefined,values.length]} frustumCulled={false}>
       <boxGeometry/><meshStandardMaterial color="#372720"/>
     </instancedMesh>
@@ -238,7 +236,7 @@ export function StageObjects(props:Shot) {
     {p.scene.id.endsWith('flower-lots')&&<><LotTube/><Lot {...props}/></>}
     {p.scene.id.endsWith('062.skirt')&&<FoldedSkirt {...props}/>}
     {p.set==='stream'&&b==='water'&&<Pebble {...props}/>}
-    {writingAtDesk(p)&&p.id!=='original80.064.revisit/moment'&&<WrittenLeaf {...props}/>}
+    {writingAtDesk(p)&&p.id!==poemShot&&p.id!=='original80.064.revisit/moment'&&<WrittenLeaf {...props}/>}
     {p.scene.id.endsWith('poetry-club')&&['timer','transcribe','first-drafts','finish'].includes(b)&&<IncenseSmoke {...props}/>}
   </>;
 }

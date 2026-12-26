@@ -1,3 +1,5 @@
+import {isThreadWorld} from '../simulation/threadEncore';
+import {beginThread} from '../fate/entry';
 import {showAccess} from './AccessGate';
 import {Moments,TryFiction,Unlock} from '../journey/TurningPoints';
 import SimulationSaves from './SimulationSaves';
@@ -20,14 +22,18 @@ import Disclosure from './Disclosure';
 import {isBookPlayback} from '../simulation/continuation';
 
 export const EXAMPLE_IF = '如果宝玉提前知道贾府准备让他迎娶薛宝钗，会发生什么？';
-const topics = [{label: '宝玉提前知情', text: EXAMPLE_IF}, {label: '黛玉安心静养', text: '如果黛玉暂时放下忧虑，心境平静下来，会如何与宝玉相处？'}, {label: '贾府周转困难', text: '如果贾府财力大减，凤姐面对收支困难会如何应对？'}];
+const examples = [{label: '宝玉提前知情', text: EXAMPLE_IF}, {label: '黛玉安心静养', text: '如果黛玉暂时放下忧虑，心境平静下来，会如何与宝玉相处？'}, {label: '贾府周转困难', text: '如果贾府财力大减，凤姐面对收支困难会如何应对？'}];
 const actions: Record<string, string> = {move: '沿路行走', visit: '前去拜访', talk: '交谈', observe: '观望', rest: '休息', read: '读书', write: '写字', wait: '等候'};
 const kinds: Record<string, string> = {rule: '规则校验', relationship: '关系变化', intervention: '假设条件', dialogue: '对话', player: '你的托付', reflection: '人物自省', action: '行动', conversation: '你们的交谈', choice: '你的抉择', gathering: '园中小聚'};
 
 export default function SimulationPanel() {
   const s = useSimulation(), data = useGarden(state => state.data);
   const limit=useGarden(state=>state.spoilerLimit),hidden=useWorldHidden();
-  const [prompt, setPrompt] = useState(EXAMPLE_IF);
+  const [draft, setPrompt] = useState<string>();
+  const topics=limit===null?examples:examples.slice(1,2);
+  // Update a preset immediately when the reading cap changes, including
+  // on an already open branch composer. Preserve a player's own text.
+  const prompt=draft===undefined||limit!==null&&examples.some(t=>t.text===draft)?topics[0].text:draft;
   const [config, setConfig] = useState<{configured: boolean; needsToken?: boolean; modelLabel?: string} | null>(null);
   const [configError, setConfigError] = useState(false), [configAttempt, setConfigAttempt] = useState(0);
   const [expanded, setExpanded] = useState(false);
@@ -89,14 +95,16 @@ export default function SimulationPanel() {
     </aside>;
   }
   const playback=isBookPlayback(s.journal),isIf=s.journal.active==='if';
+  const local=isIf&&!s.ifComposerOpen&&isThreadWorld(world);
+  const playing=local&&view==='participate';
   const status = s.phase === 'conversing' ? `${world.agents[s.actor ?? 'baoyu'].name}正在回应…` : s.paused ? '已暂停 · 可继续或撤销本步' : s.phase === 'parsing' ? s.readingProgress || '正在解析假设条件…' : s.phase === 'reviewing' ? '正在核对前情、时间顺序与人物状态…' : s.phase === 'deciding' ? (playback?`正在根据原文演绎第${(world.continuation?.playbackChapter??80)+1}回…`:'正在根据前情推演下一段故事…') : s.phase === 'executing' ? `${world.agents[s.actor!].name}正在${actions[world.agents[s.actor!].currentAction?.action ?? 'wait']}…` : s.automatic ? '自动推演中' : `故事已记至第 ${world.tick} 步`;
-  return <aside className={'simulation-panel ' + (expanded ? 'expanded' : '') + (s.ifComposerOpen ? ' composing' : '')+(isIf&&!s.ifComposerOpen?' if-world':'')} aria-label="世界推演控制台" hidden={s.immersive}>
-    <div className="sim-heading"><div><h2 tabIndex={-1} ref={heading}>{s.ifComposerOpen?'开启 IF 分支':isIf?'IF 世界':'世界推演'}</h2></div><button className="sim-expand" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? '返回园景' : '专注阅读'}</button></div>
-    {!s.ifComposerOpen && <div className="sim-primary-dock"><SimulationRunControls/>{(busy||s.paused||s.automatic)&&<div className="sim-status"><p role="status">{status}</p>{busy && <button onClick={s.cancel}>撤销本步</button>}</div>}</div>}
+  return <aside className={'simulation-panel ' + (expanded ? 'expanded' : '') + (s.ifComposerOpen ? ' composing' : '')+(isIf&&!s.ifComposerOpen?' if-world':'')+(playing?' sim-after-poetry':'')} aria-label="世界推演控制台" hidden={s.immersive}>
+    <div className="sim-heading"><div><h2 tabIndex={-1} ref={heading}>{s.ifComposerOpen?'开启 IF 分支':playing?'散社以后':isIf?'IF 世界':'世界推演'}</h2></div>{playing&&<button className="sim-return-thread" disabled={busy} onClick={()=>{s.toggle();beginThread()}}>回到入戏</button>}<button className="sim-expand" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? '返回园景' : '专注阅读'}</button></div>
+    {!s.ifComposerOpen && (!playing||busy||s.automatic) && <div className="sim-primary-dock"><SimulationRunControls/>{(busy||s.paused||s.automatic)&&<div className="sim-status"><p role="status">{status}</p>{busy && <button onClick={s.cancel}>撤销本步</button>}</div>}</div>}
     <div className="sim-scroll" ref={scroll}>
       {s.error && (s.ifComposerOpen || !(view === 'participate' && s.participationView === 'chat')) && <div className="sim-error" role="alert">{s.error}<button aria-label="关闭推演提示" onClick={() => useSimulation.setState({error: ''})}><X size={14}/></button></div>}
       {s.storageNotice && <p className="sim-error" role="status">{s.storageNotice}</p>}
-      {!s.ifComposerOpen&&isIf&&<SimulationBranch branch={branch} busy={busy}/>}
+      {!s.ifComposerOpen&&isIf&&!playing&&<SimulationBranch branch={branch} busy={busy}/>}
       {s.ifComposerOpen ? <div className="if-composer">
         <TryFiction/><div className="if-fork-map"><span>当前故事{world.storyNodeId?' · 第'+world.storyChapter+'回画卷':world.continuation?.sequence?` · 第${world.continuation.sequence}段`:' · 第80回结束'}</span><GitBranch size={18}/><strong>你的新分支</strong></div>
         <form className="sim-if" onSubmit={e => { e.preventDefault(); if(!s.accessToken)showAccess();else void s.createIf(prompt); }}>
@@ -109,7 +117,7 @@ export default function SimulationPanel() {
 
         {busy ? <div className="sim-status"><p role="status">{status}</p><button onClick={s.cancel}>取消解析</button></div> : <button className="sim-text-action" onClick={() => useSimulation.setState({ifComposerOpen: false})}>返回当前故事</button>}
       </div> : <>
-      <div className="sim-tabs" role="group" aria-label="推演记录分类">{([['events', isIf?'分支故事':'园中纪事'], ['participate', '入局互动']] as const).map(([key, label]) => <button key={key} aria-pressed={view === key} onClick={() => useSimulation.setState({recordView: key, ...(key === 'participate' ? {automatic: false} : {})})}>{label}</button>)}
+      <div className="sim-tabs" role="group" aria-label="推演记录分类">{([['events', local?'在线续演':isIf?'分支故事':'园中纪事'], ['participate', local?'本地对话':'入局互动']] as const).map(([key, label]) => <button key={key} aria-pressed={view === key} onClick={() => useSimulation.setState({recordView: key, ...(key === 'participate' ? {automatic: false} : {})})}>{label}</button>)}
         <Disclosure className="sim-records-more" label={<span>{({people: '人物心迹', flow: '消息流转', worlds: '世界线', history: '时间快照'} as Record<string,string>)[view] ?? '更多记录'}</span>}>{([['people', '人物心迹'], ['flow', '消息流转'], ['worlds', '世界线'], ['history', '时间快照']] as const).map(([key, label]) => <button key={key} aria-pressed={view === key} onClick={() => useSimulation.setState({recordView: key})}>{label}</button>)}</Disclosure>
       </div>
       {view === 'participate' && <SimulationParticipation world={world} data={data}/>}

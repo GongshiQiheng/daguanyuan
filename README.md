@@ -1,12 +1,12 @@
 # 大观园 · 入梦
 
-在三维大观园中循景读《红楼梦》。可从一回、一处院落或一位人物进入演出，回到原文看选段，也能沿故事线追看一件物品或一段关系。
+[从怡红院的一声叩门开始](https://daguanyuan.inspiralai.com/#story=knock)。门外是黛玉，门里是晴雯。你替一个人答的话，换一个人再听，未必还是原来的意思。两卷故事可以在网页直接玩完。
 
 [在线游园](https://daguanyuan.inspiralai.com/) · [翻卷选戏](https://daguanyuan.inspiralai.com/#entry-book) · [展开园图](https://daguanyuan.inspiralai.com/#entry-map) · [回话](https://daguanyuan.inspiralai.com/#if=reply) · [寒塘寻鹤](https://daguanyuan.inspiralai.com/#sight=aojingxiguan) · [隔门听声](https://daguanyuan.inspiralai.com/#journey=threshold) · [轻量阅读](https://daguanyuan.inspiralai.com/reading.html)
 
-当前版本以网站为入口。开场题字出现时就能选具体卷目，或在园图点选[滴翠亭](https://daguanyuan.inspiralai.com/#atlas=dicuiting)等十五处园景。第一次来可以从“隔门听声”开始，在怡红院听两边的话，判断晴雯究竟听出了什么。看完一场，选“对读”核对原文，或试演另一种回答。浏览和试演无需口令。服务器部署与回退见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+当前版本以网站为入口。开场题字出现时就能选具体卷目，或在园图点选[滴翠亭](https://daguanyuan.inspiralai.com/#atlas=dicuiting)等十五处园景。第一次来点「入戏」。从题帕、结社一直走到晴雯的去留，或在海棠社散后带着前情另开一条推演支线。两卷和散社后的四轮本地对话无需口令。点「原文」对读，点「前尘」重选。详见[玩法与原著依据](docs/world/THREAD.md)。服务器部署与回退见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
-![中秋夜，凸碧山庄击鼓传桂的三维实景](reports/acceptance/world/gallery/lead.webp)
+![黛玉来到怡红院门外，可亲手叩动门环](reports/acceptance/garden-thread/gate.webp)
 
 ## 循迹入戏
 
@@ -14,7 +14,7 @@
 - **步游**沿 15 条路线看院门、窗下、案头和水岸。可以从院中入戏，散场后再沿来路走。打开“园图”可换一处看戏，或从原著线索出发，寻找 15 处景物。留景后可以保存带原文的景笺，点“对读原文”查看出处。
 - **如果**有 11 处可以另演，22 种选择均有明确的虚构标记。可以比较两种结果，再回到原著下一镜。试演不改主世界。其中《回话》从怡红院门外演到潇湘馆案前，两次选择有四种收尾。
 
-[本次网站升级与实测](docs/world/UPGRADE.md) · [浏览器实景与验收依据](reports/acceptance/website/README.md)
+[亲历两卷与实景记录](docs/world/THREAD.md) · [园中旧版玩法](docs/world/UPGRADE.md) · [浏览器验收](reports/acceptance/website/README.md)
 
 ## 园中看戏
 
@@ -27,11 +27,11 @@
 
 最初的[三维评估](docs/world/3D-PLAN.md)、[改造前的 11 张截图](docs/world/3D-REVIEW.html)、[世界设计](docs/world/DESIGN.md)和[选题互动册](docs/world/WORLD.html)作为设计依据保留。资料和验收页含剧透。
 
-## 本轮重建
+## 园林重建
 
-15 处景点使用一份连续的地形、水岸、道路和位置配置。本轮按用户《图文索引.html》P01/P02 成对总平面与鸟瞰重构中央省亲组群、绕水及两侧院落；核对门后翠嶂、沁芳桥亭、藕香榭跨水接岸和凸碧—凹晶的高低邻接。模型、水面、园图和导览共享几何配置，新增独立俯瞰操作。详见 [空间重构依据](docs/SPATIAL_RECONSTRUCTION.md)。
+15 处景点使用一份连续的地形、水岸、道路和位置配置。按《图文索引.html》P01、P02 中的总平面与鸟瞰图重构了中央省亲组群、绕水及两侧院落，核对了门后翠嶂、沁芳桥亭、藕香榭跨水接岸和凸碧—凹晶的高低邻接。模型、水面、园图和导览共享几何配置，也可独立俯瞰。详见 [空间重构依据](docs/SPATIAL_RECONSTRUCTION.md)。
 
-视觉层现以孙温《红楼梦》绘本为标准：灰青瓦、朱红与石绿彩绘、粉墙、淡金，以及青绿为底、百花映衬的层叠花木。青石院坪、卵石小径、苔地和湿润水岸取代大面积裸土。八类树形的近景三维网格与远景烘焙来自同一可编辑模型。图录展示 15 幅绘本原图，可跳转到对应三维景点；详见 [孙温美术依据](docs/SUNWEN_STYLE.md)。
+园中的灰青瓦、朱红与石绿彩绘、粉墙和淡金装饰取色于孙温《红楼梦》绘本。层叠花木以青绿为底。青石院坪、卵石小径、苔地和湿润水岸取代大面积裸土。八类树形的近景三维网格与远景烘焙来自同一可编辑模型。图录展示 15 幅绘本原图，可跳转到对应三维景点，详见 [孙温美术依据](docs/SUNWEN_STYLE.md)。
 
 实时模型尚未达到参考图的照片级效果。布局、背面结构、尺度及色彩是美术解释；书中明确的景物与陈设另列原文证据。当前不是参考图逐像素复刻，也不是历史建筑测绘复原。
 

@@ -285,7 +285,10 @@ export function interiorSetting(placeId:string,night:boolean,visit=false){
       consoleTable(2.185,1.612,.739,1);
     });
     wall(0,-11.705,0,()=>{
-      paper(0,2.9,-.082,2.109,3.703);
+      // The reverse of the diamond lattice reaches z = -11.787 on the
+      // compact court. Keep the silk back from it and in front of the
+      // original panel (-11.83), also for the oblique witness close-up.
+      paper(0,2.9,-.104,2.109,3.703);
       for(const s of [-1,1]){
         g.box([s*1.059,2.9,.002],[.014,3.721,.016],edge);
         for(const y of [1.153,4.647]){

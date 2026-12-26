@@ -1,0 +1,49 @@
+.garden-site .detail-panel .life-visit{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:0 0 14px;
+  color:var(--text);font-size:14px;letter-spacing:.04em;text-align:left;
+  border-block:1px solid var(--border);padding:10px 3px;
+}
+.life-visit strong,.life-heading strong{font:600 18px/1.4 "Songti SC","STSong",serif;letter-spacing:.09em}
+.life-visit small{display:block;color:var(--subtle,currentColor);font-size:12px;margin-bottom:2px}
+.life-visit:hover,.life-visit:focus-visible{background:#bf953018}
+.garden-site:not(.at-entrance):not(.on-tour):not(.picture-mode)>.bottom-area.life-active{
+  display:block;min-width:0;width:min(445px,calc(100vw - 24px));max-width:100%;
+  margin:0;left:auto;right:max(12px,var(--margin));bottom:max(14px,env(safe-area-inset-bottom));
+  height:auto;background:var(--hud);border:1px solid var(--edge);border-radius:5px;
+}
+.life-dock{padding:12px 15px 13px;color:#fff6df;text-align:left}
+.life-heading{display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.life-heading small{font-size:12px;letter-spacing:.03em;color:#efd7ab}
+.life-heading button{padding:6px 0;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.life-dock p{font-size:15px;line-height:1.7;letter-spacing:.03em;margin:6px 0 0}
+.life-actions{display:grid;grid-template-columns:1.15fr 1.26fr 1fr .78fr;gap:7px;margin-top:10px}
+.life-actions button{
+  display:block;color:#f8e6c3;border:1px solid #ead3a969;min-height:40px;padding:4px 1px;
+  font-size:14px;white-space:nowrap;border-radius:3px;
+}
+.life-actions button:hover,.life-actions button:focus-visible{background:#ffffff19}
+.life-actions button[aria-pressed=true]{background:#f4dbad;color:#183732;border-color:#efd3a1}
+@media(max-width:600px){
+  .garden-site:not(.at-entrance):not(.on-tour):not(.picture-mode)>.bottom-area.life-active{left:12px;right:auto}
+  .life-dock{padding:10px 11px}
+  .life-actions{gap:5px;margin-top:7px}
+  .life-actions button{font-size:13px;min-height:44px}
+  .life-heading strong{font-size:16px}
+  .life-heading small{letter-spacing:0}
+}
+@media(max-height:490px) and (min-width:601px){
+  .garden-site:not(.at-entrance):not(.on-tour):not(.picture-mode)>.bottom-area.life-active{right:12px;bottom:8px;width:min(890px,calc(100vw - 24px))}
+  .life-dock{display:grid;align-items:center;grid-template-columns:1fr minmax(282px,38%);gap:14px;padding:7px 10px}
+  .life-actions{margin:0;gap:4px}
+  .life-actions button{font-size:13px}
+  .life-dock p{font-size:13px;line-height:1.45;margin-top:2px}
+  .life-heading strong{font-size:15px}
+}
+.life-heading button.life-continue{font:14px/1.4 "Songti SC","STSong",serif;color:#f6d9a5;text-decoration:none;padding:6px 0}
+@media(max-width:400px){
+  .life-heading small{display:flex;align-items:baseline;gap:3px;flex-basis:100%}
+  .life-heading button.life-continue{font-size:13px}
+  .life-heading{row-gap:0}
+  .life-dock p{font-size:14px;line-height:1.5;margin:1px 0 0}
+  .life-dock{padding:7px 10px 9px}
+}

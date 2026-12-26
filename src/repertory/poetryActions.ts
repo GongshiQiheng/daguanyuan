@@ -12,7 +12,7 @@ export function poetryScene(p:Performance) {
   if(p.set!=='peach')return;
   const s=p.scene.id;
   if(s===flight&&['daiyu','zijuan','xueyan'].every(id=>p.visible.some(a=>a.id===id)))return 'kite';
-  if(s===carrying&&p.visible.some(a=>a.id==='baoyu'))return 'carry';
+  if((s===carrying||s==='thread.027.burial')&&p.visible.some(a=>a.id==='baoyu'))return 'carry';
   if(s===hillside&&p.visible.some(a=>a.id==='daiyu'))return 'scatter';
   if(s===reading&&p.beat.id==='petals'&&p.visible.some(a=>a.id==='baoyu'))return 'water';
   if(s===reading&&p.beat.id==='arrive'&&p.visible.some(a=>a.id==='daiyu'))return 'tools';
@@ -64,6 +64,17 @@ export function kiteThread(action:ReturnType<typeof kiteAction>,u:number):XYZ {
 }
 
 function carrier(p:Performance,t:number) {
+  if(p.scene.id==='thread.027.burial'){
+    if(p.beat.id==='carry'){
+      const walk=ease(t,.012,.988);
+      return forward(-1.038+.524*walk,-.799+.797*walk,.532-.084*walk,between(t,.013,1,.268),.024,.25-.16*walk);
+    }
+    const stop=p.beat.id==='stop',turn=stop?ease(t,.132,.57):1,one=stop?ease(t,0,.287):1;
+    const shock=p.beat.id==='mourn'?ease(t,.288,.892):0;
+    return forward(-.514+.034*one,-.002+.132*one,.448+.202*turn,
+      stop?between(t,0,.306,.129):0,.024+.213*turn-.058*shock,
+      .09-.158*turn+(p.beat.id==='verse'?.13*between(t,.015,.744,.338):0)+.108*shock);
+  }
   if(p.scene.id===reading){
     const walk=ease(t,0,.416);
     return forward(-.94+.822*walk,.19-1.036*walk,2.38+.496*walk,between(t,0,.444),0,.3);

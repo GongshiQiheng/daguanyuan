@@ -28,9 +28,12 @@
 .access-key>summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .garden-top .garden-mute[aria-pressed=true],.garden-top .access-key:has(.access-unlocked)>summary svg{color:#ffd996}
 .garden-top .workspace-more{margin:0}
+/* Toolbar icons regain their names in the full-width list. */
+.garden-top .workspace-more .disclosure-content :is(.story-nav,.gallery-open){justify-content:flex-start;font-size:13px;gap:10px;width:100%}
+.garden-top .workspace-more .story-nav span{display:inline}
 .garden-top .action-disclosure[open]{z-index:3}
 .garden-top .disclosure-content{background:var(--veil);backdrop-filter:blur(16px);border:1px solid var(--edge);border-radius:4px;top:calc(100% + 10px)}
-.garden-top .workspace-more .disclosure-content{max-height:calc(100dvh - 94px);max-width:calc(100vw - 22px)}
+.garden-top .workspace-more .disclosure-content{position:absolute;right:0;max-height:calc(100dvh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-width:calc(100vw - 22px)}
 .access-key .disclosure-content{padding:18px;width:min(338px,calc(100vw - 22px))}
 .access-key .disclosure-content p{font-size:12px;color:#d5cbaf;line-height:1.7;margin:7px 0 0}
 .garden-top .workspace-access :is(.access-unlocked,form){display:flex;flex-wrap:wrap;gap:8px}
@@ -62,7 +65,7 @@
  .garden-top .brand{gap:7px}
  .garden-top .brand .brand-suffix{font-size:14px}
  .garden-top .brand strong{font-size:23px}
- .garden-top .workspace-more .disclosure-content{max-height:calc(100dvh - 74px)}
+ .garden-top .workspace-more .disclosure-content{max-height:calc(100dvh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 }
 @media(max-width:580px){
  .garden-top .workspace-topline{padding-inline:10px;grid-template-rows:50px 41px;gap:0 4px}
@@ -75,7 +78,7 @@
  .garden-top .brand strong{font-size:20px;letter-spacing:.05em}
  .garden-top .header-tools{gap:0}
  .garden-top .header-tools>button.garden-mute,.garden-top .header-tools .action-disclosure>summary{min-width:33px;min-height:40px;padding:3px}
- .garden-top .access-key .disclosure-content{right:-32px}
+ .garden-top .access-key .disclosure-content{right:-36px;max-height:calc(100dvh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto}
 }
 @media(max-width:395px){
  .garden-top .workspace-topline{padding-inline:6px;gap:0 2px;grid-template-columns:auto 1fr auto}

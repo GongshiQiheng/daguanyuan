@@ -23,7 +23,8 @@ function illegalDeclarations(glsl:string){
 it('flags reserved GLSL identifiers in newly introduced terrain and sky declarations',()=>{
  expect(illegalDeclarations('float patch=1.; vec2 sample;')).toEqual(['patch','sample']);
  expect(illegalDeclarations('float gardenMoss=1.; // float patch=1.;')).toEqual([]);
- for(const file of ['GardenHorizon.tsx','LivingTrees.tsx','GardenDaily.tsx','seasonMaterials.ts','materials.ts']){
+ for(const file of ['GardenHorizon.tsx','LivingTrees.tsx','GardenDaily.tsx','seasonMaterials.ts','materials.ts',
+  'gateSurfaces.ts','moonFinish.ts','gateBlossom.ts','dicuiFinish.ts']){
   expect(illegalDeclarations(readFileSync('src/scene/'+file,'utf8')),file).toEqual([]);
  }
 });

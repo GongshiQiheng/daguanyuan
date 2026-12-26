@@ -1,4 +1,5 @@
 import {answerContacts} from './alternateDoor';
+import {mendingAt} from './actorNeedle';
 import {familyContacts} from './household';
 import type {Performance} from './director';
 import {between,clamp,ease,mix,sceneCode,type XYZ} from './staging';
@@ -109,14 +110,8 @@ export function looseItem(p:Performance,t:number){
 }
 
 export function embroidery(p:Performance,t:number){
-  const stitch=p.beat.id==='stitch';
-  const end=p.beat.id==='finish';
-  const inspect=p.beat.id==='inspect';
-  const progress=stitch?clamp((t-.12)/.696):end?1:0;
-  const lift=stitch?.136*Math.sin(progress*14*Math.PI)**2:.139;
-  const center:XYZ=[-.074+(inspect?.677*(1-ease(t,.132,.756)):0),.753+(inspect?.137*(1-ease(t,.21,.823)):0),.262];
-  const pin:XYZ=[center[0]+.054-.088*progress,center[1]+.017+lift,center[2]+.041*Math.cos(progress*7*Math.PI)];
-  return {progress,center,pin,inspect,stitch,end};
+  const b=p.beat.id;
+  return mendingAt(t,b==='inspect',b==='stitch',b==='finish');
 }
 
 export function veilAt(t:number) {

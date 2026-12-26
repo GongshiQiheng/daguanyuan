@@ -274,6 +274,20 @@ diffuseColor.rgb*=mix(vec3(.89,.92,.95),vec3(.36,.45,.43),wetBase)*age;
 vec2 courtWing=abs(vPigment.xz-vec2(74.,-59.5));
 vec3 galleryPixel=fwidth(vPigment);
 float closeWing=1.-smoothstep(10.,28.,length(vViewPosition));
+// The compact landscape batches all the walls with the gallery, losing
+// their lime finish and the distinction between the plinth and the wall.
+// Use the boundary and heights from spatial_world and build_modules.wall.
+vec2 enclosure=abs(vec2(abs(vPigment.x)-147.,abs(vPigment.z+5.)-142.));
+bool boundaryWall=min(enclosure.x,enclosure.y)<.312&&vPigment.y>.14&&vPigment.y<3.006;
+if(boundaryWall){
+ vec2 stucco=vec2(enclosure.x<enclosure.y?vPigment.z:vPigment.x,vPigment.y);
+ float grain=gateGrain(stucco*4.37);
+ float patina=gateGrain(stucco*.793+grain*.145);
+ float rain=smoothstep(.478,1.965,vPigment.y);
+ vec3 plaster=mix(vec3(.418,.387,.309),vec3(.739,.676,.553),rain);
+ vec3 plinth=vec3(.139,.148,.132);
+ diffuseColor.rgb=mix(plinth,plaster,smoothstep(.38,.411,vPigment.y))*(.83+.24*patina+.109*grain);
+}
 if(courtWing.x<36.8&&courtWing.y<6.4&&vPigment.y<4.17){
  float wet=1.-smoothstep(-.13,.52,vPigment.y);
  vec3 redTimber=vec3(.204,.061,.035);
@@ -349,7 +363,10 @@ paintPoint=batchingMatrix*paintPoint;
 vPigment=(modelMatrix*paintPoint).xyz;
 #include <project_vertex>`);
   shader.fragmentShader='varying vec3 vPigment;\n'+shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+finish);
-  if(kind==='gallery')shader.fragmentShader=stoneTools+shader.fragmentShader;
+  if(kind==='gallery')shader.fragmentShader=stoneTools+shader.fragmentShader.replace('#include <normal_fragment_begin>',`
+#include <normal_fragment_begin>
+vec3 outerNormal=mat3(viewMatrix)*stairFace;
+if(boundaryWall&&dot(outerNormal,outerNormal)>1.e-12)normal=normalize(outerNormal);`);
   if(kind==='paving'){
    shader.fragmentShader=stoneTools+shader.fragmentShader.replace('#include <normal_fragment_maps>',`
 #include <normal_fragment_maps>

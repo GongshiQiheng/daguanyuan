@@ -7,6 +7,8 @@ import {splashAt,landsAt} from './fishing';
 import {knocks as ringHits} from './courtVisits';
 import {strikes} from './winterActions';
 import {jadeAt, roseCount, roseCut} from './stageActions';
+import {silkCharacters} from './actorInscription';
+import {poemShot} from './oldKerchiefs';
 
 // Generate small mono samples only when heard. Panning, pitch and gain belong
 // to the performance, so a repeated footfall does not duplicate the buffer.
@@ -105,6 +107,34 @@ export function stageCues(plan:Performance):Cue[] {
     cues.push({at,sound,pan:Math.min(.88,Math.max(-.88,pan)),level,pitch});
   const shot = scene.id + '/' + beat.id;
   const room = atmosphere(plan);
+  if(shot==='thread.027.burial/carry')add(.154,'silk',-.27,.114,.88);
+  if(shot==='thread.027.burial/stop')add(.221,'wing',.52,.078,.84);
+  if(shot==='thread.028.hillside/fall'){
+    add(.34,'silk',-.27,.194,.714);add(.492,'soil',-.186,.143,.761);
+    add(.632,'soil',.097,.188,.925);add(.681,'silk',.161,.103,.849);
+  }
+  if(scene.id==='thread.074.witness'){
+    if(beat.id==='cup')add(.267,'porcelain',-.39,.066,.876);
+    if(beat.id==='box'){add(.158,'wood',-.071,.122,.722);add(.336,'hinge',.022,.079,1.127);}
+    if(beat.id==='shoes')add(.209,'silk',.298,.129,.973);
+    if(beat.id==='ask-1'||beat.id==='promise-saw-2')add(.712,'silk',-.113,.132,.793);
+  }
+  if(plan.siteRecord&&plan.siteRecord!=='filed'){
+    add(.573,'page',.236,.101,1.044);add(.81,'wood',.112,.071,1.14);add(.856,'page',.078,.089,.879);
+  }
+  if(shot==='thread.077.visit/pour'){
+    for(const at of [.239,.267,.318,.405,.514,.593,.624,.701,.751]){
+      add(at,'drop',.17-.17*at,.055+.019*at,.778+.366*at);
+    }
+    add(.953,'porcelain',.351,.084,.721);
+  }
+  if(shot==='thread.077.visit/sip'){
+    add(.455,'silk',-.06,.106,.824);add(.969,'porcelain',-.248,.071,.916);
+  }
+  if(shot==='thread.078.spring/say-1'){
+    add(.081,'knock',.024,.181,1.048);add(.144,'hinge',-.114,.115,.925);
+    add(.291,'hinge',.254,.09,1.2);add(.63,'warble',-.52,.051);
+  }
   if(shot==='original80.018.guide/lead')add(.344,'silk',-.263,.139);
   if(shot==='original80.075.round/sprig'){
     // Behind the screen, the pulse quickens as the stem changes hands.
@@ -370,7 +400,9 @@ export function stageCues(plan:Performance):Cue[] {
   const book = visible.find(a=>a.cue==='read' || (a.id==='zijuan' && beat.id==='teach') ||
     (a.id==='xiangling' && beat.id==='return'));
   if (book) add(.38,'page',actorMark(plan,book,.38).x*.44,.17);
-  if (plan.set!=='roses' && visible.some(a=>a.cue==='write')) {
+  if (plan.id===poemShot) {
+    for(const i of [0,2,4,6,7,10,13])add(silkCharacters[i].down,'brush',.09,.075,.89+(i%3)*.12);
+  }else if (plan.set!=='roses' && visible.some(a=>a.cue==='write')) {
     for (const i of [0,1,2,4,6,8,9]) add((i+.22)/11,'brush',.09,.075,.89+(i%3)*.12);
   }
   const silk=!cues.length&&quietGesture(plan);

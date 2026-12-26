@@ -1,4 +1,4 @@
-import {lazy,Suspense,useEffect, useMemo, useRef, useState,type RefObject} from 'react';
+import {lazy,Suspense,useEffect,useLayoutEffect, useMemo, useRef, useState,type RefObject} from 'react';
 import {useShallow} from 'zustand/react/shallow';
 import {Html, Line} from '@react-three/drei';
 import {useFrame, useThree} from '@react-three/fiber';
@@ -12,11 +12,13 @@ import {RenderGuard} from '../repertory/RenderGuard';
 import {applyLens, characterFrame,subjectBounds} from './cameraFraming';
 import {characterPortraitHeight} from './characterPresentation';
 import {phrasing,worldGesture} from './characterExchange';
+import {threadCue,threadFrame,threadStage,threadPart,type ThreadCue,type ThreadMarks} from './threadExchange';
 
 const GardenCharacter=lazy(()=>import('./GardenCharacter'));
+const ThreadCourtyard=lazy(()=>import('./ThreadCourtyard'));
 const actionLabels: Record<string, string> = {read: '读书', write: '写字', rest: '歇息', observe: '观望', wait: '等候', move: '行走', talk: '交谈'};
 
-function Figure({id, motion}: {id: AgentId; motion: boolean}) {
+function Figure({id,motion,marks,cue}: {id:AgentId;motion:boolean;marks?:ThreadMarks;cue?:ThreadCue}) {
   const visual = useRef<THREE.Group>(null);
   const group = useRef<THREE.Group>(null), label = useRef<HTMLButtonElement>(null);
   const state=useSimulation(useShallow(s=>({
@@ -31,7 +33,16 @@ function Figure({id, motion}: {id: AgentId; motion: boolean}) {
   const completed = useRef(false);
   const attention = useRef(new THREE.Vector3());
   useEffect(() => {completed.current = false; attention.current.set(0,0,0);}, [active?.id]);
-  useEffect(() => {if (actor && group.current) group.current.position.fromArray(actor.position);}, [actor?.position[0], actor?.position[1], actor?.position[2], state.sceneRevision]);
+  const mark=marks?.[id],position=mark?.position??actor?.position;
+  useLayoutEffect(()=>{
+    const body=group.current;
+    if(!position||!body)return;
+    body.position.fromArray(position);
+    if(!mark)return;
+    const previous=body.rotation.y;
+    body.rotation.y=mark.yaw;
+    return ()=>{body.rotation.y=previous};
+  },[position?.[0],position?.[1],position?.[2],mark?.yaw,state.sceneRevision]);
   const conversing = state.phase === 'conversing' && state.actor === id;
   const [answer,setAnswer]=useState<ReturnType<typeof phrasing>|null>(null);
   const remaining=useRef(0);
@@ -51,16 +62,17 @@ function Figure({id, motion}: {id: AgentId; motion: boolean}) {
     }
   }),[id,motion]);
   const turn=state.playback?.command.action;
-  const replying=motion&&answer!==null&&!state.playback&&!conversing;
-  const {pose,listening}=worldGesture(id,actor?.currentAction?.action,turn,conversing,replying);
-  const partner=turn?.action==='talk'?(listening?turn.agent:turn.agent===id?agentIds.find(key=>key===turn.target):null):null;
+  const part=useMemo(()=>threadPart(cue,id),[cue,id]);
+  const replying=motion&&answer!==null&&!state.playback&&!conversing&&!part;
+  const {pose,listening}=part??worldGesture(id,actor?.currentAction?.action,turn,conversing,replying);
+  const partner=part?.partner??(turn?.action==='talk'?(listening?turn.agent:turn.agent===id?agentIds.find(key=>key===turn.target):null):null);
   const speaker=partner&&world?.agents[partner];
   const engage=conversing||replying||!!speaker;
   const exchange=useMemo(()=>{
-    const line=active?.command.action.action==='talk'?
+    const line=part?part.line:active?.command.action.action==='talk'?
       phrasing(active.command.action.content??'',commandDuration(active.command,route.length)):answer??undefined;
     return {target:new THREE.Vector3(),seconds:0,line};
-  },[answer,conversing,active,route.length,state.playback?.id]);
+  },[part,answer,conversing,active,route.length,state.playback?.id]);
   useFrame(({camera}, delta) => {
     if (!group.current || !actor) return;
     if (label.current) {
@@ -78,12 +90,13 @@ function Figure({id, motion}: {id: AgentId; motion: boolean}) {
     };
     if(engage){
       if(speaker&&partner){
-        exchange.target.fromArray(speaker.position);
-        exchange.target.y+=characterPortraitHeight(partner);
+        exchange.target.fromArray(marks?.[partner]?.position??speaker.position);
+        exchange.target.y+=characterPortraitHeight(partner)-(part?.lower ? .48 : 0);
       }else exchange.target.copy(camera.position);
       exchange.seconds+=Math.min(delta,.1)*state.playbackRate;
       face(exchange.target);
     }
+    if(part&&remaining.current){remaining.current=0;setAnswer(null)}
     if(replying){
       remaining.current-=Math.min(delta,.1)*state.playbackRate;
       if(remaining.current<=0){remaining.current=0;setAnswer(null)}
@@ -120,11 +133,11 @@ function Figure({id, motion}: {id: AgentId; motion: boolean}) {
       </RenderGuard>
     </group>
     {state.focused === id && state.cameraMode==='follow' && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0,.035,0]}><ringGeometry args={[.43,.455,48]}/><meshBasicMaterial color="#F2E9D8" transparent opacity={.31} side={THREE.DoubleSide} depthWrite={false}/></mesh>}
-    {state.open && (state.focused!==id || state.cameraMode==='follow') && <Html position={[0,2.16,0]} center zIndexRange={[15,1]}><button ref={label} className="sim-person-label" data-agent={id} data-nearby={agentIds.some(other => other !== id && world?.agents[other].location === actor.location)} aria-pressed={state.focused === id} onClick={() => state.inspect(id)}><i style={{background:agentColors[id]}}/>{actor.name}<small>{active ? actionLabels[active.command.action.action] : ''}</small></button></Html>}
+    {state.open && !mark && (state.focused!==id || state.cameraMode==='follow') && <Html position={[0,2.16,0]} center zIndexRange={[15,1]}><button ref={label} className="sim-person-label" data-agent={id} data-nearby={agentIds.some(other => other !== id && world?.agents[other].location === actor.location)} aria-pressed={state.focused === id} onClick={() => state.inspect(id)}><i style={{background:agentColors[id]}}/>{actor.name}<small>{active ? actionLabels[active.command.action.action] : ''}</small></button></Html>}
   </group>;
 }
 
-function FollowCamera({company}:{company:RefObject<THREE.Group|null>}) {
+function FollowCamera({company,marks}:{company:RefObject<THREE.Group|null>;marks?:ThreadMarks}) {
  const {controls,camera,invalidate,size}=useThree();
  const state=useSimulation(useShallow(s=>({
    focused:s.focused,cameraMode:s.cameraMode,focusRevision:s.focusRevision,sceneRevision:s.sceneRevision,
@@ -132,16 +145,36 @@ function FollowCamera({company}:{company:RefObject<THREE.Group|null>}) {
  const initialized=useRef(false),previous=useRef<THREE.Vector3|null>(null),cancelled=useRef(false);
  const offset=useRef(new THREE.Vector3()),aim=useRef(new THREE.Vector3());
  const safe=useRef({top:0,bottom:0});
+ const ensemble=state.cameraMode==='follow'&&!!state.focused&&!!marks?.[state.focused];
  useEffect(()=>{
   const main=document.getElementById('garden-main');if(!main)return;
-  const parts=['.sim-stage-top','.sim-stage-roster','.sim-stage-bottom'].map(s=>main.querySelector(s)).filter((e):e is Element=>!!e);
+  const selectors=['.sim-stage-top','.sim-stage-roster','.sim-stage-bottom'];
+  if(ensemble)selectors.push('.sim-stage-views');
+  let parts:Element[]=[];
   const update=()=>{const m=main.getBoundingClientRect();let top=0,bottom=0;
-   for(const element of parts){const r=element.getBoundingClientRect();if(!r.height)continue;if(element.matches('.sim-stage-bottom'))bottom=m.bottom-r.top+12;else top=Math.max(top,r.bottom-m.top+12);}
+   for(const element of parts){
+    const r=element.getBoundingClientRect();if(!r.height)continue;
+    if(element.matches('.sim-stage-bottom,.sim-stage-views'))bottom=Math.max(bottom,m.bottom-r.top+12);
+    else top=Math.max(top,r.bottom-m.top+12);
+   }
    if(top!==safe.current.top||bottom!==safe.current.bottom){safe.current={top,bottom};initialized.current=false;invalidate();}
   };
-  const observer=new ResizeObserver(update);observer.observe(main);parts.forEach(p=>observer.observe(p));update();return()=>observer.disconnect();
- },[controls,invalidate]);
- useEffect(()=>{initialized.current=false;cancelled.current=false;previous.current=null;invalidate();},[state.focused,state.cameraMode,state.focusRevision,state.sceneRevision,size.width,size.height,controls,invalidate]);
+  const observer=new ResizeObserver(update);
+  const bind=()=>{
+   observer.disconnect();
+   parts=selectors.map(s=>main.querySelector(s)).filter((e):e is Element=>!!e);
+   observer.observe(main);parts.forEach(p=>observer.observe(p));update();
+  };
+  bind();
+  // SimulationStage and this canvas are loaded independently. A panel
+  // arriving later need not resize the canvas itself.
+  const pending=ensemble&&!parts.length?new MutationObserver(()=>{
+   if(main.querySelector('.sim-stage')){pending?.disconnect();bind()}
+  }):null;
+  pending?.observe(main,{childList:true});
+  return()=>{pending?.disconnect();observer.disconnect()};
+ },[ensemble,controls,invalidate]);
+ useEffect(()=>{initialized.current=false;cancelled.current=false;previous.current=null;invalidate();},[ensemble,state.focused,state.cameraMode,state.focusRevision,state.sceneRevision,size.width,size.height,controls,invalidate]);
  useEffect(()=>{const c=controls as unknown as {addEventListener?:(name:string,fn:()=>void)=>void;removeEventListener?:(name:string,fn:()=>void)=>void};const release=()=>{cancelled.current=true;};c?.addEventListener?.('controlstart',release);return()=>c?.removeEventListener?.('controlstart',release);},[controls]);
  useFrame(()=>{
   if(!state.focused||!controls||cancelled.current||!(camera instanceof THREE.PerspectiveCamera))return;
@@ -151,6 +184,13 @@ function FollowCamera({company}:{company:RefObject<THREE.Group|null>}) {
   if(!object)return;
   const position=object.position,c=controls as unknown as {setLookAt:(x:number,y:number,z:number,tx:number,ty:number,tz:number,smooth:boolean)=>void};
   if(!initialized.current){
+   if(ensemble&&marks){
+    applyLens(camera,size.width,size.height,'character');
+    const frame=threadFrame(marks,size.width,size.height,camera.fov,safe.current);
+    c.setLookAt(...frame.position,...frame.target,false);
+    previous.current=null;initialized.current=true;
+    return;
+   }
    // A loaded LOD replacement has the same anatomical frame. Only wait
    // for a face while computing a new shot, then follow the group itself.
    let subject=object.getObjectByName(`${state.focused}_face`);
@@ -178,12 +218,30 @@ export default function SimulationActors(){
   const hidden=useWorldHidden();
   const company=useRef<THREE.Group>(null);
   const state=useSimulation(useShallow(s=>({
-    open:s.open,journal:!!s.journal,preview:s.preview,playback:s.playback,paused:s.paused,
+    open:s.open,journal:s.journal,preview:s.preview,playback:s.playback,paused:s.paused,phase:s.phase,playbackRate:s.playbackRate,
     focusRevision:s.focusRevision,sceneRevision:s.sceneRevision,
   })));
   const gardenMotion=useGarden(s=>s.motion),invalidate=useThree(s=>s.invalidate);
   const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const motion=gardenMotion&&!reduced;
+  const world=state.open&&!hidden&&!state.preview&&!state.playback&&state.journal?currentWorld(state.journal):undefined;
+  const stage=useMemo(()=>world&&threadStage(world),[world]);
+  const marks=stage?.marks;
+  const live=marks&&motion&&!state.paused&&state.phase==='ready'?world:undefined;
+  const last=useRef({world:live,sceneRevision:state.sceneRevision}),remaining=useRef(0);
+  const [cue,setCue]=useState<ThreadCue>();
+  useLayoutEffect(()=>{
+    const view={world:live,sceneRevision:state.sceneRevision};
+    const next=threadCue(last.current,view);
+    last.current=view;
+    remaining.current=next?.duration??0;
+    setCue(next);
+  },[live,state.sceneRevision]);
+  useFrame((_,delta)=>{
+    if(!cue||!live||document.hidden||remaining.current<=0)return;
+    remaining.current-=Math.min(delta,.1)*state.playbackRate;
+    if(remaining.current<=0)setCue(undefined);
+  },-5);
   useEffect(()=>{const mq=window.matchMedia('(prefers-reduced-motion: reduce)'),change=()=>setReduced(mq.matches);mq.addEventListener('change',change);return()=>mq.removeEventListener('change',change);},[]);
   useEffect(()=>{invalidate();},[state.preview,state.playback,state.focusRevision,state.sceneRevision,state.paused,invalidate]);
   useEffect(()=>{
@@ -211,5 +269,14 @@ export default function SimulationActors(){
   });
   const path=state.playback?.command.path;
   if(!state.open||hidden||!state.journal)return null;
-  return <><group ref={company}>{agentIds.map(id=><Figure key={id} id={id} motion={motion}/>)}{path&&path.length>1&&<Line points={path.map(p=>[p[0],p[1]+.04,p[2]])} lineWidth={1.3} color="#E3D5B6" transparent opacity={.42}/>}</group><FollowCamera company={company}/></>;
+  return <>
+    {stage&&<group name="thread-courtyard" position={stage.origin}>
+      <RenderGuard fallback={null}><Suspense fallback={null}><ThreadCourtyard/></Suspense></RenderGuard>
+    </group>}
+    <group ref={company}>
+      {agentIds.map(id=><Figure key={id} id={id} motion={motion} marks={marks} cue={live?cue:undefined}/>)}
+      {path&&path.length>1&&<Line points={path.map(p=>[p[0],p[1]+.04,p[2]])} lineWidth={1.3} color="#E3D5B6" transparent opacity={.42}/>}
+    </group>
+    <FollowCamera company={company} marks={marks}/>
+  </>;
 }

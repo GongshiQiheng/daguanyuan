@@ -1,6 +1,7 @@
 import {defineConfig,loadEnv,type Plugin} from 'vite';
 import react from '@vitejs/plugin-react';
 import {firstVisitPlugin} from './scripts/packFirstVisit';
+import {actorHeads} from './scripts/actorHeads';
 import {fastArrival} from './scripts/fastArrival';
 import {alternativeIndex} from './scripts/alternativeIndex';
 import {gardenArrival} from './scripts/gardenArrival';
@@ -51,7 +52,7 @@ export default defineConfig(({mode,command}) => {
   server.middlewares.use((req,res,next)=>{void dreams(req,res).then(handled=>handled||handler(req,res)).then(handled=>{if(!handled)next()}).catch(next)});
   server.httpServer?.once('close',()=>dreams.close());
  };
- return {base:'./',plugins:[react(),entryBudget(!!canon),canon,gardenArrival(!!canon),canon&&fastArrival(process.cwd()),canon&&alternativeIndex(process.cwd()),canon&&firstVisitPlugin(process.cwd()),canon&&courtTexturesPlugin(process.cwd()),{name:'garden-simulation-api',configureServer:attach,configurePreviewServer:attach}],
+ return {base:'./',plugins:[react(),entryBudget(!!canon),actorHeads(process.cwd()),canon,gardenArrival(!!canon),canon&&fastArrival(process.cwd()),canon&&alternativeIndex(process.cwd()),canon&&firstVisitPlugin(process.cwd()),canon&&courtTexturesPlugin(process.cwd()),{name:'garden-simulation-api',configureServer:attach,configurePreviewServer:attach}],
   build:{manifest:true,chunkSizeWarningLimit:1200,
    rollupOptions:{output:{onlyExplicitManualChunks:true,minifyInternalExports:false,manualChunks:stableRuntime}}},
   server:{host:'127.0.0.1'}};

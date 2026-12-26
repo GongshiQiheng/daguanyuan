@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {useFrame} from '@react-three/fiber';
 import type {StageShot as Shot} from './stagePhase';
 import {sceneCode,between,ease} from './staging';
+import {featherWork} from './actorFeather';
 import {BirdCage} from './BirdCage';
 import {lyingDown} from './blocking';
 import {LostPages} from './ManuscriptProps';
@@ -220,42 +221,32 @@ function SoftVeil(p:Shot){
 }
 
 function FeatherMending(p:Shot){
-  const patch=useRef<THREE.Mesh>(null),item=useRef<THREE.Group>(null),needle=useRef<THREE.Group>(null);
-  const strand=useRef<THREE.Mesh>(null);
+  const work=useMemo(featherWork,[]);
+  const needle=useRef<THREE.Group>(null),lamp=useRef<THREE.Group>(null);
   const b=p.score.beat.id;
+  useEffect(()=>work.dispose,[work]);
   useFrame(()=>{
-    if(!patch.current||!item.current||!needle.current||!strand.current)return;
+    if(!needle.current||!lamp.current)return;
     const m=embroidery(p.score,p.phase.current);
-    item.current.position.fromArray(m.center);
-    patch.current.scale.setScalar(1-m.progress*.963);
+    work.update(m);
     needle.current.position.fromArray(m.pin);
-    needle.current.visible=strand.current.visible=m.stitch;
-    const bottom=new THREE.Vector3(m.center[0]-.016,m.center[1]+.023,m.center[2]);
-    const top=needle.current.position.clone().add(new THREE.Vector3(.02,.071,0));
-    const thread=strand.current;
-    thread.position.copy(top).lerp(bottom,.5);
-    thread.scale.y=bottom.distanceTo(top);
-    thread.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),top.sub(bottom).normalize());
+    needle.current.visible=m.stitch||m.end&&p.phase.current>=.716;
+    // Bring the lamp alongside the damage only after the folded garment
+    // clears its stand. The flame and its light move together.
+    const approach=m.inspect?1-ease(p.phase.current,.378,.762):0;
+    lamp.current.position.set(.492+.069*approach,0,.358+.263*approach);
   });
   return <>
-    <group ref={item} name="peacock-coat">
-      <mesh position={[0,-.147,.154]} rotation-x={-.084}><boxGeometry args={[.431,.302,.061]}/><meshStandardMaterial color="#896536"/></mesh>
-      <mesh castShadow><boxGeometry args={[.414,.032,.281]}/><meshStandardMaterial color="#326960"/></mesh>
-      {Array.from({length:7},(_,i)=><group key={i} position={[(i-3)*.055,0,.162]}>
-        <mesh position-y={-.157} rotation-z={(i-3)*.027}><capsuleGeometry args={[.051,.223,4,8]}/><meshStandardMaterial color={i%2?'#26685d':'#48816c'}/></mesh>
-        <mesh scale={[.021,.048,.006]} position={[0,-.133,.051]}><sphereGeometry args={[1,11,6]}/><meshStandardMaterial color="#c3a650"/></mesh>
-        <mesh scale={[.014,.027,.004]} position={[0,-.144,.055]}><sphereGeometry args={[1,9,5]}/><meshStandardMaterial color="#213e65"/></mesh>
-      </group>)}
-      <mesh position-y={.021} rotation-x={-pi/2}><torusGeometry args={[.128,.007,8,40]}/><meshStandardMaterial color="#c2995c"/></mesh>
-      <mesh position-y={.021} rotation-x={-pi/2}><circleGeometry args={[.119,33]}/><meshStandardMaterial color="#c2a058"/></mesh>
-      <mesh ref={patch} position-y={.024} rotation-x={-pi/2}><circleGeometry args={[.055,10]}/><meshStandardMaterial color="#392825"/></mesh>
+    <primitive object={work.robe} dispose={null}/>
+    <primitive object={work.thread} dispose={null}/>
+    <group ref={needle} name="working-needle">
+      {b==='finish'?<>
+        <mesh position-y={.052}><cylinderGeometry args={[.0031,.0037,.103,8]}/><meshStandardMaterial color="#dab586"/></mesh>
+        <mesh position-y={-.004}><boxGeometry args={[.009,.011,.026]}/><meshStandardMaterial color="#efddb3"/></mesh>
+      </>:<mesh position-y={.041}><cylinderGeometry args={[.0015,.0008,.082,7]}/><meshStandardMaterial color="#f6ecda" roughness={.26} metalness={.32}/></mesh>}
     </group>
-    <group ref={needle} name="working-needle" rotation-z={-.186}>
-      <mesh position-y={.031}><cylinderGeometry args={[.002,.001,.093,6]}/><meshStandardMaterial color="#d9d4bd"/></mesh>
-    </group>
-    <mesh ref={strand}><cylinderGeometry args={[.0018,.0014,1,4]}/><meshStandardMaterial color="#c6ad61"/></mesh>
     {b==='thread'&&<mesh position={[-.585,1.003,.428]} rotation-z={1.92}><cylinderGeometry args={[.003,.002,.181,5]}/><meshStandardMaterial color={gold}/></mesh>}
-    <group position={[.492,0,.358]} name="oil-lamp">
+    <group ref={lamp} position={[.492,0,.358]} name="oil-lamp">
       <mesh position-y={.276}><cylinderGeometry args={[.034,.049,.552,14]}/><meshStandardMaterial color="#76573c"/></mesh>
       <mesh position-y={.066}><cylinderGeometry args={[.08,.126,.124,14]}/><meshStandardMaterial color="#795432"/></mesh>
       <mesh position-y={.56}><cylinderGeometry args={[.094,.057,.046,14]}/><meshStandardMaterial color={gold}/></mesh>

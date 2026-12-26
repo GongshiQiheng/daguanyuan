@@ -1,4 +1,4 @@
-import {Color,Float32BufferAttribute,MathUtils,Mesh,MeshStandardMaterial,Uint8BufferAttribute,type BufferGeometry,type Object3D} from 'three';
+import {Color,Float32BufferAttribute,MathUtils,Mesh,MeshStandardMaterial,Quaternion,Uint8BufferAttribute,Vector3,type BufferGeometry,type Object3D} from 'three';
 
 // The printed under-jacket rises through the high back of the cloud
 // collar on these cuts. Tuck its seam towards the nape. The shirt
@@ -87,6 +87,23 @@ const shade=`
   }
 `;
 
+// A sleeve falls below a horizontal wrist and gathers on the inside of
+// a flexed elbow. Move the free panel before skinning, never the lining,
+// embroidery along the binding, palm anchor or join at the shoulder.
+const flex=`
+  {
+    vec3 load=position.x<0.?silkLeft:silkRight;
+    vec2 ring=samplerBand.xy;
+    float d=samplerBand.z-silkElbow;
+    float movable=smoothstep(131.,174.,samplerBand.z)*(1.-smoothstep(51.,126.,d));
+    float bend=load.z*exp2(-pow2(d/68.));
+    float hanging=dot(load.xy,ring);
+    float ridge=sin(.073*d+2.4*ring.y+1.7*ring.x);
+    transformed.xz+=movable*(.0049*load.xy+.00235*bend*ridge*ring);
+    vDrape=vec2(hanging,load.z);
+  }
+`;
+
 // The elbow gathers the silk obliquely. The soft ridges follow the
 // unwrapped sleeve in its cutting layout, not its world-space direction.
 // Use a shallow bump from the same field. Filter before wrapping atan to
@@ -98,9 +115,9 @@ const folds=`
     float pixel=max(fwidth(d),68.*length(fwidth(ring)));
     float fade=(1.-smoothstep(2.4,6.8,pixel))*smoothstep(127.,159.,vSamplerBand.z);
     float theta=atan(ring.y,ring.x);
-    float bend=exp2(-pow2(d/67.));
-    float fall=sin(7.*theta+.014*d+.54*sin(3.*theta-.026*d));
-    float pull=sin(.096*d+2.*theta+.95*ring.y+.39*sin(3.*theta));
+    float bend=exp2(-pow2(d/67.))*(.32+1.03*vDrape.y);
+    float fall=sin(7.*theta+.014*d+.54*sin(3.*theta-.026*d)+.75*vDrape.x);
+    float pull=sin((.077+.028*vDrape.y)*d+2.*theta+.95*ring.y+.39*sin(3.*theta));
     float valley=(1.-smoothstep(-1.,-.34,pull))*bend;
     float pleat=.43*fall+.54*pull*bend-.39*valley;
     vec3 sx=-dFdx(vViewPosition),sy=-dFdy(vViewPosition);
@@ -109,7 +126,7 @@ const folds=`
     float det=dot(sx,a);
     float scale=max(abs(det),max(.010*length(slope),1.e-9));
     normal=normalize(normal-.00192*fade*sign(det)*slope/scale);
-    diffuseColor.rgb*=1.+fade*(.091*pleat-.102*valley);
+    diffuseColor.rgb*=1.+fade*(.107*pleat-.116*valley-.066*vDrape.x);
     roughnessFactor=clamp(roughnessFactor+fade*(.023-.035*pleat),.26,1.);
   }
 `;
@@ -180,6 +197,9 @@ export function finishDrape(model:Object3D,id:string,outfit:string){
   if(outfit===id&&ribbons[id])tuckBack(model,id,coat.geometry);
   if(outfit===id&&id==='baoyu')fitLapel(coat.geometry);
   const elbow=1000*(-fore.userData.handAnchorY-.065);
+  const left=model.getObjectByName(id+'_leftForearm');
+  const one=new Vector3(),two=new Vector3(),orientation=new Quaternion();
+  let draped=false;
   const edge=model.getObjectByName(id+'_ming_11_front1')?border(coat.geometry):undefined;
   const fitted=new Set<MeshStandardMaterial>();
   for(const part of ['left_continuousSleeve','right_continuousSleeve','ming_11_front1']){
@@ -187,6 +207,7 @@ export function finishDrape(model:Object3D,id:string,outfit:string){
     if(!(item instanceof Mesh)||!(item.material instanceof MeshStandardMaterial))continue;
     const sleeve=part!=='ming_11_front1';
     if(sleeve?!item.geometry.attributes.samplerBand:!edge)continue;
+    if(sleeve)draped=true;
     edge?.(item.geometry);
     const m=item.material;
     if(fitted.has(m))continue;
@@ -203,9 +224,22 @@ export function finishDrape(model:Object3D,id:string,outfit:string){
       }
       if(sleeve&&shader.uniforms.samplerThread){
         shader.uniforms.silkElbow={value:elbow};
-        shader.fragmentShader='uniform float silkElbow;\n'+shader.fragmentShader.replace(pass,folds+'\n'+pass);
+        shader.uniforms.silkLeft={value:one};shader.uniforms.silkRight={value:two};
+        const common='uniform float silkElbow;\nvarying vec2 vDrape;\n';
+        const begin='#include <begin_vertex>';
+        shader.vertexShader=common+'uniform vec3 silkLeft,silkRight;\n'+shader.vertexShader.replace(begin,begin+flex);
+        shader.fragmentShader=common+shader.fragmentShader.replace(pass,folds+'\n'+pass);
       }
     };
-    m.customProgramCacheKey=()=>key+(edge?'|cloud-binding-v1':'')+(sleeve?'|silk-elbow-v1':'');
+    m.customProgramCacheKey=()=>key+(edge?'|cloud-binding-v1':'')+(sleeve?'|silk-elbow-v2':'');
   }
+  if(!draped||!left)return;
+  const gravity=(joint:Object3D,target:Vector3)=>{
+    // The forearm is aligned with -Y in bind coordinates. Project gravity
+    // into its cross-section; quaternion sign cannot flip the bend value.
+    target.set(0,-1,0).applyQuaternion(joint.getWorldQuaternion(orientation).invert());
+    const {x,z}=joint.quaternion;
+    target.set(target.x,target.z,Math.min(1,1.28*(x*x+z*z)));
+  };
+  return ()=>{gravity(left,one);gravity(fore,two)};
 }

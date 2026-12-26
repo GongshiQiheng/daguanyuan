@@ -1,6 +1,7 @@
 import {useLayoutEffect,useState} from 'react';
 import {Images,Map as MapIcon,BookOpen} from 'lucide-react';
 import {slowArrival} from '../loading/arrival';
+import {startThread,threadAvailable,useThreadBusy} from '../fate/entry';
 import {useGarden} from '../state/store';
 import {useArt,visibleArt} from '../panels/ReferenceExperience';
 import {courtGraphics} from '../repertory/court';
@@ -11,6 +12,7 @@ import './paper.css';
 // Provide a complete way into the garden when WebGL2 is unavailable.
 // Reuse the reviewed illustration and the ordinary spoiler-aware controls.
 export default function PaperGarden(){
+  const busy=useThreadBusy();
  const {images}=useArt();
  const id=useGarden(s=>s.selectedPlaceId),limit=useGarden(s=>s.spoilerLimit);
  const place=useGarden(s=>s.data?.places.find(p=>p.id===id));
@@ -30,6 +32,7 @@ export default function PaperGarden(){
      <h1>{place?.name??'纸上游园'}</h1>
      <p className="no-webgl" role="status">当前设备无法显示三维园景，可循图探访各院，或沿回目读原著。</p>
      <nav aria-label="纸上游园入口">
+       {threadAvailable(limit)&&<button data-thread-entry disabled={busy} onClick={startThread}>{busy?'推演完成后可入戏':'亲历一声叩门'}</button>}
        <button onClick={()=>showBook(undefined,'map')}><MapIcon size={17}/>按图寻景</button>
        <button onClick={()=>revisit(place?{placeId:place.id}:{fullText:true,chapter:1})}><BookOpen size={17}/>{place?'读此处故事':'翻开原著'}</button>
        {image&&<button onClick={()=>useGarden.setState({galleryOpen:true,activeImageId:image.id})}><Images size={17}/>看画卷</button>}

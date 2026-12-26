@@ -93,10 +93,19 @@ const forehead=`
     float along=vRestFace.x+side*(.46*vRestFace.y+.06*vRestFace.z);
     vec2 root=vec2(.38*along,.068*vRestFace.y);
     float density=1.-smoothstep(.38,1.01,length(fwidth(root)));
-    float shadow=falloff*(.54+.32*falloff);
+    float shadow=falloff*(.58+.31*falloff);
+    // The short brushed hairs are denser at the root. Curl them into
+    // the edge of the part, then break up their tips as the skin clears
+    // the sweep. Their coverage is evaluated before subpixel filtering.
+    float ridge=along+.43*vRestFace.z+1.93*sin(.128*vRestFace.y+.68*side);
+    float footprint=fwidth(ridge);
     if(density>0.&&falloff>0.){
       float broken=skinGrain(root)+.51*skinGrain(.55*root+vec2(7.,.84));
-      shadow*=1.+.39*density*broken;
+      float hair=abs(sin(1.44*ridge+1.18*broken));
+      float tips=(1.-smoothstep(.12,.55,hair))*(1.-smoothstep(.59,1.57,footprint));
+      float bunch=smoothstep(.124,.681,falloff+.67*broken);
+      shadow*=1.+.36*density*broken;
+      shadow+=.367*tips*bunch*closeHair;
     }
 `;
 const contact=(fitted:boolean)=>`
@@ -138,10 +147,18 @@ const comb=`
     float fine=1.-smoothstep(.82,2.13,length(slope));
     float sweep=broad*sin(.506*layer+.59*sin(.26*layer));
     float fibre=fine*sin(1.39*layer+.95*sin(.71*layer));
-    float stripe=.21*sweep+.136*fibre;
+    // Pick out a few silvered edges of the dark locks, leaving the
+    // coloured ornaments untouched. The second highlight is warmer and
+    // follows the light across the curved lock, behind the main sheen.
+    float path=2.16*layer+.97*sin(.57*layer+.036*rest.y+.102*rest.x);
+    float ridge=pow2(pow2(.5+.5*cos(path)));
+    float strand=(ridge-.27)*(1.-smoothstep(.51,1.33,length(slope)));
+    float stripe=.173*sweep+.152*fibre+.33*strand;
     totalDiffuse*=1.+closeHair*(stripe+.092*shine);
-    totalSpecular*=1.+closeHair*(-.56+.43*shine+stripe*.83);
-    totalSpecular+=closeHair*broad*shine*shine*(1.+stripe)*vec3(.0038,.0032,.0031);
+    totalSpecular*=max(.17,1.+closeHair*(-.57+.43*shine+stripe*.92));
+    float halo=4.*shine*(1.-shine);
+    totalSpecular+=closeHair*broad*(1.+stripe)*
+      (shine*shine*vec3(.0048,.0042,.0042)+halo*vec3(.0028,.0016,.0011));
   }
 `;
 
@@ -161,7 +178,7 @@ export function finishGrooming(model:Object3D,id:string,rolls?:Uint8Array,fitted
     if(shader.fragmentShader.includes('varying vec3 vCostumeRest;'))
       shader.fragmentShader=shader.fragmentShader.replace(output,comb+'\n'+output);
   };
-  silk.customProgramCacheKey=()=>base+'|groom-v1';
+  silk.customProgramCacheKey=()=>base+'|groom-v2';
   if(!(face instanceof Mesh)||!(face.material instanceof MeshStandardMaterial))return;
   const shade=roots(face.geometry,hair.geometry);
   if(!shade)return;
@@ -176,5 +193,5 @@ export function finishGrooming(model:Object3D,id:string,rolls?:Uint8Array,fitted
       .replace(begin,begin+'\nvRootShade=rootShade;');
     shader.fragmentShader=line+shader.fragmentShader.replace(lighting,contact(fitted)+'\n'+lighting);
   };
-  skin.customProgramCacheKey=()=>key+(fitted?'|hairline-v2':'|hairline-v1');
+  skin.customProgramCacheKey=()=>key+(fitted?'|hairline-v3':'|hairline-v1');
 }

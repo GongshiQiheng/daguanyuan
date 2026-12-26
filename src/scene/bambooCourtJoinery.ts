@@ -3,9 +3,11 @@ import {Inlay} from '../repertory/inlay';
 import {dryingCloths} from '../repertory/setPose';
 import type {Performance} from '../repertory/director';
 import {dryingSilk} from './bambooCourtSilk';
+import {bambooRailWindow} from './bambooRailWindow';
 
 const lacquer='#683b2d',bark='#4e3127',wood='#976349',reed='#c39a5e',gilt='#ce9c56';
 const jade='#30594f',leaf='#67866a';
+const railShift=-.0156;
 
 // Short freestanding section of drying rail on the ground just below
 // the existing west window. The gesture ends at the first folded square.
@@ -33,6 +35,7 @@ function railing(){
     g.box([x,.513,.263],[.03,.03,.046],gilt,0,Math.PI/4);
   }
   g.line([[-1.146,1.27,.269],[1.146,1.27,.269]],.018,reed);
+  bambooRailWindow(g,railShift);
   return g.mesh('bamboo-drying-rail',.736);
 }
 
@@ -108,7 +111,7 @@ export function bambooCourtProps(score:Pick<Performance,'id'>){
   root.add(fixed);
   if(cloth){
     // Keep the front fold under the fingers, with the rod behind them.
-    cloth.position.z=fixed.position.z=-.0156;
+    cloth.position.z=fixed.position.z=railShift;
     root.add(cloth);
   }
   const breeze=dryingCloths(cloth);

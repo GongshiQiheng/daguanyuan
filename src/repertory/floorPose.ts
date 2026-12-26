@@ -12,6 +12,7 @@ export type FloorPose='trace'|'bow'|'retrieve'|'prayer'|'rise'|'rescue'|'support
 type Key={drop:number;lean:number};
 
 export function floorPose(p:Performance,id:string):FloorPose|null{
+  if(p.scene.id==='thread.077.visit')return 'seated';
   const interior=indoorPose(p.id,id);
   if(interior)return interior;
   if(p.id===mossShot&&id==='liulaolao')return 'slip';

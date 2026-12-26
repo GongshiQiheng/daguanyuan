@@ -2,7 +2,7 @@ import {ArrowRight,ChevronLeft,ChevronRight,LocateFixed,Pause,Play,RotateCcw,Vol
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {useStore} from 'zustand';
 import {allowedRepertory,fetchRepertory,formatTime} from '../repertory/reading';
-import {courtProgram,type CourtProgram} from '../repertory/courtProgram';
+import {courtProgram,nextInCourt,type CourtProgram} from '../repertory/courtProgram';
 import {placementFor} from '../scene/sitePlacements';
 import type {Performance} from '../repertory/director';
 import {continueCourt,nextAtSite,siteTitles,leaveCourt,liveShot,shotKey,useCourt,type SiteSession,type SiteShot} from '../repertory/court';
@@ -21,7 +21,7 @@ import {showChoice} from '../journey/StoryBridge';
 import FieldNote from '../journey/FieldNote';
 import './court.css';
 
-export function useCourtPlayback(session:SiteSession,first:Performance,run?:CourtProgram,guessing=false){
+export function useCourtPlayback(session:SiteSession,first:Performance,run?:CourtProgram,guessing=false,pauseAt?:number){
   const blocked=useReplay(s=>!!s.request);
   const canvas=useCourt(s=>s.canvas);
   const graphics=canvas.status;
@@ -29,17 +29,18 @@ export function useCourtPlayback(session:SiteSession,first:Performance,run?:Cour
   const [revision,revise]=useState(0),[failed,fail]=useState<'script'|'actor'|null>(null),[mounted,show]=useState('');
   const clip=useMemo(()=>({id:first.scene.id,beats:run?.scores.map(s=>s.beat)??[first.beat],
     cueIds:run?.scores.map(s=>s.id)}),[first,run]);
-  const clock=useTimeline(clip,run?.start??0,blocked||guessing||!!failed||graphics!=='ready',!session.paused&&!still,0,'',session.offset,'controls');
+  const clock=useTimeline(clip,run?.start??0,blocked||guessing||!!failed||graphics!=='ready',!session.paused&&!still,0,'',session.offset,'controls',pauseAt);
   const score=run?.scores[clock.at.index]??first;
   const shot=run?.shots[clock.at.index]??session.shot;
   const loaded=graphics==='ready'&&mounted===score.id&&!failed;
   const {at,ready,phase,playing,setPlay}=clock;
   const assets=useMemo(()=>courtAssets(score,shot),[score,shot]);
   const next=useMemo(()=>{
-    const upcoming=run?.shots[at.index+1];
-    if(!run||!upcoming||upcoming.sceneId!==shot.sceneId||upcoming.fiction?.optionId!==shot.fiction?.optionId)return;
+    if(!run)return;
+    const upcoming=nextInCourt(run,at.index);
+    if(!upcoming)return;
     return courtAssets(run.scores[at.index+1],upcoming);
-  },[run,shot,at.index]);
+  },[run,at.index]);
   useNextStage(assets,next,loaded&&playing&&!clock.reviewing);
   const stage=useMemo(()=>stagePhase(score,phase,still),[phase,score,still]);
   const report=useCallback((ok:boolean)=>{

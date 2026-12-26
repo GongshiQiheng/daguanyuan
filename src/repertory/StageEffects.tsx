@@ -26,6 +26,8 @@ import {RidingHorse} from './RidingHorse';
 import {StageObjects} from './StageObjects';
 import {writingAtDesk} from './blocking';
 import {BrushModel} from './Props';
+import {inscriptionPen} from './actorPen';
+import {poemShot} from './oldKerchiefs';
 import {fallingSilk} from './fallingSilk';
 import {brushTip,eggAt} from './movement';
 import {ease} from './director';
@@ -49,6 +51,13 @@ function Brush({score,phase}:Props){
   const root=useRef<THREE.Group>(null);
   useFrame(()=>{if(root.current)root.current.position.fromArray(brushTip(score,phase.current))});
   return <group ref={root} rotation={[.036,0,-.176]} name="writing-brush"><BrushModel/></group>;
+}
+
+function SilkPen({phase}:Props){
+  const pen=useMemo(inscriptionPen,[]);
+  useEffect(()=>pen.dispose,[pen]);
+  useFrame(()=>pen.update(phase.current));
+  return <primitive object={pen.mesh} dispose={null}/>;
 }
 function Garments({score,phase}:Props){
   const silk=useMemo(fallingSilk,[]);
@@ -96,7 +105,7 @@ export function TableEffects(props:Props) {
     <StudyVisits {...props}/>
     <PictureProps {...props}/>
     <PeriodObjects {...props}/>
-    {writingAtDesk(score)&&<Brush {...props}/>}
+    {writingAtDesk(score)&&(score.id===poemShot?<SilkPen {...props}/>:<Brush {...props}/>)}
     {score.scene.id==='original80.074.search-chest'&&<Garments {...props}/>}
     {score.beat.id==='egg'&&<Egg {...props}/>}
   </>;

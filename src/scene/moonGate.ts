@@ -1,3 +1,4 @@
+import {archCentre,dressMoonGate} from './moonStone';
 import {BoxGeometry,CylinderGeometry,LatheGeometry,Vector2,TorusGeometry} from 'three';
 import {lanterns} from './teaLight';
 import {coloredParts} from '../repertory/coloredParts';
@@ -9,7 +10,7 @@ const red='#852e21',brass='#c29352',oldGold='#896341',lacquer='#642821';
 // Behind the stone ring, set a timber frame within the opening. Leave
 // the centre clear for the moving leaves in chapter 27. In chapter 26
 // the inside shot also needs the retaining bar and its metal sockets.
-export function doorJoinery(locked=true){
+export function doorJoinery(locked=true,compact=false){
   const {add,quill,feather,bake}=coloredParts();
   const box=(tone:string,x:number,y:number,z:number,w:number,h:number,d:number)=>{
     add(new BoxGeometry(w,h,d).translate(x,y,z),tone);
@@ -17,19 +18,8 @@ export function doorJoinery(locked=true){
   const ring=(tone:string,x:number,y:number,z:number,r:number,gauge:number)=>{
     add(new TorusGeometry(r,gauge,6,24).translate(x,y,z),tone);
   };
-  const centre=1.537;
-  // Close the two slivers of daylight between the circular ring of
-  // stone and the straight ends of the two courtyard walls.
-  for(const s of [-1,1])for(let i=0;i<30;i++){
-    const x=1.209+i*.0281;
-    const span=Math.sqrt(Math.max(0,1.935**2-x*x));
-    const top=centre+span,base=centre-span;
-    const wall=(y:number,h:number,c:string)=>{
-      if(h>.001)box(c,s*x,y,-.026,.0284,h,.446);
-    };
-    if(top<2.506)wall((2.506+top)/2,2.508-top,'#d4cab4');
-    wall((base-.187)/2,base+.187,'#aba699');
-  }
+  const centre=archCentre;
+  dressMoonGate(add,compact);
   // The radius is measured from the local sill, not the courtyard soil.
   for(let i=0;i<34;i++){
     const x=(i-16.5)*.1039,h=Math.sqrt(Math.max(0,1.751**2-x*x));
@@ -74,17 +64,9 @@ export function doorJoinery(locked=true){
     box('#57281e',0,1.196,-.312,1.995,.081,.066);
     box('#a66834',0,1.234,-.345,1.996,.007,.013);
   }
-  box('#5a3622',0,.021,-.049,2.055,.051,.12);
+  box('#5a3622',0,.031,-.056,2.055,.037,.263);
+  box('#c99756',0,.036,.078,2.052,.009,.008);
 
-  // The centre of the outer sill is already raised in the courtyard GLB.
-  // Continue it on the inner side, and into the flower shade on the right.
-  for(const side of [-1,1]){
-    const count=side>0?7:5;
-    for(let i=0;i<count;i++)for(let row=0;row<4;row++){
-      const x=(i-(count-1)/2)*.711;
-      box((i+row)%3?'#9f9f94':'#94968a',x,-.078,side*(.248+row*.564),.709,.156,.561);
-    }
-  }
   for(const [x,y,z] of lanterns){
     const side=Math.sign(z);
     // A short mortised bracket and a small hanging hook.
@@ -103,8 +85,8 @@ export function doorJoinery(locked=true){
       const theta=pi*i/6;
       const rib=(r:number,h:number):Vec3=>[x+r*Math.sin(theta),y+h,z+r*Math.cos(theta)];
       for(const s of [-1,1]){
-        quill('#7d4025',rib(.121,s*.164),rib(.171,s*.097),.007,.006);
-        quill('#943f23',rib(.171,s*.097),rib(.177,0),.006,.005);
+        quill('#7d4025',rib(.121,s*.164),rib(.164,s*.103),.005,.005);
+        quill('#943f23',rib(.164,s*.103),rib(.18,0),.005,.004);
       }
       if(i%3===1)feather('#df5931',rib(.12,-.24),[.012,.049,.011],0,0,6);
     }
@@ -118,8 +100,10 @@ export function doorJoinery(locked=true){
   }
   const wood=bake();
   for(const [x,y,z] of lanterns){
-    const profile=[[.111,-.168],[.168,-.1],[.175,0],[.168,.1],[.111,.168]];
-    add(new LatheGeometry(profile.map(([r,h])=>new Vector2(r,h)),12).translate(x,y,z),'#fff1b6');
+    const profile=[[.112,-.166],[.139,-.143],[.158,-.113],[.17,-.072],[.176,0],[.17,.072],
+      [.158,.113],[.139,.143],[.112,.166]];
+    add(new LatheGeometry(profile.map(([r,h])=>new Vector2(r,h)),compact?24:36).translate(x,y,z),'#fff1b6');
   }
-  return {wood,silk:bake()};
+  const silk=bake();
+  return {wood,silk,dispose(){wood.dispose();silk.dispose();}};
 }

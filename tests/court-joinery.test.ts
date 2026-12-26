@@ -6,6 +6,7 @@ import * as T from 'three';
 import {fitCourtJoinery} from '../src/scene/gateScreens';
 import {pavilionFrame} from '../src/scene/pavilionFrame';
 import {courtGarden} from '../src/scene/courtGarden';
+import {dicuiPond} from '../src/scene/dicuiPond';
 import {interiorSetting} from '../src/scene/interiorSets';
 
 const draco=createRequire(import.meta.url)('draco3dgltf');
@@ -90,4 +91,31 @@ it('keeps the roof, rails and paper in their existing passes with an open landin
   expect(meshes).toHaveLength(3);
   expect(meshes.reduce((n,m)=>n+(m.geometry.index??m.geometry.attributes.position).count/3,0)).toBeLessThan(8000);
   room.dispose();
+});
+
+it.each([true,false])('holds up every pavilion rail before the Sunwen layer arrives · compact %s',compact=>{
+  const frame=pavilionFrame(compact),approach=dicuiPond(compact);
+  const visit=courtGarden('dicuiting',compact);
+  // The cut and the ordinary garden must keep the same bridge and lotus beds.
+  for(const k of ['position','normal','color']){
+    const array=(g:T.BufferGeometry)=>Buffer.from(g.attributes[k].array.buffer as ArrayBuffer);
+    expect(array(approach).equals(array(visit))).toBe(true);
+  }
+  frame.root.position.set(0,.6,1.1);
+  frame.root.updateMatrixWorld(true);
+  for(const s of [-1,1]){
+    const solid=(z:number,y:number)=>{
+      const ray=new T.Raycaster(new T.Vector3(2.93*s,y,z),new T.Vector3(s,0,0),0,.28);
+      return ray.intersectObject(frame.fixed).length>0;
+    };
+    for(const j of [-2,-1,0,1,2]){
+      for(const h of [.621,.743,.891,1.019,1.146,1.255])expect(solid(1.3*j,h)).toBe(true);
+      if(j===2)continue;
+      const gap=1.3*j+.65;
+      expect(solid(gap,.624)).toBe(true);
+      expect(solid(gap,.879)).toBe(false);
+      expect(solid(gap,1.249)).toBe(true);
+    }
+  }
+  frame.dispose();approach.dispose();visit.dispose();
 });

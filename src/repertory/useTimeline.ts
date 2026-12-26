@@ -7,7 +7,7 @@ type Clip=Pick<StageScene,'id'|'beats'>&{cueIds?:readonly string[]};
 
 /** Keep the set's WebGL context across scene changes, but give every scene
  * a fresh clock. The only shared state on the clock is the playback speed. */
-export function useTimeline(scene:Clip, start:number, blocked:boolean, auto:boolean, take=0, prefix='',offsetMs=0, refresh:'scene'|'controls'='scene') {
+export function useTimeline(scene:Clip, start:number, blocked:boolean, auto:boolean, take=0, prefix='',offsetMs=0, refresh:'scene'|'controls'='scene',pauseAt?:number) {
   const {beats}=scene;
   const track=useMemo(()=>buildTimeline(beats),[beats]);
   const initial=(track.starts[start]??0)+Math.max(0,Math.min(offsetMs,(beats[start]?.durationMs??1)-1));
@@ -74,9 +74,14 @@ export function useTimeline(scene:Clip, start:number, blocked:boolean, auto:bool
     const advance=(now:number)=>{
       if(document.hidden){prev=0;return}
       if(prev!==0){
-        const time=Math.min(end,position.current+Math.min(100,now-prev)*rate);
+        const reach=Math.min(end,position.current+Math.min(100,now-prev)*rate);
+        // Only stop when crossing the mark. An explicit seek past it or a
+        // resumption at the mark cannot bounce back into the same pause.
+        const hold=pauseAt!==undefined&&position.current<pauseAt&&reach>=pauseAt&&pauseAt<end;
+        const time=hold?pauseAt:reach;
         phase.current=(time-track.starts[at.index])/at.beat.durationMs;
         position.current=time;
+        if(hold){publish(time);changePlay(false);return}
         if(time>=end&&position.review===at.index){
           position.review=-1;
           position.current=track.duration;
@@ -105,6 +110,6 @@ export function useTimeline(scene:Clip, start:number, blocked:boolean, auto:bool
     document.addEventListener('visibilitychange',reset);
     if(!document.hidden)handle=requestAnimationFrame(advance);
     return()=>{cancelAnimationFrame(handle);document.removeEventListener('visibilitychange',reset)};
-  },[at.beat,at.index,track,rate,canRun,phase,position,progress,refresh,publish]);
+  },[at.beat,at.index,track,rate,canRun,phase,position,progress,refresh,publish,pauseAt]);
   return {at,phase,track,play,playing:canRun,finished,ready,setPlay,seek,jump,review,toggle,rate,setRate,progress,currentTime,reviewing:position.review>=0};
 }

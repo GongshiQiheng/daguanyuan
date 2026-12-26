@@ -5,6 +5,8 @@ import {useFrame,useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import type {Manifest} from '../data/types';
 import {useGarden} from '../state/store';
+import {useCourt} from '../repertory/court';
+import {gateBeds} from './gateBeds';
 import {curvedPetals} from './courtPetals';
 import {finishLeafMaterial} from './leafMaterial';
 const gardenFlowers={summer:['iris','peony','lotus','chrysanthemum','orchid'],spring:['iris','peony','orchid'],autumn:['chrysanthemum']};
@@ -16,6 +18,8 @@ export default function SunwenPlanting({manifest,season='summer'}:{manifest:Mani
 }
 function FlowerBeds({manifest,kinds}:{manifest:Manifest;kinds:string[]}){
  const quality=useGarden(s=>s.qualityLevel),selected=useGarden(s=>s.selectedPlaceId);
+ const gate=useCourt(s=>s.cast?.score.set==='gate'&&s.cast.shot.placeId==='yihongyuan');
+ const beds=useMemo(()=>gateBeds(manifest,gate),[manifest,gate]);
  const {invalidate,gl}=useThree();
  const loaded=useGLTF(gardenFlowers.summer.map(name=>import.meta.env.BASE_URL+`models/vegetation/${name}.glb`));
  const dummy=useMemo(()=>new THREE.Object3D(),[]),projected=useMemo(()=>new THREE.Vector3(),[]),last=useRef(new THREE.Matrix4());
@@ -44,11 +48,11 @@ function FlowerBeds({manifest,kinds}:{manifest:Manifest;kinds:string[]}){
    }
   });return result;
  }):[],[loaded,manifest]);
- useEffect(()=>{last.current.elements.fill(0);gl.shadowMap.needsUpdate=true;invalidate()},[meshes,selected,quality,manifest,invalidate,kinds,gl]);
+ useEffect(()=>{last.current.elements.fill(0);gl.shadowMap.needsUpdate=true;invalidate()},[meshes,selected,quality,beds,invalidate,kinds,gl]);
  useEffect(()=>()=>{for(const mesh of meshes){mesh.geometry.dispose();for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material])m.dispose();mesh.dispose()}},[meshes]);
  useFrame(({camera})=>{
   if(last.current.equals(camera.matrixWorld))return;last.current.copy(camera.matrixWorld);
-  const plants=(manifest.sunwenPlanting??[]).map(p=>{
+  const plants=beds.map(p=>{
    dummy.position.fromArray(p.position);projected.copy(dummy.position).project(camera);
    return {p,d:camera.position.distanceTo(dummy.position),visible:projected.z>-1&&projected.z<1&&Math.abs(projected.x)<1.2&&Math.abs(projected.y)<1.2};
   }).filter(({p,d,visible})=>kinds.includes(p.kind)&&visible&&d<420).sort((a,b)=>Number(b.p.placeId===selected)-Number(a.p.placeId===selected)||a.d-b.d).slice(0,quality==='high'?380:180);

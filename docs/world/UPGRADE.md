@@ -1,6 +1,6 @@
 # 大观园 · 三维演出与游园升级
 
-当前网站见[12 月 27 日质量评估](WEBSITE-REVIEW.md)和[加载实测](../PERFORMANCE.md)。
+当前网站从[《一声叩门》与《留一扇门》](THREAD.md)入戏。下文记录此前的游园与剧目升级。另见[升级前评估](WEBSITE-REVIEW.md)与[加载实测](../PERFORMANCE.md)。
 
 ## 2026 年 12 月 26 日 · 网站版
 

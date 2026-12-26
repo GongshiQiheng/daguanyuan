@@ -474,8 +474,8 @@
 | data/canon/repertory.json | 4f0cc8287de9b40f5ee538f14646e00f0244f3dc327b0d7ca157525cd2957cbe |
 | data/canon/repertory-motifs.json | 31806366c0ac48be9b4250fc2a350cbd4f9eb986c5b3f2d6733f1bd0539435d8 |
 | data/canon/repertory-variations.json | 31234d76e75fa79eea3242207be5ab87803ef78b74739fc08b87436d71f36db4 |
-| src/repertory/director.ts | adf52ddf42cb3d101d59ddc19a3fbb33eef94bf8e007e0a052b0789959788777 |
-| src/repertory/stagePlan.ts | 7f2f6604e1c7a52af4ef09bb28c7f02d68f93f4d6411493966feb37444c4944d |
+| src/repertory/director.ts | 635332ce434a0b2f50837c9d8aeab2cb4e43e82e261b0e947d254010938ebb77 |
+| src/repertory/stagePlan.ts | 9938403eaac7dba479d86935b203b9a2d8278bcfdad72690f4e49fc6769dfbef |
 | src/repertory/staging.ts | 9ef78834463bdc3c9e98c119df15b6502e3fdbb1261140185cbf6f77c416e2f3 |
 | config/playhouses.json | 7ef361329fae5ee759f227d08503bfdd8fcfd713f6a2ddecfdfbccd6114563e5 |
 | config/simulation.characters.json | 68932016632d68f8eac67f693cae4eb6a9cd57c2c30c46e1adf479f4c26e5012 |
@@ -488,7 +488,7 @@
 | src/scene/sightWildlifeModel.ts | 03f624f9f4b92e1416f71c05d62894a1a6b81f72095180166d17b409e2e7d399 |
 | src/repertory/replies.ts | 036da95bcb1c1e6e4f52cf6727eac0a79e83cf8a90258f936a2e03adcbcd1495 |
 | src/repertory/oldKerchiefs.ts | e18e263b5fbaac0aa2cbcf4d28d94556a2cdbf3f1c5a3d35b6a113422038b701 |
-| src/scene/sitePlacements.ts | cfbc9883dfd6d5a8e3daebe68c549484b1f7c82505ca5040a2f7a6fca4dee8a6 |
+| src/scene/sitePlacements.ts | c683e17426d44f419e9f873ebe2f4fa1822a3afe4e7b384b04f03cf0db88044f |
 | src/scene/bambooCourtShots.ts | 7479a25dd3e569e29de9a3967305024f6ae2f60a06f7556f8ded67caf5eb1723 |
 | src/scene/pavilionShots.ts | 0c8d8053a42723084dcfee99d4a87f689ed38a06fc427232e0ef593302d2766a |
 | src/scene/towerShots.ts | b68e4bf9559d8fb86844e5b8f04453884df025e2a5e7163fa7bb707d46eaeb2a |
@@ -501,12 +501,34 @@
 | src/repertory/studyVisitsPen.ts | d0dcc6da00b7057223768725261a815a801cfca42c36c47c07e1cc667e3053f0 |
 | src/repertory/creekArrival.ts | 60dbc20c20c655c17a13261ef2e421189fc8b9a82900e0e078e87ea3775fd656 |
 | src/repertory/manuscript.ts | 18e336dc248ab952ca6c3682d12a375f4c2d79606eddf107d979343506fee515 |
-| src/scene/CourtCast.tsx | 85c3282647b7c1d74d35a588b1775ac9726624d989795c3a2e40848ecc10a1e2 |
-| src/scene/courtAssets.ts | 975e4684926133e55a2d756ae6b08387f2784bd7ab5ea341112e8f6a8f438358 |
-| src/scene/interiorSets.ts | 75a3e94ec228c990795e08d97a6c35866d8e95d47fee0fc941b2b312724be96e |
+| src/scene/CourtCast.tsx | 6fb27b28eb8bfe9b88ba5ebd6c26d8e0f08ab58883264f01a641805eb72a01c1 |
+| src/scene/courtAssets.ts | 9cbbb8757aa0be6ce33a03cd4dd255cf49e56a5f5e1a8e35224f90db94b5be32 |
+| src/scene/interiorSets.ts | f48e1b82e5107eac2b698cb5c34f48ea85a4585324006dae65b20a02482707c3 |
 | src/scene/studyScale.ts | 3ee731fcf25d5b0d9f4f5b2eb02c0980865a83e620e09dae425badafa579ed86 |
 | src/scene/studyObjects.ts | 835991868d239c81848965d75e91fe4230eec0ecb1cb9d1dd4911f3a0ea95cb0 |
-| src/repertory/courtProgram.ts | 19a49e963cfa66721f36388fc79e12a19c2c60866f1928525210d72ac458ab36 |
+| src/repertory/courtProgram.ts | 43adb46b2526589f64619204db729fdce75fe5d8cfe6f85749205435d37d4dd4 |
+
+## 网站亲历与另演
+
+《一声叩门》《留一扇门》、回园复访与《散社以后》共核对 21 个剧情取材位置，连同第五十一回袭人衣色的参照共涉及 11 回正文。复演、借景、玩家分支与后果不另计入原著场次、镜数和园中镜数。原文偏移、章节摘要值与暂借舞台的地点性质由 `npm run verify` 逐项核验。
+
+| 文件 | SHA-256 |
+|---|---|
+| data/canon/garden-thread.json | 7acb7e31e4de64c34cca8186557fa806a30d27a2069a0c8a6575e960b4af6f22 |
+| data/canon/garden-thread-later.json | 42822a55a8872851e57551aec32598fca723f42744e42f917f18eedd5699c551 |
+| data/canon/garden-life.json | fbd065e89d27281ff242907466025e006d091ff3a5d5170b7ef056cc6b828806 |
+| data/canon/thread-encore.json | f652fd2f58aae192656d1f46956f971dc14c350be2552e737cb7fda978e0619c |
+| scripts/validate-garden-thread.mjs | e376000b2be035e2ea5106a64ffaff124039730dfd2510f44cd6150db8d7b8a1 |
+| src/fate/program.ts | b9c592dc6c6c807812249cb11f4faddd65d1e4f58b64fa69910ae9089956121c |
+| src/fate/burial.ts | 8850c01dc35ce41af7935bba4c77d2086500847bd92fc69a96214e75062ad783 |
+| src/fate/slope.ts | 18d6572122a6ec918f548de898125406fcb64fc6d44c9b32c412d68e77931bbb |
+| src/fate/laterProgram.ts | cf2c597fb56e2a5bdca69c24492f8597a9b29f8fcafcd156959f6cd05e18dac2 |
+| src/fate/witnessProgram.ts | 9d9637c72fc5807dd094e0861cdca7edd9d1cd7879303d0f049e526ff200401b |
+| src/repertory/actorMaidSilk.ts | 953247b56b055aabe43a11eb7d8311929022c56527262c3ad6580aa99495a875 |
+| src/fate/sequel.ts | 0b7110882927f2fe76fe5bc41a0fc0d8c6c5906418c716e579856594ffb3c37b |
+| src/fate/echoWorld.ts | ccdd5e9d9f063fe4737b5a92c9db99fa640cb6b755d68398b03776ec1ee36700 |
+| src/simulation/threadEncore.ts | 08ae051be8aca1ea4e241ed2547a64ce7ab43ae5eb674cb34e98c38c797ecf28 |
+| src/journey/life/encounters.ts | 16b8b9dad5b6df0e45d151f9fa576f7b4714afe556a86aafefa8f13ebcace504 |
 
 ## 原创小景的独立记录
 
@@ -526,5 +548,5 @@
 | src/repertory/BranchBird.tsx | 88b24077a4914385c7cce4a844ac937d6c94516b4719f587e8b4aad3d9ed99b0 |
 | src/repertory/bambooFolio.ts | 8ce5a6939c85c2ffad94a0fe71a8a6ed0d1ac3bdb636cd7b72bca386af2ea556 |
 | src/repertory/pageTurn.ts | 475b8fb8df9e5177d9f20eadcc7fec8cbabd1f465cb8c96e54e8569ecef0e4ab |
-| src/repertory/stageGaze.ts | 84f9dce99f26f2052e730869fac475abd8a3a1b9601bcbe1b847152a95aa15e0 |
-| src/repertory/sound.ts | 3ec124c45d41a744a8f6dc2ae04725f28fd07874d23128212b1f4b3b046d47c4 |
+| src/repertory/stageGaze.ts | 32b6bf861754f1396bfe0b76cb001ab1dd75601ede74fd1547a9efe7b4c738e5 |
+| src/repertory/sound.ts | 58666faef7b5809a58652eb72c913539e186df905a7fbd6b5f81152192633253 |

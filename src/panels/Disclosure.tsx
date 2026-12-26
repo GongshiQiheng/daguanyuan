@@ -1,7 +1,7 @@
 import {useEffect, useRef, type ReactNode} from 'react';
 
 /** Native disclosure keeps secondary actions out of the tab order until opened. */
-export default function Disclosure({label, children, className = '', keepOpen = false}: {label: ReactNode; children: ReactNode; className?: string; keepOpen?:boolean}) {
+export default function Disclosure({label, name, children, className = '', keepOpen = false}: {label: ReactNode; name?:string; children: ReactNode; className?: string; keepOpen?:boolean}) {
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const outside = (event: PointerEvent) => {
@@ -16,7 +16,7 @@ export default function Disclosure({label, children, className = '', keepOpen = 
       ref.current.querySelector('summary')?.focus();
     }
   }}>
-    <summary>{label}</summary>
+    <summary aria-label={name}>{label}</summary>
     <div className="disclosure-content" onClick={event => {
       if (!keepOpen && (event.target as Element).closest('button:not(:disabled), a') && ref.current) {
         ref.current.open = false;

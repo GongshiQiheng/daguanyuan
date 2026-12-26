@@ -215,3 +215,24 @@
  .garden-site .sim-stage:not(.immersive) .sim-stage-roster{display:none}
  .garden-site .sim-stage:not(.immersive) .sim-stage-bottom{bottom:7px;left:7px;right:7px}
 }
+
+.garden-site .simulation-panel.sim-after-poetry .sim-heading{gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.garden-site .sim-after-poetry .sim-return-thread{min-height:36px;margin-left:auto;font-size:13px;color:var(--text);padding:4px 9px;border:1px solid var(--border);border-radius:3px}
+.garden-site .sim-after-poetry .sim-person-tabs{display:flex;align-items:center}
+.garden-site .sim-after-poetry .sim-person-tabs button{flex:1;min-height:38px}
+.garden-site .sim-after-poetry .sim-heading .sim-expand{margin-left:0}
+.garden-site .sim-after-poetry .sim-encounter{padding-top:4px}
+.garden-site .sim-after-poetry .sim-encounter .sim-note{font-size:13px;margin:4px 0;color:var(--text-muted)}
+.garden-site .sim-after-poetry .sim-encounter h4{margin:10px 0 13px;font:500 20px/1.55 var(--serif)}
+.garden-site .sim-after-poetry .sim-encounter .sim-choice-list button{padding:13px}
+.garden-site .sim-after-poetry .sim-encounter .sim-choice-list strong{font:500 17px/1.55 var(--serif)}
+.garden-site .sim-after-poetry .sim-encounter .sim-choice-list span{font-size:14px;line-height:1.65}
+@media(max-width:900px){
+ .garden-site .simulation-panel.sim-after-poetry .sim-heading{padding:6px 12px;gap:6px}
+ .garden-site .sim-after-poetry .sim-heading h2{font-size:19px}
+ .garden-site .sim-after-poetry .sim-tabs,.garden-site .sim-after-poetry .sim-person-tabs,.garden-site .sim-after-poetry .sim-participation-modes{margin-block:0 5px;padding-top:0}
+ .garden-site .sim-after-poetry .sim-tabs>button,.garden-site .sim-after-poetry .sim-participation-modes button{min-height:36px}
+ .garden-site .sim-after-poetry .sim-encounter h4{font-size:18px;margin:6px 0}
+ .garden-site .sim-after-poetry .sim-encounter-scene{font-size:16px;line-height:1.6;margin-bottom:9px}
+ .garden-site .sim-after-poetry .sim-encounter .sim-choice-list button{padding:10px}
+}

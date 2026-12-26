@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {ArrowRight,BookMarked,Check,ChevronRight,Copy,Feather,Map as MapIcon,MapPin,Play,ScanLine,ScrollText,X} from 'lucide-react';
+import {startThread,threadAvailable,useThread,useThreadBusy} from '../fate/entry';
 import {useGarden} from '../state/store';
 import {useArt,visibleArt} from '../panels/ReferenceExperience';
 import {closeBook,headFor,showBook,startStep,useVisit} from './visit';
@@ -41,8 +42,10 @@ export default function VisitBook(){
   const {opened,tab,mapPlace,ledger,finished,temporary,guessFirst}=useVisit();
   const limit=useGarden(s=>s.spoilerLimit),data=useGarden(s=>s.data)!;
   const selected=useGarden(s=>s.selectedPlaceId);
+  const session=useCourt(s=>!!s.session);
   const paper=useCourt(s=>s.canvas.status==='unavailable');
   const walking=useRamble(s=>s.trip);
+  const busy=useThreadBusy();
   const visited=walking?new Set([...walking.stops.keys(),walking.id]):undefined;
   const choices=volumes.filter(v=>visible(v.steps[0],limit));
   const volume=choices.find(v=>v.id===opened)??choices[0];
@@ -74,7 +77,7 @@ export default function VisitBook(){
     node.querySelector<HTMLButtonElement>('.volume-list [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
     return ()=>{
       node.close();
-      if(returnTo instanceof HTMLElement&&returnTo.isConnected)returnTo.focus({preventScroll:true});
+      if(!useThread.getState().open&&returnTo instanceof HTMLElement&&returnTo.isConnected)returnTo.focus({preventScroll:true});
     };
   },[]);
   const row=(step:Station,i:number)=>{
@@ -126,6 +129,9 @@ export default function VisitBook(){
               <label><input type="checkbox" checked={!!guessFirst} onChange={e=>useVisit.setState({guessFirst:e.target.checked})}/>先猜再看</label>
               <span>{guessFirst?'只猜未收行笺的场次，散场后对照原著。':'看完再答，猜中收一枚行笺。'}</span>
             </div>}
+          {volume.id==='threshold'&&threadAvailable(limit)&&!walking&&!session&&<button type="button" className="volume-door thread-door" disabled={busy} onClick={startThread}>
+            <Feather size={16}/><span><small aria-live="polite">{busy?'请先暂停自动续演或等待本次推演完成':'亲历故事 · 从门外的一声叩问开始'}</small>一声叩门</span><ChevronRight size={16}/>
+          </button>}
           <ol className="visit-scenes">{stops.map(row)}</ol>
           <VolumeChoices steps={stops}/>
         </article>

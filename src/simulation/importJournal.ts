@@ -73,6 +73,7 @@ export async function previewJournal(input: File | string): Promise<ImportPrevie
       const focused = Object.values(world.agents).find(a => a.alive)?.id ?? null;
       useSimulation.setState(state => ({
         journal, editionJournals: {...state.editionJournals, [editionId]: journal},
+        unsavedEditions:state.unsavedEditions.filter(id=>id!==editionId),
         preview: null, storageNotice, error: '', automatic: false, ifComposerOpen: false,
         comicCue: null, conversationDrafts: {}, focused, inspectionTarget: null,
         sceneRevision: state.sceneRevision + 1, focusRevision: state.focusRevision + 1,

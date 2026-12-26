@@ -11,7 +11,8 @@ import type {Response} from './listening';
 import type {ExchangeCue} from './stageExchange';
 import type {BambooPose} from './visitBambooMoves';
 import {brushTip,handover,foldedLegs} from './movement';
-import {deliverShot,examineShot,overDesk,tableCorner} from './oldKerchiefs';
+import {deliverShot,examineShot,overDesk,poemShot,tableCorner} from './oldKerchiefs';
+import {silkBrush} from './actorInscription';
 import type {Rig} from './rig';
 import {between,costume,ease,eyeHeight,mix} from './staging';
 
@@ -68,7 +69,8 @@ function write(rig:Rig,p:Performance,id:string,t:number,breath:number){
   // tremors of the brush and its discontinuous jumps across the page.
   const start=brushTip(p,0);
   const line=11*t,column=ease(line,3.66,4.23)+ease(line,7.66,8.23);
-  const tip=new Vector3(start[0]-.018*column,start[1],start[2]-.005+.043*(line-4*column));
+  const tip=p.id===poemShot?new Vector3(...silkBrush(t).hold).add(new Vector3(-.019,-.117,.007)):
+    new Vector3(start[0]-.018*column,start[1],start[2]-.005+.043*(line-4*column));
   const centre=tip.clone();
   centre.z=mix(start[2]+.075,tip.z,.24);
   // Spread flexion over both pivots so the nape stays seated in the collar.

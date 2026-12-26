@@ -1,9 +1,8 @@
-import {useEffect,useLayoutEffect,useMemo} from 'react';
-import {useThree} from '@react-three/fiber';
-import {DoubleSide,MeshStandardMaterial} from 'three';
+import {useEffect,useMemo} from 'react';
 import type {ScenePlace} from '../data/types';
 import {courtGarden} from './courtGarden';
-import {weatherStones,gardenFloor} from './gardenFloor';
+import {gardenFloor} from './gardenFloor';
+import {GardenBorder} from './GardenBorder';
 
 function Ground({id}:{id:string}){
   const m=useMemo(()=>gardenFloor(id),[id]);
@@ -19,19 +18,7 @@ function Ground({id}:{id:string}){
  * stones in its near border share one draw call, including on a phone. */
 export default function NearGarden({place,compact}:{place:ScenePlace;compact:boolean}){
   const g=useMemo(()=>courtGarden(place.id,compact),[place.id,compact]);
-  const m=useMemo(()=>{
-    const m=new MeshStandardMaterial({name:'gardenstone',side:DoubleSide,vertexColors:true,roughness:.875});
-    weatherStones(m);return m;
-  },[]);
-  useEffect(()=>()=>g.dispose(),[g]);
-  useEffect(()=>()=>m.dispose(),[m]);
-  const gl=useThree(s=>s.gl),invalidate=useThree(s=>s.invalidate);
-  useLayoutEffect(()=>{
-    gl.shadowMap.needsUpdate=true;invalidate();
-    return ()=>{gl.shadowMap.needsUpdate=true};
-  },[gl,g,invalidate]);
-  return <group name={'garden-border-'+place.id} position={place.position}>
-    <mesh castShadow receiveShadow geometry={g} material={m}/>
+  return <GardenBorder place={place} geometry={g}>
     {(place.id==='aojingxiguan'||place.id==='xiaoxiangguan')&&<Ground id={place.id}/>}
-  </group>;
+  </GardenBorder>;
 }

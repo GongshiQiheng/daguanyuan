@@ -56,7 +56,7 @@ export function createWorld(data: CanonData, editionId: EditionId = 'original80'
     if (!person) throw new Error(`已核对人物资料中缺少 ${id}`);
     const agent: Agent = {
       id, name: person.name, alive: true, location: homes[id], position: placePosition(data.manifest, homes[id], id),
-      personality: traits[id][0], goals: traits[id][1], mood: {calm: id === 'daiyu' ? 58 : 72, energy: 78},
+      personality: [...traits[id][0]], goals: [...traits[id][1]], mood: {calm: id === 'daiyu' ? 58 : 72, energy: 78},
       relationships: Object.fromEntries(agentIds.map(other => [other, {affection: other === id ? 0 : (id === 'baoyu' && other === 'daiyu') || (id === 'daiyu' && other === 'baoyu') ? 85 : 55, trust: other === id ? 0 : 68, jealousy: 10, resentment: 5}])) as Agent['relationships'],
       memories: [], knownLocations: {...homes}, currentAction: null, spot: 'gate', plan: null,
     };

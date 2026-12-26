@@ -3,6 +3,7 @@ import {agentIds, conversationReplySchema, gatheringSchema, type AgentId, type C
 import {addMemory, clamp, clockLabel, clone, appendSnapshot, forkPoint, currentWorld, queueDirective} from './world';
 import {perceive} from './perception';
 import {courtRoutes, spotName} from './space';
+import {applyThreadChoice,isThreadEncounter,makeRoomAtTable,threadEncounter,threadEvidence} from './threadEncore';
 
 /** Conversations and choices are complete moments, without advancing the hourly clock. */
 function moment(journal: Journal) {
@@ -31,7 +32,7 @@ export function conversationContext(world: WorldState, id: AgentId, message: str
   const p = perceive(world, id, data);
   // Only this person's memories and their own conversation are sent upstream.
   return {literary: p.literary, agent: id, name: p.self.name, personality: p.self.personality, place: p.context.place, mood: p.self.mood,
-    intention: p.self.plan?.goal ?? p.self.goals.join('；'), memories: p.memories.map(m => ({id: m.id, content: m.content})),
+    intention: p.self.plan?.goal ?? p.self.goals.join('；'), memories: threadEvidence(world,id,message,p.memories).map(m => ({id: m.id, content: m.content})),
     history: (world.conversations ?? []).filter(t => t.agent === id).slice(-4).map(t => ({message: t.message, reply: t.reply})), message: message.trim(), tone};
 }
 export function localConversation(c: ConversationContext) {
@@ -59,6 +60,7 @@ export function recordConversation(journal: Journal, context: ConversationContex
   world.events.push({id, tick: world.tick, time: clockLabel(world.minutes), kind: 'conversation', agent: context.agent, location: world.agents[context.agent].location,
     text, contentType: 'generated', evidenceIds: turn.evidence.map(e => e.id), reason: outcome});
   // A conversation is lived experience, never a new shareable fact.
+  makeRoomAtTable(world,context.agent);
   addMemory(world.agents[context.agent], {tick: world.tick, type: 'interaction', content: text.slice(0, 800), origin: 'player', participants: [context.agent], sourceEventId: id, importance: 55});
   return saveMoment(next, world, `与${context.name}交谈`, provider);
 }
@@ -67,6 +69,8 @@ export interface EncounterChoice {id: string; label: string; consequence: string
 export function encounterFor(world: WorldState, id: AgentId, data: CanonData) {
   const actor = world.agents[id];
   if (!actor.alive) return null;
+  const thread=threadEncounter(world,id);
+  if(thread)return thread;
   const memory = [...actor.memories].reverse().find(m => m.type === 'knowledge' && m.knowledgeId);
   const distressed = actor.mood.calm < 45 || actor.mood.energy < 35;
   const kind = distressed ? 'rest' : memory ? 'news' : 'scene';
@@ -88,6 +92,10 @@ export function chooseEncounter(journal: Journal, data: CanonData, agent: AgentI
   const encounter = encounterFor(currentWorld(journal), agent, data), choice = encounter?.choices.find(c => c.id === choiceId);
   if (!encounter || encounter.id !== encounterId || !choice || encounter.resolved) throw new Error('情境已变化或已作出选择，请查看当前情境。');
   const {next, world, id} = moment(journal);
+  if(isThreadEncounter(encounterId)){
+    const label=applyThreadChoice(world,encounterId,choiceId,id);
+    return saveMoment(next,world,'临场选择 · '+label,'本地另演');
+  }
   const outcome = `${choice.label}。${effect(world, agent, choice.tone)}${choice.directive ? '托付已排入下一步。' : ''}`;
   world.resolvedEncounters = [...(world.resolvedEncounters ?? []), {id: encounterId, choice: choiceId, outcome, tick: world.tick}].slice(-32);
   world.events.push({id, tick: world.tick, time: clockLabel(world.minutes), kind: 'choice', agent, location: world.agents[agent].location, text: `你对${world.agents[agent].name}作出选择：${outcome}`, contentType: 'generated'});

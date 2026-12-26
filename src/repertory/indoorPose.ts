@@ -53,8 +53,8 @@ export function indoorFrame(mode:IndoorPose,t:number){
 // the upper jacket in place so the hands stay on the prop.
 export function prepareIndoorFolds(model:Object3D,id:string,mode:IndoorPose){
   const folded:Mesh[]=[];
-  const seated=!indoorStep(mode);
-  const keys=mode==='tipChest'?tip.map(([t])=>chestFrame(t)):mode==='seated'?[indoorFrame(mode,0)]:
+  const seated=!indoorStep(mode),fixedSeat=mode==='seated';
+  const keys=mode==='tipChest'?tip.map(([t])=>chestFrame(t)):fixedSeat?[indoorFrame(mode,0)]:
     [indoorFrame(mode,0),indoorFrame(mode,mode==='laughStep'?1:.4)];
   model.updateMatrixWorld(true);
   const scale=model.getObjectByName(id+'_body')!.getWorldScale(new Vector3()).y;
@@ -70,16 +70,18 @@ export function prepareIndoorFolds(model:Object3D,id:string,mode:IndoorPose){
       point.fromBufferAttribute(position,i).applyMatrix4(o.matrixWorld);
       hem=Math.min(hem,point.y);seam=Math.max(seam,point.y);
     }
-    geometry.morphTargetsRelative=true;
-    geometry.morphAttributes.position=keys.map(({drop,lean,height,depth})=>{
+    const shapes=keys.map(({drop,lean,height,depth})=>{
       const undo=new Quaternion().setFromEuler(new Euler(lean,0,mode==='laughStep'?drop*.74:0,'YXZ')).invert();
       const c=Math.cos(lean),s=Math.sin(lean),strength=clamp(drop/.489);
-      const delta=position.clone();
+      // A still sitter has just one key, always at full weight. Bake it
+      // into this instance's clone to reuse the standing shader without
+      // allocating a morph texture for each piece of the robe.
+      const target=fixedSeat?position:position.clone();
       for(let i=0;i<position.count;i++){
         local.fromBufferAttribute(position,i);
         point.copy(local).applyMatrix4(o.matrixWorld);
         const weight=mode==='tipChest'?1:1-ease(point.y,.325,.845);
-        if(!weight){delta.setXYZ(i,0,0,0);continue}
+        if(!weight){if(!fixedSeat)target.setXYZ(i,0,0,0);continue}
         const knee=ease(point.z,-.12,.102);
         if(mode==='tipChest'){
           // At the deepest bend the waist is only a handspan above the
@@ -95,15 +97,24 @@ export function prepareIndoorFolds(model:Object3D,id:string,mode:IndoorPose){
           point.z+=seated?(id==='xiangyun'?.05+.105*knee:.09+.196*knee):drop*(.40*knee-.083);
         }
         point.applyQuaternion(undo).applyMatrix4(inverse).sub(local).multiplyScalar(weight);
-        delta.setXYZ(i,point.x,point.y,point.z);
+        // Match the old Float32 morph offset before adding the base.
+        if(fixedSeat)point.set(Math.fround(point.x),Math.fround(point.y),Math.fround(point.z)).add(local);
+        target.setXYZ(i,point.x,point.y,point.z);
       }
-      return delta;
+      return target;
     });
+    if(!fixedSeat){
+      geometry.morphTargetsRelative=true;
+      geometry.morphAttributes.position=shapes;
+    }
     geometry.computeBoundingSphere();geometry.computeBoundingBox();
-    o.geometry=geometry;o.updateMorphTargets();folded.push(o);
+    o.geometry=geometry;
+    if(!fixedSeat)o.updateMorphTargets();
+    folded.push(o);
   });
   return {
     update(_beat:string,t:number){
+      if(fixedSeat)return;
       const {i,f}=indoorFrame(mode,t);
       for(const m of folded){
         const w=m.morphTargetInfluences!;

@@ -31,19 +31,19 @@ function lodge(eye:Vec3,aim:Vec3,spread=.34):Placement{
 }
 const shots:Record<string,Placement>={
   'original80.026.closed-door/call-1':{
-    base:[0,.213,13.026],yaw:0,eye:[2.46,1.65,15.77],aim:[0,1.18,13.68],night:true,season:'spring',
+    base:[0,.226,13.026],yaw:0,eye:[2.46,1.65,15.77],aim:[0,1.18,13.68],night:true,season:'spring',
   },
   'original80.026.closed-door/call-2':{
-    base:[0,.213,13.026],yaw:0,eye:[1.63,1.66,10.16],aim:[-.36,1.194,12.18],night:true,season:'spring',
+    base:[0,.226,13.026],yaw:0,eye:[1.63,1.66,10.16],aim:[-.36,1.194,12.18],night:true,season:'spring',
   },
   'original80.026.closed-door/reply-2':{
-    base:[0,.213,13.026],yaw:0,eye:[2.05,1.63,14.69],aim:[0,1.37,13.69],night:true,season:'spring',
+    base:[0,.226,13.026],yaw:0,eye:[2.05,1.63,14.69],aim:[0,1.37,13.69],night:true,season:'spring',
   },
   'original80.026.closed-door/laughter':{
-    base:[0,.213,13.026],yaw:0,eye:[1.216,1.65,16.642],aim:[.206,1.36,13.748],night:true,season:'spring',spread:.352,
+    base:[0,.226,13.026],yaw:0,eye:[1.216,1.65,16.642],aim:[.206,1.36,13.748],night:true,season:'spring',spread:.352,
   },
   'original80.027.farewell/part':{
-    base:[0,.213,13.026],yaw:0,eye:[.035,1.706,17.485],aim:[.11,1.168,13.482],night:true,season:'spring',spread:.448,
+    base:[0,.226,13.026],yaw:0,eye:[.035,1.706,17.485],aim:[.11,1.168,13.482],night:true,season:'spring',spread:.448,
   },
   ...festivalShots,
   ...towerShots,
@@ -179,13 +179,35 @@ export function sitePoint(place:Pick<ScenePlace,'position'>,shot:SiteShot,[x,y,z
   return toGarden(place,[base[0]+x*c+z*s,base[1]+y,base[2]-x*s+z*c]);
 }
 
+// A separate insert for the interactive passage. Keep the original
+// courtyard angle for ordinary tours, including the opening portrait.
+export function inscriptionFrame(place:ScenePlace,shot:SiteShot,width:number,height:number,phase:number){
+  const aspect=width/Math.max(1,height);
+  const close=phase>=.073;
+  const follow=.01*ease(phase,.146,.464)-.01*ease(phase,.471,.533)+.01*ease(phase,.57,.893);
+  const phone=1-ease(aspect,.46,.94);
+  const x=.058+.028*phone;
+  const z=.784+follow+.021*phone;
+  const eye:Vec3=close?[x-.016,1.46,z+.321]:[.387,1.721,2.192];
+  const aim:Vec3=close?[x,.779,z]:[.014,1.041,.647];
+  const fov=close?Math.max(33.6,2*Math.atan(.126/aspect)*180/Math.PI):
+    Math.max(34,2*Math.atan(.194/aspect)*180/Math.PI);
+  return {position:sitePoint(place,shot,eye),target:sitePoint(place,shot,aim),vertical:Math.min(82,fov)};
+}
+
 // Pan off the door with Daiyu, then linger after the departing party
 // disappears. Keep the moving frame entirely deterministic under a seek.
 // A manual orbit suspends it until the next cut or recenter action.
 export const followsDeparture=(shot:SiteShot)=>
   shot.sceneId==='original80.027.farewell'||shot.sceneId==='original80.026.closed-door'&&shot.beatId==='laughter';
 
-export const tracksShot=(shot:SiteShot)=>!!shot.fiction||shot.sceneId===arrival||followsDeparture(shot)||!!festivalShots[shot.sceneId+'/'+shot.beatId]||
+const gateReaction=(shot:SiteShot)=>shot.sceneId==='original80.026.closed-door'&&
+  (shot.beatId==='call-2'||shot.beatId==='reply-2');
+const keepsake=(shot:SiteShot)=>shot.sceneId==='original80.034.revisit'&&
+  (shot.beatId==='deliver'||shot.beatId==='inscribe');
+
+export const tracksShot=(shot:SiteShot)=>!!shot.fiction||shot.sceneId===arrival||followsDeparture(shot)||gateReaction(shot)||keepsake(shot)||
+  !!festivalShots[shot.sceneId+'/'+shot.beatId]||
   !!pictureShots[shot.sceneId+'/'+shot.beatId]||
   [titleShot,basketShot].includes(shot.sceneId+'/'+shot.beatId)||
   shot.sceneId==='cheng120.087.revisit'||shot.sceneId==='cheng120.097.revisit'||shot.sceneId==='cheng120.112.revisit';
@@ -233,11 +255,43 @@ export function siteFrame(place:ScenePlace,shot:SiteShot,width:number,height:num
   }
   const bird=shot.beatId==='crane';
   const spread=p.spread??(shot.beatId==='slip'?.343:shot.beatId==='chase'?.273:bird?.38:
-    shot.beatId==='water'?.375:shot.beatId==='pace'?.285:shot.beatId==='call-1'?.266:.293);
+    shot.beatId==='water'?.375:shot.beatId==='pace'?.285:shot.beatId==='call-1'?.291:.293);
   // Widen for a portrait phone. At the stream the limiting points are
   // the tips of the raised wings, not the centre of the moving bird.
   const gathering=shot.beatId==='gather';
   const vertical=Math.min(bird?88:gathering?86:78,Math.max(bird?50:43,2*Math.atan(spread/aspect)*180/Math.PI));
+  if(keepsake(shot)){
+    // Settle on the cloth before the two corners change hands. The
+    // second shot rises a little to clear the brush and reveal the ink.
+    // Keep the opening reading position and both original sightlines.
+    const ink=shot.beatId==='inscribe';
+    const w=ink?ease(phase,.044,.564):ease(phase,.037,.397);
+    const lower=ink?ease(phase,.658,.966):ease(phase,.509,.837);
+    const phone=1-ease(aspect,.48,1.02);
+    const y=ink?2.876:2.318;
+    const focus:Vec3=ink?[.294,1.565,-7.753]:[.28,1.646,-8.08];
+    focus[1]-=lower*((ink?.089:.105)+phone*.135);
+    const close=Math.min(72,Math.max((ink?24:25)+3*lower,2*Math.atan((ink?.149:.231)/aspect)*180/Math.PI));
+    return {
+      position:toGarden(place,[p.eye[0],mix(p.eye[1],y,w),p.eye[2]]),
+      target:toGarden(place,[mix(p.aim[0],focus[0],w),mix(p.aim[1],focus[1],w),mix(p.aim[2],focus[2],w)]),
+      vertical:mix(vertical,close,w),
+    };
+  }
+  if(gateReaction(shot)){
+    // Keep the door in the opening view. As Qingwen listens, move along
+    // the inside face of the wall and hold on her reaction. The reverse
+    // stays outside, never revealing who is on the other side.
+    const inner=shot.beatId==='call-2',w=inner?ease(phase,.197,.933):ease(phase,.081,.863);
+    const end:Vec3=inner?[1.519,1.697,12.251]:[1.927,1.696,14.412];
+    const focus:Vec3=inner?[-.338,1.503,12.265]:[.087,1.505,13.749];
+    const close=Math.min(67,Math.max(22,2*Math.atan(.157/aspect)*180/Math.PI));
+    return {
+      position:toGarden(place,[mix(p.eye[0],end[0],w),mix(p.eye[1],end[1],w),mix(p.eye[2],end[2],w)]),
+      target:toGarden(place,[mix(p.aim[0],focus[0],w),mix(p.aim[1],focus[1],w),mix(p.aim[2],focus[2],w)]),
+      vertical:mix(vertical,close,w),
+    };
+  }
   if(gathering){
     // The two arrivals in this seven-person ensemble start over six
     // metres apart. Back up along the desk on a narrow screen.
@@ -257,7 +311,12 @@ export function siteFrame(place:ScenePlace,shot:SiteShot,width:number,height:num
     const target=toGarden(place,[
       mix(p.aim[0]+(part?.394*phone:0),focus[0],w),mix(p.aim[1],focus[1],w),mix(p.aim[2],focus[2],w)
     ]);
-    return {position,target,vertical:mix(vertical,Math.min(78,Math.max(38,2*Math.atan(.263/aspect)*180/Math.PI)),w)};
+    // Stay with the raised sleeve and tear at the end of the walk.
+    const wipe=part?0:ease(phase,.521,.894);
+    target[0]+=.087*wipe;
+    target[1]+=.061*wipe;
+    const field=mix(vertical,Math.min(78,Math.max(38,2*Math.atan(.263/aspect)*180/Math.PI)),w);
+    return {position,target,vertical:mix(field,Math.min(68,Math.max(22,2*Math.atan(.157/aspect)*180/Math.PI)),wipe)};
   }
   const target=toGarden(place,p.aim);
   return {position:toGarden(place,p.eye),target,vertical};

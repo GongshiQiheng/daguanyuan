@@ -13,7 +13,13 @@ import {bambooPose} from './visitBambooMoves';
 import {bambooHands,resetStudyHands} from './visitBambooHands';
 import {speechAt} from './speech';
 import {deliveryAt} from './actorDelivery';
-import {freeHands,speakingGestures} from './actorHands';
+import {freeHands,speakingGestures,supportFolds,turnTrunk,writeOnSilk} from './actorHands';
+import {doorHands,doorTap,hasFingers} from './actorDoor';
+import {actorReaction} from './actorReaction';
+import {handOverSilk,workSilk} from './actorMending';
+import {actTea} from './visitTeaAct';
+import {layRecord} from './appealRecordAct';
+import {visitId} from './visitTea';
 import {grounded,namingGaze,pairBalance,pairBody,pairHands,pairedRole,resetBalance} from './pairedActing';
 import {exchangeAt} from './stageExchange';
 import {demoActing,demoSpeech} from './demoActing';
@@ -28,7 +34,7 @@ import type {RepertoryActor} from './data';
 import {actorMark, between, ease, propState, type Performance} from './director';
 import {brushHold,contacts,crease,emotions,foldedLegs,sits,type Contact} from './movement';
 import {morph,reach,type Rig} from './rig';
-import {business,rescueAt} from './stageActions';
+import {business,embroidery,rescueAt} from './stageActions';
 import {sceneCode, type XYZ} from './staging';
 import {bedSeat,bow as courtesy,inSedan,lyingDown,sleeping,writingAtDesk} from './blocking';
 import {windowCloth} from './viewpoint';
@@ -60,7 +66,7 @@ export function sharedContacts(p:Performance,a:RepertoryActor,t:number,demo=fals
     {side:'left',point:[-.142,p.id===poemShot?.825:.794,p.set==='snow'?.81:.678],weight:1,curl:.29},
   ];
   if(p.set==='gate'&&b==='call-1'&&id==='daiyu'){
-    const tap=Math.max(0,Math.sin((t-.267)*Math.PI*13.2));
+    const tap=doorTap(t);
     return [{side:'left',point:[.205,1.096,.174+.076*(1-tap)],weight:propState(p,t).knock,curl:.64}];
   }
   if(p.set==='pavilion'&&b==='open'&&(id==='xiaohong'||id==='zhuier')){
@@ -148,7 +154,7 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
     const aim=Math.atan2(to.x-mark.x,to.z-mark.z)-mark.yaw;
     gaze+=THREE.MathUtils.clamp(Math.atan2(Math.sin(aim),Math.cos(aim)),-.47,.47);
   }
-  const foreCurve=reclining?0:low?low.lean:bed&&a.id==='qingwen'&&code==='052.revisit'?.141+.038*breathing:
+  const foreCurve=reclining?0:low?low.lean:bed&&a.id==='qingwen'&&code==='052.revisit'?.104+.014*breathing:
     a.cue==='write'?.137:score.id===deliverShot?overDesk(a.id==='qingwen',t):bow*.208;
   const dip=mode==='laughStep'?drop:0;
   const nudge = still ? 0 : Math.sin(clock*3.6)*.035*speech.voice;
@@ -204,6 +210,7 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   const voice=poem?.voice??speech.voice;
   const face = demo?{...facePerformance(clock+.3,phase,'talk',!still),round:0,brow:0}:deliveryAt(a.id,clock,voice,still);
   if(!demo){
+    actorReaction(rig,score,a.id,t,still,mood,face);
     morph(rig.face,'round',face.round);
     morph(rig.brows,'question',(face.brow+(exchange?.brow??0)*(1-face.blink))*(1-mood.surprise)*(1-mood.sorrow));
   }
@@ -234,13 +241,16 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   // not meet inside a single sleeve. Walkers release this pose on departure.
   const fold=score.set==='lunargate'?1-.119*Math.abs(mark.stride):falling?0:1-Math.abs(mark.stride);
   const formality=sit?.24:['tanchun','baochai','daiyu','liwan','wangxifeng','jiamu','yingchun','xichun','xiangling','miaoyu','xiren','pinger'].includes(a.id)?.98:.54;
+  const fittedGate=!demo&&score.set==='gate'&&hasFingers(rig)&&
+    (beat.id!=='if-unbolt'||(rig.rightHand as THREE.Mesh).morphTargetDictionary?.lift!==undefined);
+  const atDoor=fittedGate&&doorHands(rig,score,a.id,t,breathing,waterY!==undefined);
   const openReply=!demo&&!duet&&a.cue==='talk'&&!response&&!study&&!sit&&!mode&&!reclining&&!reading&&!fan&&
     speakingGestures.has(score.id)&&freeHands(rig,a.id,speech.gesture*(.77+.117*Math.sin(clock*3.4+phase)),breathing,fold);
   if(duet){
     pairHands(rig,duet,t,breathing,speech.gesture,stride,beat.id==='lead');
   }else if(featured){
     demoActing(rig,score,a,t,still,{...mood,...speech,stride:mark.stride,fan:!!fan},rest);
-  }else if(fold>.02&&!reading&&!openReply){
+  }else if(fold>.02&&!reading&&!openReply&&!atDoor){
     const y=rig.leftArm.position.y-.337+(sit?.044:0);
     const localHand=(x:number,dy:number,z:number)=>rig.body.localToWorld(new THREE.Vector3(x,y+dy,z));
     const settle=response?.settle??0,wrist=response?.wrist??0;
@@ -255,7 +265,7 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
     reach(rig,'right',localHand(-.018+shift,(folded?.108:.043)+rise,(folded?.291:.253)+.015*wrist+.014*settle),weight*(1-release));
     morph(rig.leftHand,'grasp',.26+.078*wrist);morph(rig.rightHand,'grasp',.27+.12*settle);
   }
-  if(code==='026.closed-door'&&!beat.id.startsWith('if-')&&(!featured||!score.demoBlocking)){
+  if(!atDoor&&code==='026.closed-door'&&!beat.id.startsWith('if-')&&(!featured||!score.demoBlocking)){
     if(a.id==='daiyu'&&beat.id==='laughter'&&(!featured||score.demoLine!=='weigh')){
       const wipe=ease(t,.712,.884);
       const sleeve=rig.head.localToWorld(new THREE.Vector3(-.105+.047*wipe-.051*ease(t,.894,.999),-.076+.119*wipe-.044*ease(t,.873,.994),featured?.154:.139));
@@ -286,14 +296,21 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
       morph(rig.rightHand,'grasp',railing?.23:.216);
     }
   }
-  for(const {side,point,weight,curl} of sharedContacts(score,a,t,featured)){
+  for(const {side,point,weight,curl} of atDoor?[]:sharedContacts(score,a,t,featured)){
+    if(score.id===poemShot&&!demo&&side==='right'&&a.id==='daiyu'&&hasFingers(rig)){
+      writeOnSilk(rig,t);
+      continue;
+    }
     reach(rig,side,new THREE.Vector3(...point),weight);
     if(curl!==undefined)morph(rig[side+'Hand'],'grasp',curl);
   }
-  for(const {side,point,weight,curl} of contacts(score,a.id,t,waterY)){
+  const targets=contacts(score,a.id,t,waterY);
+  if(mode==='tipChest'&&!demo&&hasFingers(rig))turnTrunk(rig,t,targets);
+  else for(const {side,point,weight,curl} of targets){
     reach(rig,side,new THREE.Vector3(...point),weight);
     if(curl!==undefined)morph(rig[side+'Hand'],'grasp',curl);
   }
+  if(!demo&&score.id===deliverShot&&a.id==='qingwen'&&t<.245&&hasFingers(rig))supportFolds(rig,t);
   if(beat.id==='laugh'&&(a.id==='daiyu'||a.id==='xiangyun')){
     const hand=rig.head.localToWorld(new THREE.Vector3(.019,-.039,.186));
     reach(rig,'right',hand,between(t,.053,.951,.171));
@@ -306,8 +323,10 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
       reach(rig,side,hand,1);morph(rig[side+'Hand'],'grasp',.172);
     }
   }
-  const liftBolt=featured&&a.id==='qingwen'&&score.id==='original80.026.closed-door/if-unbolt';
-  for(const {side,point,weight,curl} of liftBolt&&t<.423?[]:business(score,a.id,t)){
+  const liftBolt=(featured||fittedGate)&&a.id==='qingwen'&&score.id==='original80.026.closed-door/if-unbolt';
+  const silk=!demo&&score.scene.id==='original80.052.revisit'&&hasFingers(rig)
+    &&(a.id==='qingwen'||a.id==='baoyu'&&beat.id==='inspect');
+  for(const {side,point,weight,curl} of atDoor||silk||liftBolt&&t<.423?[]:business(score,a.id,t)){
     reach(rig,side,new THREE.Vector3(...point),weight);
     if(curl!==undefined)morph(rig[side+'Hand'],'grasp',curl);
   }
@@ -366,6 +385,11 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   if(lunar)poemHands(rig,beat.id,a.id,t);
   if(score.scene.id===promise&&a.id==='wangxifeng')placeBangle(rig,beat.id,t);
   stageGaze(rig,score,a,t,book,breathing,waterY,response,study,exchange);
+  if(silk){
+    const work=embroidery(score,t);
+    if(a.id==='qingwen')workSilk(rig,work,t,breathing);
+    else handOverSilk(rig,work,t);
+  }
   if(duet)namingGaze(rig,duet,t,breathing);
   if(study)bambooHands(rig,score.id,a.id,t);
   if(response?.stroke)strokeBeard(rig,t);
@@ -376,6 +400,7 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   pictureAct(rig,score,a.id,t);
   festivalAct(rig,score,a.id,t,duet==='guide'||duet==='command');
   studyAct(rig,score,a.id,t);
+  if(score.siteRecord&&score.siteRecord!=='filed'&&a.id===score.siteRecord)layRecord(rig,score.siteRecord,t);
   if(!falling&&!footwork(rig,score,a,t,mark,root.position.y,still)){
     if(rig.leftLeg)rig.leftLeg.rotation.x=stride*.164;
     if(rig.rightLeg)rig.rightLeg.rotation.x=-stride*.164-(mode==='rescue'?rescueAt(t).stamp*.163:0);
@@ -386,8 +411,9 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   if(mode==='seated'||mode==='laughSeated')plantFoldedFeet(rig,drop,a.id==='xiangyun'?.117:.201);
   if(score.id===mossShot)actOnMoss(rig,root,a.id,t,drop);
   if(score.set==='crossing'&&a.id==='xuepan')rideXuepan(rig,root,t);
-  if(featured&&inFall(score,a.id))playFall(rig,root,t,still,rest);
-  if(featured&&a.id==='qingwen')playLatch(rig,liftBolt,t);
+  if(score.id==='thread.028.hillside/fall'&&a.id==='baoyu'||featured&&inFall(score,a.id))playFall(rig,root,t,still,rest);
+  if(a.id==='qingwen')playLatch(rig,liftBolt,t);
+  if(score.scene.id===visitId)actTea(rig,beat.id,a.id,t,still);
   for (const name of ['leftArm','rightArm','leftForearm','rightForearm']) {
     rig['cloth_'+name]?.quaternion.copy(rig[name].quaternion);
   }

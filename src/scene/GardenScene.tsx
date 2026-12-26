@@ -15,9 +15,11 @@ import {overviewFrame} from './overviewFraming';
 import {RecoveryContext,ReportFailure,GardenRecovery,recoveryQueue} from './GardenRecovery';
 import {liveShot,courtGraphics,useCourt,type SiteShot} from '../repertory/court';
 import {retryChunk} from '../loading/retryChunk';
-import {tracksShot,siteFrame} from './sitePlacements';
+import {lens} from '../fate/lens';
+import {tracksShot,siteFrame,sitePoint} from './sitePlacements';
 import {useReplay} from '../repertory/navigation';
-import {dailyFrame,dailyStop} from './dailySchedule';
+import {endLife,useLifeDetail,useLifeVisit} from '../journey/life/visit';
+import {dailyFrame,dailyStop,lifeFrame} from './dailySchedule';
 import GardenSeasons from './GardenSeasons';
 import {useSimulation,useWorldHidden} from '../simulation/entry';
 import {currentWorld} from '../simulation/worldState';
@@ -368,6 +370,7 @@ function WalkSet({place,children}:{place:ScenePlace;children:ReactNode}){
 }
 const NearGarden=lazy(()=>import('./NearGarden'));
 const GateDetails=lazy(()=>import('./GateDetails'));
+const LifeCourt=lazy(()=>import('./life/LifeCourt'));
 const GardenDaily=lazy(()=>import('./GardenDaily'));
 function useDailyVisit(){
  const selected=useGarden(s=>s.selectedPlaceId),time=useGarden(s=>s.timeOfDay);
@@ -379,6 +382,7 @@ function CameraManager({manifest}:{manifest:Manifest}){
  const hidden=useWorldHidden();
  const simulationOpen=useSimulation(s=>s.open)&&!hidden,simulationFocus=useSimulation(s=>s.open&&!hidden?s.focused:null),cameraMode=useSimulation(s=>s.cameraMode);
  const daily=useDailyVisit();
+ const life=useLifeVisit(),closeLife=useLifeDetail();
  const performance=useCourt(liveShot),center=useCourt(s=>s.center);
  const {camera,size}=useThree();const panelOpen=useGarden(s=>s.panelOpen);
  const controls=useRef<CameraControls>(null),selected=useGarden(s=>s.selectedPlaceId),tour=useGarden(s=>s.tourState);
@@ -387,6 +391,28 @@ function CameraManager({manifest}:{manifest:Manifest}){
  // also changes the viewport twice as the side panel retracts and returns.
  const savedCourt=useRef<{id:string;position:Vec3;target:Vec3;close:boolean;hotspot:string|null}|null>(null);
  const tracking=useRef(false),trackedPhase=useRef(-1);
+ const invalidate=useThree(s=>s.invalidate);
+ const projected=useMemo(()=>new THREE.Vector3(),[]);
+ useLayoutEffect(()=>{
+  lens.paint=invalidate;
+  return ()=>{if(lens.paint===invalidate)delete lens.paint};
+ },[invalidate]);
+ useFrame(()=>{
+  if(!lens.pins.size||!performance)return;
+  const place=manifest.places.find(p=>p.id===performance.placeId);
+  if(!place)return;
+  for(const pin of lens.pins){
+    if(pin.shot!==performance)continue;
+    const {x,y,z}=projected.fromArray(sitePoint(place,performance,pin.point)).project(camera);
+    const left=Math.round((x+1)*.5*size.width),top=Math.round((1-y)*.5*size.height);
+    const visible=Math.abs(z)<=1&&left>26&&left<size.width-26&&top>55&&top<size.height-86;
+    pin.element.style.visibility=visible?'visible':'hidden';
+    if(visible){
+      pin.element.style.left=left+'px';
+      pin.element.style.top=top+'px';
+    }
+  }
+ });
  const loaded=useGarden(s=>s.loaded);
  useLayoutEffect(()=>{
   if(loaded||performance||simulationOpen||tour.status!=='idle')return;
@@ -419,7 +445,7 @@ function CameraManager({manifest}:{manifest:Manifest}){
   if(tour.status!=='idle'&&started.current)return;
   const toWorld=(local:Vec3)=>local.map((value,i)=>value+(p?.position[i]??0)) as Vec3;
   let framing:{position:Vec3;target:Vec3};
-  const visit=daily&&dailyFrame(manifest,selected,size.width,size.height,camera.fov,daily);
+  const visit=life?lifeFrame(manifest,selected,size.width,size.height,camera.fov,closeLife):daily&&dailyFrame(manifest,selected,size.width,size.height,camera.fov,daily);
   const restore=previousCourt.current&&!performance?savedCourt.current:null;
   previousCourt.current=!!performance;
   if(performance&&p){
@@ -441,7 +467,7 @@ function CameraManager({manifest}:{manifest:Manifest}){
   const guide=arrival();
   if(!guide.done&&!planView&&!v&&!performance&&!h&&!room&&!visit&&!cutaway&&tour.status==='idle'&&guide.pose&&guide.selected===p?.id)framing=guide.pose;
   controls.current?.setLookAt(...framing.position,...framing.target,false);
- },[selected,manifest,tour.status,tour.index,hotspot,cutaway,camera,size.width,size.height,planView,panelOpen,closeView,simulationOpen,simulationFocus,architecturalFocus,daily,performance,center]);
+ },[selected,manifest,tour.status,tour.index,hotspot,cutaway,camera,size.width,size.height,planView,panelOpen,closeView,simulationOpen,simulationFocus,architecturalFocus,daily,life,closeLife,performance,center]);
  useFrame(()=>{
   if(!tracking.current||!performance||simulationOpen||!controls.current||!(camera instanceof THREE.PerspectiveCamera))return;
   const cast=useCourt.getState().cast;
@@ -467,7 +493,7 @@ function CameraManager({manifest}:{manifest:Manifest}){
   if(!started.current){dwell.current+=Math.min(dt,1);if(dwell.current<5)return;if(tour.index>=route.orderedStops.length-1){useGarden.setState({tourState:{...tour,status:'paused'}});return;}controller.current=new GuidedTourController(manifest,route.orderedStops[tour.index],route.orderedStops[tour.index+1]);started.current=true;useGarden.setState({panelOpen:false});}
   const state=controller.current?.tick(Math.min(dt,.5));if(state){const {position,lookAhead,done}=state,target:Vec3=[lookAhead[0],lookAhead[1]+2.4,lookAhead[2]];if(!done)controls.current.setLookAt(position[0],position[1]+8,position[2]+.15,...target,false);else useGarden.getState().tourStep(tour.index+1);}
  });
- const minDistance=performance?1.76:simulationOpen?(cameraMode==='portrait'?.95:cameraMode==='close'?2.2:4):daily?3.4:hotspot?.endsWith('-study')?1.4:8;
+ const minDistance=performance?1.76:simulationOpen?(cameraMode==='portrait'?.95:cameraMode==='close'?2.2:4):life?(closeLife?.65:3.4):daily?3.4:hotspot?.endsWith('-study')?1.4:8;
  return <CameraControls ref={controls} makeDefault minDistance={minDistance} dollyToCursor={false} maxDistance={performance?35:2000} minPolarAngle={.12} maxPolarAngle={performance?Math.PI*.579:Math.PI/2-.012} smoothTime={.65} draggingSmoothTime={.12} onControl={()=>{tracking.current=false}} onControlStart={()=>{tracking.current=false;if(useGarden.getState().tourState.status==='playing')useGarden.setState({tourState:{...useGarden.getState().tourState,status:'paused'}})}}/>;
 }
 function Markers({manifest}:{manifest:Manifest}){
@@ -494,7 +520,7 @@ function World({manifest,covered}:{manifest:Manifest;covered:boolean}){
  useSurfaceAdditions();
  const {gl,invalidate}=useThree();const loaded=useGarden(s=>s.loaded);
  const [overviewReady,setOverviewReady]=useStableState(false);
- const season=useGarden(s=>s.season),daily=useDailyVisit();
+ const season=useGarden(s=>s.season),daily=useDailyVisit(),life=useLifeVisit();
  useEffect(()=>{
   if(!overviewReady)return;
   // Avoid transferring ownership underneath a pointer being dragged. The
@@ -641,13 +667,14 @@ function World({manifest,covered}:{manifest:Manifest;covered:boolean}){
  <ModelBoundary label="水面" fallback={<><SimpleWater manifest={manifest}/><PondReady water="simple"/></>} onRetry={()=>useTexture.clear(pondResources)}>
   {waterDue?<PondLayer manifest={manifest}/>:<SimpleWater manifest={manifest}/>}
  </ModelBoundary>
- {structureReady&&place&&['hengwuyuan','xiaoxiangguan','aojingxiguan','dicuiting'].includes(place.id)&&
+ {structureReady&&place&&!(acting&&place.id==='dicuiting')&&['hengwuyuan','xiaoxiangguan','aojingxiguan','dicuiting'].includes(place.id)&&
    <ModelBoundary><Suspense fallback={null}><NearGarden place={place} compact={tier==='low'}/></Suspense></ModelBoundary>}
  {structureReady&&place&&season==='winter'&&['luxuean','daoxiangcun'].includes(place.id)&&
     <ModelBoundary><Suspense fallback={null}><WinterLodge place={place} compact={tier==='low'}/></Suspense></ModelBoundary>}
+ {life&&nearReady&&!acting&&!walking&&!simOpen&&!daily&&<ModelBoundary label="院中余事" onRetry={()=>{endLife()}}><Suspense fallback={null}><LifeCourt manifest={manifest} season={season}/></Suspense></ModelBoundary>}
  {daily&&nearReady&&<ModelBoundary label="园中日常" onRetry={()=>useGarden.setState({daily:false})}><Suspense fallback={null}><GardenDaily manifest={manifest} season={season}/></Suspense></ModelBoundary>}
  {acting&&currentPlace&&currentPlace.id===acting.placeId&&<SiteCompany place={currentPlace} shot={acting} ready={structureReady}/>}
- <GardenSeasons manifest={manifest} season={season}/><GardenLights manifest={manifest} daily={!!daily}/>{!acting&&!walking&&<Markers manifest={manifest}/>}
+ <GardenSeasons manifest={manifest} season={season}/><GardenLights manifest={manifest} daily={!!daily||life}/>{!acting&&!walking&&!life&&<Markers manifest={manifest}/>}
  {walking&&pathReady&&sightId===walking.id&&pondSubject(sightId)&&
    <ModelBoundary label="水畔生灵" resetKey={sightId} onRetry={()=>invalidate()}>
      <Wildlife id={sightId}/>
