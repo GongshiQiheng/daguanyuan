@@ -6,12 +6,15 @@ import type {SavedReading} from './saved';
 export type ReplayRequest = {
   /** A local entry may request the checked fork at this exact beat. */
   choices?:boolean;
+  reply?:boolean;
   sketch?: 'morning';
   eventId?: string;
   personId?: string;
   placeId?: string;
   chapter?: number;
   fullText?: boolean;
+  /** Local reading cue only. Render the matching source slice, never a supplied quote. */
+  excerpt?: {paragraphId:string;start:number;end:number;quote:string};
   library?: boolean;
   query?: string;
   shot?: ShotAddress;

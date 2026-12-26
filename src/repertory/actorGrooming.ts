@@ -86,16 +86,31 @@ function roots(face:BufferGeometry,hair:BufferGeometry){
   return new Uint8BufferAttribute(shade,1,true);
 }
 
-const contact=`
+// Let the soft roots part at the forehead. The irregular wisps stay in
+// the skin's frame even on a head turn. Filter before the coverage test.
+const forehead=`
+    float side=vRestFace.x<0.?-1.:1.;
+    float along=vRestFace.x+side*(.46*vRestFace.y+.06*vRestFace.z);
+    vec2 root=vec2(.38*along,.068*vRestFace.y);
+    float density=1.-smoothstep(.38,1.01,length(fwidth(root)));
+    float shadow=falloff*(.54+.32*falloff);
+    if(density>0.&&falloff>0.){
+      float broken=skinGrain(root)+.51*skinGrain(.55*root+vec2(7.,.84));
+      shadow*=1.+.39*density*broken;
+    }
+`;
+const contact=(fitted:boolean)=>`
   {
     float closeHair=1.-smoothstep(2.5,5.8,vViewPosition.z);
     float falloff=vRootShade*closeHair;
+    ${fitted?forehead:`
     float grain=vRestFace.x*.24+vRestFace.y*.066;
     float soft=1.-smoothstep(.22,.49,fwidth(grain));
     float wisps=soft*sin(6.283*grain+.8*sin(grain*1.81));
     // Taper into warm skin. Keep the darkening under the strands, with
     // very little on the lit brow or the moving eyelids.
     float shadow=falloff*(.86+.14*wisps);
+    `}
     diffuseColor.rgb*=1.-vec3(.43,.50,.53)*shadow;
     roughnessFactor=min(1.,roughnessFactor+.092*shadow);
   }
@@ -134,7 +149,7 @@ const lighting='#include <lights_physical_fragment>';
 const output='#include <transmission_fragment>';
 
 /** Installed only on the private web performance, after fitting its locks. */
-export function finishGrooming(model:Object3D,id:string,rolls?:Uint8Array){
+export function finishGrooming(model:Object3D,id:string,rolls?:Uint8Array,fitted=false){
   const hair=model.getObjectByName(id+'_cranium_Combed_dark_hair');
   const face=model.getObjectByName(id+'_face');
   if(!(hair instanceof Mesh)||!(hair.material instanceof MeshStandardMaterial))return;
@@ -159,7 +174,7 @@ export function finishGrooming(model:Object3D,id:string,rolls?:Uint8Array){
     const begin='#include <begin_vertex>';
     shader.vertexShader=line+'attribute float rootShade;\n'+shader.vertexShader
       .replace(begin,begin+'\nvRootShade=rootShade;');
-    shader.fragmentShader=line+shader.fragmentShader.replace(lighting,contact+'\n'+lighting);
+    shader.fragmentShader=line+shader.fragmentShader.replace(lighting,contact(fitted)+'\n'+lighting);
   };
-  skin.customProgramCacheKey=()=>key+'|hairline-v1';
+  skin.customProgramCacheKey=()=>key+(fitted?'|hairline-v2':'|hairline-v1');
 }

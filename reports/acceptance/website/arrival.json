@@ -1,0 +1,48 @@
+{
+  "sourceManifest": "config/runtime-delivery.json",
+  "method": "scripts/arrivalMaps.ts",
+  "sourceBytes": 211656,
+  "previewBytes": 51130,
+  "assets": [
+    {
+      "path": "textures/landscape-light-low.webp",
+      "source": "3283fe780991edd5baa2400a98dfa3f2df2d45792c8bedfefee50ba9a0f18c2a",
+      "sha256": "eafd17f4206c4b6eabe31bbd7457e20c90a6ef3213f9dcbc57c066459fef0f01",
+      "width": 384,
+      "height": 384,
+      "quality": 77,
+      "bytes": 7948,
+      "originalBytes": 44918
+    },
+    {
+      "path": "textures/ground/garden-ground.webp",
+      "source": "0fa2fe52f3cf4b9e869110889027bb0a810bf87f75b64e4b6be2a4ad53e91e91",
+      "sha256": "e62afef16709a74f706cb6a05f533dcc8683e80bbff4cdef77c01e7195551de8",
+      "width": 640,
+      "height": 640,
+      "quality": 79,
+      "bytes": 4246,
+      "originalBytes": 47304
+    },
+    {
+      "path": "textures/ground/garden-ground-zones-fast.webp",
+      "source": "2ab179e402fce5dfb439c0fb5ad8c9adf041fe749ce27e1aed4edf5ea22608f3",
+      "sha256": "540e74dbd588dfa9049f8332160cd9a7de9441916b8384206163ec9012e2e11a",
+      "width": 512,
+      "height": 512,
+      "quality": 88,
+      "bytes": 8094,
+      "originalBytes": 36788
+    },
+    {
+      "path": "textures/vegetation/canopy-atlas-fast.webp",
+      "source": "2c1ff5562c03fd85785bdf786b7873f83805abdc97d0766fd7c7c5cdb920ab61",
+      "sha256": "82a8c708cb9058119a225080f8b4c4aa4235257e4a0745926e4d6af59c5a0139",
+      "width": 240,
+      "height": 384,
+      "quality": 77,
+      "bytes": 30842,
+      "originalBytes": 82646
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import {supportsStage} from '../repertory/RenderGuard';
-import {useRamble} from '../journey/ramble';
+import {pondSubject,useRamble} from '../journey/ramble';
 import WalkingCamera from './WalkingCamera';
 import {GardenSigns,signBoard,SignProjector} from './GardenSigns';
 import FrameCapture from './FrameCapture';
@@ -22,14 +22,16 @@ import {lazy,Suspense,useCallback,useDeferredValue,useEffect,useMemo,useRef,useL
 import {detailModel,finishModel,prioritizeAsset} from '../loading/assetDelivery';
 import {firstGarden,gardenAccents,slowArrival} from '../loading/arrival';
 import {useLoadingStages} from '../loading/stages';
-import {Canvas,useFrame,useThree,type ThreeEvent} from '@react-three/fiber';
+import {Canvas,useFrame,useLoader,useThree,type ThreeEvent} from '@react-three/fiber';
 import {CameraControls,Line,useGLTF,useProgress,useTexture} from '@react-three/drei';
 import * as THREE from 'three';
+import {refineGround} from './groundSampler';
+import {firstGround,hasArrivalMaps,openingTrees} from './arrivalMaps';
 import {groundResources,pondResources} from './groundResources';
 import {DetailResources,zoneRetryKey} from './detailResources';
 import {GardenLights} from './GardenLights';
 import {waterLevel,waterShape} from './waterGeometry';
-import {Environment,useEnvironment} from '@react-three/drei';
+import {RGBELoader} from 'three-stdlib';
 import LivingTrees from './LivingTrees';
 import GroundCover from './GroundCover';
 import Understory from './Understory';
@@ -65,6 +67,26 @@ class ModelBoundary extends Component<BoundaryProps,{error:Error|null}>{
     retry={all=>{onRetry(error,all);this.setState({error:null})}}/></>;
  }
 }
+// Let the visitor walk while the more expensive water and wildlife stream in.
+// The special shutter requires the actual scene, not a Suspense stand-in.
+function PondReady({water}:{water:'ready'|'simple'}){
+ useLayoutEffect(()=>{
+  useRamble.setState({water});
+  return ()=>{if(useRamble.getState().water===water)useRamble.setState({water:undefined});};
+ },[water]);
+ return null;
+}
+function WildlifeReady({id}:{id:string}){
+ useLayoutEffect(()=>{
+  useRamble.setState({wildlife:id});
+  return ()=>{if(useRamble.getState().wildlife===id)useRamble.setState({wildlife:undefined});};
+ },[id]);
+ return null;
+}
+function Wildlife({id}:{id:string}){
+ const [Animal]=useStableState(()=>lazy(()=>import('./SightWildlife')));
+ return <Suspense fallback={null}><Animal placeId={id}/><WildlifeReady id={id}/></Suspense>;
+}
 const CloisterPlum=lazy(()=>import('./CloisterPlum'));
 const EstateDress=lazy(()=>import('./EstateDress'));
 const ChamberFabric=lazy(()=>import('./ChamberFabric'));
@@ -88,7 +110,7 @@ function PondLayer({manifest}:{manifest:Manifest}){
   return import('./GardenWater');
  }));
  return <Suspense fallback={<SimpleWater manifest={manifest}/>}>
-  <Pond manifest={manifest}/>
+  <Pond manifest={manifest}/><PondReady water="ready"/>
  </Suspense>;
 }
 let arrivalPath:string|undefined;
@@ -97,7 +119,22 @@ export function preloadGarden(path:string){
  arrivalPath=path;
  useGLTF.preload(base+path);
  prepareDecoder();
- useTexture.preload(groundResources(true));
+ useTexture.preload(firstGround);
+ if(hasArrivalMaps)useTexture.preload(openingTrees);
+}
+
+function RefineGround(){
+ // A loader without a passive GPU upload cannot resurrect the discarded
+ // preview after refineGround has switched the compiled shaders.
+ const preview=useLoader(THREE.TextureLoader,firstGround);
+ const full=useTexture(groundResources(true));
+ const invalidate=useThree(s=>s.invalidate);
+ useLayoutEffect(()=>{
+  full[1].colorSpace=THREE.SRGBColorSpace;
+  refineGround(preview,full);
+  invalidate();
+ },[preview,full,invalidate]);
+ return null;
 }
 
 function Accents({onReady}:{onReady:(scene:THREE.Group)=>void}){
@@ -106,7 +143,7 @@ function Accents({onReady}:{onReady:(scene:THREE.Group)=>void}){
  return null;
 }
 function Overview({manifest,detailId,complete,onReady,accents}:{manifest:Manifest;detailId:string|null;complete:boolean;onReady:(ready:boolean)=>void;accents:THREE.Group|null}){
- const gltf=useGLTF(base+manifest.overview),[light,soil,zones]=useTexture(groundResources(/-low|-fast/.test(manifest.overview)));const scene=useMemo(()=>{soil.colorSpace=THREE.SRGBColorSpace;const clone=gltf.scene.clone(true);
+ const gltf=useGLTF(base+manifest.overview),[light,soil,zones]=useLoader(THREE.TextureLoader,firstGround);const scene=useMemo(()=>{soil.colorSpace=THREE.SRGBColorSpace;const clone=gltf.scene.clone(true);
  // Rebuild one set of batches when the disjoint detail layer arrives.
  // Keep the current shell visible during the entire fetch and decode.
  if(accents)clone.add(accents.clone(true));
@@ -176,8 +213,30 @@ function Detail({place,onReady,requestedURL,finish}:DetailProps){
   </Suspense></ModelBoundary>}
  </group>;
 }
+const hdr=base+'textures/forest_grove.hdr';
+// This installation has one verified local HDR map. Avoid loading EXR,
+// gain-map and environment capture support on the way into the garden.
+function GardenReflection({night}:{night:boolean}){
+ const map=useLoader(RGBELoader,hdr);
+ const {scene,invalidate}=useThree();
+ useLayoutEffect(()=>{
+  const prior=scene.environment,intensity=scene.environmentIntensity;
+  map.mapping=THREE.EquirectangularReflectionMapping;
+  map.colorSpace=THREE.LinearSRGBColorSpace;
+  scene.environment=map;
+  scene.environmentIntensity=night?.12:.18;
+  invalidate();
+  return ()=>{
+   scene.environment=prior;
+   scene.environmentIntensity=intensity;
+   invalidate();
+  };
+ },[scene,map,night,invalidate]);
+ useEffect(()=>()=>map.dispose(),[map]);
+ return null;
+}
+
 function Atmosphere({environment=true}:{environment?:boolean}){
- const hdr=base+'textures/forest_grove.hdr';
  const {scene,camera,invalidate,gl}=useThree();
  const night=useGarden(s=>s.timeOfDay==='night'),high=useGarden(s=>s.qualityLevel==='high');
  const place=useGarden(s=>s.data?.manifest.places.find(p=>p.id===s.selectedPlaceId));
@@ -228,8 +287,8 @@ function Atmosphere({environment=true}:{environment?:boolean}){
    shadow-camera-top={span} shadow-camera-bottom={-span} shadow-camera-far={place?255:520}
    shadow-normalBias={daily?.009:place?.018:.062} shadow-bias={place?-.000065:-.00016}/>
   <directionalLight position={[90,64,-140]} intensity={night?.19:.42} color="#b9d3cf"/>
-  {environment&&<ModelBoundary label="环境光" onRetry={()=>useEnvironment.clear({files:hdr})}>
-   <Suspense fallback={null}><Environment files={hdr} environmentIntensity={night?.12:.18}/></Suspense>
+  {environment&&<ModelBoundary label="环境光" onRetry={()=>useLoader.clear(RGBELoader,hdr)}>
+   <Suspense fallback={null}><GardenReflection night={night}/></Suspense>
   </ModelBoundary>}
  </>;
 }
@@ -379,7 +438,7 @@ function World({manifest}:{manifest:Manifest}){
  const setDetailId=useCallback((id:string|null,tier:DetailTier)=>setDetailStatus(previous=>id?{id,tier}:previous?.tier===tier?null:previous),[]);
  const hidden=useWorldHidden();
  const acting=useCourt(liveShot);
- const trip=useRamble(s=>s.trip),line=useRamble(s=>s.line);
+ const trip=useRamble(s=>s.trip),line=useRamble(s=>s.line),sightId=useRamble(s=>s.sightId);
  const walking=trip&&trip.id===selected&&!acting&&!hidden?trip:undefined;
  const [walls,setWalls]=useStableState<string|null>(null),[roads,setRoads]=useStableState<string|null>(null);
  const storyPlace=useSimulation(s=>s.open&&!hidden?(s.preview??(s.journal?currentWorld(s.journal):null))?.agents[s.focused??'baoyu'].location:null);
@@ -445,6 +504,10 @@ function World({manifest}:{manifest:Manifest}){
  useEffect(()=>{gl.shadowMap.autoUpdate=false;gl.shadowMap.needsUpdate=true;invalidate()},[gl,invalidate,selected,quality,detailId,loaded,hotspot,complete,accents]);
  return <><GardenHorizon/><Atmosphere environment={stage>=2}/>
  <ModelBoundary onRetry={retryOverview}><Suspense fallback={null}><Overview manifest={modelManifest} detailId={detailId} complete={complete} onReady={setOverviewReady} accents={accents}/></Suspense></ModelBoundary>
+ {overviewReady&&hasArrivalMaps&&<ModelBoundary label="地表" resetKey={String(groundRevision)}
+  onRetry={()=>{useTexture.clear(groundResources(true));setGroundRevision(n=>n+1)}}>
+   <Suspense fallback={null}><RefineGround/></Suspense>
+ </ModelBoundary>}
  {sceneryReady&&<ModelBoundary label="园林分区" sharedGround resetKey={groundRevision+':'+nearId} onRetry={retryZone} fallback={<>
   <ModelBoundary><Suspense fallback={null}><SunwenArchitecture fast/></Suspense></ModelBoundary>
   <ModelBoundary><Suspense fallback={null}><SunwenLandscape fast/></Suspense></ModelBoundary>
@@ -467,8 +530,8 @@ function World({manifest}:{manifest:Manifest}){
  {nearReady&&<ModelBoundary label="岸边草木" onRetry={()=>useGLTF.clear(base+'models/vegetation/ground-cover.glb')}><Suspense fallback={null}><GroundCover manifest={manifest}/></Suspense></ModelBoundary>}
  {nearReady&&<ModelBoundary label="竹下草木" onRetry={()=>useGLTF.clear([0,1].map(i=>base+`models/vegetation/fern-${i}.glb`))}><Suspense fallback={null}><Understory manifest={manifest}/></Suspense></ModelBoundary>}
  {nearReady&&<ModelBoundary label="庭院花木" onRetry={()=>useGLTF.clear(['iris','peony','lotus','chrysanthemum','orchid'].map(name=>base+`models/vegetation/${name}.glb`))}><Suspense fallback={null}><SunwenPlanting season={season} manifest={manifest}/></Suspense></ModelBoundary>}
- <ModelBoundary label="水面" fallback={<SimpleWater manifest={manifest}/>} onRetry={()=>useTexture.clear(pondResources)}>
-  {stage>=2||acting?.placeId==='aojingxiguan'||acting?.placeId==='dicuiting'?<PondLayer manifest={manifest}/>:<SimpleWater manifest={manifest}/>}
+ <ModelBoundary label="水面" fallback={<><SimpleWater manifest={manifest}/><PondReady water="simple"/></>} onRetry={()=>useTexture.clear(pondResources)}>
+  {stage>=2||pondSubject(acting?.placeId)||pondSubject(sightId)||sightId==='ouxiangxie'?<PondLayer manifest={manifest}/>:<SimpleWater manifest={manifest}/>}
  </ModelBoundary>
  {structureReady&&place&&['hengwuyuan','xiaoxiangguan','aojingxiguan','dicuiting'].includes(place.id)&&
    <ModelBoundary><Suspense fallback={null}><NearGarden place={place} compact={tier==='low'}/></Suspense></ModelBoundary>}
@@ -477,6 +540,10 @@ function World({manifest}:{manifest:Manifest}){
  {daily&&nearReady&&<ModelBoundary label="园中日常" onRetry={()=>useGarden.setState({daily:false})}><Suspense fallback={null}><GardenDaily manifest={manifest} season={season}/></Suspense></ModelBoundary>}
  {acting&&place&&structureReady&&place.id===acting.placeId&&<SiteCompany place={place} shot={acting}/>}
  <GardenSeasons manifest={manifest} season={season}/><GardenLights manifest={manifest} daily={!!daily}/>{!acting&&!walking&&<Markers manifest={manifest}/>}
+ {walking&&pathReady&&sightId===walking.id&&pondSubject(sightId)&&
+   <ModelBoundary label="水畔生灵" resetKey={sightId} onRetry={()=>invalidate()}>
+     <Wildlife id={sightId}/>
+   </ModelBoundary>}
  {pathReady&&line&&walking&&place?
    <ModelBoundary label="步游" resetKey={walking.id} onRetry={()=>invalidate()}>
     <WalkSet key={place.id} place={place}><WalkingCamera trip={walking} line={line}/></WalkSet>
@@ -536,8 +603,9 @@ export default function GardenScene({manifest}:{manifest:Manifest}){const [{cont
  const board=useMemo(signBoard,[]);
  const replay=useReplay(s=>s.request!==null);
  const simBusy=useSimulation(s=>s.phase!=='ready'||!!s.playback);
+ const finding=useRamble(s=>!!s.sightId&&!!s.ready);
  const photographing=useVisit(s=>s.clean),walking=useRamble(s=>!!s.trip);
  const insets=useSceneInsets(useGarden(s=>s.panelOpen)&&!photographing,useSimulation(s=>s.open));
  if(!webgl)return <div className="fallback no-webgl" role="status"><h2>当前设备无法显示三维园景</h2><p>仍可通过地点、人物与回目索引阅读全部资料。</p><a href="./reading.html">打开轻量阅读</a></div>;
- return <div className="canvas-wrap" style={insets} data-testid="garden-canvas" data-scene-ready={loaded} aria-busy={!loaded}><Canvas key={contextVersion} frameloop={replay&&!simBusy?'never':playing?'always':'demand'} camera={{position:gardenWelcomeFrame(manifest,window.innerWidth,window.innerHeight,lensFov(window.innerWidth,window.innerHeight)).position,fov:38,near:.08,far:2400}} dpr={quality==='high'?[1,1.5]:1} shadows={quality==='high'} gl={{antialias:true,alpha:false,powerPreference:'high-performance',toneMapping:THREE.ACESFilmicToneMapping,toneMappingExposure:1.0}}>{photographing&&!contextLost&&<FrameCapture/>}<ContextHealth onLost={onLost} onRestore={restore}/>{!contextLost&&<RecoveryContext.Provider value={recovery}><World manifest={manifest}/></RecoveryContext.Provider>}<SignProjector board={board}/></Canvas>{loaded&&!contextLost&&!photographing&&!walking&&<GardenSigns board={board} manifest={manifest}/>}{!contextLost&&<GardenRecovery queue={recovery}/>}{selected&&!walking&&!hotspot&&<button className="court-framing" onClick={()=>useGarden.setState({closeView:!closeView})}>{closeView?'抬高看全院':'平视院景'}</button>}<Loading/>{contextLost&&<div className="fallback context-error" role="alert"><h2>三维场景已中断</h2><p>园景显示已中断，故事推演与存档继续进行。可用轻量画质重新载入。</p><button onClick={()=>{useGarden.setState({qualityLevel:'low',loaded:false});restore()}}>重新加载三维场景</button></div>}</div>;
+ return <div className="canvas-wrap" style={insets} data-testid="garden-canvas" data-scene-ready={loaded} aria-busy={!loaded}><Canvas key={contextVersion} frameloop={replay&&!simBusy?'never':playing?'always':'demand'} camera={{position:gardenWelcomeFrame(manifest,window.innerWidth,window.innerHeight,lensFov(window.innerWidth,window.innerHeight)).position,fov:38,near:.08,far:2400}} dpr={quality==='high'?[1,1.5]:1} shadows={quality==='high'} gl={{antialias:true,alpha:false,powerPreference:'high-performance',toneMapping:THREE.ACESFilmicToneMapping,toneMappingExposure:1.0}}>{(photographing||finding)&&!contextLost&&<FrameCapture/>}<ContextHealth onLost={onLost} onRestore={restore}/>{!contextLost&&<RecoveryContext.Provider value={recovery}><World manifest={manifest}/></RecoveryContext.Provider>}<SignProjector board={board}/></Canvas>{loaded&&!contextLost&&!photographing&&!walking&&<GardenSigns board={board} manifest={manifest}/>}{!contextLost&&<GardenRecovery queue={recovery}/>}{selected&&!walking&&!hotspot&&<button className="court-framing" onClick={()=>useGarden.setState({closeView:!closeView})}>{closeView?'抬高看全院':'平视院景'}</button>}<Loading/>{contextLost&&<div className="fallback context-error" role="alert"><h2>三维场景已中断</h2><p>园景显示已中断，故事推演与存档继续进行。可用轻量画质重新载入。</p><button onClick={()=>{useGarden.setState({qualityLevel:'low',loaded:false});restore()}}>重新加载三维场景</button></div>}</div>;
 }

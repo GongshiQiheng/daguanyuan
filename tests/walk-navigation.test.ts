@@ -6,7 +6,8 @@ import {useSimulation} from '../src/simulation/store';
 import {leaveCourt,useCourt} from '../src/repertory/court';
 import {useReplay} from '../src/repertory/navigation';
 import {initialCursor,beginWalk,finishWalk,useRamble} from '../src/journey/ramble';
-import {headFor,showBook,startStep,useVisit} from '../src/journey/visit';
+import {headFor,playAtSite,showBook,startStep,useVisit} from '../src/journey/visit';
+import {findOnFoot,sights} from '../src/journey/sights';
 import {firstAt,volumes} from '../src/journey/volumes';
 import {clamp,moveAlong,sight,walkLine} from '../src/scene/walkLine';
 import {walkingLines} from '../src/scene/walkingLines';
@@ -42,6 +43,39 @@ it('opens the reviewed beat on paper without marking a performance as seen',()=>
  useGarden.setState({spoilerLimit:first.chapter-1});
  startStep(target);
  expect(useReplay.getState().request).toBeNull();
+});
+
+it('opens only visible views from the atlas, preserving the original view and the story journal',()=>{
+ const first=sights[0];
+ showBook(undefined,'map');
+ const ledger=useVisit.getState().ledger;
+ useGarden.setState({spoilerLimit:first.shot.chapter-1});
+ findOnFoot(first);
+ expect(useVisit.getState().opened).toBeTruthy();
+ expect(trip()).toBeUndefined();
+ useGarden.setState({spoilerLimit:first.shot.chapter});
+ findOnFoot(first);
+ expect(trip().id).toBe(first.placeId);
+ expect(useVisit.getState().opened).toBeUndefined();
+ expect(useRamble.getState().hunt).toBeDefined();
+ finishWalk();
+ expect(useGarden.getState().selectedPlaceId).toBe('nuanxiangwu');
+ expect(useVisit.getState().ledger).toBe(ledger);
+});
+
+it('returns from a field note to the view and keeps the photo until the scene can actually start',()=>{
+ const view=sights.find(v=>v.sceneId===step[0].sceneId)!;
+ startStep(step[0]);
+ expect(useCourt.getState().session?.shot.placeId).toBe(view.placeId);
+ findOnFoot(view);
+ expect(useCourt.getState().session).toBeUndefined();
+ expect(trip().id).toBe(view.placeId);
+ useSimulation.setState({phase:'executing'});
+ expect(playAtSite(view.shot)).toBeFalsy();
+ expect(useCourt.getState().session).toBeUndefined();
+ useSimulation.setState({phase:'ready'});
+ expect(playAtSite(view.shot)).toBe(true);
+ expect(useCourt.getState().session?.shot).toBe(view.shot);
 });
 
 it('keeps the camera shutter closed during a transfer and always allows returning',()=>{

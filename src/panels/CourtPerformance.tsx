@@ -10,21 +10,23 @@ import {useTimeline} from '../repertory/useTimeline';
 import {useStageAudio,useStageSound,type StageSound} from '../repertory/sound';
 import {stagePhase} from '../repertory/stagePhase';
 import {useGarden} from '../state/store';
-import {playAtSite,routePosition} from '../journey/visit';
+import {playAtSite,routePosition,useVisit} from '../journey/visit';
+import ReplyEnding,{backToDoor} from '../repertory/ReplyEnding';
 import {TrialEcho} from '../repertory/TrialEcho';
 import {fictionCue} from '../repertory/fictionCue';
 import {showChoice} from '../journey/StoryBridge';
 import FieldNote from '../journey/FieldNote';
 import './court.css';
 
-export function useCourtPlayback(session:SiteSession,first:Performance,run?:CourtProgram){
+export function useCourtPlayback(session:SiteSession,first:Performance,run?:CourtProgram,guessing=false){
   const blocked=useReplay(s=>!!s.request);
   const canvas=useCourt(s=>s.canvas);
   const graphics=canvas.status;
   const [still,freeze]=useState(()=>!useGarden.getState().motion&&!session.paused);
   const [revision,revise]=useState(0),[failed,fail]=useState<'script'|'actor'|null>(null),[mounted,show]=useState('');
-  const clip=useMemo(()=>({id:first.scene.id,beats:run?.scores.map(s=>s.beat)??[first.beat]}),[first,run]);
-  const clock=useTimeline(clip,run?.start??0,blocked||!!failed||graphics!=='ready',!session.paused&&!still,0,'',session.offset);
+  const clip=useMemo(()=>({id:first.scene.id,beats:run?.scores.map(s=>s.beat)??[first.beat],
+    cueIds:run?.scores.map(s=>s.id)}),[first,run]);
+  const clock=useTimeline(clip,run?.start??0,blocked||guessing||!!failed||graphics!=='ready',!session.paused&&!still,0,'',session.offset);
   const score=run?.scores[clock.at.index]??first;
   const shot=run?.shots[clock.at.index]??session.shot;
   const loaded=graphics==='ready'&&mounted===score.id&&!failed;
@@ -67,16 +69,25 @@ export function useCourtPlayback(session:SiteSession,first:Performance,run?:Cour
 
 type Options={sound:StageSound;caption:boolean;toggleCaption:()=>void};
 function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSession;run:CourtProgram}){
-  const {clock,shot,score,graphics,stage,revision,loaded,failed,retry,still,freeze}=useCourtPlayback(session,run.scores[run.start],run);
+  const [guessing,cover]=useState(()=>{
+    const {guessFirst,ledger}=useVisit.getState();
+    const first=session.shot;
+    const entry=routePosition(first.sceneId);
+    return !!guessFirst&&!run.fiction&&!!session.volume&&session.volume===entry?.volume.id&&
+      !ledger.solved.includes(first.sceneId)&&!session.offset;
+  });
+  const {clock,shot,score,graphics,stage,revision,loaded,failed,retry,still,freeze}=useCourtPlayback(session,run.scores[run.start],run,guessing);
   const {at,playing,setPlay,toggle,seek}=clock;
   useStageAudio(sound,score,clock,still);
   const limit=useGarden(s=>s.spoilerLimit);
-  const trial=run.fiction;
+  const trial=run.fiction,reply=run.reply;
   const other=trial?.fork.options.find(o=>o!==trial.option);
   const parallel=trial&&other&&fictionCue(trial.fork,other);
-  const part=!trial&&session.volume&&routePosition(shot.sceneId);
+  const part=!trial&&!reply&&session.volume&&routePosition(shot.sceneId);
   const journey=part&&session.volume===part.volume.id?part:undefined;
-  const next=!trial&&!journey&&loaded&&at.done?nextAtSite(shot,limit):undefined;
+  const solved=useVisit(s=>s.ledger.solved.includes(shot.sceneId));
+  const covered=journey&&!solved&&journey.step.curtain;
+  const next=!trial&&!reply&&!journey&&loaded&&at.done?nextAtSite(shot,limit):undefined;
   const play=()=>{freeze(false);toggle()};
   const scrub=(n:number)=>{freeze(false);seek(n)};
   const button=at.done?'重播':clock.play?'暂停':'播放';
@@ -106,12 +117,13 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
   });
   return <>
     {journey&&<FieldNote key={journey.step.sceneId} sequence={journey} run={run} ready={loaded&&!failed&&graphics==='ready'} done={at.done}
-      pause={()=>setPlay(false)} recall={i=>{freeze(false);clock.jump(i);setPlay(true);}}/>}
+      guessing={guessing} revealScene={()=>cover(false)} playing={clock.play} pause={()=>setPlay(false)} resume={()=>setPlay(true)}
+      recall={i=>{freeze(false);clock.review(i);}}/>}
     <div className="court-tools">
       {many&&<div className="court-cuts">
-        <button aria-label="园中上一镜" title={run.shots[at.index-1]?.label} disabled={!at.index} onClick={()=>advance(at.index-1)}><ChevronLeft size={15}/></button>
+        <button aria-label="园中上一镜" title={covered?'上一镜':run.shots[at.index-1]?.label} disabled={!at.index} onClick={()=>advance(at.index-1)}><ChevronLeft size={15}/></button>
         <small>{at.index+1} / {run.shots.length}</small>
-        <button aria-label="园中下一镜" title={run.shots[at.index+1]?.label} disabled={at.index===run.shots.length-1} onClick={()=>advance(at.index+1)}><ChevronRight size={15}/></button>
+        <button aria-label="园中下一镜" title={covered?'下一镜':run.shots[at.index+1]?.label} disabled={at.index===run.shots.length-1} onClick={()=>advance(at.index+1)}><ChevronRight size={15}/></button>
       </div>}
       <button aria-label="镜头复位" title="镜头复位" onClick={()=>useCourt.setState(s=>({center:s.center+1}))}><LocateFixed size={18}/></button>
       <button aria-label="园中字幕" aria-pressed={caption} onClick={toggleCaption}>字</button>
@@ -120,13 +132,14 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
       </button>}
     </div>
     <div className="court-transport" data-ready={loaded} data-playing={playing}>
-      {graphics!=='ready'?<div className="court-note" role="status">{graphics==='lost'?'演出已暂停，等待恢复园景。':'此设备无法显示园中演出，可点「'+(trial?'换个如果':'看全场')+'」阅读分镜。'}</div>:
+      {graphics!=='ready'?<div className="court-note" role="status">{graphics==='lost'?'演出已暂停，等待恢复园景。':'此设备无法显示园中演出，可点「'+(reply?'重选':trial?'换个如果':'看全场')+'」阅读分镜。'}</div>:
         failed?<div className="court-note" role="alert">
           {failed==='script'?(revision?'演出组件加载失败，请联网后刷新页面。':'演出组件未能载入，请检查网络。'):'造型未能载入。'}
           <button onClick={retry}>重试此镜</button>
         </div>:
         !loaded?<div className="court-note" role="status">正在布置园景和人物…</div>:
-        caption&&!(journey&&at.done)&&!(trial&&at.done)&&<p>{score.beat.text}</p>}
+        caption&&!guessing&&!(journey&&at.done)&&!((trial||reply)&&at.done)&&<p>{score.beat.text}</p>}
+      {reply&&at.done&&loaded&&!failed&&graphics==='ready'&&<ReplyEnding reply={reply}/>}
       {trial&&at.done&&loaded&&<section className="trial-ending" aria-label="试演落幕">
         <strong>这一种回应 · {trial.option.title}</strong>
         <p>{trial.option.result}</p>
@@ -146,12 +159,13 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
           {at.done?<RotateCcw size={18}/>:clock.play?<Pause size={18}/>:<Play size={18}/>}
         </button>
         <input type="range" min="0" max={clock.track.duration} step="1" value={value}
-          disabled={!loaded} aria-label="园中演出进度" aria-valuetext={many?shot.label+'，'+placeholder:placeholder}
+          disabled={!loaded} aria-label="园中演出进度" aria-valuetext={many?(covered||shot.label)+'，'+placeholder:placeholder}
           onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
             e.preventDefault();scrub(value+(e.key==='ArrowRight'?500:-500));
           }}} onChange={e=>scrub(+e.target.value)}/>
         <small>{placeholder}</small>
-        {trial?<button className="court-full" onClick={()=>{setPlay(false);showChoice(trial.fork);}}>换个如果<ArrowRight size={15}/></button>:
+        {reply?<button className="court-full" onClick={()=>{setPlay(false);backToDoor(reply);}}>重选<ArrowRight size={15}/></button>:
+        trial?<button className="court-full" onClick={()=>{setPlay(false);showChoice(trial.fork);}}>换个如果<ArrowRight size={15}/></button>:
         <button className="court-full" onClick={()=>{
           setPlay(false);
           const page=useCourt.getState().stop;
@@ -177,6 +191,8 @@ function Programme({session,...options}:Options&{session:SiteSession}){
   const shot=useCourt(liveShot)??entry;
   const place=useGarden(s=>s.data?.places.find(p=>p.id===entry.placeId));
   const [loaded,show]=useState<CourtProgram|null>(null),[failed,fail]=useState(false);
+  const solved=useVisit(s=>s.ledger.solved.includes(shot.sceneId));
+  const title=!solved&&session.volume&&!shot.fiction&&routePosition(shot.sceneId)?.step.curtain;
   const theatre=useRef<HTMLElement>(null);
   useLayoutEffect(()=>theatre.current?.focus({preventScroll:true}),[]);
   useEffect(()=>{
@@ -193,7 +209,7 @@ function Programme({session,...options}:Options&{session:SiteSession}){
   return <section ref={theatre} tabIndex={-1} className={'court-performance'+(entry.fiction?' in-trial':session.volume?' in-volume':'')} data-shot={shotKey(shot)} aria-label="园中看戏">
     <div className="court-heading">
       <button aria-label="返回院落" onClick={leaveCourt}><X size={20}/></button>
-      <div><h2>{shot.label}</h2><small>{place?.name} · 第 {shot.chapter} 回<span>{shot.fiction?'虚构试演':shot.chapter>80?'程高续回':'园中编排'}</span></small></div>
+      <div><h2>{title||shot.label}</h2><small>{place?.name} · 第 {shot.chapter} 回<span>{shot.fiction?.reply?'虚构串演 · 全段另拟':shot.fiction?'虚构试演':shot.chapter>80?'程高续回':'园中编排'}</span></small></div>
     </div>
     {loaded?<Scene {...options} session={session} run={loaded}/>:<div className="court-transport">
       {failed?<div className="court-note" role="alert">剧目暂未打开。<button onClick={()=>fail(false)}>重试</button></div>:

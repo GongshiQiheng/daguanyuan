@@ -481,6 +481,13 @@
 | config/simulation.characters.json | 68932016632d68f8eac67f693cae4eb6a9cd57c2c30c46e1adf479f4c26e5012 |
 | config/character-extras.json | 35f8670ed125151ed99e7fde0712c2cdf33c603ce140a0c1113ad731c0033e23 |
 | data/canon/garden-shots.json | 4830d41bd9e466a34816bf2a05f0abd9b62e0bee3855e66b9d40a21cc0bf4414 |
+| data/canon/garden-volumes.json | 82b978aceb61385c4e36b928fb2918dae15a94ceae5b5d4b11c4583d48dfc431 |
+| data/canon/garden-sights.json | 1762f7e1bb932abdd011fb60232c7caf19e6bb4bc28647bf37e1cfa8c71c5c7e |
+| data/canon/garden-replies.json | d08323e9a591460c49a37efcf13f703ffbfdf4f1e0ee5c0b3ed79d10687b48ba |
+| src/scene/sightTargets.ts | a85b41279a3ea398bc35eb5f0b8e013a17caf4b62ad9075d34676c513962d2e6 |
+| src/scene/sightWildlifeModel.ts | 03f624f9f4b92e1416f71c05d62894a1a6b81f72095180166d17b409e2e7d399 |
+| src/repertory/replies.ts | 036da95bcb1c1e6e4f52cf6727eac0a79e83cf8a90258f936a2e03adcbcd1495 |
+| src/repertory/oldKerchiefs.ts | e18e263b5fbaac0aa2cbcf4d28d94556a2cdbf3f1c5a3d35b6a113422038b701 |
 | src/scene/sitePlacements.ts | cfbc9883dfd6d5a8e3daebe68c549484b1f7c82505ca5040a2f7a6fca4dee8a6 |
 | src/scene/bambooCourtShots.ts | 7479a25dd3e569e29de9a3967305024f6ae2f60a06f7556f8ded67caf5eb1723 |
 | src/scene/pavilionShots.ts | 0c8d8053a42723084dcfee99d4a87f689ed38a06fc427232e0ef593302d2766a |
@@ -494,11 +501,11 @@
 | src/repertory/studyVisitsPen.ts | d0dcc6da00b7057223768725261a815a801cfca42c36c47c07e1cc667e3053f0 |
 | src/repertory/creekArrival.ts | 60dbc20c20c655c17a13261ef2e421189fc8b9a82900e0e078e87ea3775fd656 |
 | src/repertory/manuscript.ts | 18e336dc248ab952ca6c3682d12a375f4c2d79606eddf107d979343506fee515 |
-| src/scene/CourtCast.tsx | 7d279fc565c6c1879f8ed2ade01f1e4269a8c737243e7f763ec51bf06661af83 |
-| src/scene/interiorSets.ts | b2678e618786980c946a2f2501787e20b1236fc71d4dcd5d9d0df9a3de41be8a |
+| src/scene/CourtCast.tsx | 536387624f908dfa111425e72b967244ee59a9845c924edc5dd7fbbe3345e3fc |
+| src/scene/interiorSets.ts | 75a3e94ec228c990795e08d97a6c35866d8e95d47fee0fc941b2b312724be96e |
 | src/scene/studyScale.ts | 3ee731fcf25d5b0d9f4f5b2eb02c0980865a83e620e09dae425badafa579ed86 |
 | src/scene/studyObjects.ts | 835991868d239c81848965d75e91fe4230eec0ecb1cb9d1dd4911f3a0ea95cb0 |
-| src/repertory/courtProgram.ts | 2b85892f412e29a798844e029da07c9194b2fcb055e18c241b79d42aef9c5d8f |
+| src/repertory/courtProgram.ts | 19a49e963cfa66721f36388fc79e12a19c2c60866f1928525210d72ac458ab36 |
 
 ## 原创小景的独立记录
 
@@ -518,5 +525,5 @@
 | src/repertory/BranchBird.tsx | 88b24077a4914385c7cce4a844ac937d6c94516b4719f587e8b4aad3d9ed99b0 |
 | src/repertory/bambooFolio.ts | 8ce5a6939c85c2ffad94a0fe71a8a6ed0d1ac3bdb636cd7b72bca386af2ea556 |
 | src/repertory/pageTurn.ts | 475b8fb8df9e5177d9f20eadcc7fec8cbabd1f465cb8c96e54e8569ecef0e4ab |
-| src/repertory/stageGaze.ts | 50a166ffc9b340caf0cf3d22e06644711bb5a108e891412104ce2552c839ca58 |
+| src/repertory/stageGaze.ts | 84f9dce99f26f2052e730869fac475abd8a3a1b9601bcbe1b847152a95aa15e0 |
 | src/repertory/sound.ts | 3ec124c45d41a744a8f6dc2ae04725f28fd07874d23128212b1f4b3b046d47c4 |

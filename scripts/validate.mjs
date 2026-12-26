@@ -42,10 +42,53 @@ for(const id of new Set([...Object.keys(gardenPrograms),...gardenShots.map(s=>s.
  const start=scene.beats.findIndex(b=>b.id===group[0].beatId);
  assert(group.every((s,i)=>scene.beats[start+i]?.id===s.beatId),'contiguous garden sequence '+id);
 }
+const sightBook=z.strictObject({
+ version:z.literal(1),reviewStatus:z.literal('staging_checked'),kind:z.literal('garden_sights'),
+ sights:z.array(z.strictObject({placeId:ids,sceneId:ids,beatId:ids,title:ids.min(4).max(6),clue:ids.max(26),caption:ids.max(44),
+   quote:ids.min(8).max(36),paragraphId:ids,start:z.number().int().nonnegative(),end:z.number().int().positive()})),
+}).parse(read('data/canon/garden-sights.json'));
+const sightsCorpus=read('data/canon/corpus/manifest.json').chapters;
+const sightPlaces=new Set(gardenShots.map(s=>s.placeId));
+assert(sightBook.sights.length===sightPlaces.size&&new Set(sightBook.sights.map(s=>s.placeId)).size===sightPlaces.size,'one literary view for every walk');
+for(const row of sightBook.sights){
+ const shot=gardenShots.find(s=>s.sceneId===row.sceneId&&s.beatId===row.beatId);
+ const scene=book.scenes.find(s=>s.id===row.sceneId);
+ const beat=scene?.beats.find(b=>b.id===row.beatId);
+ const chapter=sightsCorpus.find(c=>c.chapter===shot?.chapter);
+ const text=chapter?.paragraphs.find(p=>p.id===row.paragraphId)?.text;
+ assert(shot?.placeId===row.placeId&&beat?.highlight?.paragraphId===row.paragraphId&&scene.chapterSha256===chapter?.sha256&&
+   text&&row.end<=text.length&&text.slice(row.start,row.end)===row.quote,'view matches the cited paragraph at '+row.placeId);
+}
+const replyScript=z.strictObject({
+ version:z.literal(1),kind:z.literal('fiction'),reviewStatus:z.literal('staging_checked'),title:z.literal('回话'),
+ anchors:z.array(z.strictObject({sceneId:ids,beatId:ids,chapterSha256:ids,paragraphId:ids,start:z.int().nonnegative(),end:z.int().positive()})).length(3),
+ routes:z.array(z.strictObject({origin:ids,memory:ids.max(21),arrival:ids.max(42),delivery:ids.max(42),question:ids.max(24),
+   choices:z.array(z.strictObject({id:ids,title:ids.max(9),result:ids.max(28),beats:z.array(z.strictObject({id:ids,text:ids.max(36)})).length(3)})).length(2)})).length(2),
+}).parse(read('data/canon/garden-replies.json'));
+const [door,railing,delivery]=replyScript.anchors;
+for(const anchor of replyScript.anchors){
+ const scene=book.scenes.find(s=>s.id===anchor.sceneId);
+ const h=scene?.beats.find(b=>b.id===anchor.beatId)?.highlight;
+ assert(scene?.chapterSha256===anchor.chapterSha256&&scene.editionId==='original80'&&
+   h?.paragraphId===anchor.paragraphId&&h.start===anchor.start&&h.end===anchor.end&&
+   gardenShots.some(s=>s.sceneId===anchor.sceneId&&s.beatId===anchor.beatId),'reply source '+anchor.sceneId);
+}
+const forkFor=a=>fiction.variations.find(f=>f.sceneId===a.sceneId&&f.after===a.beatId&&f.chapterSha256===a.chapterSha256);
+const firstChoices=forkFor(door),lastChoices=forkFor(delivery);
+assert(firstChoices&&lastChoices&&railing.sceneId==='original80.034.railing'&&
+ new Set(replyScript.routes.map(r=>r.origin)).size===2,'reply sequence');
+for(const route of replyScript.routes){
+ assert(firstChoices.options.some(o=>o.id===route.origin)&&new Set(route.choices.map(c=>c.id)).size===2,'two distinct replies');
+ for(const choice of route.choices){
+   const clip=lastChoices.options.find(o=>o.id===choice.id);
+   assert(clip&&clip.beats.length===choice.beats.length&&choice.beats.every((b,i)=>b.id===clip.beats[i].id&&
+     b.text.length<=clip.beats[i].durationMs/160),'reply dialogue matches existing actions');
+ }
+}
 const notebook=z.strictObject({
  version:z.literal(1),reviewStatus:z.literal('staging_checked'),kind:z.literal('reading_companion'),note:ids,
  volumes:z.array(z.strictObject({id:ids,title:ids.max(12),lead:ids,after:ids,
-   steps:z.array(z.strictObject({sceneId:ids,beatId:ids,seal:ids.max(6),question:ids,answer:ids,other:ids,insight:ids,readExcerpt:z.boolean().optional()})).min(1)})).min(1),
+   steps:z.array(z.strictObject({sceneId:ids,beatId:ids,seal:ids.max(6),question:ids,answer:ids,other:ids,insight:ids,hint:ids.max(32),curtain:ids.min(2).max(8).optional(),readExcerpt:z.boolean().optional()})).min(1)})).min(1),
 }).parse(read('data/canon/garden-volumes.json'));
 const sequences=notebook.volumes.flatMap(v=>v.steps);
 assert(new Set(notebook.volumes.map(v=>v.id)).size===notebook.volumes.length,'distinct journey volumes');

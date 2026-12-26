@@ -47,8 +47,8 @@
 .court-heading span::before{content:' · '}
 .court-transport input{flex:1;min-width:15px;accent-color:#efca88;cursor:pointer;height:38px}
 .court-transport small{font-size:12px;letter-spacing:.6px;font-variant-numeric:tabular-nums}
-.court-transport button:first-child{background:#efd091;color:#193035;border-radius:50%}
-.court-transport button:first-child:hover{background:#ffe5b2;color:#193035}
+.court-transport>div>button:first-child{background:#efd091;color:#193035;border-radius:50%}
+.court-transport>div>button:first-child:hover{background:#ffe5b2;color:#193035}
 .court-transport .court-full{border-left:1px solid #efd8a532;padding:0 13px 0 20px;color:#ffdb96}
 .court-transport .court-note{margin:0 auto 10px;min-height:49px;padding-inline:18px;justify-content:center;width:fit-content}
 .court-transport .court-note button:first-child{background:transparent;color:#ffdb96;border-radius:4px}

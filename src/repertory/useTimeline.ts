@@ -2,9 +2,11 @@ import {useCallback, useEffect, useMemo, useState} from 'react';
 import type {StageScene} from './saved';
 import {buildTimeline, momentAt} from './reading';
 
+type Clip=Pick<StageScene,'id'|'beats'>&{cueIds?:readonly string[]};
+
 /** Keep the set's WebGL context across scene changes, but give every scene
  * a fresh clock. The only shared state on the clock is the playback speed. */
-export function useTimeline(scene:Pick<StageScene,'id'|'beats'>, start:number, blocked:boolean, auto:boolean, take=0, prefix='',offsetMs=0) {
+export function useTimeline(scene:Clip, start:number, blocked:boolean, auto:boolean, take=0, prefix='',offsetMs=0) {
   const {beats}=scene;
   const track=useMemo(()=>buildTimeline(beats),[beats]);
   const initial=(track.starts[start]??0)+Math.max(0,Math.min(offsetMs,(beats[start]?.durationMs??1)-1));
@@ -24,16 +26,29 @@ export function useTimeline(scene:Pick<StageScene,'id'|'beats'>, start:number, b
   // Give each cut its own clock so that pose cannot jump to the next
   // shot's first frame or consume its seek offset while it is retiring.
   const phase=useMemo(()=>({current:at.fraction}),[track,take,initial,at.index]);
-  const position=useMemo(()=>({current:initial}),[track,take,initial]);
-  const canRun=!blocked && play && !at.done && readyFor===prefix+scene.id+'/'+at.beat.id;
+  const position=useMemo(()=>({current:initial,review:-1}),[track,take,initial]);
+  // A garden performance may cross scene boundaries. The cast reports
+  // its own full cue, which may not belong to the opening scene.
+  const cue=scene.cueIds?.[at.index]??scene.id+'/'+at.beat.id;
+  const canRun=!blocked && play && !at.done && readyFor===prefix+cue;
   const move=useCallback((ms:number)=>{
     const point=momentAt(beats,ms);
     position.current=point.time;
+    position.review=-1;
     if(point.index===at.index)phase.current=point.fraction;
     finish(false);show(point.time);
   },[beats,position,phase,at.index]);
   const seek=useCallback((ms:number)=>{setPlay(false);move(ms)},[move]);
   const jump=useCallback((i:number)=>{const ms=track.starts[i];if(ms!==undefined)move(ms)},[move,track]);
+  // Review just the cited cut, then return to the open field note. Ordinary
+  // seeking or selecting another shot leaves review mode immediately.
+  const review=useCallback((i:number)=>{
+    const ms=track.starts[i];
+    if(ms===undefined)return;
+    move(ms);
+    position.review=i;
+    setPlay(true);
+  },[move,track,position]);
   const toggle=useCallback(()=>{
     if(position.current>=track.duration){move(0);setPlay(true)}
     else setPlay(value=>!value);
@@ -48,6 +63,12 @@ export function useTimeline(scene:Pick<StageScene,'id'|'beats'>, start:number, b
         const time=Math.min(end,position.current+Math.min(100,now-prev)*rate);
         phase.current=(time-track.starts[at.index])/at.beat.durationMs;
         position.current=time;
+        if(time>=end&&position.review===at.index){
+          position.review=-1;
+          position.current=track.duration;
+          show(track.duration);setPlay(false);
+          return;
+        }
         if(time>=end || now-painted>=80){
           show(time);painted=now;
         }
@@ -64,5 +85,5 @@ export function useTimeline(scene:Pick<StageScene,'id'|'beats'>, start:number, b
     handle=requestAnimationFrame(advance);
     return()=>{cancelAnimationFrame(handle);document.removeEventListener('visibilitychange',reset)};
   },[at.beat,at.index,track,rate,canRun,phase,position]);
-  return {at,phase,track,play,playing:canRun,finished,ready,setPlay,seek,jump,toggle,rate,setRate};
+  return {at,phase,track,play,playing:canRun,finished,ready,setPlay,seek,jump,review,toggle,rate,setRate};
 }

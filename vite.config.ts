@@ -1,6 +1,7 @@
 import {defineConfig,loadEnv,type Plugin} from 'vite';
 import react from '@vitejs/plugin-react';
 import {firstVisitPlugin} from './scripts/packFirstVisit';
+import {arrivalMaps} from './scripts/arrivalMaps';
 import {gardenArrival} from './scripts/gardenArrival';
 import {canonBundlePlugin} from './scripts/canonBundle';
 import {courtTexturesPlugin} from './scripts/courtTextures';
@@ -37,5 +38,5 @@ export default defineConfig(({mode,command}) => {
   server.middlewares.use((req,res,next)=>{void dreams(req,res).then(handled=>handled||handler(req,res)).then(handled=>{if(!handled)next()}).catch(next)});
   server.httpServer?.once('close',()=>dreams.close());
  };
- return {base:'./',plugins:[react(),entryBudget(!!canon),canon,canon&&gardenArrival(),canon&&firstVisitPlugin(process.cwd()),canon&&courtTexturesPlugin(process.cwd()),{name:'garden-simulation-api',configureServer:attach,configurePreviewServer:attach}],build:{manifest:true,chunkSizeWarningLimit:1200},server:{host:'127.0.0.1'}};
+ return {base:'./',plugins:[react(),entryBudget(!!canon),canon,canon&&gardenArrival(),canon&&arrivalMaps(process.cwd()),canon&&firstVisitPlugin(process.cwd()),canon&&courtTexturesPlugin(process.cwd()),{name:'garden-simulation-api',configureServer:attach,configurePreviewServer:attach}],build:{manifest:true,chunkSizeWarningLimit:1200},server:{host:'127.0.0.1'}};
 });

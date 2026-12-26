@@ -2,7 +2,7 @@
 
 在三维大观园中循景读《红楼梦》。可从一回、一处院落或一位人物进入演出，回到原文看选段，也能沿故事线追看一件物品或一段关系。
 
-[在线游园](https://daguanyuan.inspiralai.com/) · [隔门听声](https://daguanyuan.inspiralai.com/#journey=threshold) · [寒塘鹤影](https://daguanyuan.inspiralai.com/#journey=moon) · [轻量阅读](https://daguanyuan.inspiralai.com/reading.html)
+[在线游园](https://daguanyuan.inspiralai.com/) · [回话](https://daguanyuan.inspiralai.com/#if=reply) · [寒塘寻鹤](https://daguanyuan.inspiralai.com/#sight=aojingxiguan) · [隔门听声](https://daguanyuan.inspiralai.com/#journey=threshold) · [轻量阅读](https://daguanyuan.inspiralai.com/reading.html)
 
 当前版本以网站为入口。第一次来可以从“隔门听声”开始，在怡红院听两边的话，判断晴雯究竟听出了什么。看完一场，选“对读”核对原文，或试演另一种回答。浏览和试演无需口令。服务器部署与回退见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
@@ -10,9 +10,9 @@
 
 ## 循迹入戏
 
-- **十二卷**串起 15 处园景、29 回中的 51 场选演，共 111 个园中镜头。每场有一个线索，答对可收一枚行笺。分享卷册只带卷名，进度保存在本机。
-- **步游**沿 15 条路线看院门、窗下、案头和水岸。可以从院中入戏，散场后再沿来路走。打开“园图”可换一处看戏。
-- **如果**有 11 处可以另演，22 种选择均有明确的虚构标记。可以比较两种结果，再回到原著下一镜。试演不改主世界。
+- **十二卷**串起 15 处园景、29 回中的 51 场选演，共 111 个园中镜头。每场有一个线索，可以先猜再看，也可以看完答题。答对可收一枚行笺。分享卷册只带卷名，进度保存在本机。
+- **步游**沿 15 条路线看院门、窗下、案头和水岸。可以从院中入戏，散场后再沿来路走。打开“园图”可换一处看戏，或从原著线索出发，寻找 15 处景物。留景后可以保存带原文的景笺，点“对读原文”查看出处。
+- **如果**有 11 处可以另演，22 种选择均有明确的虚构标记。可以比较两种结果，再回到原著下一镜。试演不改主世界。其中《回话》从怡红院门外演到潇湘馆案前，两次选择有四种收尾。
 
 [本次网站升级与实测](docs/world/UPGRADE.md) · [浏览器实景与验收依据](reports/acceptance/website/README.md)
 

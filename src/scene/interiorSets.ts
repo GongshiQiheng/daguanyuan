@@ -2,6 +2,7 @@ import * as T from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {Inlay} from '../repertory/inlay';
 import {atlasWidth,paintedPaper,type Motif} from './interiorPaper';
+import {courtOpening} from './gateScreens';
 
 const motifs=new Map<string,Motif>([
   ['xiaoxiangguan','bamboo'],['yihongyuan','blossom'],['qiushuangzhai','autumn'],['longcuian','pine'],
@@ -27,6 +28,36 @@ export function interiorSetting(placeId:string,night:boolean,visit=false){
     for(const [k,list] of lists.entries()){
       for(let j=begin[k];j<list.length;j++)list[j].rotateY(yaw).translate(x,0,z);
     }
+  }
+  // On the four open pairs dress only the lowest grid and the free stile.
+  // Hinge and leaf are shared with the measured opening of the loaded model.
+  const opening=courtOpening(placeId);
+  if(opening){
+    const {jamb,angle,hinge,half}=opening;
+    const trim=placeId==='longcuian'?'#745332':bare?'#584633':wood;
+    const copper=placeId==='yihongyuan'?'#c19553':'#94713e';
+    for(const side of [-1,1])wall(jamb*side,hinge,side*angle,()=>{
+      const x=-side*half,pull=-side*(2*half-.016);
+      g.box([x,.977,.013],[2*half-.033,.412,.153],trim);
+      for(const face of [-1,1]){
+        g.box([x,.977,face*.082+.013],[2*half-.16,.301,.013],wood);
+        g.box([x,.977,face*.091+.013],[2*half-.199,.267,.013],trim);
+        for(const k of [-1,1]){
+          g.box([x,.977+k*.178,face*.082+.013],[2*half-.088,.023,.028],edge);
+        }
+      }
+      g.box([x,1.191,.012],[2*half+.021,.057,.171],wood);
+      for(const y of [.879,3.212]){
+        g.box([-.026*side,y,0],[.142,.063,.156],copper);
+        g.box([pull,y,0],[.109,.052,.156],copper);
+      }
+      // A small folding pull hangs against the inward face, below the
+      // actor sightline and clear of the centre path in both model tiers.
+      g.box([pull,1.617,-.082],[.078,.211,.024],dark);
+      g.box([pull,1.615,-.097],[.061,.176,.01],copper);
+      g.add(new T.CylinderGeometry(.017,.017,.044,8),edge,[pull,1.667,-.119],[rightAngle,0,0]);
+      g.add(new T.TorusGeometry(.05,.008,4,16),copper,[pull,1.612,-.129]);
+    });
   }
   function paper(x:number,y:number,z:number,w:number,h:number,panel=0,flip=false,round=false){
     const plane=round?new T.CircleGeometry(w/2,56):new T.PlaneGeometry(w,h);
@@ -155,7 +186,9 @@ export function interiorSetting(placeId:string,night:boolean,visit=false){
           g.box([X,Y,z],[wide,.049,.219],'#d3bb93');
           g.box([X,Y+.024,z],[wide+.007,.007,.228],binding);
           g.box([X,Y,z+.111],[wide,.045,.009],binding);
-          g.box([X+wide*.206,Y,z+.116],[wide*.36,.023,.003],'#d7c59e');
+          // Each slip is pasted flush against an opaque binding. Omit the
+          // concealed returns and bottom, keeping the backing boards solid.
+          g.add(new T.PlaneGeometry(wide*.36,.023),'#d7c59e',[X+wide*.206,Y,z+.117]);
         }
       }
     }
@@ -214,7 +247,21 @@ export function interiorSetting(placeId:string,night:boolean,visit=false){
       }else consoleTable(-1.595,.919,.756,-1);
     });
     if(visit)wall(-2.105,-8.987,rightAngle,()=>shelves(1.337,7));
-    for(const s of [-1,1])wall(s*2.14,-7.398,-s*rightAngle,()=>dado(5.218,night?.19:.1));
+    for(const s of [-1,1])wall(s*2.14,-7.398,-s*rightAngle,()=>{
+      dado(5.218,night?.19:.1);
+      if(!visit||s<0)return;
+      // A small framed ink study fills the wall opposite the book stacks,
+      // reusing the room's own bamboo wash and existing paper draw.
+      const x=-.157;
+      g.box([x,2.318,.04],[1.734,1.439,.04],wood);
+      g.box([x,2.318,.069],[1.632,1.337,.026],edge);
+      paper(x,2.318,.085,1.597,1.303,0,true);
+      for(const t of [-1,1]){
+        g.box([x+t*.846,2.318,.087],[.057,1.427,.063],wood);
+        g.box([x,2.318+t*.695,.087],[1.726,.047,.065],wood);
+        g.line([[x+.62*t,3.034,.067],[x,3.254,.023]],.005,dark);
+      }
+    });
   }else if(placeId==='nuanxiangwu'){
     wall(-7.82,-7,rightAngle,()=>{
       dado(5.114,.179);

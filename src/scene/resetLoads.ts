@@ -1,3 +1,4 @@
+import {firstGround,openingTrees} from './arrivalMaps';
 import {groundResources,pondResources} from './groundResources';
 import {useGLTF,useTexture} from '@react-three/drei';
 import {deliveryEntries} from '../loading/assetDelivery';
@@ -11,5 +12,7 @@ export function resetSceneLoads(){
  useGLTF.clear(['iris','peony','lotus','chrysanthemum','orchid'].map(name=>base+`models/vegetation/${name}.glb`));
  useGLTF.clear([0,1].map(i=>base+`models/vegetation/fern-${i}.glb`));
  for(const coarser of [true,false])useTexture.clear(groundResources(coarser));
+ useTexture.clear(firstGround);
+ useTexture.clear(openingTrees);
  useTexture.clear(pondResources);
 }

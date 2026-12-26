@@ -3,6 +3,7 @@ import {createElement} from 'react';
 import {createRoot} from '@react-three/fiber';
 import {Scene} from 'three';
 import {afterEach,expect,it,vi} from 'vitest';
+import {laterVisit} from '../src/repertory/replies';
 import {courtProgram} from '../src/repertory/courtProgram';
 import {retryChunk} from '../src/loading/retryChunk';
 import {courtGraphics,enterCourt,leaveCourt,siteShots,useCourt} from '../src/repertory/court';
@@ -103,10 +104,12 @@ it.each([false,true])('waits for a new cast at exactly the interrupted time (ini
   }finally{root.unmount()}
 });
 
-it('retires the old pose at its final frame and waits for the other side of the door',async()=>{
+it.each(['door','ask','open'])('waits for each new cast and resumes in the correct scene (%s)',async origin=>{
   const root=await renderer();
-  const shot=siteShots.find(s=>s.sceneId==='original80.026.closed-door')!;
-  const book:Repertory=JSON.parse(readFileSync('data/canon/repertory.json','utf8'));
+  const door=siteShots.find(s=>s.sceneId==='original80.026.closed-door')!;
+  const book:Repertory=JSON.parse(readFileSync('public/data/repertory.json','utf8'));
+  const fork=book.fiction!.variations.find(f=>f.sceneId===door.sceneId)!;
+  const shot=origin==='door'?door:laterVisit(fork,origin,null)!;
   const run=courtProgram(book,shot);
   const frames=new Map<number,FrameRequestCallback>();
   let id=0;

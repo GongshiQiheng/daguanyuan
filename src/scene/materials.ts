@@ -1,3 +1,4 @@
+import {groundSampler} from './groundSampler';
 import {unpaintedGate} from './entranceFinish';
 import {weatherRock} from './stonePatina';
 import {trailFloor} from './trailFloor';
@@ -7,7 +8,7 @@ import {completeThatch,fitRusticWindows} from './gardenThatch';
 import {completeGallery} from './gardenGallery';
 import {fitGardenFragments,paperLights} from './gardenFragments';
 import {terraceHill} from './gardenSlope';
-import {fitGateScreens} from './gateScreens';
+import {fitCourtJoinery,fitGateScreens} from './gateScreens';
 import {applySeasonSurface} from './seasonMaterials';
 import * as THREE from 'three';
 import {finishLeafMaterial} from './leafMaterial';
@@ -22,6 +23,7 @@ export function finishMaterials(scene:THREE.Object3D,landscapeLight?:THREE.Textu
   if(m.name==='earth'&&object.name==='Urban_Clipped_Garden_Earth')object.geometry=terraceHill(object.geometry);
   if(!m.userData.deliveryPigment&&object.name.includes('daguanyuan_gate')&&/^(latticewood|wood)$/.test(m.name))
    fitGateScreens(object.geometry,m.name==='latticewood');
+  if(!m.userData.deliveryPigment)fitCourtJoinery(object.geometry,object.name,m.name);
   if(m.name==='rusticwood'||m.name==='screen')fitRusticWindows(object);
   if(!(m instanceof THREE.MeshStandardMaterial)||m.userData.referenceFinished)continue;m.userData.referenceFinished=true;
   m.name=m.userData.sunwenRole??m.userData.sunwenSurface?.role??m.name;
@@ -30,7 +32,9 @@ export function finishMaterials(scene:THREE.Object3D,landscapeLight?:THREE.Textu
    m.color.set('#ffffff');m.roughness=1;
    m.bumpMap=null;m.bumpScale=.018;
    m.onBeforeCompile=shader=>{
-    shader.uniforms.gardenLight={value:landscapeLight};shader.uniforms.gardenSoil={value:soil};shader.uniforms.gardenZones={value:zones};
+    shader.uniforms.gardenLight=groundSampler(landscapeLight);
+    shader.uniforms.gardenSoil=groundSampler(soil);
+    shader.uniforms.gardenZones=groundSampler(zones);
     shader.vertexShader='varying vec3 vGround;\n'+shader.vertexShader;
     shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','vec4 gardenWorld=vec4(transformed,1.0);\n#ifdef USE_BATCHING\ngardenWorld=batchingMatrix*gardenWorld;\n#endif\n#ifdef USE_INSTANCING\ngardenWorld=instanceMatrix*gardenWorld;\n#endif\nvGround=(modelMatrix*gardenWorld).xyz;\n#include <project_vertex>');
     shader.fragmentShader=`${soil?'#define GARDEN_LANDSCAPE\n':''}varying vec3 vGround;

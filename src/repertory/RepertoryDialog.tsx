@@ -116,7 +116,7 @@ function Reader({data,request,shelf,open,entered,enter,dismiss}:ReaderProps) {
   const [take,restart]=useState(0);
   const [fresh,setFresh]=useState(false);
   const [entrance,begin]=useState(pageStart?.index??0);
-  const [reading,read]=useState(()=>!!request.fullText||(!request.choices&&!!linked&&!supportsStage()));
+  const [reading,read]=useState(()=>!!request.fullText||!!(linked&&request.excerpt)||(!request.choices&&!!linked&&!supportsStage()));
   const [fromStart,startChapter]=useState(!!request.fullText);
   const [lens,setLens]=useState<Lens>('director');
   // Returning from a manual seek opens a paused frame, even with reduced
@@ -219,7 +219,7 @@ function Reader({data,request,shelf,open,entered,enter,dismiss}:ReaderProps) {
         <button className="replay-icon replay-close" onClick={closeReplay} aria-label="退出回放"><X size={22}/></button>
       </div>
     </header>
-    <Screen fromChoices={!!fork&&prompt?.id===scene.id&&prompt.take===take} fromText={passage?.id===scene.id&&passage.take===take} inbound={!!linked&&!fresh||offsetMs!==undefined} offsetMs={offsetMs} initialSide={linked&&!fresh?request.side:undefined} {...{playLine,take,run,fork,option,tryTake,continuous,setContinuous,scene,data,available,reading,focus,focusStage,lens,setLens,still,reduce,open}}
+    <Screen excerpt={linked&&linked.scene===scene&&!fresh&&!option?request.excerpt:undefined} fromChoices={!!fork&&prompt?.id===scene.id&&prompt.take===take} fromText={passage?.id===scene.id&&passage.take===take} inbound={!!linked&&!fresh||offsetMs!==undefined} offsetMs={offsetMs} initialSide={linked&&!fresh?request.side:undefined} {...{playLine,take,run,fork,option,tryTake,continuous,setContinuous,scene,data,available,reading,focus,focusStage,lens,setLens,still,reduce,open}}
       {...{fullScene,returnTo,follow,fullCast,directory,path,switchTrail,pages,fromStart,turnPage}} filtered={queue.length>0} nextTitle={relatedScenes[current+1]?.title}
       episode={isEpisode?request.episode:undefined}
       start={run?0:entrance} blocked={!!shelf||preview} studying={!!shelf?.study}
@@ -232,6 +232,7 @@ function Reader({data,request,shelf,open,entered,enter,dismiss}:ReaderProps) {
 }
 
 interface ScreenProps extends VariationProps {
+  excerpt?:ReplayRequest['excerpt'];
   fromChoices:boolean;fromText:boolean;inbound:boolean;offsetMs?:number;initialSide?:Onlooker;playLine:PlayLine;
   pages:RepertoryScene[];fromStart:boolean;turnPage:(target:RepertoryScene)=>void;
   take:number;run?:MotifRun;fullScene:(index:number,ms:number)=>void;
@@ -242,7 +243,7 @@ interface ScreenProps extends VariationProps {
   lens:Lens; setLens:(v:Lens)=>void; still:boolean; reduce:(v:boolean)=>void; open:(s:Shelf)=>void;
   episode?:ReplayRequest['episode']; start:number; blocked:boolean; studying:boolean; previous?:()=>void; next?:()=>void; count:number; which:number;
 }
-function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take,run,fork,option,tryTake,fullScene,returnTo,follow,fullCast,directory,path,switchTrail,pages,fromStart,turnPage,nextTitle,filtered,continuous,setContinuous,scene,data,available,reading,focus,focusStage,lens,setLens,still,reduce,open,episode,start,blocked,studying,previous,next,count,which}:ScreenProps){
+function Screen({excerpt,fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take,run,fork,option,tryTake,fullScene,returnTo,follow,fullCast,directory,path,switchTrail,pages,fromStart,turnPage,nextTitle,filtered,continuous,setContinuous,scene,data,available,reading,focus,focusStage,lens,setLens,still,reduce,open,episode,start,blocked,studying,previous,next,count,which}:ScreenProps){
   const compact=useNarrow();
   const node=run?.motif.nodes[run.position];
   // One motif step may be one of several beats in the very same scene.
@@ -361,7 +362,7 @@ function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take
         readingRoot.scrollTop=Math.max(0,selected.getBoundingClientRect().top-readingRoot.getBoundingClientRect().top-26);
     }
     if(panel==='text'&&chapter&&!(fromStart&&fullPage)){
-      const current=readingRoot?.querySelector<HTMLElement>('mark')??(allText?readingRoot?.querySelector<HTMLElement>('[data-current="true"]'):null);
+      const current=readingRoot?.querySelector<HTMLElement>('mark[data-excerpt]')??readingRoot?.querySelector<HTMLElement>('mark')??(allText?readingRoot?.querySelector<HTMLElement>('[data-current="true"]'):null);
       if(current&&readingRoot)readingRoot.scrollTop=Math.max(0,current.getBoundingClientRect().top-readingRoot.getBoundingClientRect().top-65);
     }
   },[sourceIndex,panel,chapter,allText,take,node,fromStart,fullPage,finale]);
@@ -537,7 +538,7 @@ function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take
               {(allText?Object.keys(chapter.paragraphs):beat.paragraphIds).map(pid=>
                 <p key={pid} data-current={currentIds.has(pid)}>
                   <small>{episode?'本段':('第 '+sourceNumber(pid)+' 段')}</small>
-                  {!episode?<Passage text={chapter.paragraphs[pid]??''} spans={lines.get(pid)} current={scene.id+'/'+beat.id} play={playLine}/>:
+                  {!episode?<Passage excerpt={reading&&index===start&&excerpt?.paragraphId===pid?excerpt:undefined} text={chapter.paragraphs[pid]??''} spans={lines.get(pid)} current={scene.id+'/'+beat.id} play={playLine}/>:
                   beat.highlight?.paragraphId===pid&&chapter.paragraphs[pid]?<>
                     {chapter.paragraphs[pid].slice(0,beat.highlight.start)}
                     <mark>{chapter.paragraphs[pid].slice(beat.highlight.start,beat.highlight.end)}</mark>

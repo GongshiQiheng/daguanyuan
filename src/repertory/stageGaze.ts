@@ -11,6 +11,7 @@ import type {Response} from './listening';
 import type {ExchangeCue} from './stageExchange';
 import type {BambooPose} from './visitBambooMoves';
 import {brushTip,handover,foldedLegs} from './movement';
+import {deliverShot,examineShot,overDesk,tableCorner} from './oldKerchiefs';
 import type {Rig} from './rig';
 import {between,costume,ease,eyeHeight,mix} from './staging';
 
@@ -249,6 +250,27 @@ export function stageGaze(rig:Rig,p:Performance,a:RepertoryActor,t:number,book:O
     return;
   }
   if(a.cue==='write'&&writingAtDesk(p))return write(rig,p,a.id,t,breath);
+  if(p.id===deliverShot||p.id===examineShot&&a.id==='qingwen'){
+    const cloth=handover(p,t);
+    const point=new Vector3(...(cloth?.position??tableCorner));
+    point.z+=.068;
+    point.y-=.035;
+    // As the corners change hands, let Daiyu follow the folds all the
+    // way down. Qingwen looks up again before she turns to go.
+    const glance=p.id===examineShot?between(t,.013,.641,.179):
+      a.id==='qingwen'?between(t,.081,.831,.152):ease(t,.107,.321);
+    const other=p.visible.find(v=>v.id!==a.id);
+    if(other&&glance<1){
+      // Daiyu remains bent over the desk when Qingwen straightens up.
+      const m=actorMark(p,other,t);
+      const bend=cloth?overDesk(other.id==='qingwen',t):0;
+      const advance=.093+1.5*bend;
+      const height=(other.id==='daiyu'?1.428:1.416)-.53*bend;
+      point.lerp(new Vector3(m.x+advance*Math.sin(m.yaw),height,m.z+advance*Math.cos(m.yaw)),1-glance);
+    }
+    incline(rig,.103*glance);
+    return attend(rig,point,breath,true);
+  }
   const handoff=p.beat.id==='share'||p.beat.id==='teach'?handover(p,t):null;
   if(handoff?.book&&(a.id===handoff.receiver||a.id===handoff.giver)){
     const taking=a.id===handoff.receiver;

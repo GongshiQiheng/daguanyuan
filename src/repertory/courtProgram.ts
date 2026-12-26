@@ -1,4 +1,5 @@
 import type {Repertory,Variation,VariationTake} from './data';
+import {arrivalShots,replyTitle,resolveReply,type Reply} from './replies';
 import {variationFor} from './Variations';
 import {afterFork,fictionCue} from './fictionCue';
 import {fictionPlacement,fictionFrame} from '../scene/fictionSites';
@@ -10,6 +11,7 @@ import {placementFor} from '../scene/sitePlacements';
 // The stage can vary the number of featured people. The garden visitor may
 // walk all the way round a group, so every declared body must be present.
 export function courtProgram(book:Repertory,first:SiteShot):CourtProgram{
+  if(first.fiction?.reply)return replySequence(book,first);
   if(first.fiction)return trial(book,first);
   const shots=siteShots.filter(s=>s.sceneId===first.sceneId);
   const start=shots.findIndex(s=>shotKey(s)===shotKey(first));
@@ -31,6 +33,7 @@ export function courtProgram(book:Repertory,first:SiteShot):CourtProgram{
 }
 export type CourtProgram={
   shots:SiteShot[];scores:NonNullable<ReturnType<typeof stagePlan>>[];start:number;
+  reply?:Reply;
   fiction?:{fork:Variation;option:VariationTake;resume:SiteShot};
 };
 
@@ -67,4 +70,39 @@ function trial(book:Repertory,first:SiteShot):CourtProgram{
     return {...score,siteFiction:true,scene:{...score.scene,beats:option.beats}};
   });
   return {shots,scores,start,fiction:{fork,option,resume}};
+}
+
+function replySequence(book:Repertory,first:SiteShot):CourtProgram{
+  const reply=resolveReply(book,first);
+  const choice=reply.choice;
+  if(!choice){
+    const shots=arrivalShots(reply);
+    const actors=new Set(book.characters.filter(c=>c.modelId).map(c=>c.id));
+    const scores=shots.map((shot,i)=>{
+      const target=resolveShot(book.scenes,shot);
+      if(!target||target.scene.placeId!==shot.placeId||target.scene.chapter!==shot.chapter)throw Error('Missing reply stage');
+      const {scene,index}=target;
+      const body=scene.beats[index];
+      // Borrow the blocking and prop tracks only. Do not give the new
+      // captions any public prose offsets, viewpoints or observations.
+      const beat={...body,text:i===0?reply.route.arrival:reply.route.delivery,
+        paragraphIds:[],observations:[],highlight:undefined,sides:undefined};
+      const score=stagePlan(scene,beat,actors,false);
+      if(!score||score.id!==shotKey(shot)||score.visible.length!==beat.actors.length||
+        score.away.length||score.night!==placementFor(shot).night)throw Error('Broken reply casting');
+      return {...score,siteFiction:true,scene:{...score.scene,beats:[beat]}};
+    });
+    return {shots,scores,reply,start:0};
+  }
+  const base=trial(book,first);
+  if(base.scores.length!==choice.beats.length)throw Error('Incomplete reply');
+  const beats=base.scores.map(({beat},i)=>{
+    const line=choice.beats[i];
+    if(beat.id!==line.id||!line.text)throw Error('Unmatched reply dialogue');
+    return {...beat,text:line.text};
+  });
+  const shots=base.shots.map(shot=>({...shot,label:replyTitle(choice),
+    fiction:{...shot.fiction!,reply:{origin:reply.route.origin,decision:choice.id}}}));
+  const scores=base.scores.map((score,i)=>({...score,beat:beats[i],scene:{...score.scene,beats}}));
+  return {shots,scores,reply,start:0};
 }

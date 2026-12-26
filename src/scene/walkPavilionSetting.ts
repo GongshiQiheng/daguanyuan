@@ -222,24 +222,14 @@ function gallery(g:Inlay,compact:boolean){
   }
 }
 
-function pavilion(g:Inlay){
-  // Bridge-side visitor looks into the existing octagonal ring of posts.
-  const r=4,length=2*r*Math.sin(pi/8);
-  for(let i=0;i<8;i++){
-    const a=i*pi/4,b=a+pi/8,x=r*Math.cos(a),z=r*Math.sin(a);
-    for(const [y,w,h,c] of [[.66,.243,.125,slate],[.738,.21,.057,'#878570'],
-      [.788,.178,.061,oak],[3.786,.181,.051,brass],[3.852,.204,.101,pine]] as const){
-      g.add(new T.CylinderGeometry(.942*w,w,h,10),c,[x,y,z]);
-    }
-    const d=r*Math.cos(pi/8),yaw=pi/2-b;
-    for(const [y,h,w,paint] of [[3.82,.117,.153,pine],[3.884,.018,.171,brass],[3.982,.183,.17,cedar]] as const){
-      g.add(new T.BoxGeometry(length,h,w),paint,[d*Math.cos(b),y,d*Math.sin(b)],[0,yaw,0]);
-    }
-  }
-}
-
 export function walkPavilionSetting(placeId:string,compact:boolean,winter:boolean,night:boolean){
   if(!places.has(placeId))return null;
+  if(placeId==='dicuiting'){
+    const casement=pavilionFrame(compact);
+    casement.root.position.set(0,.6,1.1);
+    casement.sash.rotation.x=-.58;
+    return {root:casement.root,glazing:undefined,dispose:casement.dispose};
+  }
   const root=new T.Group(),g=new Inlay(),ink=gardenInk(7621);
   const dispose:(()=>void)[]=[];
   const own=(mesh:T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>,casts=true)=>{
@@ -271,13 +261,7 @@ export function walkPavilionSetting(placeId:string,compact:boolean,winter:boolea
       }
     }
   }else if(placeId==='tubishanzhuang')terrace(g,ink,compact);
-  else if(placeId==='dicuiting'){
-    pavilion(g);
-    const casement=pavilionFrame(compact);
-    casement.root.position.set(0,.6,1.1);
-    casement.sash.rotation.x=-.58;
-    root.add(casement.root);dispose.push(casement.dispose);
-  }else{
+  else{
     gallery(g,compact);
     const service=teaSetting(placeId)!;
     service.root.position.set(1.5,1.123,2.35);
@@ -289,7 +273,7 @@ export function walkPavilionSetting(placeId:string,compact:boolean,winter:boolea
   paintCloseSurface(joinery.material);
   applySeasonSurface(joinery.material);
   own(joinery);
-  if(placeId!=='ouxiangxie'&&placeId!=='dicuiting'){
+  if(placeId!=='ouxiangxie'){
     const leaves=new T.Mesh(ink.bake(),new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.86}));
     leaves.name='步游 · 石畔与瓶花';
     if(placeId==='tubishanzhuang'){

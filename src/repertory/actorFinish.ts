@@ -12,8 +12,8 @@ import {finishExpression} from './actorExpression';
  */
 export function finishActor(model:Object3D,id:string,outfit=id){
   const face=fitPortrait(model,id,outfit);
-  finishGrooming(model,id,face.rolls);
   const expression=finishExpression(model,id,outfit);
+  finishGrooming(model,id,face.rolls,!!expression);
   const releaseCostume=finishCostume(model,id,outfit);
   finishDrape(model,id,outfit);
   return {

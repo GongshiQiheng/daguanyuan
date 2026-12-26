@@ -5,27 +5,80 @@ import {Mesh,MeshStandardMaterial,Uint8BufferAttribute,Vector4,type Object3D} fr
 // The lower-resolution heads have slightly different landmarks.
 interface Portrait {
   lips:[halfWidth:number,centre:number,rise:number,rouge:number];
+  nose:[nostrilX:number,nostrilY:number,halfWidth:number,tipY:number];
   compactShift:number;
   lowerLid:number;
   lift:number;
 }
 const portraits=new Map<string,Portrait>([
-  ['daiyu',     {lips:[14.18, .13,-.67,   0],compactShift: .29,lowerLid:4.72,lift:1.52}],
-  ['wangxifeng',{lips:[17.55,-.73,1.56,   1],compactShift: .42,lowerLid:4.48,lift:1.27}],
-  ['baochai',   {lips:[16.25, .91,2.06, .26],compactShift:-.06,lowerLid:4.44,lift:1.23}],
-  ['baoyu',     {lips:[15.74, .64,2.12,-.61],compactShift:-.04,lowerLid:6.23,lift:1.43}],
+  ['daiyu',     {lips:[14.18, .13,-.67,   0],nose:[5.92,3.18,13.7,9.65],compactShift: .29,lowerLid:4.72,lift:1.52}],
+  ['wangxifeng',{lips:[17.55,-.73,1.56,   1],nose:[6.92,2.36,15.6,8.37],compactShift: .42,lowerLid:4.48,lift:1.27}],
+  ['baochai',   {lips:[16.25, .91,2.06, .26],nose:[7.83,1.82,16.4,6.9 ],compactShift:-.06,lowerLid:4.44,lift:1.23}],
+  ['baoyu',     {lips:[15.74, .64,2.12,-.61],nose:[8.25,1.44,17.9,6.67],compactShift:-.04,lowerLid:6.23,lift:1.43}],
 ]);
 
 const profile=`
 uniform vec4 lipProfile;
+uniform vec4 noseProfile;
 float lipSeam(float x){
   float change=smoothstep(.12,.82,x/lipProfile.x);
   return lipProfile.y+lipProfile.z*change+.31*exp(-.074*(x-5.7)*(x-5.7));
 }
 `;
 
+// A compact bump with its two derivatives. Bend the normal along with
+// the tip and both alae so they turn into the light as the actor turns.
+// The displacement, slopes and curvature all vanish at the boundary.
+const relief=`
+vec3 nasalRelief(vec2 d,vec2 radius,float height){
+  vec2 q=d/radius;
+  float a=max(0.,1.-dot(q,q));
+  return height*a*a*vec3(a,-6.*q/radius);
+}
+`;
+const contour=`
+  float noseDepth=0.;
+  {
+    vec2 p=vec2(abs(position.x),position.y)*1000.;
+    if(position.z>.076&&p.x<24.&&p.y> -6.&&p.y<21.){
+      float w=noseProfile.z;
+      float h=p.y-noseProfile.w;
+      vec3 bulb=nasalRelief(vec2(p.x,h-.43),vec2(.69*w,9.3),.83);
+      vec3 wing=nasalRelief(vec2(p.x-.778*w,h+1.62),vec2(.328*w,7.95),1.07);
+      vec3 turn=nasalRelief(vec2(p.x-.533*w,h-1.1),vec2(.34*w,9.6),-.52);
+      vec3 shape=bulb+wing+turn;
+      noseDepth=.001*shape.x;
+      objectNormal.xy-=shape.yz*vec2(sign(position.x),1.)*objectNormal.z;
+      objectNormal=normalize(objectNormal);
+    }
+    // Two closely spaced rings turn from the chin to the underside.
+    // Spread that change along the rising line of the jaw. Preserve
+    // the actual profile and the neck contact below it.
+    if(position.z>.014&&p.y< -19.&&p.y> -80.&&p.x<61.){
+      float j=p.y-.004*p.x*p.x;
+      float angle=smoothstep(-81.,-56.,j)*(1.-smoothstep(-53.,-28.,j));
+      float jaw=smoothstep(-80.,-56.,p.y)*(1.-smoothstep(-48.,-23.,j))*(1.-smoothstep(-31.,-19.,p.y));
+      jaw*=smoothstep(.014,.059,position.z)*(1.-smoothstep(43.,61.,p.x));
+      vec3 soft=normalize(vec3(22.*position.x,-.15-1.07*angle,.85+2.3*position.z));
+      objectNormal=normalize(mix(objectNormal,soft,.53*jaw));
+    }
+    // The bevel at the end of the seam turns through about 90 degrees
+    // in two millimetres. Ease only its lighting while the lips meet.
+    if(position.z>.076&&abs(p.y-features.x)<11.&&p.x<22.){
+      float d=p.y-features.x-lipSeam(p.x);
+      float seam=1.-smoothstep(.55,5.6,abs(d));
+      float u=p.x/lipProfile.x;
+      float weight=.21+.32*smoothstep(.43,.88,u);
+      weight*=(1.-smoothstep(.97,1.24,u))*(1.-smoothstep(.015,.14,samplerJaw));
+      vec3 lip=normalize(vec3(24.*position.x,-.036*d,1.));
+      objectNormal=normalize(mix(objectNormal,lip,weight*seam));
+    }
+  }
+`;
+
 const form=`
 {
+  transformed.z+=noseDepth;
   vec3 p=position*1000.;
   float x=abs(p.x);
   float u=x/lipProfile.x;
@@ -54,6 +107,39 @@ const pigment=`
 {
   float definition=closeUp*(1.-smoothstep(1.85,4.15,pixel));
   vec2 eye=vec2(abs(vRestFace.x),vRestFace.y)-faceLandmarks.xy;
+  float x=abs(vRestFace.x);
+  // The source paint already includes a pale highlight down the middle
+  // of the face and two broad applications of rouge. Rebalance these
+  // in linear colour, leaving the wet rim and the tear on top.
+  if(definition>0.){
+    float forehead=wash(vec2(x/45.,(vRestFace.y-52.)/43.));
+    float ridge=wash(vec2(x/10.5,(vRestFace.y-23.)/24.));
+    float cheek=wash((eye-vec2(10.,-25.))/vec2(26.,22.));
+    float bright=smoothstep(.38,.62,diffuseColor.g);
+    float light=definition*bright*min(1.,.82*forehead+.9*ridge);
+    diffuseColor.rgb*=1.-vec3(.119,.158,.145)*light;
+    diffuseColor.rgb*=1.+vec3(-.079,.045,.089)*cheek*definition;
+    roughnessFactor=min(1.,roughnessFactor+.066*light+.036*cheek*definition);
+  }
+  if(definition>0.&&x<24.&&abs(vRestFace.y-5.)<13.){
+    // The two corners of the nostril rise toward the wing. A front
+    // view sees the recess, while the turn of the tip occludes it in
+    // profile. Keep the edge broad enough for the low-detail heads.
+    vec2 d=vec2(x,vRestFace.y)-noseProfile.xy;
+    float radius=.161*noseProfile.z+.25;
+    float arch=d.y-.25*d.x+.084*d.x*d.x;
+    float hole=wash(vec2(d.x/radius,arch/(1.19+.27*pixel)));
+    float inset=smoothstep(5.2,10.2,features.z-vRestFace.z);
+    float wing=x-noseProfile.z;
+    float h=vRestFace.y-noseProfile.w+1.3;
+    float fold=wash(vec2((wing+.052*h*h)/1.62,h/5.24));
+    float curve=wash(vec2((wing+3.16)/3.04,(h+.38)/3.81));
+    float base=wash(vec2(x/12.,(d.y+.08)/4.36));
+    vec3 reflected=base*vec3(.035,.108,.103)+curve*vec3(.096,.114,.103);
+    vec3 shade=vec3(.12,.157,.145)*fold+vec3(.38,.48,.46)*hole*inset;
+    diffuseColor.rgb*=1.+definition*(reflected-shade);
+    roughnessFactor=min(1.,roughnessFactor+.12*hole*definition);
+  }
   if(definition>0.&&abs(eye.x)<29.&&abs(eye.y)<19.){
     float lower=eye.y+lowerLid-.054*eye.x-.013*eye.x*eye.x;
     float tired=wash(vec2(eye.x/19.,(eye.y+lowerLid+1.3)/5.9));
@@ -63,11 +149,12 @@ const pigment=`
     // fixed to the lower lid and disappears under the blink.
     diffuseColor.rgb*=1.+awake*(vec3(.081,.19,.151)*tired+vec3(.049,.108,.092)*hollow);
     float lid=wash(vec2(eye.x/11.7,lower/(.48+.36*pixel)));
+    float turn=wash(vec2((eye.x-.62)/14.,(lower+2.36)/(1.12+.39*pixel)));
+    diffuseColor.rgb*=1.-awake*turn*vec3(.083,.098,.091);
     float light=definition*(1.-samplerFeeling.z)*lid;
     diffuseColor.rgb+=light*vec3(.072,.049,.042);
     roughnessFactor=max(.36,roughnessFactor-.11*light);
   }
-  float x=abs(vRestFace.x);
   float u=x/lipProfile.x;
   float d=vRestFace.y-features.x-lipSeam(x);
   if(definition>0.&&u<1.51&&abs(d)<13.){
@@ -79,7 +166,7 @@ const pigment=`
     float width=1.-smoothstep(.78,1.045,u);
     float inside=(1.-smoothstep(-aa,aa,distanceToEdge))*width;
     float closed=1.-smoothstep(.018,.21,samplerJaw);
-    float seam=wash(vec2(.62*u,d/(.54+.26*pixel)))*closed;
+    float seam=wash(vec2(.62*u,d/(.54+.26*pixel)))*closed*(1.-.36*smoothstep(.34,.98,u));
     float halo=wash(vec2(.87*u,d/8.))*(1.-inside);
     float red=smoothstep(.35,.67,1.-diffuseColor.g/max(.01,diffuseColor.r));
     vec3 skin=max(diffuseColor.rgb,diffuseColor.r*vec3(1.04,.56,.38));
@@ -91,27 +178,66 @@ const pigment=`
     rose+=plain*vec3(.013,.053,.016);
     rose=mix(rose,vec3(.158,.028,.026),.72*seam);
     float glaze=wash(vec2((x-3.5)/5.2,(d+3.26)/(.64+.31*pixel)));
-    rose+=glaze*vec3(.104,.065,.055);
-    diffuseColor.rgb=mix(diffuseColor.rgb,rose,inside*definition*(.49+.26*closed));
+    rose+=glaze*vec3(.088,.063,.053);
+    diffuseColor.rgb=mix(diffuseColor.rgb,rose,inside*definition*(.49+.32*closed));
     roughnessFactor=max(.4,roughnessFactor-.09*definition*glaze);
   }
 }
 `;
 
+// Return a little warm light to the turning plane under the chin.
+// Keep the shadow's position, the collar contact and the tear intact.
+const reflected=`
+  {
+    vec2 jaw=vec2(vRestFace.x/46.,(vRestFace.y+53.-.004*pow2(vRestFace.x))/13.);
+    float under=wash(jaw)*smoothstep(28.,66.,vRestFace.z);
+    float weight=under*(1.-smoothstep(2.5,5.4,vViewPosition.z));
+    totalDiffuse=mix(totalDiffuse,.75*totalDiffuse+diffuseColor.rgb*vec3(.122,.11,.096),weight);
+    totalSpecular*=1.-.18*weight;
+  }
+`;
+
 function defineFeatures(material:MeshStandardMaterial,fit:Portrait,compact:boolean){
   const previous=material.onBeforeCompile,key=material.customProgramCacheKey();
-  const arc=new Vector4(...fit.lips);
+  const arc=new Vector4(...fit.lips),nose=new Vector4(...fit.nose);
   if(compact)arc.y+=fit.compactShift;
   material.onBeforeCompile=function(shader,renderer){
     previous.call(this,shader,renderer);
     if(!shader.uniforms.samplerJaw)return;
     shader.uniforms.lipProfile={value:arc};
+    shader.uniforms.noseProfile={value:nose};
     shader.uniforms.lowerLid={value:fit.lowerLid};
     const morph='#include <morphtarget_vertex>',lights='#include <lights_physical_fragment>';
-    shader.vertexShader=profile+shader.vertexShader.replace(morph,morph+'\n'+form);
-    shader.fragmentShader=profile+'uniform float lowerLid;\n'+shader.fragmentShader.replace(lights,pigment+'\n'+lights);
+    const normal='#include <defaultnormal_vertex>',output='#include <transmission_fragment>';
+    shader.vertexShader=profile+relief+'uniform float samplerJaw;\n'+shader.vertexShader
+      .replace(normal,contour+'\n'+normal).replace(morph,morph+'\n'+form);
+    shader.fragmentShader=profile+'uniform float lowerLid;\n'+shader.fragmentShader
+      .replace(lights,pigment+'\n'+lights).replace(output,reflected+'\n'+output);
   };
-  material.customProgramCacheKey=()=>key+'|lip-profile-v1';
+  material.customProgramCacheKey=()=>key+'|portrait-profile-v2';
+}
+
+// The two eyes share one atlas and the same fitted material. Let the
+// brown ring and the shaded white read under the upper lid, without
+// another catchlight or adding light in a dark room.
+function irisContrast(material:MeshStandardMaterial){
+  const previous=material.onBeforeCompile,key=material.customProgramCacheKey();
+  material.onBeforeCompile=function(shader,renderer){
+    previous.call(this,shader,renderer);
+    const end='#include <transmission_fragment>';
+    shader.fragmentShader=shader.fragmentShader.replace(end,`
+      #ifdef USE_MAP
+      {
+        float closeIris=1.-smoothstep(.039,.086,length(fwidth(vMapUv)));
+        float g=diffuseColor.g;
+        float brown=smoothstep(.008,.036,g)*(1.-smoothstep(.072,.16,g));
+        float shell=smoothstep(.12,.31,g)*(1.-smoothstep(.65,.84,g));
+        totalDiffuse*=1.+closeIris*(brown*vec3(.21,.32,.29)+shell*vec3(.072,.12,.148));
+      }
+      #endif
+    `+end);
+  };
+  material.customProgramCacheKey=()=>key+'|iris-contrast-v1';
 }
 
 // Recover the upper lid from its own closure target. Matching the lashes
@@ -143,6 +269,8 @@ export function finishExpression(model:Object3D,id:string,outfit:string){
   if(id!==outfit||!fit)return;
   const face=model.getObjectByName(id+'_face'),lashes=model.getObjectByName(id+'_lashes');
   if(!(face instanceof Mesh)||!(lashes instanceof Mesh)||!(face.material instanceof MeshStandardMaterial))return;
+  const eye=model.getObjectByName(id+'_rightEye');
+  if(eye instanceof Mesh&&eye.material instanceof MeshStandardMaterial)irisContrast(eye.material);
   defineFeatures(face.material,fit,face.geometry.attributes.position.count<10000);
   const open={value:0};
   liftLid(face,open);liftLid(lashes,open);

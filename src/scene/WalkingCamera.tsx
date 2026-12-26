@@ -3,6 +3,7 @@ import {useFrame,useThree} from '@react-three/fiber';
 import {PerspectiveCamera} from 'three';
 import {useRamble,type Trip} from '../journey/ramble';
 import type {WalkPoint} from './courtyardTrails';
+import {walkingFov} from '../journey/viewfinder';
 import {moveAlong,sight,walkLine} from './walkLine';
 
 export default function WalkingCamera({trip,line}:{trip:Trip;line:WalkPoint[]}){
@@ -12,7 +13,7 @@ export default function WalkingCamera({trip,line}:{trip:Trip;line:WalkPoint[]}){
    if(!(camera instanceof PerspectiveCamera))return;
    camera.clearViewOffset();camera.filmOffset=0;camera.zoom=1;
    camera.aspect=size.width/Math.max(size.height,1);
-   camera.fov=Math.min(82,58+Math.max(0,1.34-camera.aspect)*29);
+   camera.fov=walkingFov(camera.aspect);
    camera.near=.045;camera.far=2400;camera.updateProjectionMatrix();
    invalidate();
  },[camera,size.width,size.height,invalidate]);

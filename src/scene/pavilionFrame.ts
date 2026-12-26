@@ -1,13 +1,15 @@
-import {BufferAttribute,Color,CylinderGeometry,Group,Mesh,MeshBasicMaterial,PlaneGeometry} from 'three';
+import {BufferAttribute,CatmullRomCurve3,Color,CylinderGeometry,Group,Mesh,MeshBasicMaterial,PlaneGeometry,TorusGeometry,TubeGeometry,Vector3} from 'three';
 import {Inlay} from '../repertory/inlay';
+import {dicuiEaves} from './dicuiEaves';
+import {dicuiFinish} from './dicuiFinish';
 
 // Chapter 27 calls for a papered carved screen. The surveyed pavilion is
 // open, so this temporary piece fits *inside* its existing stone platform,
 // below the roof, without changing the place model or its saved openings.
 // Stage-local Y=0 is the shared high/low deck. The flying fan passes just
 // in front of the lattice; both girls approach the rings from behind.
-const pine='#2b534d',lacquer='#24413e',dark='#162c29',jade='#5e8980';
-const braid='#b08242',gilt='#ecc172',cedar='#704234',ink='#41544b';
+const pine='#416e63',lacquer='#30554e',dark='#1a3630',jade='#77998b';
+const braid='#a87942',gilt='#dcb871',cedar='#704234',ink='#41544b';
 const hinge=2.244;
 
 // A slight backlit wash across the paper, with a darker edge at each rail.
@@ -15,15 +17,15 @@ const hinge=2.244;
 function screen(g:Inlay,x:number,z:number,moving:boolean,compact:boolean){
   const width=1.27,bottom=.844,height=1.37,cy=bottom+height*.5;
   for(const side of [-1,1]){
-    const sheet=new PlaneGeometry(width,height,compact?7:17,compact?9:19);
+    const sheet=new PlaneGeometry(width,height,compact?6:11,compact?8:13);
     if(side<0)sheet.rotateY(Math.PI);
     g.add(sheet,'#fff0c9',[x,cy,z]);
     const {color,position}=g.parts[g.parts.length-1].attributes;
     for(let j=0;j<position.count;j++){
       const a=position.getX(j)-x,b=position.getY(j)-cy;
       const band=Math.pow(Math.abs(a)*1.574,6)+Math.pow(Math.abs(b)*1.46,6);
-      const glow=.836-.174*band+.106*b+.028*Math.cos(7.13*a+5.2*b);
-      color.setXYZ(j,glow,glow*.911,glow*.686);
+      const glow=.886-.184*band+.115*b+.056*Math.cos(7.13*a+5.2*b);
+      color.setXYZ(j,glow,glow*.948,glow*.78);
     }
   }
   for(const s of [-1,1]){
@@ -47,7 +49,7 @@ function screen(g:Inlay,x:number,z:number,moving:boolean,compact:boolean){
     g.box([x+s*.284,cy,z],[.117,.018,.027],pine);
   }
   // Cloud-shaped braces at the waist, in the same green as the open rails.
-  g.ring([x,cy,z],.172,.0115,pine);
+  g.add(new TorusGeometry(.172,.0115,5,compact?18:24),pine,[x,cy,z]);
   for(const s of [-1,1])for(const q of [-1,1]){
     g.box([x+s*.171,cy+q*.274,z],[.141,.015,.024],pine);
     g.box([x+s*.108,cy+q*.314,z],[.015,.093,.024],pine);
@@ -61,7 +63,7 @@ function screen(g:Inlay,x:number,z:number,moving:boolean,compact:boolean){
 
 // The lower panel is recessed on the inside. This keeps the narrow gap
 // below the sash clear of fingers as the actors withdraw their hands.
-function parapet(g:Inlay,x:number,z:number){
+function parapet(g:Inlay,x:number,z:number,compact:boolean){
   g.box([x,.366,z],[1.267,.721,.069],lacquer);
   g.box([x,.751,z+.056],[1.267,.127,.027],pine);
   g.box([x,.811,z+.055],[1.269,.014,.036],braid);
@@ -77,10 +79,11 @@ function parapet(g:Inlay,x:number,z:number){
         const y=.371+up*.183;
         g.box([x+s*.475,y,at(.056)],[.069,.069,.016],jade,0,Math.PI*.25);
       }
-      g.line([[x+up*.43,.4,at(.05)],[x+up*.34,.344,at(.05)],
-        [x+up*.257,.437,at(.05)],[x+up*.156,.373,at(.05)]],.011,jade);
+      const stem=new CatmullRomCurve3([[.43,.4],[.34,.344],[.257,.437],[.156,.373]]
+        .map(([u,y])=>new Vector3(x+up*u,y,at(.05))));
+      g.add(new TubeGeometry(stem,compact?6:8,.011,4),jade);
     }
-    g.ring([x,.373,at(.055)],.135,.012,braid);
+    g.add(new TorusGeometry(.135,.012,4,compact?16:22),braid,[x,.373,at(.055)]);
     for(let i=0;i<4;i++)g.box([x+.054*Math.cos(i*Math.PI/2),.373+.054*Math.sin(i*Math.PI/2),at(.055)],
       [.073,.073,.012],jade,0,Math.PI/4);
     g.box([x,.373,at(.064)],[.046,.046,.017],gilt,0,Math.PI/4);
@@ -90,8 +93,8 @@ function parapet(g:Inlay,x:number,z:number){
 function frame(compact:boolean){
   const g=new Inlay();
   for(const s of [-1,1]){
-    parapet(g,.635*s,.004);
-    parapet(g,2.046*s,-.107);
+    parapet(g,.635*s,.004,compact);
+    parapet(g,2.046*s,-.107,compact);
     screen(g,2.046*s,-.101,false,compact);
     for(const offset of [1.353,2.756]){
       const x=offset*s;
@@ -127,6 +130,7 @@ function frame(compact:boolean){
     g.box([j*.319,2.722,-.065],[.067,.067,.062],braid,0,Math.PI/4);
   }
   for(const y of [2.559,2.886])g.box([0,y,-.065],[5.556,.031,.066],pine);
+  dicuiEaves(g,compact);
   return g.mesh('pavilion-screen',.704,.047);
 }
 
@@ -151,6 +155,8 @@ export function pavilionFrame(compact=false){
   const sash=leaves.mesh('pavilion-shutter',.672,.075),contact=shadow(compact);
   sash.geometry.translate(0,-hinge,0);
   sash.position.y=hinge;
+  dicuiFinish(fixed.material,0);
+  dicuiFinish(sash.material,hinge);
   fixed.receiveShadow=sash.receiveShadow=true;
   contact.name='pavilion-contact';
   root.add(fixed,sash,contact);

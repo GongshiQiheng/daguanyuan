@@ -11,3 +11,37 @@
  .court-performance.in-trial .trial-ending{max-height:calc(100dvh - 155px)}
  .court-performance.in-trial .trial-ending footer{position:sticky;bottom:-12px;background:#faf2df;box-shadow:0 1px 0 2px #faf2df}
 }
+.court-performance .trial-ending button.reply-entry,.replay .trial-finale button.reply-entry{
+ display:flex;align-items:center;justify-content:space-between;gap:15px;text-align:left;
+ width:100%;background:#883b2a;color:#fff4d8;padding:8px 12px;
+ margin:8px 0;border:1px solid #dbb477;border-radius:4px;font:17px/1.4 var(--serif);height:auto
+}
+.reply-entry small,.court-performance .reply-ending>small{display:block;color:#ffe0b1;font:13px/1.5 var(--serif);letter-spacing:.05em;margin:0}
+.court-performance .trial-ending button.reply-entry:hover,.replay .trial-finale button.reply-entry:hover{background:#a14d34}
+.court-performance .reply-ending>small{color:#775634;text-align:left;margin-bottom:4px}
+.court-performance .reply-ending .reply-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:11px}
+.court-performance .reply-options button{
+ flex:1 0 auto;justify-content:center;font:16px/1.35 var(--serif);padding:6px 12px;gap:4px;
+ border:1px solid #9775528c;background:#f1e3c9;color:#632f22;min-height:44px;min-width:0;height:auto;width:auto
+}
+.court-performance .reply-options button:hover{color:#fff2da;background:#863b2d}
+@media(max-width:530px){
+ .court-performance .reply-ending .reply-options{gap:5px}
+ .court-performance .reply-options button{font-size:15px;padding:6px;gap:2px;min-height:42px}
+ .court-performance .reply-options button svg{width:13px}
+}
+@media(max-width:365px){
+ .court-performance .reply-options button svg{display:none}
+ .court-performance .reply-options button{font-size:14px}
+}
+@media(max-height:570px){
+ .court-performance .reply-ending .reply-options{margin-bottom:4px}
+ .court-performance .reply-ending .reply-options button{min-height:35px}
+}
+@media(max-height:420px) and (min-width:480px){
+ .court-performance.in-trial .reply-ending{padding:6px 12px;max-height:calc(100dvh - 148px)}
+ .court-performance .reply-ending>small,.court-performance .reply-ending>strong{display:inline-block;vertical-align:middle;margin:0 10px 0 0}
+ .court-performance .reply-ending p{margin:3px 0 5px;font-size:15px;line-height:1.45}
+ .court-performance.in-trial .reply-ending footer{position:static;padding-top:3px;background:none;box-shadow:none}
+ .court-performance .reply-ending footer button{min-height:36px}
+}

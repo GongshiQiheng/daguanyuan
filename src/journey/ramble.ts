@@ -21,7 +21,20 @@ function createTrip(id:string,previous:ReturnType<typeof origin>,stops:Map<strin
 export type Trip=ReturnType<typeof createTrip>;
 // Camera state is temporary. Saving a replay, opening the book and changing
 // simulation editions never write a camera coordinate to the journal.
-export const useRamble=create<{trip?:Trip;ready?:Trip;line?:WalkPoint[]}>(()=>({}));
+type Hunt={season:Garden['season'];timeOfDay:Garden['timeOfDay']};
+type WalkState={
+  trip?:Trip;ready?:Trip;line?:WalkPoint[];hunt?:Hunt;sightId?:string;ripple?:number;
+  water?:'ready'|'simple';wildlife?:string;
+};
+export const useRamble=create<WalkState>(()=>({}));
+
+export function pondSubject(id?:string){
+  return id==='aojingxiguan'||id==='dicuiting';
+}
+export function preparedScene(id:string,state:Pick<WalkState,'water'|'wildlife'>){
+  if(pondSubject(id)&&state.wildlife!==id)return false;
+  return !pondSubject(id)&&id!=='ouxiangxie'||state.water==='ready';
+}
 
 export function beginWalk(id='daguanyuan_gate'){
   const g=useGarden.getState(),last=useRamble.getState().trip;
@@ -36,13 +49,30 @@ export function beginWalk(id='daguanyuan_gate'){
   const trip=createTrip(id,last?.previous??origin(g),stops);
   g.choosePlace(id);
   useGarden.setState({closeView:false,daily:false,panelOpen:false,settingsOpen:false,sourcesOpen:false});
-  useRamble.setState({trip,ready:undefined,line:undefined});
+  useRamble.setState({trip,ready:undefined,line:undefined,ripple:undefined});
   document.body.style.cursor='';
+}
+export function seekGarden(id?:string){
+  const current=useRamble.getState().trip;
+  if(id&&id!==current?.id)beginWalk(id);
+  const {trip,hunt}=useRamble.getState();
+  if(!trip||hunt||id&&id!==trip.id)return;
+  const {season,timeOfDay}=useGarden.getState();
+  useRamble.setState({hunt:{season,timeOfDay}});
+}
+export function stopSeeking(){
+  const {hunt}=useRamble.getState();
+  if(!hunt)return;
+  useRamble.setState({hunt:undefined,sightId:undefined,ripple:undefined});
+  // This route borrows the ambient settings. A departure into another
+  // performance must not replace that performance's own light and season.
+  if(!useCourt.getState().session)useGarden.setState(hunt);
 }
 export function finishWalk(restore=true){
   const trip=useRamble.getState().trip;
   if(!trip)return;
   const g=useGarden.getState(),prior=trip.previous;
+  stopSeeking();
   useRamble.setState({trip:undefined,ready:undefined,line:undefined});
   if(!restore||g.selectedPlaceId!==trip.id)return;
   const unread=g.spoilerLimit!==null&&prior.selectedChapter!==null&&prior.selectedChapter>g.spoilerLimit;

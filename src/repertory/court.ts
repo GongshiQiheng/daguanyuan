@@ -12,7 +12,7 @@ import {closeReplay,revisit} from './navigation';
 // These ephemeral instructions belong to the live programme only. A public
 // quotation, save and deep link always use the unmodified siteShots list.
 export type SiteShot=typeof entries.shots[number]&{
-  fiction?:{optionId:string;after:string;blocking?:Placement;
+  fiction?:{optionId:string;after:string;reply?:{origin:string;decision?:string};blocking?:Placement;
     camera?:(place:ScenePlace,shot:SiteShot,width:number,height:number,phase:number,placement:Placement)=>
       {position:Vec3;target:Vec3;vertical:number}};
 };

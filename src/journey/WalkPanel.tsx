@@ -1,6 +1,5 @@
-import {useEffect,useLayoutEffect,useMemo,useRef,useCallback,useState,type PointerEvent} from 'react';
-import {useStore} from 'zustand';
-import {ArrowLeft,ArrowRight,Camera,ChevronDown,Footprints,LocateFixed,Map as MapIcon,Moon,Play,Sun} from 'lucide-react';
+import {useEffect,useLayoutEffect,useRef,useCallback,useState,type PointerEvent} from 'react';
+import {ArrowLeft,ArrowRight,BookImage,Camera,ChevronDown,Footprints,LocateFixed,Map as MapIcon,Moon,Play,Sun} from 'lucide-react';
 import {useGarden} from '../state/store';
 import type {GardenSeason} from '../scene/seasonMaterials';
 import {useReplay} from '../repertory/navigation';
@@ -11,7 +10,9 @@ import {beginWalk,finishWalk,type Trip,useRamble} from './ramble';
 import {firstAt,titleAt,visible,volumes} from './volumes';
 import {showBook,startStep,useVisit} from './visit';
 import {photoMode} from './photo';
+import {useFinder} from './useFinder';
 import './walk.css';
+import {SightGuide,SightTrigger} from './SightGuide';
 
 const routes=volumes.flatMap(v=>v.steps);
 const movement:Record<string,[number,number]>={
@@ -41,6 +42,10 @@ function useControls(trip:Trip,active:boolean,photo:boolean){
         ev.target instanceof Element&&ev.target.closest('input,select,textarea,[contenteditable=true]')&&
           !ev.target.matches('.walk-path input[type=range]'))return;
       if(key==='m'&&!ev.repeat&&!photo){ev.preventDefault();showBook(undefined,'map');return;}
+      if(key==='i'||key==='k'){
+        ev.preventDefault();
+        cursor.setState(s=>({tilt:clamp(s.tilt+(key==='i'?.045:-.045),-1.34,1.17)}));return;
+      }
       if(key==='f'){cursor.setState({tilt:0,turn:0});return;}
       if(!Object.hasOwn(movement,key))return;
       ev.preventDefault();
@@ -103,10 +108,11 @@ export default function WalkPanel({trip}:{trip:Trip}){
   const night=useGarden(s=>s.timeOfDay==='night');
   const modal=useVisit(s=>!!s.opened);
   const photo=useVisit(s=>s.clean),replay=useReplay(s=>!!s.request);
-  const blocked=modal||replay;
+  const finder=useFinder(trip,ready,modal||replay||photo);
+  const blocked=modal||replay||finder.locked;
   const {look,hold,advancing}=useControls(trip,ready&&!blocked,photo);
-  const track=useMemo(()=>walkLine(line),[line]);
-  const cm=useStore(trip.cursor,s=>Math.round(s.distance*100));
+  const {track}=finder;
+  const cm=Math.round(finder.pose.distance*100);
   const marks=useVisit(s=>s.ledger.solved);
   const list=routes.filter(s=>firstAt(s).placeId===trip.id&&visible(s,limit));
   const episode=list.find(s=>!marks.includes(s.sceneId))??list[0];
@@ -130,7 +136,7 @@ export default function WalkPanel({trip}:{trip:Trip}){
       {forward?<ArrowRight size={19}/>:<ArrowLeft size={19}/>}<span>{forward?'前行':'退后'}</span>
     </button>;
   };
-  return <section className="walk-panel" aria-label="园中步游" data-place={trip.id} data-ready={ready} data-stop={station.name}>
+  return <section className="walk-panel" aria-label="园中步游" data-place={trip.id} data-ready={ready} data-seeking={finder.hunting} data-stop={station.name}>
     <div className="walk-look" {...look} aria-hidden="true" onWheel={e=>{
       if(!ready||blocked||e.ctrlKey)return;
       const dy=e.deltaY*(e.deltaMode===0?1:32);
@@ -147,9 +153,11 @@ export default function WalkPanel({trip}:{trip:Trip}){
         }}>
           <option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option>
         </select><ChevronDown size={14}/></label>
-        <button className="walk-atlas" aria-label="按园图选戏" title="按园图选戏 (M)" onClick={()=>showBook(undefined,'map')}>
+        {finder.hunting?<button className="walk-atlas" aria-label="查看景册" aria-haspopup="dialog" disabled={!ready} onClick={()=>finder.open(true)}>
+          <BookImage size={17}/><span>景册</span>
+        </button>:<button className="walk-atlas" aria-label="按园图选戏" title="按园图选戏 (M)" onClick={()=>showBook(undefined,'map')}>
           <MapIcon size={17}/><span>选戏</span>
-        </button>
+        </button>}
         <div className="walk-tools">
           <SoundButton/>
           <button aria-label={night?'转为白昼':'转为月夜'} title={night?'白昼':'月夜'} onClick={()=>useGarden.setState({timeOfDay:night?'day':'night'})}>{night?<Sun size={18}/>:<Moon size={18}/>}</button>
@@ -158,8 +166,11 @@ export default function WalkPanel({trip}:{trip:Trip}){
         </div>
       </div>
       {!ready?<p className="walk-wait" role="status">正在铺开{paths[position].name}的步道…</p>:<>
+        <SightGuide finder={finder} placeId={trip.id}/>
         <div className="walk-progress">
-          <div className="walk-hint"><small>游园编排</small><span>拖动环看</span><i>·</i><span>按住前行</span><span className="walk-keys"> 或用方向键</span></div>
+          {finder.active?<div className="walk-hint"><small>游园编排</small>
+            {finder.failed?'画面未能保存，请重试':finder.aim.aligned?finder.settled?'景已入框，可以留景':'正在等水景铺开…':finder.aim.near?'拖动画面，将金点移入框内':'走近步道上的金菱标记'}
+          </div>:<div className="walk-hint"><small>游园编排</small><span>拖动环看</span><i>·</i><span>按住前行</span><span className="walk-keys"> 或用方向键</span></div>}
           <div className="walk-path">
             <div><strong>{station.name}</strong><span>{(cm/100).toFixed(1)} / {(length/100).toFixed(1)} 米</span></div>
             <label>
@@ -167,15 +178,16 @@ export default function WalkPanel({trip}:{trip:Trip}){
                 onChange={e=>set(Number(e.target.value)/100)} onKeyDown={e=>{
                   if(e.key.startsWith('Arrow')){e.preventDefault();nudge(['ArrowUp','ArrowRight'].includes(e.key));}
                 }} style={{backgroundSize:100*cm/length+'% 3px,100% 3px'}}/>
+              {finder.active&&<i className="sight-station" aria-hidden style={{left:'calc(7px + (100% - 14px) * '+clamp(finder.mark.distance/track.length,0,1)+')'}}/>}
               {track.nodes.slice(1,-1).map(({at})=><i key={at} style={{left:(100*at/track.length)+'%'}}/>)}
             </label>
           </div>
           <div className="walk-actions">
             {control(false)}
-            {!advancing&&cm>=length-1?<button key="next" className="walk-next" aria-label={'下一景 · '+next.name} onClick={()=>beginWalk(next.id)}><span>下一景</span><ArrowRight size={17}/></button>:control(true)}
+            {!finder.active&&!advancing&&cm>=length-1?<button key="next" className="walk-next" aria-label={'下一景 · '+next.name} onClick={()=>beginWalk(next.id)}><span>下一景</span><ArrowRight size={17}/></button>:control(true)}
           </div>
-          {episode?<button className="walk-episode" onClick={()=>startStep(episode)}>
-            <Play size={16} fill="currentColor"/><span><small>{firstAt(episode).chapter>80?'程高续回':'入戏'} · 第{firstAt(episode).chapter}回</small>{titleAt(episode)}</span>
+          {finder.active?<SightTrigger finder={finder}/>:episode?<button className="walk-episode" onClick={()=>startStep(episode)}>
+            <Play size={16} fill="currentColor"/><span><small>{firstAt(episode).chapter>80?'程高续回':'入戏'} · 第{firstAt(episode).chapter}回</small>{titleAt(episode,marks.includes(episode.sceneId))}</span>
           </button>:limit!==null&&<div className="walk-episode walk-unread" role="note">
             <span><small>已读至第{limit}回</small>后文已隐藏</span>
           </div>}

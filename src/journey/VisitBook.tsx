@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,BookMarked,Check,ChevronRight,Copy,Feather,Map as MapIcon,MapPin,Play,ScrollText,X} from 'lucide-react';
+import {ArrowRight,BookMarked,Check,ChevronRight,Copy,Feather,Map as MapIcon,MapPin,Play,ScanLine,ScrollText,X} from 'lucide-react';
 import {useGarden} from '../state/store';
 import {useArt,visibleArt} from '../panels/ReferenceExperience';
 import {closeBook,headFor,showBook,startStep,useVisit} from './visit';
@@ -7,6 +7,7 @@ import {useCourt} from '../repertory/court';
 import {allSolved,bookmark,chapterSpan,firstAt,numerals,titleAt,visible,visibleSteps,visibleTitle,volumeNumber,volumes,wholeVolume,type Station,type Volume} from './volumes';
 import {VolumeChoices} from './StoryBridge';
 import {useRamble} from './ramble';
+import {findOnFoot,readableSights,useSights} from './sights';
 import GardenAtlas from './GardenAtlas';
 import './book.css';
 
@@ -37,7 +38,7 @@ function Plate({stops}:{stops:Station[]}){
 
 const tabs=[['volumes','选卷',ScrollText],['map','园图',MapIcon],['album','行笺',Feather]] as const;
 export default function VisitBook(){
-  const {opened,tab,ledger,finished,temporary}=useVisit();
+  const {opened,tab,ledger,finished,temporary,guessFirst}=useVisit();
   const limit=useGarden(s=>s.spoilerLimit),data=useGarden(s=>s.data)!;
   const selected=useGarden(s=>s.selectedPlaceId);
   const paper=useCourt(s=>s.canvas.status==='unavailable');
@@ -50,6 +51,9 @@ export default function VisitBook(){
   const [site,point]=useState(selected??(start?firstAt(start).placeId:data.places[0].id));
   const [page,choose]=useState<string>();
   const place=data.places.find(p=>p.id===site)??data.places[0];
+  const found=useSights(s=>s.found.includes(place.id));
+  const idle=useGarden(s=>s.tourState.status==='idle');
+  const view=!paper&&idle&&readableSights(limit).find(s=>s.placeId===place.id);
   const topic=choices.flatMap(v=>visibleSteps(v,limit));
   const scenes=topic.filter(s=>firstAt(s).placeId===place.id);
   const seals=topic.filter(s=>ledger.solved.includes(s.sceneId));
@@ -74,10 +78,10 @@ export default function VisitBook(){
   },[]);
   const row=(step:Station,i:number)=>{
     const first=firstAt(step),done=ledger.solved.includes(step.sceneId);
-    return <li key={step.sceneId}><button onClick={()=>startStep(step)} aria-label={(paper?'读原著 · ':'入戏 · ')+titleAt(step)}>
+    return <li key={step.sceneId}><button onClick={()=>startStep(step)} aria-label={(paper?'读原著 · ':'入戏 · ')+titleAt(step,done||paper)}>
       <span className="seal-track" data-solved={done}>{done?<Check size={15}/>:String(i+1).padStart(2,'0')}</span>
       <span><small>{first.chapter>80?'程高续回 · ':''}第{first.chapter}回{tab!=='map'&&' · '+title(step)}</small>
-        <b>{titleAt(step)}</b></span>
+        <b>{titleAt(step,done||paper)}</b></span>
       {done?<em>{step.seal}</em>:start===step&&tab==='volumes'?<Play size={15}/>:<ChevronRight size={17}/>}
     </button></li>;
   };
@@ -116,7 +120,11 @@ export default function VisitBook(){
               {paper?'读这一场':active?'再看一遍':stops.some(s=>s.sceneId===ledger.last||ledger.solved.includes(s.sceneId))?'接着看':'从这里入戏'}</button>
             <SharePage key={volume.id} volume={volume}/>
           </div>
-          <p className="visit-instructions">随人物入园，看完一场，在手记里找出线索，收取一枚行笺。</p>
+          {paper?<p className="visit-instructions">逐场翻到原文。下划线可打开相应的图文分镜。</p>:
+            <div className="visit-order">
+              <label><input type="checkbox" checked={!!guessFirst} onChange={e=>useVisit.setState({guessFirst:e.target.checked})}/>先猜再看</label>
+              <span>{guessFirst?'只猜未收行笺的场次，散场后对照原著。':'看完再答，猜中收一枚行笺。'}</span>
+            </div>}
           <ol className="visit-scenes">{stops.map(row)}</ol>
           <VolumeChoices steps={stops}/>
         </article>
@@ -128,6 +136,9 @@ export default function VisitBook(){
         <article className="atlas-place" key={place.id}>
           <div><small>{place.theme}</small><h2>{place.name}</h2>
             <button className="visit-primary" onClick={()=>headFor(place.id)}><MapPin size={16}/>{walking?walking.id===place.id?'回到此处':visited?.has(place.id)?'继续步游':'前往步游':'前往此景'}</button></div>
+          {view&&<button className="volume-door atlas-sight" onClick={()=>findOnFoot(view)}>
+            <ScanLine size={17}/><span><small>{found?'已留景 · 再拍一张':'循文寻景'} · 第{view.shot.chapter}回</small>{view.title}</span><ChevronRight size={17}/>
+          </button>}
           {!!scenes.length&&<ol className="visit-scenes">{scenes.map(row)}</ol>}
           {!scenes.length&&<p className="visit-instructions">{limit!==null?'当前阅读进度内暂无场次。':'这里可自在漫游。'}</p>}
         </article>

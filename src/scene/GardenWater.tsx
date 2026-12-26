@@ -1,10 +1,10 @@
+import {useRamble} from '../journey/ramble';
 import {useSceneryMotion} from './useSceneryMotion';
 import {courtSeconds,liveShot,useCourt} from '../repertory/court';
 import {sitePoint} from './sitePlacements';
 import {pondResources} from './groundResources';
 import {useEffect,useMemo} from 'react';
-import {useFrame,useThree} from '@react-three/fiber';
-import {useTexture} from '@react-three/drei';
+import {useFrame,useLoader,useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Water} from 'three/addons/objects/Water.js';
 import {waterInView,waterLevel,waterShape} from './waterGeometry';
@@ -92,7 +92,8 @@ void main(){
  float skyResponse=clamp(dot(normal,normalize(vec3(-.4,1.,.65))),0.0,1.0);
  depth*=.78+.30*skyResponse+slopes.x*.55+slopes.y*.30;
  vec3 colour=mix(depth,reflected,reflectionWeight)+sunColor*glint*(1.0-night*.68)*(1.-shading);
- if(wake.w>.5){
+ if(wake.w>1.5)colour+=vec3(.52,.65,.61)*crest;
+ else if(wake.w>.5){
   vec3 moon=normalize(vec3(-.276,.145,.96));
   float along=max(0.,dot(normalize(-view.xz),normalize(moon.xz)));
   float shaft=pow(along,64.)*(.022+.347*smoothstep(.064,.27,a.x+.62*b.y));
@@ -111,11 +112,14 @@ export default function GardenWater({manifest}:{manifest:Manifest}){
  const {invalidate}=useThree();
  const shot=useCourt(liveShot);
  const mid=shot?.placeId==='aojingxiguan';
+ const creek=useRamble(s=>s.sightId==='aojingxiguan');
+ const ripple=useRamble(s=>s.ripple);
  const splash=useMemo(()=>{
   const place=mid&&manifest.places.find(p=>p.id===shot.placeId);
   return place&&sitePoint(place,shot,[-1.83,0,-3.03]);
  },[manifest,shot,mid]);
- const [source,zones]=useTexture(pondResources);
+ // Use the same preload cache but upload only the repeating normal map.
+ const [source,zones]=useLoader(THREE.TextureLoader,pondResources);
  const surface=useMemo(()=>{
   const normals=source.clone();normals.wrapS=normals.wrapT=THREE.RepeatWrapping;normals.colorSpace=THREE.NoColorSpace;normals.needsUpdate=true;
   const lake=new THREE.ShapeGeometry(waterShape(manifest.lake)),inView=waterInView(lake);
@@ -126,6 +130,8 @@ export default function GardenWater({manifest}:{manifest:Manifest}){
   water.rotation.x=-Math.PI/2;water.position.y=waterLevel;
   const render=water.onBeforeRender,lastCamera=new THREE.Matrix4(),lastLens=new THREE.Matrix4();
   let last=0,dirty=true,lastShade=false;
+  let pending:number|undefined;
+  const cancel=()=>{if(pending!==undefined)window.clearTimeout(pending);pending=undefined;};
   water.onBeforeRender=function(renderer,scene,camera,geometry,material,group){
    const now=performance.now(),changed=!lastCamera.equals(camera.matrixWorld)||!lastLens.equals(camera.projectionMatrix);
    const cast=useCourt.getState().cast;
@@ -134,25 +140,43 @@ export default function GardenWater({manifest}:{manifest:Manifest}){
    if(shaded!==lastShade)dirty=true;
    // A paused view has no future water timer to correct a stale reflection.
    if(changed&&cast&&!cast.playing)dirty=true;
-   if(!dirty&&now-last<(dancing?(quality==='high'?90:154):1500)&&(!changed||now-last<(quality==='high'?75:130)))return;
+   const cadence=quality==='high'?75:130;
+   if(!dirty&&now-last<(dancing?(quality==='high'?90:154):1500)&&(!changed||now-last<cadence)){
+    // In reduced-motion mode the last drag can end between mirror updates.
+    // Schedule one final frame so a still photograph matches the new camera.
+    if(changed&&!cast&&!useGarden.getState().motion&&pending===undefined)
+     pending=window.setTimeout(()=>{pending=undefined;invalidate();},Math.ceil(cadence-(now-last)));
+    return;
+   }
+   cancel();
    // Keep the last successful stamp. An orbit back to the lake, including
    // during a paused performance, must repaint on the first visible frame.
    if(!inView(camera,water.matrixWorld)){dirty=true;return}
    render.call(this,renderer,scene,camera,geometry,material,group);
    lastCamera.copy(camera.matrixWorld);lastLens.copy(camera.projectionMatrix);last=now;dirty=false;lastShade=shaded;
   };
-  return {water,normals,refresh:()=>{dirty=true}};
- },[manifest,quality,source,zones]);
+  return {water,normals,cancel,refresh:()=>{dirty=true}};
+ },[manifest,quality,source,zones,invalidate]);
  useEffect(()=>{
   surface.water.material.uniforms.waterColor.value.set(night?'#2e4651':pondTints[season]);
   surface.water.material.uniforms.sunColor.value.set(night?'#b2c7d2':'#ffe8c4');
   surface.water.material.uniforms.sunDirection.value.set(...(night?moonOffset:sunOffset)).normalize();
   surface.water.material.uniforms.night.value=night?1:0;
   surface.refresh();invalidate();
- },[surface,night,mid,season,invalidate]);
+ },[surface,night,mid,season,invalidate,creek,ripple]);
  useFrame((_,dt)=>{
   const {wake,time}=surface.water.material.uniforms;
   const cast=useCourt.getState().cast;
+  // An independent stone at the visitor's feet. Never advance, interrupt
+  // or seek the clock that controls the staged Mid-Autumn scene.
+  if(creek&&!cast&&!splash){
+   const elapsed=ripple?(performance.now()-ripple)/1000:0;
+   const radius=ripple?(motion?elapsed*1.68:1.1):-1;
+   wake.value.set(58.17,-91.64,radius>4.5?-1:radius,night?1:2);
+   if(motion)time.value+=Math.min(dt,.05);
+   if(radius>0&&radius<4.5&&motion)invalidate();
+   return;
+  }
   if(!splash){
    if(wake.value.w)wake.value.set(0,0,-1,0);
    if(cast){
@@ -172,6 +196,7 @@ export default function GardenWater({manifest}:{manifest:Manifest}){
   wake.value.set(splash[0],splash[2],radius,1);
  });
  useEffect(()=>()=>{
+  surface.cancel();
   surface.water.geometry.dispose();
   // Water owns the reflection framebuffer as well as its colour texture.
   const reflection=surface.water.material.uniforms.mirrorSampler.value;

@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {Volume2,VolumeX} from 'lucide-react';
 import {create} from 'zustand';
+import {useRamble} from './ramble';
 import {useGarden} from '../state/store';
 import {useSimulation} from '../simulation/store';
 import {useCourt} from '../repertory/court';
@@ -60,12 +61,36 @@ function begin(ctx:AudioContext,bed:Bed,buf:AudioBuffer){
   gain.gain.setTargetAtTime(1,ctx.currentTime,.25);
   layer={voice,gain,bed};
 }
+// Reuse the performance's water cue, but only in an already opted-in walk.
+export function playStone(ripple:number){
+  const ctx=audio,bus=master;
+  if(!ctx||!bus||!useMix.getState().enabled||ctx.state!=='running')return;
+  void import('../repertory/sound').then(({stageSample})=>{
+    const walk=useRamble.getState();
+    if(walk.sightId!=='aojingxiguan'||walk.ripple!==ripple||performance.now()-ripple>300||
+      ctx.state!=='running'||!useMix.getState().enabled||document.hidden||useGarden.getState().selectedPlaceId!=='aojingxiguan'||
+      useCourt.getState().session||useReplay.getState().request)return;
+    const samples=stageSample('splash');
+    const clip=ctx.createBuffer(1,samples.length,24000);
+    clip.copyToChannel(samples,0);
+    const voice=ctx.createBufferSource(),gain=ctx.createGain();
+    voice.buffer=clip;gain.gain.value=.48;
+    voice.connect(gain);gain.connect(bus);
+    voice.onended=()=>{voice.disconnect();gain.disconnect();};
+    voice.start();
+  }).catch(()=>{/* a silent drop still disturbs the water */});
+}
+
 export function SoundControl(){
   const {enabled,level}=useMix(),site=useGarden(s=>s.selectedPlaceId),night=useGarden(s=>s.timeOfDay==='night');
   const atPlay=useCourt(s=>!!s.session),atShow=useReplay(s=>!!s.request),theatre=useSimulation(s=>!!s.playback||s.immersive||!!s.comicCue);
   const [hidden,hide]=useState(document.hidden);
   const bed:Bed=night?'eaves':site&&waterPlaces.includes(site)?'pond':'trees';
   const audible=enabled&&!atPlay&&!atShow&&!theatre&&!hidden;
+  const atShore=useRamble(s=>s.sightId==='aojingxiguan');
+  useEffect(()=>{
+    if(audible&&atShore)void import('../repertory/sound').catch(()=>{});
+  },[audible,atShore]);
   useEffect(()=>{
     const listener=()=>hide(document.hidden);
     document.addEventListener('visibilitychange',listener);

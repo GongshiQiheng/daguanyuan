@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import {actorMark, between, clamp, ease, mix, type Performance, type XYZ} from './director';
 import {bedSeat, inSedan, lyingDown, tracing, writingAtDesk} from './blocking';
 import {sceneCode} from './staging';
+import {carryFolds,deliverShot,grip,layFolds,railingShot} from './oldKerchiefs';
 import type {RepertoryActor} from './data';
 
 const held = (f:number) => Math.sin(Math.PI*clamp(f));
@@ -370,6 +371,11 @@ export function handover(p:Performance,t:number){
   const from=p.visible.find(a=>a.id===giver),to=p.visible.find(a=>a.id===receiver);
   if(!from||!to)return null;
   const send=actorMark(p,from,t),accept=actorMark(p,to,t);
+  if(p.id===deliverShot){
+    const folds=layFolds(send,t);
+    return {...folds,book,handed,giver,receiver,owner:t<.46?giver:receiver,
+      sending:1-ease(t,.668,.802),taking:ease(t,.138,.346)};
+  }
   // Keep the volume relative to Zijuan during the approach. Both hands
   // support the same edge at different depths, so the arms do not cross.
   const u=ease(t,b==='teach'?.212:.08,.428),v=ease(t,.543,.811);
@@ -432,6 +438,11 @@ export function contacts(p:Performance,id:string,t:number,waterY?:number){
   const contacts:Contact[]=[];
   const hold=(side:Part,point:XYZ,weight=1,curl=.68)=>{if(weight>0)contacts.push({side,point,weight,curl})};
   const b=p.beat.id;
+  if(p.id===railingShot&&id==='qingwen'){
+    const parcel=carryFolds(actorMark(p,p.visible.find(a=>a.id===id)!,t),t);
+    hold('right',grip(parcel,1,.0098),1,.52);
+    hold('left',grip(parcel,-1,-.001+.002*ease(t,.411,.555)),1,.47);
+  }
   if(p.scene.id.endsWith('062.skirt')){
     const k=ease(t,.22,.615),{x,y,z}=skirtPosition(t);
     if(id==='xiren')hold('right',[x-.12,y-.006,z],1-ease(k,.58,.871),.58);
@@ -451,6 +462,15 @@ export function contacts(p:Performance,id:string,t:number,waterY?:number){
     }
   }
   const transfer=handover(p,t);
+  if(transfer&&'lower' in transfer){
+    if(id===transfer.giver){
+      hold('right',grip(transfer,-1,.003-.014*ease(t,.6,.702)),transfer.sending,.54-.32*ease(t,.592,.76));
+      hold('left',grip(transfer,.38,.0283-.016*ease(t,.07,.136)),1-ease(t,.07,.27),.39);
+    }else if(id===transfer.receiver){
+      hold('left',grip(transfer,1,-.026*(1-ease(t,.318,.346))-.017*ease(t,.612,.711)),transfer.taking,.54-.28*ease(t,.61,.785));
+    }
+    return contacts;
+  }
   if(transfer&&(id===transfer.giver||id===transfer.receiver)){
     const [x,y,z]=transfer.position;
     const h=transfer.handed;

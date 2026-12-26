@@ -1,5 +1,6 @@
 import {Vector3} from 'three';
 import {gardenInk,type GardenInk} from './gardenInk';
+import {dicuiBridge} from './dicuiBridge';
 
 const pi=Math.PI;
 function point(root:Vector3,angle:number,r:number,h:number){
@@ -173,32 +174,8 @@ function herbGarden(g:GardenInk){
   }
 }
 
-// Follow the two authored dicui stations. The fast deck includes level
-// stone landings at each end of its arch.
-function pavilion(g:GardenInk,compact:boolean){
-  const {blade,stalk,stone,between:b}=g;
-  const stoneTrim='#aaa78d',grey='#939687';
-  const edge=(s:number,i:number,y=0)=>{
-    const z=-1.25+i*.845,t=Math.max(0,Math.min(1,z/16));
-    const height=Math.max(.408,z<1.5?.787:0,.6-.38*t+.8*Math.sin(Math.PI*t));
-    return new Vector3(-5+s*1.36,height+y,z);
-  };
-  for(const s of [-1,1]){
-    const n=compact?8:10;
-    for(let i=0;i<=20;i++){
-      if(i<5&&s===1)continue;
-      const tilt=(d:number,h:number)=>edge(s,i+d,h);
-      stalk(grey,tilt(0,0),tilt(0,1.02),.081,.077,8,.53);
-      stalk(stoneTrim,tilt(0,.91),tilt(0,1.043),.123,.105,8);
-      stone(stoneTrim,...tilt(0,1.064).toArray(),.116,.127,.116,.15,n);
-      if(i===20)continue;
-      for(const h of [.178,.81])stalk(stoneTrim,tilt(0,h),tilt(1,h),.056,.056,8);
-      for(const sign of [-1,1]){
-        const mid=tilt(.5,.49+.28*sign);
-        for(const dx of [.04,.96])stalk(grey,mid,tilt(dx,.49),.021,.021,6);
-      }
-    }
-  }
+function pavilion(g:GardenInk){
+  const {blade,stalk,between:b}=g;
   for(let i=0;i<23;i++){
     const a=b(-.46,1.91),radius=b(5.25,9.3);
     const x=-Math.cos(a)*radius,z=Math.sin(a)*radius;
@@ -223,10 +200,16 @@ function pavilion(g:GardenInk,compact:boolean){
 }
 
 export function courtGarden(id:string,compact:boolean){
+  if(id==='dicuiting'){
+    // Freeze the state after the original 37 stone caps. Changing the
+    // bridge should never re-seed the lotus beds at either quality level.
+    const pond=gardenInk(compact?2329477497:2578758449);
+    pavilion(pond);
+    return dicuiBridge(pond.bake(),compact);
+  }
   const g=gardenInk(8391);
   if(id==='aojingxiguan')bank(g,compact);
   if(id==='xiaoxiangguan')grove(g,compact);
   if(id==='hengwuyuan')herbGarden(g);
-  if(id==='dicuiting')pavilion(g,compact);
   return g.bake();
 }

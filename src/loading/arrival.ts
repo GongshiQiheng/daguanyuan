@@ -1,6 +1,7 @@
 import {cachedAssetAvailable,primeGarden,savesData,versionAsset} from './assetDelivery';
 import {groundResources,firstCanopy} from '../scene/groundResources';
 
+declare const __GARDEN_PREVIEW__:boolean;
 export const wholeGarden='models/overview-fast.glb';
 export const firstGarden='models/overview-shell-fast.glb';
 export const gardenAccents='models/overview-fast-accents.glb';
@@ -9,6 +10,7 @@ let selection:Promise<string>|undefined;
 // Three's TextureLoader uses <img crossorigin="anonymous">. Start the same
 // requests during module loading. A fetch() here would download them twice.
 function primeGardenMaps(){
+ if(typeof __GARDEN_PREVIEW__!=='undefined'&&__GARDEN_PREVIEW__)return;
  if(typeof document==='undefined'||savesData())return;
  for(const path of [...groundResources(true),firstCanopy]){
   const hint=document.createElement('link');

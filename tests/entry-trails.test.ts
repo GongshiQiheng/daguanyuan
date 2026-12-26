@@ -10,7 +10,7 @@ import {entryTrails} from '../src/scene/entryTrails';
 import {walkingLines} from '../src/scene/walkingLines';
 import {showRockery} from '../src/scene/rockery';
 import {gateGeometry} from '../src/scene/gateGeometry';
-import {fitGateScreens} from '../src/scene/gateScreens';
+import {fitCourtJoinery,fitGateScreens} from '../src/scene/gateScreens';
 import {estateSetting} from '../src/scene/estateSetting';
 import {sight,walkLine,wrap} from '../src/scene/walkLine';
 
@@ -35,6 +35,7 @@ async function model(file:string,filter?:RegExp){
      if(index)g.setIndex(new T.BufferAttribute(index.getArray()!.slice(),1));
      const name=primitive.getMaterial()?.getName();
      if(file.endsWith('/daguanyuan_gate')&&(name==='wood'||name==='latticewood'))fitGateScreens(g,name==='latticewood');
+     if(file.endsWith('/longcuian'))fitCourtJoinery(g,node.getName(),name??'');
      g.applyMatrix4(new T.Matrix4().fromArray(node.getWorldMatrix()));
      const m=new T.Mesh(g);m.name=node.getName();root.add(m);
    }

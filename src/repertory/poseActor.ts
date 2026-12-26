@@ -45,6 +45,7 @@ import {householdAct} from './householdProps';
 import {actOnMoss,mossShot,resetSlip} from './mossSlip';
 import {carryFan,resetFanWrist} from './butterfly';
 import {moonPoem} from './craneFlight';
+import {deliverShot,overDesk,poemShot,railingShot} from './oldKerchiefs';
 import {moonExpression,poemArms,poemHands,resetPoemHands} from './moonPoem';
 
 export const actorPhase=(id:string)=>[...id].reduce((n,c)=>n+c.charCodeAt(0),0)%7;
@@ -56,7 +57,7 @@ export function sharedContacts(p:Performance,a:RepertoryActor,t:number,demo=fals
   // 五美吟 uses two fitted wrist pivots instead of a generic palm target.
   if(a.cue==='write'&&writingAtDesk(p)&&p.id!=='original80.064.revisit/moment')return [
     {side:'right',point:brushHold(p,t),weight:1,curl:.93},
-    {side:'left',point:[-.142,.794,p.set==='snow'?.81:.678],weight:1,curl:.29},
+    {side:'left',point:[-.142,p.id===poemShot?.825:.794,p.set==='snow'?.81:.678],weight:1,curl:.29},
   ];
   if(p.set==='gate'&&b==='call-1'&&id==='daiyu'){
     const tap=Math.max(0,Math.sin((t-.267)*Math.PI*13.2));
@@ -148,7 +149,7 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
     gaze+=THREE.MathUtils.clamp(Math.atan2(Math.sin(aim),Math.cos(aim)),-.47,.47);
   }
   const foreCurve=reclining?0:low?low.lean:bed&&a.id==='qingwen'&&code==='052.revisit'?.141+.038*breathing:
-    a.cue==='write'?.137:bow*.208;
+    a.cue==='write'?.137:score.id===deliverShot?overDesk(a.id==='qingwen',t):bow*.208;
   const dip=mode==='laughStep'?drop:0;
   const nudge = still ? 0 : Math.sin(clock*3.6)*.035*speech.voice;
   root.position.set(mark.x,-drop+(falling?0:Math.abs(stride)*.012),mark.z);
@@ -165,6 +166,11 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   if (body) {
     body.position.set(0,low?.height??0,low?.depth??0);
     body.rotation.set(laughing*.016+foreCurve, .066*stride+(low&&!indoor(mode)?0:.064*gaze), falling||lunar?0:.008*breathing+.013*stride+dip*.74,'YXZ');
+    if(score.id===railingShot&&a.id==='qingwen'){
+      // Keep the two held corners steady through the last steps.
+      body.rotation.y-=.066*stride;
+      body.rotation.z-=.013*stride;
+    }
     if(study){
       body.rotation.y=study.turn;
       body.rotation.x+=study.lean;
@@ -269,6 +275,17 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
     }
   }
   if(lunar)poemArms(rig,beat.id,a.id,t,waterY);
+  // Guide the free wrist clear of the waving/reaching hand without
+  // counting it as a grip on the handkerchiefs.
+  if(score.id===railingShot&&a.id==='chunxian'||score.id===deliverShot&&a.id==='daiyu'){
+    const railing=score.id===railingShot;
+    const weight=railing?between(t,.217,.94,.107):1-ease(t,.17,.331);
+    if(weight>0){
+      const rest=railing?new THREE.Vector3(-.349,.89,.634):new THREE.Vector3(.52,.989,.32);
+      reach(rig,'right',rest,weight);
+      morph(rig.rightHand,'grasp',railing?.23:.216);
+    }
+  }
   for(const {side,point,weight,curl} of sharedContacts(score,a,t,featured)){
     reach(rig,side,new THREE.Vector3(...point),weight);
     if(curl!==undefined)morph(rig[side+'Hand'],'grasp',curl);
@@ -364,7 +381,7 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
     if(rig.rightLeg)rig.rightLeg.rotation.x=-stride*.164-(mode==='rescue'?rescueAt(t).stamp*.163:0);
   }
   if(duet)pairBalance(rig,response?.stance??0,!!planted);
-  else if(response||study||score.id===basketShot&&a.id!=='zijuan'||score.scene.id===towerScene&&a.id==='liwan')stillFeet(rig,response?.stance??0);
+  else if(score.id===deliverShot||response||study||score.id===basketShot&&a.id!=='zijuan'||score.scene.id===towerScene&&a.id==='liwan')stillFeet(rig,response?.stance??0);
   if(mode==='stone')plantFoldedFeet(rig,drop);
   if(mode==='seated'||mode==='laughSeated')plantFoldedFeet(rig,drop,a.id==='xiangyun'?.117:.201);
   if(score.id===mossShot)actOnMoss(rig,root,a.id,t,drop);

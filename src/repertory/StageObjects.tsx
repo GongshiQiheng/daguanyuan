@@ -6,6 +6,8 @@ import {brushTip,fanSector,fanTear,flowerLot,handover,hurledStone,incenseLeft,ja
 import {writingAtDesk} from './blocking';
 import {BoundVolume} from './Props';
 import {HouseholdScene} from './HouseholdScene';
+import OldKerchiefs from './KerchiefPair';
+import {afterDelivery,deliverShot,poemShot,railingShot} from './oldKerchiefs';
 
 const pi=Math.PI;
 
@@ -176,11 +178,11 @@ function WrittenLeaf(props:Shot){
     pen.count=Math.floor(values.length*props.phase.current);
   });
   const z=brushTip(props.score,0)[2]+.076;
-  const cloth=props.score.beat.id==='inscribe';
   return <group name="writing-paper">
-    <mesh position={[.046,.775,z]}><boxGeometry args={[.401,.008,.246]}/><meshStandardMaterial color={cloth?'#f8f4e7':'#f7e8cb'}/></mesh>
-    {[-1,1].map(i=><mesh key={i} position={[.046,.779,z+.111*i]}><boxGeometry args={[.38,.001,.003]}/><meshStandardMaterial color={cloth?'#a47a75':'#b49a71'}/></mesh>)}
-    {cloth&&<mesh position={[.029,.771,z-.067]} rotation-y={.21}><boxGeometry args={[.284,.006,.231]}/><meshStandardMaterial color="#d8e5e1"/></mesh>}
+    {props.score.id!==poemShot&&<>
+      <mesh position={[.046,.775,z]}><boxGeometry args={[.401,.008,.246]}/><meshStandardMaterial color="#f7e8cb"/></mesh>
+      {[-1,1].map(i=><mesh key={i} position={[.046,.779,z+.111*i]}><boxGeometry args={[.38,.001,.003]}/><meshStandardMaterial color="#b49a71"/></mesh>)}
+    </>}
     <instancedMesh key={props.score.id} ref={strokes} args={[undefined,undefined,values.length]} frustumCulled={false}>
       <boxGeometry/><meshStandardMaterial color="#372720"/>
     </instancedMesh>
@@ -223,9 +225,10 @@ function FoldedSkirt(props:Shot){
 
 export function StageObjects(props:Shot) {
   const p=props.score,b=p.beat.id;
+  const kerchiefs=p.id===railingShot||p.id===deliverShot||p.id===poemShot||afterDelivery(p.id);
   return <>
     <HouseholdScene {...props}/>
-    {handover(p,0)&&<Transfer {...props}/>}
+    {kerchiefs?<OldKerchiefs {...props}/>:handover(p,0)&&<Transfer {...props}/>}
     {p.scene.id.endsWith('031.revisit')&&(b==='gather'?<FanShreds/>:<>
       <FanLeaf {...props} first={0} last={6} index={-1}/>
       <FanLeaf {...props} first={6} last={14} index={0}/>

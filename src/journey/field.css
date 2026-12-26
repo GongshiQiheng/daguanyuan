@@ -53,3 +53,22 @@
  .field-note{width:calc(100% - 20px)}
  .in-volume .field-listen{display:none}
 }
+.court-performance button.field-predict{display:flex;pointer-events:auto;white-space:normal;gap:12px;text-align:left;line-height:1.5}
+.court-performance .field-predict b{flex:none;display:inline-block;font:14px/1.65 var(--serif);color:#ffdf9f;border:1px solid #e4c9918a;border-radius:2px;padding:1px 6px}
+.court-performance button.field-predict:hover{background:#153d3b;color:#ffebc6}
+.court-performance dialog.field-guess{
+ position:fixed;inset:0;margin:auto;transform:none;width:min(414px,calc(100% - 28px));
+ max-height:calc(100% - 32px);height:fit-content;background:#fcf4e0
+}
+.field-guess::backdrop{background:#09252a61}
+.court-performance .field-guess header button{margin:0;font:15px/1.4 var(--serif)}
+.field-guess p,.field-clue{font:14px/1.65 var(--serif);color:#56615b;margin:12px 0 3px}
+.field-note .field-clue{color:#723220;padding-left:10px;border-left:2px solid #9f6145}
+.court-performance .field-note [data-missed]{border-style:dashed;background:#decab53d;color:#745e54}
+@media(max-height:500px) and (max-width:440px){
+ .court-performance button.field-predict{right:10px;min-height:36px;top:77px;max-width:35%;padding:2px 7px}
+ .field-predict span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+}
+@media(max-height:500px){
+ .field-guess p,.field-clue{margin-top:5px}
+}

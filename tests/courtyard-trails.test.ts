@@ -11,6 +11,7 @@ import {walkInterior} from '../src/scene/WalkInterior';
 import {detailModel,finishModel} from '../src/loading/assetDelivery';
 import {bambooCarving,bambooSoil} from '../src/scene/BambooWindows';
 import {courtGarden} from '../src/scene/courtGarden';
+import {fitCourtJoinery} from '../src/scene/gateScreens';
 import {curvedPetals} from '../src/scene/courtPetals';
 import {wornStones} from '../src/scene/courtStones';
 import {courtyardTrails} from '../src/scene/courtyardTrails';
@@ -55,6 +56,7 @@ async function garden(id:string,compact:boolean){
       g.setAttribute('position',new T.BufferAttribute(p.getAttribute('POSITION')!.getArray()!.slice(),3));
       if(idx)g.setIndex(new T.BufferAttribute(idx.getArray()!.slice(),1));
       const role=p.getMaterial()?.getName()??'';
+      if(parent===shell)fitCourtJoinery(g,node.getName(),role);
       const rounded=ornaments&&role==='garden_edge'?wornStones(g):
         ornaments&&/^sunwen_(white|iris|pink)$/.test(role)?curvedPetals(g):null;
       const m=add(parent,node.getName(),rounded??g);

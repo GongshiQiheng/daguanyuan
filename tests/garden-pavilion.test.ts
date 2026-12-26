@@ -13,6 +13,7 @@ import {propState,stagePlan} from '../src/repertory/director';
 import {poseActor,actorPhase,sharedContacts} from '../src/repertory/poseActor';
 import {jadeButterfly} from '../src/repertory/JadeButterfly';
 import {pavilionWindow} from '../src/scene/pavilionJoinery';
+import {fitCourtJoinery} from '../src/scene/gateScreens';
 import {placementFor,siteFrame} from '../src/scene/sitePlacements';
 import {palm,readActor} from './performerFixture';
 
@@ -37,6 +38,7 @@ async function pavilion(folder:string){
       const g=new T.BufferGeometry();
       g.setAttribute('position',new T.BufferAttribute(p.getAttribute('POSITION')!.getArray()!,3));
       if(p.getIndices())g.setIndex(new T.BufferAttribute(p.getIndices()!.getArray()!,1));
+      fitCourtJoinery(g,node.getName(),p.getMaterial()?.getName()??'');
       g.applyMatrix4(new T.Matrix4().fromArray(node.getWorldMatrix()));
       walls.push(new MeshBVH(g));
     }

@@ -3,7 +3,7 @@ import Entrance from './journey/Entrance';
 import Postcard from './journey/Postcard';
 import {photoMode} from './journey/photo';
 import {SoundSettings} from './journey/GardenSound';
-import {beginWalk,finishWalk,useRamble} from './journey/ramble';
+import {beginWalk,finishWalk,seekGarden,stopSeeking,useRamble} from './journey/ramble';
 import {Camera,Footprints,Map as MapIcon} from 'lucide-react';
 import {leaveCourt,useCourt,type SiteSession} from './repertory/court';
 import {fetchRepertory} from './repertory/catalogue';
@@ -97,6 +97,23 @@ function OpenRepertory(){
  const request=useReplay(s=>s.request);
  useEffect(()=>{
    const follow=()=>{
+     if(location.hash==='#if=reply'&&!useSimulation.getState().open&&!useCourt.getState().session&&!useReplay.getState().request){
+       const limit=useGarden.getState().spoilerLimit;
+       if(limit===null||limit>=26){
+         closeBook();
+         revisit({shot:{sceneId:'original80.026.closed-door',beatId:'call-2'},choices:true,reply:true});
+       }
+       history.replaceState(history.state,'',location.pathname+location.search);
+       return;
+     }
+     const sight=location.hash.match(/^#sight=([a-z_]+)$/)?.[1];
+     if(sight&&!useCourt.getState().session&&!useReplay.getState().request&&
+        !useSimulation.getState().open&&useGarden.getState().data?.manifest.places.some(v=>v.id===sight)){
+       closeBook();
+       seekGarden(sight);
+       if(useRamble.getState().hunt)history.replaceState(history.state,'',location.pathname+location.search);
+       return;
+     }
      if(openRouteFragment(location.hash)){
        history.replaceState(history.state,'',location.pathname+location.search);
        return;
@@ -176,6 +193,7 @@ export default function App(){const trip=useRamble(t=>t.trip);const s=useGarden(
      if(useVisit.getState().opened){closeBook();return;}
      if(useVisit.getState().clean){photoMode(false);return;}
      if(useCourt.getState().session){leaveCourt();return;}
+     if(useRamble.getState().hunt){stopSeeking();return;}
      if(useRamble.getState().trip){finishWalk();return;}
      if(g.galleryOpen){useGarden.setState({galleryOpen:false});return;}
      if(g.settingsOpen||g.sourcesOpen){useGarden.setState({settingsOpen:false,sourcesOpen:false});return;}
@@ -214,7 +232,7 @@ export default function App(){const trip=useRamble(t=>t.trip);const s=useGarden(
      <PanelLeftOpen size={17}/><span>索引</span>
    </button>
    <button className="atlas-launch" aria-label="展开园图" onClick={()=>showBook(undefined,'map')}><MapIcon size={17}/><span>园图</span></button>
-   {idle&&!noView&&(front||place||s.planView)&&<button className="walk-launch" aria-label={place?'步游'+place.name:'入园步游'} title="沿前路步行，拖动环看" onClick={()=>beginWalk(place?.id)}><Footprints size={17}/><span>步游</span></button>}
+   {idle&&!noView&&(front||place||s.planView)&&<button className="walk-launch" aria-label={place?'步游'+place.name:'入园步游'} title="入园步游，循文寻景" onClick={()=>beginWalk(place?.id)}><Footprints size={17}/><span>步游寻景</span></button>}
    {!front&&!s.panelOpen&&idle&&(place||s.selectedChapter||s.selectedCharacterId)&&
     <button className="reopen-place" onClick={()=>useGarden.setState({panelOpen:true})}><span>{place?.name??(s.selectedCharacterId?'人物':'回目')}</span><ChevronRight size={15}/></button>}
  </div>}

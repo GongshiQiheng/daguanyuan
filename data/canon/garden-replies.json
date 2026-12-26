@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "kind": "fiction",
+  "reviewStatus": "staging_checked",
+  "title": "回话",
+  "anchors": [
+    {
+      "sceneId": "original80.026.closed-door",
+      "beatId": "call-2",
+      "chapterSha256": "88161cfd5e40d0eab62f25056f35680779b873dbd7ed7f7d1ce8dd28d12aa9b2",
+      "paragraphId": "collated-026-p0021",
+      "start": 109,
+      "end": 181
+    },
+    {
+      "sceneId": "original80.034.railing",
+      "beatId": "moment",
+      "chapterSha256": "6a8bbef5fb4d59750fa44d2fbb20d31035495581daa8da29c41f1bd9257fe069",
+      "paragraphId": "collated-034-p0008",
+      "start": 17,
+      "end": 49
+    },
+    {
+      "sceneId": "original80.034.revisit",
+      "beatId": "deliver",
+      "chapterSha256": "6a8bbef5fb4d59750fa44d2fbb20d31035495581daa8da29c41f1bd9257fe069",
+      "paragraphId": "collated-034-p0008",
+      "start": 180,
+      "end": 265
+    }
+  ],
+  "routes": [
+    {
+      "origin": "ask",
+      "memory": "那晚门没开，晴雯隔门认了错。",
+      "arrival": "春纤在栏边晾帕，忙摆手道：“睡下了。”晴雯听见这三个字，脚下一顿。",
+      "delivery": "晴雯放下宝玉的两方旧帕，想起那晚隔门赔的不是。才要走，黛玉又叫住了她。",
+      "question": "这回，黛玉要托她捎话，还是再问一句？",
+      "choices": [
+        {
+          "id": "return-message",
+          "title": "托她捎句回话",
+          "beats": [
+            {"id": "if-message-ask", "text": "晴雯一摊手。“姑娘可说慢些，免得我又听岔了。”"},
+            {"id": "if-message-care", "text": "黛玉轻声道：“帕子我收了。还有……叫他好生养着。”"},
+            {"id": "if-message-last", "text": "晴雯抿嘴一笑。“连这声‘还有’，我也给您捎去。”"}
+          ],
+          "result": "那晚没听真，今儿连半句话也没漏。"
+        },
+        {
+          "id": "whose-hand",
+          "title": "问帕子是谁拣的",
+          "beats": [
+            {"id": "if-linen-correct", "text": "晴雯低头一瞧。“姑娘疑我赌气，拣了旧的来？”"},
+            {"id": "if-linen-pick", "text": "黛玉摇头。“我只问，是他亲手拿的，还是你替他拣的？”"},
+            {"id": "if-linen-new", "text": "晴雯指了指自己。“那晚的气是我的。帕子是他自个儿拿的。”"}
+          ],
+          "result": "隔门问了一回，今夜当面又问了一回。"
+        }
+      ]
+    },
+    {
+      "origin": "open",
+      "memory": "晴雯开了门，黛玉却停在门槛外。",
+      "arrival": "春纤在栏边一摆手。“睡下了。”这一回，停在门外的是晴雯。",
+      "delivery": "晴雯放下宝玉的两方旧帕，想起那晚门槛外的黛玉。才转身，黛玉又叫住了她。",
+      "question": "晴雯一回身，黛玉要说什么？",
+      "choices": [
+        {
+          "id": "return-message",
+          "title": "托她捎句回话",
+          "beats": [
+            {"id": "if-message-ask", "text": "晴雯摊手笑道：“姑娘既叫住我，倒赏我一句回话罢。”"},
+            {"id": "if-message-care", "text": "黛玉摆了摆手。“你回去只说……只说叫他好生养着。”"},
+            {"id": "if-message-last", "text": "晴雯笑着点头。“那晚我替姑娘开门，今儿替姑娘把话送进去。”"}
+          ],
+          "result": "晴雯来时带了两方帕，回去只带一句话。"
+        },
+        {
+          "id": "whose-hand",
+          "title": "问帕子是谁拣的",
+          "beats": [
+            {"id": "if-linen-correct", "text": "晴雯往案上一看。“姑娘可是嫌这帕子旧？”"},
+            {"id": "if-linen-pick", "text": "黛玉摇头。“那晚你替我开的门。这帕子也是你替他拣的么？”"},
+            {"id": "if-linen-new", "text": "晴雯指着自己。“我只管跑腿儿，帕子是他亲手拿的。”"}
+          ],
+          "result": "黛玉听罢一笑，没再托晴雯捎话。"
+        }
+      ]
+    }
+  ]
+}

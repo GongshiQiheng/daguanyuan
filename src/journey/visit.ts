@@ -3,7 +3,7 @@ import {beginWalk,useRamble} from './ramble';
 import {useGarden} from '../state/store';
 import {enterCourt,leaveCourt,useCourt,type SiteShot} from '../repertory/court';
 import {useSimulation} from '../simulation/store';
-import {closeReplay} from '../repertory/navigation';
+import {closeReplay,useReplay} from '../repertory/navigation';
 import {actFor,bookmark,decodeLedger,enterPage,firstAt,forScene,ledgerKey,mergeLedgers,openingVolume,visible,volumeOf,volumes,
   type Ledger,type Station,type Volume} from './volumes';
 
@@ -11,7 +11,7 @@ function read():Ledger{
   try {return decodeLedger(localStorage.getItem(ledgerKey));}
   catch{return {solved:[]};}
 }
-type Shelf={ledger:Ledger;temporary:boolean;opened?:string;tab:'volumes'|'map'|'album';finished?:string;clean:boolean};
+type Shelf={ledger:Ledger;guessFirst?:boolean;temporary:boolean;opened?:string;tab:'volumes'|'map'|'album';finished?:string;clean:boolean};
 export const useVisit=create<Shelf>(()=>({ledger:read(),temporary:false,tab:'volumes',clean:false}));
 
 export function record(step:Station,solved=false) {
@@ -55,6 +55,7 @@ export function playAtSite(shot:SiteShot,offset?:number){
     useVisit.getState().opened===forScene(shot.sceneId)?.id?useVisit.getState().opened:undefined;
   headFor(shot.placeId);
   enterCourt(shot,offset,volume);
+  return useCourt.getState().session?.shot===shot||!!useReplay.getState().request;
 }
 
 export function startStep(step:Station){

@@ -4,6 +4,7 @@ import {useGarden} from '../state/store';
 import {useSimulation} from '../simulation/store';
 import {playAtSite} from '../journey/visit';
 import {fictionCue} from './fictionCue';
+import {useReplay} from './navigation';
 import {stageUnavailable} from './RenderGuard';
 import {ArrowLeft,GitFork,Play} from 'lucide-react';
 import type {Repertory,Variation,VariationTake} from './data';
@@ -45,7 +46,9 @@ export function TrialLocation({fork,option,index,offset}:{fork:Variation;option:
 }
 
 export function Choices({fork,option,tryTake}:VariationProps){
-  const [garden,place]=useState(false);
+  const limit=useGarden(s=>s.spoilerLimit);
+  const reply=useReplay(s=>!!s.request?.reply)&&fork?.sceneId==='original80.026.closed-door'&&(limit===null||limit>=34);
+  const [garden,place]=useState(reply);
   const allowed=usePermitsSite();
   if(!fork)return null;
   const available=allowed&&fork.options.every(o=>fictionCue(fork,o));
@@ -55,9 +58,9 @@ export function Choices({fork,option,tryTake}:VariationProps){
     else tryTake(o);
   };
   return <section className="variation-options">
-    <small><GitFork size={15}/>如果 · 虚构试演</small>
+    <small><GitFork size={15}/>{reply&&allowed?'回话 · 虚构串演，全段另拟':'如果 · 虚构试演'}</small>
     <h3>{fork.question}</h3>
-    <p>{fork.context}</p>
+    <p>{fork.context}{reply&&allowed&&' 替晴雯做个决定。散场时可带着这句话，随她去送帕。'}</p>
     {available&&<div className="choice-place" role="group" aria-label="试演场地">
       <button aria-pressed={!garden} onClick={()=>place(false)}>小戏台</button>
       <button aria-pressed={garden} onClick={()=>place(true)}>园中实景</button>

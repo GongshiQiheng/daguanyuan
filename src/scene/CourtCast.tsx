@@ -21,6 +21,8 @@ import {actorURL,reserveStage,retryStage,setURL,useStageResource} from '../reper
 import {useCourt,type SiteCast,type SiteShot} from '../repertory/court';
 import {placementFor,toGarden} from './sitePlacements';
 import {TableEffects} from '../repertory/StageEffects';
+import OldKerchiefs from '../repertory/KerchiefPair';
+import {railingShot} from '../repertory/oldKerchiefs';
 import {prepareSetPose} from '../repertory/setPose';
 import {useGarden} from '../state/store';
 import {Glow} from './Lamplight';
@@ -136,6 +138,7 @@ function OnStage({cast,anchor,windows}:{cast:SiteCast;anchor:THREE.Matrix4;windo
       {score.set==='gate'&&<MoonGate cast={cast}/>}
       {score.set==='snow'&&<WinterProps score={score} phase={phase}/>}
       {usesFurniture(cast)&&<Furnish cast={cast}/>}
+      {score.id===railingShot&&<OldKerchiefs score={score} phase={phase}/>}
       {['original80.037.plan-chrysanthemum','original80.038.crab-feast','original80.038.chrysanthemum','original80.041.revisit'].includes(score.scene.id)&&
         <CourtTea placeId={cast.shot.placeId}/>}
       {score.beat.id==='chase'&&[0,1].map(i=><Flutter key={i} phase={phase} index={i}/>)}

@@ -1,10 +1,30 @@
 import {BufferAttribute,BufferGeometry} from 'three';
 import {galleryApproaches} from './gardenGallery';
 
-// Only the small position-only delivery loses the timber suspensions and
-// all but two faces of the lanterns. Keep the original pole lights intact.
 const restored=new WeakMap<BufferGeometry,BufferGeometry>();
 
+// The court cache owns the decoded source, while each mounted view uses
+// the same fitted copy. Only copies with their own attribute buffers enter
+// this cache. Dispose the copy at eviction, never when one view unmounts.
+function remember(source:BufferGeometry,fitted:BufferGeometry){
+  function forget(){
+    source.removeEventListener('dispose',release);
+    fitted.removeEventListener('dispose',forget);
+    restored.delete(source);
+    restored.delete(fitted);
+  }
+  function release(){
+    forget();
+    fitted.dispose();
+  }
+  restored.set(source,fitted);
+  restored.set(fitted,fitted);
+  source.addEventListener('dispose',release);
+  fitted.addEventListener('dispose',forget);
+}
+
+// Only the small position-only delivery loses the timber suspensions and
+// all but two faces of the lanterns. Keep the original pole lights intact.
 function hangingPapers(source:BufferGeometry){
   const p=source.getAttribute('position'),index=source.index;
   if(!index||p.count!==498||index.count!==1548||Object.keys(source.attributes).length!==1)return source;
@@ -99,7 +119,7 @@ export function fitGardenFragments(source:BufferGeometry,name:string){
   if(name.includes('luxuean')&&/_(?:bamboo|thatch|plants|lightleaf)\d*$/.test(name)){
     fitted=without(source,i=>Math.abs(p.getX(i))<1.4&&p.getZ(i)>7.8&&p.getY(i)<2.45);
   }
-  if(fitted!==source){restored.set(source,fitted);restored.set(fitted,fitted)}
+  if(fitted!==source)remember(source,fitted);
   return fitted;
 }
 

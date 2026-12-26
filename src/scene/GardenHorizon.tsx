@@ -1,3 +1,4 @@
+import {useRamble} from '../journey/ramble';
 import {useLayoutEffect,useMemo} from 'react';
 import {useCourt} from '../repertory/court';
 import * as THREE from 'three';
@@ -108,9 +109,10 @@ void main(){
 /** A distant, interpretive landscape beyond the placed city blocks. */
 export default function GardenHorizon(){
  const season=useGarden(s=>s.season),night=useGarden(s=>s.timeOfDay==='night');
+ const visit=useRamble(s=>s.sightId==='aojingxiguan');
  const mid=useCourt(s=>s.session?.shot.placeId==='aojingxiguan');
  const uniforms=useMemo(skyPalette,[]);
- useLayoutEffect(()=>{uniforms.midAutumn.value=mid?1:0},[uniforms,mid]);
+ useLayoutEffect(()=>{uniforms.midAutumn.value=mid||visit?1:0},[uniforms,mid,visit]);
  useLayoutEffect(()=>skyLight(uniforms,season,night),[uniforms,season,night]);
  return <mesh name="远山与天色" frustumCulled={false} renderOrder={1000}>
   <sphereGeometry args={[1,24,12]}/>

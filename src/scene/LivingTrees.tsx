@@ -1,11 +1,12 @@
+import {openingTrees} from './arrivalMaps';
 import {firstCanopy} from './groundResources';
 import {bankTrees} from './GardenBanks';
 import {Suspense,useDeferredValue,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {useGLTF,useTexture} from '@react-three/drei';
+import {useGLTF} from '@react-three/drei';
 import * as THREE from 'three';
 import type {Manifest} from '../data/types';
 import {useGarden} from '../state/store';
-import {useThree,useFrame} from '@react-three/fiber';
+import {useThree,useFrame,useLoader} from '@react-three/fiber';
 import {finishMaterials} from './materials';
 import {treeSurface} from './livingCrown';
 import {shelterUniforms} from './gardenShelter';
@@ -174,8 +175,11 @@ export default function LivingTrees({manifest,streetTrees,onReady,coarse=false,s
  // Keep the current atlas visible until its replacement arrives. A new
  // near-tree boundary must also use that ready atlas for its fallback; a
  // second suspended fallback would briefly hide the whole forest.
- const url=useDeferredValue(coarse?firstCanopy:import.meta.env.BASE_URL+`textures/vegetation/canopy-atlas${quality==='low'?'-low':''}.webp`);
- const atlas=useTexture(url);
+ const opened=useGarden(s=>s.loaded);
+ const url=useDeferredValue(coarse?opened?firstCanopy:openingTrees:import.meta.env.BASE_URL+`textures/vegetation/canopy-atlas${quality==='low'?'-low':''}.webp`);
+ // Only the sRGB view should enter WebGL. useTexture also preuploads its
+ // source, creating a second full atlas with a different colour space.
+ const atlas=useLoader(THREE.TextureLoader,url);
  const map=useMemo(()=>{
   const t=atlas.clone();t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;
   return t;

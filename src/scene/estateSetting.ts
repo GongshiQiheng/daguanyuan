@@ -67,13 +67,30 @@ function table(g:Cabinet,shade:Contacts,x:number,z:number,w:number,h:number,d:nu
  return top;
 }
 
-function plumVase(g:Cabinet,shade:Contacts,x:number,y:number,z:number,s:number,low:boolean){
- const glaze='#8bb9ab';
- g.turn([x,y,z],glaze,[[.09,0],[.09,.021],[.075,.043],[.149,.228],[.127,.312],[.058,.431],
-   [.043,.531],[.078,.562],[.075,.571],[.068,.567],[.04,.535]],low?12:20);
- for(const [r,h] of [[.096,.014],[.148,.235],[.077,.561]]){
-   g.turn([x,y,z],h<.5?'#355f66':gold,[[r,h],[r,h+.012]]);
+// Throw the bands and body in one continuous profile. Separate cylinders
+// used to cross the taper of the pot and break into dots in a close view.
+function vessel(g:Cabinet,x:number,y:number,z:number,profile:[number,number,string][],steps:number){
+ const shape=new T.LatheGeometry(profile.map(([r,h])=>new T.Vector2(r,h)),steps);
+ const index=shape.index!,tints=profile.map(row=>new T.Color(row[2]));
+ g.add(shape,wood,[x,y,z]);
+ const colour=g.parts[g.parts.length-1].attributes.color;
+ for(let i=0;i<index.count;i++){
+   const vertex=index.getX(i),c=tints[vertex%profile.length];
+   const a=Math.floor(vertex/profile.length)*Math.PI*2/steps;
+   const k=1+.044*Math.cos(6*a)+.019*Math.sin(3*a);
+   colour.setXYZ(i,c.r*k,c.g*k,c.b*k);
  }
+}
+
+function plumVase(g:Cabinet,shade:Contacts,x:number,y:number,z:number,s:number,low:boolean){
+ const glaze='#89b4a8',pool='#406e68',rim='#b1ccc0';
+ vessel(g,x,y,z,[
+   [.091,0,pool],[.096,.012,glaze],[.096,.024,pool],[.076,.032,pool],[.078,.047,glaze],
+   [.119,.104,glaze],[.146,.18,rim],[.15,.225,glaze],[.151,.234,pool],[.151,.242,pool],
+   [.149,.246,rim],[.14,.297,glaze],[.107,.349,glaze],[.072,.381,rim],[.055,.415,glaze],
+   [.049,.451,pool],[.043,.527,glaze],[.068,.554,rim],[.079,.56,gold],[.079,.568,gold],
+   [.069,.573,rim],[.062,.563,pool],[.035,.53,pool],[.037,.432,'#243f3a'],
+ ],low?14:22);
  shade.add(x,y+.004,z,.207,.204,.72);
  for(let i=0;i<4;i++){
    const q=i*.66-.912,dx=s*(Math.sin(q)*.32+.05),dz=Math.cos(2.4*q)*.109;
@@ -98,11 +115,14 @@ function plumVase(g:Cabinet,shade:Contacts,x:number,y:number,z:number,s:number,l
 function bronze(g:Cabinet,shade:Contacts,x:number,y:number,z:number){
  const body='#536857',aged='#a87938';
  shade.add(x,y+.005,z,.46,.33,.68);
- g.turn([x,y,z],body,[[.1,.087],[.19,.118],[.233,.177],[.208,.263],[.174,.282],[.202,.311],
-   [.203,.327],[.18,.339],[.151,.374],[.049,.413],[.021,.449],[0,.46]],22);
- for(const [r,h] of [[.19,.113],[.235,.175],[.211,.314],[.188,.339]]){
-   g.turn([x,y,z],aged,[[r,h],[r,h+.014]],22);
- }
+ const moss='#44564e',deep='#293734';
+ vessel(g,x,y,z,[
+   [0,.087,deep],[.11,.087,deep],[.189,.114,aged],[.196,.123,aged],[.202,.129,moss],
+   [.225,.155,body],[.236,.176,aged],[.236,.187,aged],[.234,.192,body],[.228,.23,moss],
+   [.205,.263,body],[.174,.282,deep],[.181,.297,moss],[.209,.312,aged],[.211,.325,gold],
+   [.176,.328,deep],[.177,.336,deep],[.187,.339,aged],[.185,.349,aged],[.147,.383,body],
+   [.092,.404,moss],[.054,.413,aged],[.021,.449,aged],[0,.46,gold],
+ ],22);
  for(let i=0;i<3;i++){
    const a=i*Math.PI*2/3;
    g.turn([x+.153*Math.sin(a),y,z+.153*Math.cos(a)],body,[[.025,0],[.022,.049],[.039,.125]],8);

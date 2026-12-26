@@ -127,6 +127,11 @@ describe('web costume and portrait in the delivered high and low rigs',()=>{
   it.each(['daiyu-early-low','daiyu-winter-low','baochai-winter-low'])('retains the authored ribbons and sleeves of %s',async key=>{
     const {get,close}=await performer(key);
     try{
+      const head=assembled(get('face'));
+      expect(head.uniforms.noseProfile).toBeUndefined();
+      expect(head.vertexShader).not.toContain('nasalRelief');
+      expect(head.fragmentShader).not.toContain('skinGrain(root)');
+      expect(assembled(get('rightEye')).fragmentShader).not.toContain('closeIris');
       for(const name of ['ming_11_front','ming_11_front1','left_continuousSleeve','right_continuousSleeve']){
         const part=get(name);
         if(!part)continue;
@@ -141,6 +146,36 @@ describe('web costume and portrait in the delivered high and low rigs',()=>{
 
 describe('individual close-up profiles',()=>{
   const portraits=[...dressed,'baoyu','baoyu-low'];
+  it.each(portraits)('fits the shadow to the two nostril recesses on %s',async key=>{
+    const {get,raw,close}=await performer(key);
+    try{
+      const face=get('face'),g=face.geometry,s=assembled(face);
+      const {x,y,z:width,w:tip}=s.uniforms.noseProfile.value;
+      // The painted mark on the original cheek is displaced from the
+      // sculpted nostril. Check the actual return under the nose instead.
+      const head=new MeshBVH(g.clone()),ray=new Ray();
+      const depth=(u:number,v:number)=>{
+        ray.origin.set(u*.001,v*.001,.25);
+        ray.direction.set(0,0,-1);
+        return head.raycastFirst(ray,DoubleSide)!.point.z*1000;
+      };
+      for(const side of [-1,1]){
+        const base=depth(side*x,y);
+        expect(depth(0,tip)-base).toBeGreaterThan(10);
+        expect(depth(side*x,y+3)-base).toBeGreaterThan(6);
+        expect(depth(side*.778*width,tip-1.62)-depth(side*width,tip)).toBeGreaterThan(6);
+      }
+      expect(g.index).toBe(raw('face').geometry.index);
+      expect(g.attributes.normal).toBe(raw('face').geometry.attributes.normal);
+      expect(s.vertexShader).toMatch(/objectNormal\.xy-=shape\.yz[\s\S]*#include <defaultnormal_vertex>/);
+      expect(s.vertexShader).toMatch(/#include <morphtarget_vertex>[\s\S]*transformed\.z\+=noseDepth/);
+      expect(s.fragmentShader).toContain('skinGrain(root)');
+      expect(s.fragmentShader).not.toContain('sin(6.283*grain');
+      expect(s.fragmentShader).toContain('length(fwidth(root))');
+      expect(s.fragmentShader).toContain('hole*inset');
+    }finally{close()}
+  });
+
   it.each(portraits)('lifts upper lashes with their own lid, releases the complete blink and follows speech on %s',async key=>{
     const {get,raw,update,close}=await performer(key);
     try{
@@ -165,6 +200,13 @@ describe('individual close-up profiles',()=>{
         expect(raw(name).geometry.attributes.lidTravel).toBeUndefined();
       }
       const eye=get('rightEye'),pose=eye.quaternion.clone();
+      const iris=assembled(eye);
+      expect(eye.material).toBe(get('leftEye').material);
+      expect(iris.fragmentShader.match(/float closeIris=/g)).toHaveLength(1);
+      expect(iris.fragmentShader).toContain('fwidth(vMapUv)');
+      expect(iris.uniforms.samplerPupil).toBeDefined();
+      expect(s.vertexShader).toContain('uniform float samplerJaw;');
+      expect(s.vertexShader).toContain('smoothstep(.015,.14,samplerJaw)');
       const lift=()=>{update(.12,false);return s.uniforms.lidOpening.value as number};
       const calm=lift();
       expect(calm).toBeGreaterThan(.001);
