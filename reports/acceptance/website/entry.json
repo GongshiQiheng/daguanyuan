@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-26",
+  "website": "2503600",
+  "previous": "ac0d07c",
+  "directVisits": {
+    "network": {
+      "latencyMs": 220,
+      "downKiB": 180,
+      "upKiB": 96
+    },
+    "notes": [
+      "One navigation per fragment and release. Chromium, Mac, 1458x820, local production websites with HTTP cache bypassed and Cache Storage unavailable.",
+      "Milliseconds from navigation. book is a visible volume list or atlas. reader is the opening scene panel. theatre is the ready 3D stage. bytes counts completed subresources at book or theatre, excluding main HTML. gardenAtSample only reports observed completed requests."
+    ],
+    "entries": [
+      {
+        "fragment": "#entry-map",
+        "runs": [
+          {
+            "revision": "ac0d07c",
+            "observed": "2026-12-26T12:48:38.017Z",
+            "header": 2124,
+            "book": 4806,
+            "bytes": 524943,
+            "gardenAtSample": [
+              "assets/GardenScene-Dcin-zuX.js"
+            ]
+          },
+          {
+            "revision": "2503600",
+            "observed": "2026-12-26T13:05:04.720Z",
+            "header": 2050,
+            "book": 2376,
+            "bytes": 282619,
+            "gardenAtSample": []
+          }
+        ]
+      },
+      {
+        "fragment": "#journey=threshold",
+        "runs": [
+          {
+            "revision": "ac0d07c",
+            "observed": "2026-12-26T12:48:43.441Z",
+            "header": 2430,
+            "book": 5149,
+            "bytes": 524185,
+            "gardenAtSample": [
+              "assets/GardenScene-Dcin-zuX.js"
+            ]
+          },
+          {
+            "revision": "2503600",
+            "observed": "2026-12-26T13:05:07.463Z",
+            "header": 2011,
+            "book": 2348,
+            "bytes": 282619,
+            "gardenAtSample": []
+          }
+        ]
+      },
+      {
+        "fragment": "#if=reply",
+        "runs": [
+          {
+            "revision": "ac0d07c",
+            "observed": "2026-12-26T12:49:03.928Z",
+            "header": 2224,
+            "reader": 6732,
+            "theatre": 20157,
+            "bytes": 2909511,
+            "gardenAtSample": [
+              "assets/GardenScene-Dcin-zuX.js",
+              "models/overview-shell-fast.glb",
+              "textures/ground/garden-ground.webp",
+              "textures/ground/garden-ground-zones-fast.webp",
+              "textures/vegetation/canopy-atlas-fast.webp"
+            ]
+          },
+          {
+            "revision": "2503600",
+            "observed": "2026-12-26T13:05:21.025Z",
+            "header": 2015,
+            "reader": 3217,
+            "theatre": 13264,
+            "bytes": 2085898,
+            "gardenAtSample": []
+          }
+        ]
+      }
+    ]
+  },
+  "returnVisits": {
+    "notes": [
+      "HTML Resource Timing, in milliseconds. Leave for reading.html then navigate to / again. Not browser back or a fragment change. Cache Storage and HTTP caches allowed. reload is explicit browser reload. refreshLink means /?refresh=1. The 550 ms latency applies only on localhost.",
+      "The aged return was tested after roughly 2 minutes on the preceding local build with the same server settings. The browser sent a conditional request. Do not rely on stale-while-revalidate."
+    ],
+    "previous": {
+      "latencyMs": 550,
+      "date": "2026-12-26T12:51:36.276Z",
+      "rows": [
+        {
+          "name": "start",
+          "type": "navigate",
+          "bytes": 3361,
+          "first": 552,
+          "end": 555,
+          "failedResources": 0
+        },
+        {
+          "name": "return",
+          "type": "navigate",
+          "bytes": 300,
+          "first": 553,
+          "end": 566,
+          "failedResources": 0
+        },
+        {
+          "name": "reload",
+          "type": "reload",
+          "bytes": 300,
+          "first": 552,
+          "end": 555,
+          "failedResources": 0
+        },
+        {
+          "name": "refreshLink",
+          "type": "navigate",
+          "bytes": 3361,
+          "first": 551,
+          "end": 552,
+          "failedResources": 0
+        }
+      ]
+    },
+    "current": {
+      "latencyMs": 550,
+      "date": "2026-12-26T13:05:57.690Z",
+      "rows": [
+        {
+          "name": "start",
+          "type": "navigate",
+          "bytes": 3372,
+          "first": 552,
+          "end": 553,
+          "failedResources": 0
+        },
+        {
+          "name": "return",
+          "type": "navigate",
+          "bytes": 0,
+          "first": 1,
+          "end": 1,
+          "failedResources": 0
+        },
+        {
+          "name": "reload",
+          "type": "reload",
+          "bytes": 300,
+          "first": 552,
+          "end": 555,
+          "failedResources": 0
+        },
+        {
+          "name": "refreshLink",
+          "type": "navigate",
+          "bytes": 3372,
+          "first": 551,
+          "end": 551,
+          "failedResources": 0
+        }
+      ]
+    },
+    "agedLocal": {
+      "latencyMs": 550,
+      "date": "2026-12-26T12:53:59.423Z",
+      "rows": [
+        {
+          "name": "return",
+          "type": "navigate",
+          "bytes": 300,
+          "first": 552,
+          "end": 557,
+          "failedResources": 0
+        }
+      ]
+    },
+    "public": {
+      "latencyMs": 0,
+      "date": "2026-12-26T13:08:37.769Z",
+      "rows": [
+        {
+          "name": "start",
+          "type": "navigate",
+          "bytes": 0,
+          "first": 2,
+          "end": 2,
+          "failedResources": 0
+        },
+        {
+          "name": "return",
+          "type": "navigate",
+          "bytes": 0,
+          "first": 1,
+          "end": 1,
+          "failedResources": 0
+        }
+      ]
+    }
+  },
+  "playhouse": {
+    "scene": "original80.026.closed-door",
+    "notice": "Artificially delayed the gate model on localhost. Checked the cue bounds, title, subtitle and ornament against the controls. Then released the model and verified the rendered shot and caption. Layout evidence covers this scene.",
+    "sizes": [
+      "320x568",
+      "335x629",
+      "360x640",
+      "375x667",
+      "390x844",
+      "412x915",
+      "430x932",
+      "470x700",
+      "471x710",
+      "480x850",
+      "510x440",
+      "540x720",
+      "568x320",
+      "579x710",
+      "581x720",
+      "600x450",
+      "616x642",
+      "645x704",
+      "667x375",
+      "720x480",
+      "768x1024",
+      "781x572",
+      "812x375",
+      "844x390",
+      "896x414",
+      "920x568",
+      "974x640",
+      "975x650",
+      "1024x768",
+      "1081x690",
+      "1200x694",
+      "1320x720",
+      "1321x720",
+      "1458x820",
+      "1920x1080"
+    ],
+    "collisions": 0,
+    "quickCuts": [
+      {
+        "total": 0,
+        "flashed": 0,
+        "beat": "call-1"
+      },
+      {
+        "total": 0,
+        "flashed": 0,
+        "beat": "call-2"
+      },
+      {
+        "total": 0,
+        "flashed": 0,
+        "beat": "call-1"
+      },
+      {
+        "total": 0,
+        "flashed": 0,
+        "beat": "call-2"
+      },
+      {
+        "total": 0,
+        "flashed": 0,
+        "beat": "call-1"
+      },
+      {
+        "total": 0,
+        "flashed": 0,
+        "beat": "call-2"
+      }
+    ],
+    "advance": [
+      {
+        "beat": "call-2",
+        "position": 5000,
+        "loaded": true,
+        "fallback": false
+      },
+      {
+        "beat": "reply-2",
+        "position": 12267,
+        "loaded": true,
+        "fallback": false
+      },
+      {
+        "beat": "call-2",
+        "position": 5000,
+        "loaded": true,
+        "fallback": false
+      }
+    ],
+    "entry": "The 10999 ms choice pause is only the initial offset. Stepping to either side remains possible. The playback sample starts after stepping to call-2."
+  }
+}

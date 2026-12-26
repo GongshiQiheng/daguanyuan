@@ -17,6 +17,12 @@
 
 另有 [11 个分岔](../../data/canon/repertory-variations.json)，共 22 种选择、66 个虚构镜头。既可在小戏台试演，也能回到对应的三维院落。程高续回与癸酉本按版本和回数共同匹配。三版本共有 8 个推演起点，具体可见范围取决于版本和阅读进度。现场对话与在线推演使用网站口令。
 
+### 开场就能选去处
+
+题字出现时就能选[翻卷选戏](https://daguanyuan.inspiralai.com/#entry-book)或[展开园图](https://daguanyuan.inspiralai.com/#entry-map)，无需等待三维程序，直接点卷名或院名。朱红底标出所选的[第二卷](https://daguanyuan.inspiralai.com/#journey=threshold)或[滴翠亭](https://daguanyuan.inspiralai.com/#atlas=dicuiting)。书页就绪后会接续最后一次选择，不会自动开始看戏、改写行笺或移动游园位置。还没进园就想回看一幕，可以直接打开[门里没听清](https://daguanyuan.inspiralai.com/#revisit=original80.026.closed-door&beat=call-2)。开场页的山水窗与戏台候场时的分镜共用同一幅矢量图。分镜文字来自对应的选演，关闭字幕便会隐藏。原文以“对读”标出的版本和段落为准。
+
+直达卷册、园图、剧目或《回话》时，浏览器只准备当前入口需要的内容。可以从卷册打开试演，再退回卷册。合卷或进入三维院落后才需要全园场景。直接游园与寻景仍从三维场景开始。无法运行 WebGL 的设备可以使用纸上园图和[轻量阅读](https://daguanyuan.inspiralai.com/reading.html)。
+
 ### 看戏、留景和续演
 
 - **先猜再看**　从卷册勾选后，未收行笺的场次开演前可以先答题。看完才揭晓。猜错可循提示回看一镜，再答一次。跳过猜题仍可正常观看。

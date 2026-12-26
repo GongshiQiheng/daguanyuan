@@ -2,9 +2,37 @@
 
 [打开网站](https://daguanyuan.inspiralai.com/) · [隔门听声](https://daguanyuan.inspiralai.com/#journey=threshold) · [分项记录](checks.json) · [加载实测](../../../docs/PERFORMANCE.md)
 
-2026 年 12 月 26 日。以下是 Mac 上 Chromium 兼容浏览器的网页截图。竖排和横排小屏来自视口模拟。含第二十六、二十七回情节和虚构分支结语。
+2026 年 12 月 26 日。以下是 Mac 上 Chromium 兼容浏览器的网页截图。竖排和横排小屏来自视口模拟。截图分阶段采集，含第二十六、二十七、三十四、七十六回情节及虚构分支结语。网站运行版本为 `8106867`，各阶段测量值见[线上记录](online-load.json)。
 
 ![园林首页，初入此园](overview.png)
+
+## 先挑一处去看
+
+[翻卷选戏](https://daguanyuan.inspiralai.com/#entry-book)收录十二卷，适合从故事开始。[展开园图](https://daguanyuan.inspiralai.com/#entry-map)有十五处园景，适合先挑地方。网络慢时，题字出现后就能选具体的卷目或院落。选中后朱红底标出位置，书页打开时接续这次选择。
+
+| 入园 | 点选第二卷「隔门听声」 |
+| --- | --- |
+| ![开场的山水、题字和两条入口](entry.png) | ![主程序就绪前选好具体卷目](choosing.png) |
+
+| 点选滴翠亭 | 园图打开，列出相关场次 | 第二卷的故事 | 看戏之前先猜一句 |
+| --- | --- | --- | --- |
+| ![首屏园图](choose-place.png) | ![滴翠亭详细页](placed.png) | ![卷内安排](volume.png) | ![先猜再看](guess.png) |
+
+在[第二卷](https://daguanyuan.inspiralai.com/#journey=threshold)选择「先猜再看」，留意谁在门外、谁在门内、哪句话没听清。演完才会揭晓。若答错，可以回看线索所在的镜头。
+
+## 将一句原文留在园中
+
+在[凹晶溪馆](https://daguanyuan.inspiralai.com/#atlas=aojingxiguan)选择「一石摇月」。沿步道走到水边，或点「引路」。当亮点进入取景框，可以投石入水、留景，随后从景册看湘云投石的那一幕。返回院落时仍站在水边。若走到附近还未对准，可点「对景」。
+
+| 临水取景 | 对照原文 | 同一处水岸的演出 |
+| --- | --- | --- |
+| <img src="aim.png" alt="投石入水和留景" width="235"> | <img src="card.png" alt="第七十六回的景册" width="235"> | <img src="stone.png" alt="湘云投石的三维演出" width="235"> |
+
+「保存景笺」会将现场画面、题名、回数和原文合成一张图片，下载到本机。景册在浏览器里只存题目标识。以下两张是游戏内实际导出的景笺。
+
+| [第二十七回 · 隔窗听语](https://daguanyuan.inspiralai.com/#sight=dicuiting) | [第七十六回 · 一石摇月](https://daguanyuan.inspiralai.com/#sight=aojingxiguan) |
+| --- | --- |
+| ![滴翠亭窗前的蝴蝶](window.png) | ![凹晶溪馆投石惊鹤](moon.png) |
 
 ## 从一段路到一幕戏
 
@@ -26,6 +54,20 @@
 | --- | --- | --- |
 | ![步游至室内](chamber.png) | ![横向比较两种选择](comparison.png) | ![正文对应段落](reading.png) |
 
+## 让一次回答影响下一场戏
+
+[《回话》](https://daguanyuan.inspiralai.com/#if=reply)是一段独立的虚构试演。先替晴雯决定如何应门，等送帕时再替黛玉说一句话。两次选择有四种收尾。可退回门边、只改第二句，或接看原著中的题帕。不会花费推演额度，也不会改写原著或已有推演世界。
+
+| 怡红院 · 门外 | 潇湘馆 · 帕子送到 | 第二次选择 |
+| --- | --- | --- |
+| <img src="door.png" alt="门内门外" width="425"> | <img src="kerchief.png" alt="晴雯送旧帕" width="425"> | <img src="decision.png" alt="替黛玉回话" width="160"> |
+
+[直接回看「门里没听清」](https://daguanyuan.inspiralai.com/#revisit=original80.026.closed-door&beat=call-2)。候场画面标出当前地点和镜头，人物就绪后再显露舞台。可从暂停的选择点向前、向后切镜，也能连续播放。
+
+| 慢网候场 | 镜头就绪 |
+| --- | --- |
+| ![山水窗与候场文字](curtain.png) | ![演出和原文同屏](curtain-open.png) |
+
 ## 从原著进入推演
 
 在第二十七回选择“本回推演”，看《落花成冢》改编序幕。只有确认入局才建立单独的 IF 世界。此处验证了本机建档和返回路径，未调用付费生成。
@@ -35,6 +77,10 @@
 | <img src="chapter.png" alt="落花成冢" width="270"> | <img src="branch.png" alt="林黛玉的分支起点" width="270"> |
 
 ## 本轮核对范围
+
+- [上线记录](release.json)记录网站构建、归档和入口检查。两种开场页各检查 41 种视口。再用桌面、手机视口各打开 27 个具体入口，核对已选项目、可点击性和全园资源请求。两种尺寸另各验证一次主程序加载前点选到正式页面的交接。
+- [寻景和试演](interactions.json)记录十五处的取景、卡片与引文，四种结语和出错重试。[直达、复访与切镜](entry.json)记录分阶段加载和播放器复测。两组测试使用本地网站构建。
+- [首批纹理](arrival.json)、[纹理分配](textures.json)和[脚本复用](reuse.json)分别记录下载量、WebGL2 采样和仅改动应用文案时的构建比较。三种指标的含义见[性能说明](../../../docs/PERFORMANCE.md)。
 
 - **循迹入戏**。桌面、手机视口分别走完 12 卷 51 场的结尾，核对引文、行笺、结卷和版面。沿用此前原著重游的 371 镜和园中 111 镜逐镜验收。
 - **试演**。11 个分岔各有两个选项。桌面和手机分别在园中及小戏台核对 66 镜，检查虚构标识、字幕、资源就绪及原著接续。四轮共 264 次镜头检查。

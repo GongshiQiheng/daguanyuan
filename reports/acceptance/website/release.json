@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-26",
+  "website": "https://daguanyuan.inspiralai.com/",
+  "source": "8106867",
+  "previous": "2503600",
+  "checks": {
+    "vitest": {
+      "files": 191,
+      "tests": 1971
+    },
+    "python": {
+      "firstVisit": 3,
+      "delivery": 7
+    },
+    "integrity": 15283,
+    "lint": true,
+    "build": true,
+    "deliverySnapshot": true
+  },
+  "release": {
+    "revision": "82a5c28d7f21196c2957",
+    "assets": 1045,
+    "bundles": 111,
+    "retained": 46,
+    "chapters": 120,
+    "privateChapters": 108,
+    "uploadDirectoryBytes": 230043970,
+    "files": 1917,
+    "manifestSha256": "ef1f54f311a2cb3ff0134fdaba938ec3b8e8bfa4dd41a4898702f49844187f06",
+    "homepageSha256": "4e8318c27a7014285880c84343c855b5e6f45038f089929ab6ae256f098646a4",
+    "homeBrotliBytes": 5725,
+    "localAndIsolatedServerAgree": true,
+    "publicChecks": [
+      {
+        "route": "local proxy",
+        "files": 113,
+        "hashesMatched": true,
+        "blockedPaths404": true
+      },
+      {
+        "route": "direct",
+        "files": 113,
+        "hashesMatched": true,
+        "blockedPaths404": true
+      }
+    ],
+    "publicAndLoopbackHomeMatched": true,
+    "container": "healthy",
+    "environmentPreserved": true,
+    "anonymousDenied": true,
+    "authenticatedAllowed": true,
+    "albums": {
+      "entries": 5,
+      "files": 10,
+      "pending": 0,
+      "sha256Unchanged": true,
+      "isolated": true
+    }
+  },
+  "initialNavigation": {
+    "environment": "Mac, Chromium, release served locally. Mobile is viewport emulation. No production saves.",
+    "preview": {
+      "test": "Application script blocked for the test navigation. Both panels sampled with a specific selection. Verified link count, clipping, central hit target and pairwise bounds.",
+      "viewports": [
+        "320x568",
+        "335x629",
+        "360x640",
+        "375x667",
+        "390x844",
+        "412x915",
+        "430x932",
+        "470x700",
+        "471x710",
+        "480x850",
+        "510x440",
+        "540x720",
+        "568x320",
+        "579x710",
+        "581x720",
+        "600x450",
+        "616x642",
+        "645x704",
+        "667x375",
+        "720x480",
+        "768x1024",
+        "781x572",
+        "812x375",
+        "844x390",
+        "896x414",
+        "920x568",
+        "974x640",
+        "975x650",
+        "1024x768",
+        "1081x690",
+        "1200x694",
+        "1320x720",
+        "1321x720",
+        "1458x820",
+        "1920x1080",
+        "490x300",
+        "499x330",
+        "540x390",
+        "860x620",
+        "1190x535",
+        "650x617"
+      ],
+      "views": 82,
+      "smallestRoundedHeight": 28,
+      "failures": 0
+    },
+    "handoffNote": "Milliseconds. 55 KiB/s down and 120 ms latency to the selection, then unthrottled. Chosen.children is the React root element count at selection. Scene lists observed GardenScene, Draco and model loads at handoff.",
+    "handoff": [
+      {
+        "name": "map",
+        "width": 390,
+        "height": 844,
+        "seen": 248,
+        "offered": 337,
+        "chosen": {
+          "hash": "#atlas=dicuiting",
+          "children": 0,
+          "t": 398
+        },
+        "opened": {
+          "hash": "",
+          "choice": "滴翠亭",
+          "place": "滴翠亭",
+          "scene": [],
+          "t": 1011
+        }
+      },
+      {
+        "name": "book",
+        "width": 1458,
+        "height": 820,
+        "seen": 286,
+        "offered": 344,
+        "chosen": {
+          "hash": "#journey=threshold",
+          "children": 0,
+          "t": 406
+        },
+        "opened": {
+          "hash": "",
+          "choice": "二\n隔门听声",
+          "scene": [],
+          "t": 1022
+        }
+      }
+    ],
+    "openedRoutes": {
+      "sizes": [
+        "1458x820",
+        "390x844"
+      ],
+      "total": 54,
+      "failures": 0,
+      "checks": "Correct volume or place label, selected item visible and hit-testable, fragment consumed, no alerts or garden model / renderer request seen at sampling.",
+      "routes": [
+        [
+          "",
+          "初入此园"
+        ],
+        [
+          "",
+          "隔门听声"
+        ],
+        [
+          "",
+          "两方旧帕"
+        ],
+        [
+          "",
+          "一炷香的工夫"
+        ],
+        [
+          "",
+          "刘姥姥游园"
+        ],
+        [
+          "",
+          "竹下推敲"
+        ],
+        [
+          "",
+          "雪里争联"
+        ],
+        [
+          "",
+          "花事又一春"
+        ],
+        [
+          "",
+          "开箱之夜"
+        ],
+        [
+          "",
+          "寒塘鹤影"
+        ],
+        [
+          "",
+          "弦外有声"
+        ],
+        [
+          "",
+          "余纸与空门"
+        ],
+        [
+          "",
+          "大观园入口"
+        ],
+        [
+          "",
+          "曲径通幽"
+        ],
+        [
+          "",
+          "潇湘馆"
+        ],
+        [
+          "",
+          "怡红院"
+        ],
+        [
+          "",
+          "蘅芜苑"
+        ],
+        [
+          "",
+          "秋爽斋"
+        ],
+        [
+          "",
+          "稻香村"
+        ],
+        [
+          "",
+          "藕香榭"
+        ],
+        [
+          "",
+          "滴翠亭"
+        ],
+        [
+          "",
+          "芦雪庵"
+        ],
+        [
+          "",
+          "凸碧山庄"
+        ],
+        [
+          "",
+          "凹晶溪馆"
+        ],
+        [
+          "",
+          "大观楼"
+        ],
+        [
+          "",
+          "栊翠庵"
+        ],
+        [
+          "",
+          "暖香坞"
+        ]
+      ]
+    },
+    "scene": "390x844, #atlas=aojingxiguan → 一石摇月 → 引路 → 临水 19.4 m → 投石入水 → 留景 → 看这一幕 → 湘云投石、白鹤惊起 → 返回院落 → 临水 19.4 m, 1/15.",
+    "withoutWebgl": "Desktop #atlas=dicuiting in paper garden, text reading available."
+  }
+}

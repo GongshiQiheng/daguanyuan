@@ -1,0 +1,35 @@
+{
+  "base": "2503600",
+  "measurement": "Two in-memory production Vite builds per configuration, one changed character in src/App.tsx, Brotli quality 11. Only synchronous dependencies of index + GardenScene. No models, images, styles or response headers. First installation of the new grouping not included.",
+  "old": {
+    "pageScripts": 1,
+    "pageBytes": 177723,
+    "allScripts": 10,
+    "allBytes": 530834,
+    "reloadedScripts": 8,
+    "reloadedBytes": 382947,
+    "reloadedFiles": {
+      "assets/index-Barwn13A.js": 177694,
+      "assets/GardenScene-BDZX090T.js": 50533,
+      "assets/Gltf-C4-wpJxL.js": 60544,
+      "assets/trailFloor-Dsnq6qBc.js": 12390,
+      "assets/detailResources-sHyk5sGB.js": 15042,
+      "assets/react-three-fiber.esm-CSYN8Ar0.js": 1790,
+      "assets/materials-BwJzMt_p.js": 13995,
+      "assets/Texture-LnCwoi4o.js": 50959
+    }
+  },
+  "current": {
+    "pageScripts": 2,
+    "pageBytes": 178101,
+    "allScripts": 11,
+    "allBytes": 530050,
+    "reloadedScripts": 3,
+    "reloadedBytes": 179834,
+    "reloadedFiles": {
+      "assets/index-EikUIKXK.js": 114296,
+      "assets/GardenScene-Ba5EZfMe.js": 50520,
+      "assets/detailResources-BOuR6aO_.js": 15018
+    }
+  }
+}

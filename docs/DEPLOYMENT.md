@@ -1,6 +1,6 @@
 # 火山引擎 · 当前部署
 
-正式入口为 **https://daguanyuan.inspiralai.com/**。2026-12-23 已核对域名解析、直连 HTTPS 与 SSH 主机名。
+正式入口为 [大观园 · 入梦](https://daguanyuan.inspiralai.com/)。2026 年 12 月 26 日已核对生产主机、直连和经系统代理的 HTTPS。
 
 | 项目 | 当前配置 |
 | --- | --- |
@@ -14,7 +14,17 @@
 
 18项旧站配置迁入，平台端口引用 `${WEB_PORT}` 改为容器固定3000。应用以UID1000运行，根文件系统只读，限制内存768MiB、CPU 1核，自动重启并检查 `/healthz`。私有癸酉108回正文保留在镜像的服务器目录，公共请求404；公开模型、贴图、三版本目录均由本站提供。
 
-当前镜像为 `daguanyuan:25f1996`，上一个可回退镜像为 `daguanyuan:7bdb08f`。2026-12-23 先发布园林分批加载，再发布园中演出并行加载。只切换了 `garden`。保留 `backups/before-25f1996/` 的切换前配置和画册备份。回退优先切换镜像，保留当前数据和密钥。
+### 2026 年 12 月 26 日 · 网站版
+
+**当前线上镜像为 `daguanyuan:8106867`，可回退到 `daguanyuan:2503600`。** 本轮只更新 `garden`。网站发布目录为 `/srv/daguanyuan/releases/8106867`，切换前的配置和画册备份在 `backups/before-8106867/`。本机对应的网站发布目录为 `.deploy/reference-20261226-132249-994110`，下次构建可用作前一版输入。
+
+- 本机构建和服务器上传目录按相对路径核对 1,917 个文件，共 219.39 MiB。隔离容器复核 1,045 项公开资源、111 份网站构建文件、46 份兼容资源、120 回正文和 108 回私有正文。私有正文不提供静态下载。
+- 切换前检查无待处理画作。切换后容器健康、环境一致，口令访问、拒绝匿名请求和新画册隔离均通过。5 份画册条目及图片共 10 个文件的 SHA-256 未变。
+- 服务器回环和公网网关首页均符合本次构建。经原系统代理、直连分别核对 113 份 HTTPS 文件，旧迁移和私有路径返回 404。清理本次两个临时上传目录与临时镜像标签后复查健康状态，之前的正式镜像仍可用。见[发布核验](../reports/acceptance/website/release.json)、[实景与入口](../reports/acceptance/website/README.md)和[加载测量](PERFORMANCE.md)。
+
+### 2026 年 12 月 23 日 · 分批加载历史记录
+
+当时镜像为 `daguanyuan:25f1996`，上一版为 `daguanyuan:7bdb08f`。2026-12-23 先发布园林分批加载，再发布园中演出并行加载。只切换了 `garden`。保留 `backups/before-25f1996/` 的切换前配置和画册备份。回退优先切换镜像，保留当前数据和密钥。
 
 最终版发布前核对 1,796 份文件，隔离容器验证 1,045 项公开资源和 108 回私有正文。切换时无排队或生成中的画作。上线后容器健康，运行环境与切换前一致，口令、匿名拒绝、画册隔离及私有路径核验通过。5 份画册记录及图片共 10 个文件的 SHA-256 均未变。`scripts/verify_deployment.py` 核对 47 份 HTTPS 文件与本地构建一致。见[正式站加载复测](PERFORMANCE.md)。
 
@@ -40,10 +50,10 @@
 
 ## 发布与回退
 
-1. 在 `main` 完成测试、lint 和 `npm run build`。使用 `GARDEN_DEPLOY_MAX_MIB=256 conda run -n daguanyuan npm run deploy:package` 打包完整资源。核对本次生成的 `reports/acceptance/deployment-package.json`，确认 `uploadDirectoryBudgetMiB` 为 256、`brotli` 为真且 `buildAssets` 为空。脚本默认的 50 MiB 限额可能触发构建时下载，或在可外置资源不足时中止。
-2. 使用团队授权的 SSH 凭据连接火山引擎实例，核对主机名与 [target.json](../deploy/volcengine/target.json)。将包上传至 `/srv/daguanyuan/incoming` 并解压至新的 `releases/<提交>`。发布目录与 `data/`、`secrets/` 分开，保留上一可用版本供回退。
-3. `DOCKER_HOST=unix:///run/companion-docker/docker.sock docker build --network=host -t daguanyuan:<提交> releases/<提交>`；在 `/srv/daguanyuan/.env` 设置对应 `GARDEN_IMAGE`，执行 `DOCKER_HOST=unix:///run/companion-docker/docker.sock docker compose up -d`。更新时只操作大观园项目。
-4. 检查容器健康、HTTPS资源哈希、访问口令、画册及三维页面；失败则将 `GARDEN_IMAGE` 改回上一版本并重新 `up -d`。画册不随镜像替换。
+1. 在 `main` 完成测试、lint 和 `npm run build`。把 `previous` 设为当前线上网站对应的本地 `.deploy/reference-…` 目录。运行 `GARDEN_PREVIOUS_PACKAGE="$previous" GARDEN_DEPLOY_MAX_MIB=256 conda run -n daguanyuan npm run deploy:package`，保留上一版仍可能被旧页面请求的资源。核对本次生成的 `reports/acceptance/deployment-package.json`，确认 `uploadDirectoryBudgetMiB` 为 256、`brotli` 为真且 `buildAssets` 为空。脚本默认的 50 MiB 限额可能触发构建时下载，或在可外置资源不足时中止。
+2. 使用团队授权的 SSH 凭据连接火山引擎实例，核对主机名与 [target.json](../deploy/volcengine/target.json)。将本次网站文件上传到 `/srv/daguanyuan/incoming` 下的新目录，按相对路径逐项核对摘要后移到新的 `releases/<提交>`。发布目录与 `data/`、`secrets/` 分开，保留上一可用版本供回退。
+3. 在服务器的 `/srv/daguanyuan` 设置 `export DOCKER_HOST=unix:///run/companion-docker/docker.sock`，以下命令沿用这一终端。将占位符替换为本次提交，运行 `docker build --network=host -t daguanyuan:<提交> releases/<提交>`。将[网站核验脚本](../scripts/check_site_release.mjs)通过标准输入交给 `docker run --rm -i --network none --user=1000:1000 --cap-drop=ALL --security-opt no-new-privileges=true --memory=768m --cpus=1 --read-only daguanyuan:<提交> node --input-type=module`，确认通过。
+4. 确认画册无在途任务，备份配置及画册，仅修改项目目录下 `.env` 的 `GARDEN_IMAGE`。执行 `docker compose up -d --no-deps --pull never garden`。检查容器、HTTPS 文件摘要、口令、画册隔离、已有画作和三维页面。失败时将镜像改回上一版本并再次单独启动 `garden`，保留当前画册和密钥。
 5. 确认后清理本次上传和展开的重复临时文件，保留一个必要的数据备份及上一可用发布。不要执行全服务器的镜像或数据卷清理。
 
 打包会在创建上传目录前执行离线预检。也可单独运行 `conda run -n daguanyuan python scripts/check_delivery_snapshot.py`。预检比对 `config/runtime-delivery.json` 和 `public/`、`dist/` 下的两份 `asset-index.json`，核对索引版本、两份 `data/repertory.json` 以及索引内每个文件的实际字节数和 SHA-256，同时检查当前 Vite 清单、入口及轻量阅读页。失败后重新运行 `npm run build`，再打包。预检不会判断源码是否在构建后修改，也不会刷新既有打包报告。不要用旧报告定位本次上传目录。

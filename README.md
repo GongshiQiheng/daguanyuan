@@ -2,9 +2,9 @@
 
 在三维大观园中循景读《红楼梦》。可从一回、一处院落或一位人物进入演出，回到原文看选段，也能沿故事线追看一件物品或一段关系。
 
-[在线游园](https://daguanyuan.inspiralai.com/) · [回话](https://daguanyuan.inspiralai.com/#if=reply) · [寒塘寻鹤](https://daguanyuan.inspiralai.com/#sight=aojingxiguan) · [隔门听声](https://daguanyuan.inspiralai.com/#journey=threshold) · [轻量阅读](https://daguanyuan.inspiralai.com/reading.html)
+[在线游园](https://daguanyuan.inspiralai.com/) · [翻卷选戏](https://daguanyuan.inspiralai.com/#entry-book) · [展开园图](https://daguanyuan.inspiralai.com/#entry-map) · [回话](https://daguanyuan.inspiralai.com/#if=reply) · [寒塘寻鹤](https://daguanyuan.inspiralai.com/#sight=aojingxiguan) · [隔门听声](https://daguanyuan.inspiralai.com/#journey=threshold) · [轻量阅读](https://daguanyuan.inspiralai.com/reading.html)
 
-当前版本以网站为入口。第一次来可以从“隔门听声”开始，在怡红院听两边的话，判断晴雯究竟听出了什么。看完一场，选“对读”核对原文，或试演另一种回答。浏览和试演无需口令。服务器部署与回退见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+当前版本以网站为入口。开场题字出现时就能选具体卷目，或在园图点选[滴翠亭](https://daguanyuan.inspiralai.com/#atlas=dicuiting)等十五处园景。第一次来可以从“隔门听声”开始，在怡红院听两边的话，判断晴雯究竟听出了什么。看完一场，选“对读”核对原文，或试演另一种回答。浏览和试演无需口令。服务器部署与回退见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
 ![中秋夜，凸碧山庄击鼓传桂的三维实景](reports/acceptance/world/gallery/lead.webp)
 

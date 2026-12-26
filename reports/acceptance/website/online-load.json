@@ -1,0 +1,1616 @@
+{
+  "date": "2026-12-26",
+  "target": "https://daguanyuan.inspiralai.com/",
+  "viewport": [
+    1458,
+    820
+  ],
+  "notes": [
+    "Mac Chromium using the existing system proxy. Milliseconds from navigation. No proxy changes, no profile resets. Connection reuse possible. Separate time windows, not a simultaneous network A/B trial.",
+    "header = header.workspace-header. garden = first data-scene-ready=true with 15 destinations. High-detail vegetation and finishing passes may load later. Neither measures FPS.",
+    "transfer = sum of Resource Timing transferSize for completed subresources by garden, excluding HTML. data, draco, overview = [start, first byte, end, transfer size]. A missing timing means no matching entry was observed.",
+    "runs bypass HTTP and Cache Storage only in the test tab. Each metric has its own median. httpBypassed allows existing app cache. reloads use the same browser and both caches.",
+    "controlled is localhost, HTTP cache bypass, 180 KiB/s down, 96 KiB/s up, 220 ms latency. controlledNoStorage additionally disables Cache Storage for that page."
+  ],
+  "production": [
+    {
+      "revision": "25f1996",
+      "median": {
+        "firstByte": 440,
+        "header": 2294,
+        "garden": 4033,
+        "transfer": 1309612
+      },
+      "runs": [
+        {
+          "observed": "2026-12-26T10:54:42.587Z",
+          "protocol": "h2",
+          "firstByte": 1668,
+          "htmlEnd": 1670,
+          "windowLoad": 2347,
+          "firstPaint": 2388,
+          "header": 2294,
+          "garden": 3311,
+          "transfer": 1309612,
+          "finished": 23,
+          "errors": [],
+          "data": [
+            1680,
+            2022,
+            2157,
+            69566
+          ],
+          "draco": [
+            2515,
+            2729,
+            2732,
+            55261
+          ],
+          "overview": [
+            2515,
+            2713,
+            2735,
+            339139
+          ]
+        },
+        {
+          "observed": "2026-12-26T10:54:52.420Z",
+          "protocol": "h2",
+          "firstByte": 173,
+          "htmlEnd": 173,
+          "windowLoad": 1415,
+          "firstPaint": 1460,
+          "header": 1293,
+          "garden": 4033,
+          "transfer": 1309612,
+          "finished": 23,
+          "errors": [],
+          "data": [
+            191,
+            366,
+            686,
+            69566
+          ],
+          "draco": [
+            2676,
+            2945,
+            3053,
+            55261
+          ],
+          "overview": [
+            2675,
+            2835,
+            3809,
+            339139
+          ]
+        },
+        {
+          "observed": "2026-12-26T10:55:06.724Z",
+          "protocol": "h2",
+          "firstByte": 440,
+          "htmlEnd": 441,
+          "windowLoad": 3147,
+          "firstPaint": 3180,
+          "header": 3022,
+          "garden": 8218,
+          "transfer": 1226666,
+          "finished": 22,
+          "errors": [],
+          "data": [
+            466,
+            2642,
+            2963,
+            69566
+          ],
+          "draco": [
+            4309,
+            4471,
+            4683,
+            55261
+          ],
+          "overview": [
+            4309,
+            4686,
+            7936,
+            339139
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "e994818",
+      "median": {
+        "firstByte": 540,
+        "header": 1623,
+        "garden": 6692,
+        "transfer": 1205313
+      },
+      "runs": [
+        {
+          "observed": "2026-12-26T11:10:12.238Z",
+          "protocol": "h2",
+          "firstByte": 903,
+          "htmlEnd": 904,
+          "windowLoad": 1588,
+          "firstPaint": 1620,
+          "header": 1623,
+          "garden": 3183,
+          "transfer": 1205313,
+          "finished": 22,
+          "errors": [],
+          "data": [
+            913,
+            1144,
+            1296,
+            58785
+          ],
+          "draco": [
+            1586,
+            1935,
+            2151,
+            49029
+          ],
+          "overview": [
+            1586,
+            1936,
+            2750,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T11:10:22.462Z",
+          "protocol": "h2",
+          "firstByte": 540,
+          "htmlEnd": 540,
+          "windowLoad": 1904,
+          "firstPaint": 612,
+          "header": 1919,
+          "garden": 6692,
+          "transfer": 1122367,
+          "finished": 21,
+          "errors": [],
+          "data": [
+            574,
+            747,
+            1303,
+            58785
+          ],
+          "draco": [
+            4919,
+            5456,
+            5647,
+            49029
+          ],
+          "overview": [
+            1903,
+            2832,
+            5455,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T11:10:33.887Z",
+          "protocol": "h2",
+          "firstByte": 154,
+          "htmlEnd": 154,
+          "windowLoad": 1100,
+          "firstPaint": 204,
+          "header": 1114,
+          "garden": 6885,
+          "transfer": 1205313,
+          "finished": 22,
+          "errors": [],
+          "data": [
+            171,
+            343,
+            517,
+            58785
+          ],
+          "draco": [
+            4748,
+            5472,
+            5644,
+            49029
+          ],
+          "overview": [
+            1099,
+            1894,
+            4745,
+            326127
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "a552aed",
+      "median": {
+        "firstByte": 849,
+        "header": 4862,
+        "garden": 14032,
+        "transfer": 1032433
+      },
+      "runs": [
+        {
+          "observed": "2026-12-26T12:21:41.867Z",
+          "protocol": "h2",
+          "firstByte": 849,
+          "htmlEnd": 850,
+          "windowLoad": 1926,
+          "firstPaint": 1960,
+          "header": 1955,
+          "garden": 3166,
+          "transfer": 1032433,
+          "finished": 18,
+          "errors": [],
+          "data": [
+            858,
+            1369,
+            1511,
+            58785
+          ],
+          "draco": [
+            1926,
+            2473,
+            2717,
+            49029
+          ],
+          "overview": [
+            1926,
+            2361,
+            2998,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T12:21:56.440Z",
+          "protocol": "h2",
+          "firstByte": 782,
+          "htmlEnd": 784,
+          "windowLoad": 4845,
+          "firstPaint": 848,
+          "header": 4862,
+          "garden": 14032,
+          "transfer": 1032433,
+          "finished": 18,
+          "errors": [],
+          "data": [
+            803,
+            3836,
+            4527,
+            58785
+          ],
+          "draco": [
+            13026,
+            13345,
+            13914,
+            49029
+          ],
+          "overview": [
+            4844,
+            9774,
+            13310,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T12:22:14.321Z",
+          "protocol": "h2",
+          "firstByte": 2753,
+          "htmlEnd": 2820,
+          "windowLoad": 11207,
+          "firstPaint": 2852,
+          "header": 11224,
+          "garden": 17359,
+          "transfer": 1032433,
+          "finished": 18,
+          "errors": [],
+          "data": [
+            2821,
+            9319,
+            10234,
+            58785
+          ],
+          "draco": [
+            16488,
+            16871,
+            16998,
+            49029
+          ],
+          "overview": [
+            11207,
+            12839,
+            16485,
+            326127
+          ]
+        }
+      ],
+      "httpBypassed": {
+        "observed": "2026-12-26T12:22:43.303Z",
+        "protocol": "h2",
+        "firstByte": 170,
+        "htmlEnd": 170,
+        "windowLoad": 2503,
+        "firstPaint": 220,
+        "header": 2553,
+        "garden": 14124,
+        "transfer": 646983,
+        "finished": 15,
+        "errors": [],
+        "data": [
+          186,
+          1605,
+          1833,
+          58785
+        ]
+      },
+      "reloads": [
+        {
+          "observed": "2026-12-26T12:22:46.627Z",
+          "protocol": "h2",
+          "firstByte": 2064,
+          "htmlEnd": 2066,
+          "windowLoad": 2149,
+          "firstPaint": 2184,
+          "header": 2162,
+          "garden": 2617,
+          "transfer": 319,
+          "finished": 17,
+          "errors": [],
+          "data": [
+            2087,
+            2097,
+            2102,
+            0
+          ]
+        },
+        {
+          "observed": "2026-12-26T12:22:47.977Z",
+          "protocol": "h2",
+          "firstByte": 191,
+          "htmlEnd": 191,
+          "windowLoad": 248,
+          "firstPaint": 240,
+          "header": 261,
+          "garden": 715,
+          "transfer": 319,
+          "finished": 17,
+          "errors": [],
+          "data": [
+            201,
+            205,
+            211,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "60512b2",
+      "median": {
+        "firstByte": 2776,
+        "header": 12041,
+        "garden": 17036,
+        "transfer": 1031957
+      },
+      "runs": [
+        {
+          "observed": "2026-12-26T12:36:45.225Z",
+          "protocol": "h2",
+          "firstByte": 1303,
+          "htmlEnd": 1304,
+          "windowLoad": 7037,
+          "firstPaint": 5140,
+          "header": 12041,
+          "garden": 17036,
+          "transfer": 1031957,
+          "finished": 19,
+          "errors": [],
+          "data": [
+            1313,
+            4773,
+            6933,
+            58785
+          ],
+          "draco": [
+            6961,
+            9538,
+            13304,
+            49029
+          ],
+          "overview": [
+            6961,
+            9538,
+            16861,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T12:37:05.349Z",
+          "protocol": "h2",
+          "firstByte": 2776,
+          "htmlEnd": 2881,
+          "windowLoad": 10279,
+          "firstPaint": 2920,
+          "header": 15169,
+          "garden": 19578,
+          "transfer": 1031957,
+          "finished": 19,
+          "errors": [],
+          "data": [
+            2883,
+            4798,
+            10101,
+            58785
+          ],
+          "draco": [
+            10271,
+            12440,
+            15148,
+            49029
+          ],
+          "overview": [
+            10271,
+            12440,
+            19429,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T12:37:17.024Z",
+          "protocol": "h2",
+          "firstByte": 3785,
+          "htmlEnd": 4013,
+          "windowLoad": 5468,
+          "firstPaint": 4060,
+          "header": 10309,
+          "garden": 11214,
+          "transfer": 1031957,
+          "finished": 19,
+          "errors": [],
+          "data": [
+            4014,
+            4787,
+            5431,
+            58785
+          ],
+          "draco": [
+            5450,
+            8061,
+            10271,
+            49029
+          ],
+          "overview": [
+            5450,
+            8061,
+            11028,
+            326127
+          ]
+        }
+      ],
+      "httpBypassed": {
+        "observed": "2026-12-26T12:37:30.208Z",
+        "protocol": "h2",
+        "firstByte": 2681,
+        "htmlEnd": 3022,
+        "windowLoad": 7732,
+        "firstPaint": 3084,
+        "header": 7763,
+        "garden": 12640,
+        "transfer": 646507,
+        "finished": 16,
+        "errors": [],
+        "data": [
+          3023,
+          3863,
+          4104,
+          58785
+        ]
+      },
+      "reloads": [
+        {
+          "observed": "2026-12-26T12:37:32.712Z",
+          "protocol": "h2",
+          "firstByte": 1221,
+          "htmlEnd": 1222,
+          "windowLoad": 1374,
+          "firstPaint": 1380,
+          "header": 1407,
+          "garden": 1837,
+          "transfer": 319,
+          "finished": 18,
+          "errors": [],
+          "data": [
+            1325,
+            1331,
+            1336,
+            0
+          ]
+        },
+        {
+          "observed": "2026-12-26T12:37:35.302Z",
+          "protocol": "h2",
+          "firstByte": 1421,
+          "htmlEnd": 1422,
+          "windowLoad": 1501,
+          "firstPaint": 1540,
+          "header": 1525,
+          "garden": 1961,
+          "transfer": 319,
+          "finished": 18,
+          "errors": [],
+          "data": [
+            1443,
+            1453,
+            1461,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "ac0d07c",
+      "median": {
+        "firstByte": 1103,
+        "header": 8638,
+        "garden": 20761,
+        "transfer": 1048890
+      },
+      "runs": [
+        {
+          "observed": "2026-12-26T12:45:06.516Z",
+          "protocol": "h2",
+          "firstByte": 1103,
+          "htmlEnd": 2137,
+          "windowLoad": 8560,
+          "firstPaint": 6768,
+          "header": 8798,
+          "garden": 20761,
+          "transfer": 1031937,
+          "finished": 19,
+          "errors": [],
+          "data": [
+            2140,
+            7445,
+            8755,
+            58785
+          ],
+          "draco": [
+            8519,
+            11898,
+            17755,
+            49029
+          ],
+          "overview": [
+            8519,
+            11897,
+            20639,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T12:45:24.332Z",
+          "protocol": "h2",
+          "firstByte": 789,
+          "htmlEnd": 827,
+          "windowLoad": 3105,
+          "firstPaint": 916,
+          "header": 3116,
+          "garden": 17130,
+          "transfer": 1048890,
+          "finished": 21,
+          "errors": [],
+          "data": [
+            874,
+            1634,
+            3061,
+            58785
+          ],
+          "draco": [
+            3086,
+            7282,
+            13128,
+            49029
+          ],
+          "overview": [
+            3086,
+            7282,
+            17000,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T12:45:56.461Z",
+          "protocol": "h2",
+          "firstByte": 3618,
+          "htmlEnd": 3714,
+          "windowLoad": 8610,
+          "firstPaint": 3748,
+          "header": 8638,
+          "garden": 31295,
+          "transfer": 1053286,
+          "finished": 22,
+          "errors": [],
+          "data": [
+            3715,
+            5094,
+            7927,
+            58785
+          ],
+          "draco": [
+            8586,
+            24754,
+            26443,
+            49029
+          ],
+          "overview": [
+            8586,
+            24493,
+            31046,
+            326127
+          ]
+        }
+      ],
+      "httpBypassed": {
+        "observed": "2026-12-26T12:46:16.595Z",
+        "protocol": "h2",
+        "firstByte": 5691,
+        "htmlEnd": 5692,
+        "windowLoad": 13735,
+        "firstPaint": 5744,
+        "header": 13761,
+        "garden": 19216,
+        "transfer": 646487,
+        "finished": 16,
+        "errors": [],
+        "data": [
+          5701,
+          12215,
+          13705,
+          58785
+        ]
+      },
+      "reloads": [
+        {
+          "observed": "2026-12-26T12:46:26.331Z",
+          "protocol": "h2",
+          "firstByte": 8136,
+          "htmlEnd": 8137,
+          "windowLoad": 8234,
+          "firstPaint": 8188,
+          "header": 8291,
+          "garden": 8777,
+          "transfer": 0,
+          "finished": 17,
+          "errors": [],
+          "data": [
+            8151,
+            8162,
+            8168,
+            0
+          ]
+        },
+        {
+          "observed": "2026-12-26T12:46:29.320Z",
+          "protocol": "h2",
+          "firstByte": 1405,
+          "htmlEnd": 1407,
+          "windowLoad": 1493,
+          "firstPaint": 1532,
+          "header": 1534,
+          "garden": 2036,
+          "transfer": 0,
+          "finished": 17,
+          "errors": [],
+          "data": [
+            1422,
+            1431,
+            1437,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "2503600",
+      "median": {
+        "firstByte": 2828,
+        "header": 9636,
+        "garden": 21566,
+        "transfer": 1032481
+      },
+      "runs": [
+        {
+          "observed": "2026-12-26T13:07:23.816Z",
+          "protocol": "h2",
+          "firstByte": 3659,
+          "htmlEnd": 3715,
+          "windowLoad": 8181,
+          "firstPaint": 8216,
+          "header": 9636,
+          "garden": 21566,
+          "transfer": 1032481,
+          "finished": 19,
+          "errors": [],
+          "data": [
+            3716,
+            7093,
+            9567,
+            58785
+          ],
+          "draco": [
+            7914,
+            11744,
+            15119,
+            49029
+          ],
+          "overview": [
+            7914,
+            11744,
+            21389,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T13:07:51.026Z",
+          "protocol": "h2",
+          "firstByte": 2346,
+          "htmlEnd": 5093,
+          "windowLoad": 10298,
+          "firstPaint": 5148,
+          "header": 10329,
+          "garden": 26697,
+          "transfer": 1049434,
+          "finished": 21,
+          "errors": [],
+          "data": [
+            5094,
+            5837,
+            9577,
+            58785
+          ],
+          "draco": [
+            10281,
+            11608,
+            22032,
+            49029
+          ],
+          "overview": [
+            10281,
+            11608,
+            26506,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T13:08:10.753Z",
+          "protocol": "h2",
+          "firstByte": 2828,
+          "htmlEnd": 3048,
+          "windowLoad": 7160,
+          "firstPaint": 7192,
+          "header": 7312,
+          "garden": 19222,
+          "transfer": 1032481,
+          "finished": 19,
+          "errors": [],
+          "data": [
+            3049,
+            4464,
+            7282,
+            58785
+          ],
+          "draco": [
+            7140,
+            10850,
+            15116,
+            49029
+          ],
+          "overview": [
+            7140,
+            10850,
+            19035,
+            326127
+          ]
+        }
+      ],
+      "httpBypassed": {
+        "observed": "2026-12-26T13:08:22.563Z",
+        "protocol": "h2",
+        "firstByte": 885,
+        "htmlEnd": 2225,
+        "windowLoad": 5180,
+        "firstPaint": 2288,
+        "header": 5212,
+        "garden": 11288,
+        "transfer": 647031,
+        "finished": 16,
+        "errors": [],
+        "data": [
+          2227,
+          4072,
+          5143,
+          58785
+        ]
+      },
+      "reloads": [
+        {
+          "observed": "2026-12-26T13:08:24.677Z",
+          "protocol": "h2",
+          "firstByte": 867,
+          "htmlEnd": 868,
+          "windowLoad": 933,
+          "firstPaint": 916,
+          "header": 966,
+          "garden": 1480,
+          "transfer": 319,
+          "finished": 18,
+          "errors": [],
+          "data": [
+            879,
+            885,
+            891,
+            0
+          ]
+        },
+        {
+          "observed": "2026-12-26T13:08:26.437Z",
+          "protocol": "h2",
+          "firstByte": 614,
+          "htmlEnd": 616,
+          "windowLoad": 698,
+          "firstPaint": 680,
+          "header": 721,
+          "garden": 1162,
+          "transfer": 319,
+          "finished": 18,
+          "errors": [],
+          "data": [
+            642,
+            653,
+            659,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "8106867",
+      "median": {
+        "firstByte": 1582,
+        "header": 5624,
+        "garden": 16581,
+        "transfer": 1032519
+      },
+      "runs": [
+        {
+          "observed": "2026-12-26T13:25:47.064Z",
+          "protocol": "h2",
+          "firstByte": 3850,
+          "htmlEnd": 4152,
+          "windowLoad": 11379,
+          "firstPaint": 11408,
+          "header": 11412,
+          "garden": 22322,
+          "transfer": 1032519,
+          "finished": 19,
+          "errors": [],
+          "data": [
+            4155,
+            6605,
+            10559,
+            58785
+          ],
+          "draco": [
+            11287,
+            14717,
+            19942,
+            49029
+          ],
+          "overview": [
+            11287,
+            14717,
+            22114,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T13:26:04.146Z",
+          "protocol": "h2",
+          "firstByte": 880,
+          "htmlEnd": 1308,
+          "windowLoad": 5610,
+          "firstPaint": 1256,
+          "header": 5624,
+          "garden": 16581,
+          "transfer": 1032519,
+          "finished": 19,
+          "errors": [],
+          "data": [
+            1200,
+            3422,
+            5401,
+            58785
+          ],
+          "draco": [
+            5599,
+            6979,
+            12894,
+            49029
+          ],
+          "overview": [
+            5598,
+            6979,
+            16459,
+            326127
+          ]
+        },
+        {
+          "observed": "2026-12-26T13:26:17.860Z",
+          "protocol": "h2",
+          "firstByte": 1582,
+          "htmlEnd": 2677,
+          "windowLoad": 4344,
+          "firstPaint": 2200,
+          "header": 4375,
+          "garden": 13216,
+          "transfer": 1032519,
+          "finished": 19,
+          "errors": [],
+          "data": [
+            2161,
+            3243,
+            4292,
+            58785
+          ],
+          "draco": [
+            4323,
+            8116,
+            11533,
+            49029
+          ],
+          "overview": [
+            4323,
+            8116,
+            13032,
+            326127
+          ]
+        }
+      ],
+      "httpBypassed": {
+        "observed": "2026-12-26T13:26:30.381Z",
+        "protocol": "h2",
+        "firstByte": 549,
+        "htmlEnd": 598,
+        "windowLoad": 3377,
+        "firstPaint": 592,
+        "header": 3391,
+        "garden": 11986,
+        "transfer": 647069,
+        "finished": 16,
+        "errors": [],
+        "data": [
+          557,
+          1433,
+          3306,
+          58785
+        ]
+      },
+      "reloads": [
+        {
+          "observed": "2026-12-26T13:26:34.104Z",
+          "protocol": "h2",
+          "firstByte": 2260,
+          "htmlEnd": 2263,
+          "windowLoad": 2603,
+          "firstPaint": 2588,
+          "header": 2634,
+          "garden": 3082,
+          "transfer": 0,
+          "finished": 17,
+          "errors": [],
+          "data": [
+            2557,
+            2561,
+            2566,
+            0
+          ]
+        },
+        {
+          "observed": "2026-12-26T13:26:35.921Z",
+          "protocol": "h2",
+          "firstByte": 636,
+          "htmlEnd": 639,
+          "windowLoad": 720,
+          "firstPaint": 748,
+          "header": 746,
+          "garden": 1192,
+          "transfer": 0,
+          "finished": 17,
+          "errors": [],
+          "data": [
+            663,
+            670,
+            676,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "controlled": [
+    {
+      "revision": "25f1996",
+      "observed": "2026-12-26T09:19:04.535Z",
+      "protocol": "http/1.1",
+      "firstByte": 223,
+      "htmlEnd": 238,
+      "windowLoad": 2398,
+      "firstPaint": 2444,
+      "header": 2213,
+      "garden": 8302,
+      "transfer": 1293927,
+      "finished": 23,
+      "errors": [],
+      "data": [
+        239,
+        470,
+        1370,
+        69566
+      ],
+      "draco": [
+        4509,
+        4730,
+        6121,
+        55261
+      ],
+      "overview": [
+        4502,
+        4725,
+        8115,
+        339139
+      ]
+    },
+    {
+      "revision": "e994818",
+      "observed": "2026-12-26T11:08:10.428Z",
+      "protocol": "http/1.1",
+      "firstByte": 222,
+      "htmlEnd": 252,
+      "windowLoad": 1967,
+      "firstPaint": 1992,
+      "header": 2007,
+      "garden": 7719,
+      "transfer": 1205752,
+      "finished": 22,
+      "errors": [],
+      "data": [
+        244,
+        469,
+        1286,
+        58785
+      ],
+      "draco": [
+        1996,
+        3420,
+        4771,
+        49029
+      ],
+      "overview": [
+        1995,
+        3340,
+        7424,
+        326127
+      ]
+    },
+    {
+      "revision": "a552aed",
+      "observed": "2026-12-26T12:18:32.644Z",
+      "protocol": "http/1.1",
+      "firstByte": 221,
+      "htmlEnd": 248,
+      "windowLoad": 1970,
+      "firstPaint": 296,
+      "header": 2003,
+      "garden": 6700,
+      "transfer": 1032872,
+      "finished": 18,
+      "errors": [],
+      "data": [
+        247,
+        471,
+        1299,
+        58785
+      ],
+      "draco": [
+        1993,
+        3773,
+        4781,
+        49029
+      ],
+      "overview": [
+        1992,
+        3529,
+        6442,
+        326127
+      ]
+    },
+    {
+      "revision": "60512b2",
+      "observed": "2026-12-26T12:32:42.274Z",
+      "protocol": "http/1.1",
+      "firstByte": 230,
+      "htmlEnd": 253,
+      "windowLoad": 2021,
+      "firstPaint": 292,
+      "header": 2040,
+      "garden": 6638,
+      "transfer": 1032396,
+      "finished": 19,
+      "errors": [],
+      "data": [
+        257,
+        490,
+        1636,
+        58785
+      ],
+      "draco": [
+        2026,
+        4079,
+        4967,
+        49029
+      ],
+      "overview": [
+        2024,
+        3461,
+        6472,
+        326127
+      ]
+    },
+    {
+      "revision": "ac0d07c",
+      "observed": "2026-12-26T12:43:23.980Z",
+      "protocol": "http/1.1",
+      "firstByte": 221,
+      "htmlEnd": 244,
+      "windowLoad": 2001,
+      "firstPaint": 2028,
+      "header": 2015,
+      "garden": 6569,
+      "transfer": 1031618,
+      "finished": 18,
+      "errors": [],
+      "data": [
+        262,
+        484,
+        1619,
+        58785
+      ],
+      "draco": [
+        2008,
+        3534,
+        4696,
+        49029
+      ],
+      "overview": [
+        2007,
+        3402,
+        6446,
+        326127
+      ]
+    },
+    {
+      "revision": "2503600",
+      "observed": "2026-12-26T13:05:35.545Z",
+      "protocol": "http/1.1",
+      "firstByte": 220,
+      "htmlEnd": 244,
+      "windowLoad": 2009,
+      "firstPaint": 2044,
+      "header": 2022,
+      "garden": 6628,
+      "transfer": 1032162,
+      "finished": 18,
+      "errors": [],
+      "data": [
+        251,
+        475,
+        1620,
+        58785
+      ],
+      "draco": [
+        2013,
+        3802,
+        4802,
+        49029
+      ],
+      "overview": [
+        2012,
+        3403,
+        6446,
+        326127
+      ]
+    },
+    {
+      "revision": "8106867",
+      "observed": "2026-12-26T13:23:39.019Z",
+      "protocol": "http/1.1",
+      "firstByte": 221,
+      "htmlEnd": 267,
+      "windowLoad": 2014,
+      "firstPaint": 2052,
+      "header": 2035,
+      "garden": 6679,
+      "transfer": 1032958,
+      "finished": 19,
+      "errors": [],
+      "data": [
+        252,
+        474,
+        1628,
+        58785
+      ],
+      "draco": [
+        2023,
+        3672,
+        4760,
+        49029
+      ],
+      "overview": [
+        2022,
+        3567,
+        6477,
+        326127
+      ]
+    }
+  ],
+  "controlledNoStorage": [
+    {
+      "revision": "60512b2",
+      "observed": "2026-12-26T12:38:06.051Z",
+      "protocol": "http/1.1",
+      "firstByte": 221,
+      "htmlEnd": 249,
+      "windowLoad": 2062,
+      "firstPaint": 2104,
+      "header": 4205,
+      "garden": 6658,
+      "transfer": 1031638,
+      "finished": 18,
+      "errors": [],
+      "data": [
+        255,
+        480,
+        1623,
+        58785
+      ],
+      "draco": [
+        1999,
+        3497,
+        4717,
+        49029
+      ],
+      "overview": [
+        1999,
+        2902,
+        6458,
+        326127
+      ]
+    },
+    {
+      "revision": "ac0d07c",
+      "observed": "2026-12-26T12:43:11.685Z",
+      "protocol": "http/1.1",
+      "firstByte": 221,
+      "htmlEnd": 244,
+      "windowLoad": 2076,
+      "firstPaint": 2116,
+      "header": 2103,
+      "garden": 6659,
+      "transfer": 1032376,
+      "finished": 19,
+      "errors": [],
+      "data": [
+        259,
+        481,
+        1613,
+        58785
+      ],
+      "draco": [
+        2001,
+        3429,
+        4673,
+        49029
+      ],
+      "overview": [
+        2001,
+        3461,
+        6470,
+        326127
+      ]
+    },
+    {
+      "revision": "2503600",
+      "observed": "2026-12-26T13:05:28.219Z",
+      "protocol": "http/1.1",
+      "firstByte": 221,
+      "htmlEnd": 244,
+      "windowLoad": 2006,
+      "firstPaint": 300,
+      "header": 2019,
+      "garden": 6635,
+      "transfer": 1032162,
+      "finished": 18,
+      "errors": [],
+      "data": [
+        247,
+        473,
+        1620,
+        58785
+      ],
+      "draco": [
+        1984,
+        3518,
+        4680,
+        49029
+      ],
+      "overview": [
+        1984,
+        3443,
+        6444,
+        326127
+      ]
+    }
+  ],
+  "ordinaryReturn": {
+    "revision": "2503600",
+    "mainHtmlBytes": 0,
+    "observed": "2026-12-26T13:08:54.698Z",
+    "protocol": "h2",
+    "firstByte": 1,
+    "htmlEnd": 1,
+    "windowLoad": 83,
+    "firstPaint": 52,
+    "header": 115,
+    "garden": 535,
+    "transfer": 319,
+    "finished": 17,
+    "errors": [],
+    "data": [
+      21,
+      25,
+      35,
+      0
+    ]
+  },
+  "atlas": {
+    "fragment": "#entry-map",
+    "observed": "2026-12-26T13:09:19.009Z",
+    "firstByte": 157,
+    "header": 1693,
+    "opened": 2009,
+    "transfer": 283696,
+    "cache": "both bypassed",
+    "three": false
+  },
+  "additionalCold": {
+    "revision": "2503600",
+    "runs": [
+      {
+        "observed": "2026-12-26T13:09:59.462Z",
+        "protocol": "h2",
+        "firstByte": 161,
+        "htmlEnd": 162,
+        "windowLoad": 6854,
+        "firstPaint": 208,
+        "header": 6868,
+        "garden": 21158,
+        "transfer": 1049434,
+        "finished": 21,
+        "errors": [],
+        "data": [
+          167,
+          3840,
+          6186,
+          58785
+        ],
+        "draco": [
+          6845,
+          9317,
+          16638,
+          49029
+        ],
+        "overview": [
+          6845,
+          9317,
+          21098,
+          326127
+        ]
+      },
+      {
+        "observed": "2026-12-26T13:10:23.393Z",
+        "protocol": "h2",
+        "firstByte": 1994,
+        "htmlEnd": 2599,
+        "windowLoad": 7052,
+        "firstPaint": 2656,
+        "header": 7067,
+        "garden": 23413,
+        "transfer": 1049434,
+        "finished": 21,
+        "errors": [],
+        "data": [
+          2601,
+          5930,
+          7013,
+          58785
+        ],
+        "draco": [
+          7042,
+          10597,
+          18770,
+          49029
+        ],
+        "overview": [
+          7042,
+          10597,
+          23351,
+          326127
+        ]
+      },
+      {
+        "observed": "2026-12-26T13:10:47.762Z",
+        "protocol": "h2",
+        "firstByte": 3198,
+        "htmlEnd": 3373,
+        "windowLoad": 12437,
+        "firstPaint": 3432,
+        "header": 12448,
+        "garden": 23854,
+        "transfer": 1032481,
+        "finished": 19,
+        "errors": [],
+        "data": [
+          3374,
+          6371,
+          11364,
+          58785
+        ],
+        "draco": [
+          12429,
+          17102,
+          22473,
+          49029
+        ],
+        "overview": [
+          12429,
+          17102,
+          23794,
+          326127
+        ]
+      }
+    ]
+  },
+  "currentOrdinaryReturn": {
+    "revision": "8106867",
+    "mainHtmlBytes": 0,
+    "observed": "2026-12-26T13:26:37.989Z",
+    "protocol": "h2",
+    "firstByte": 1,
+    "htmlEnd": 1,
+    "windowLoad": 51,
+    "firstPaint": 36,
+    "header": 70,
+    "garden": 525,
+    "transfer": 319,
+    "finished": 17,
+    "errors": [],
+    "data": [
+      3,
+      6,
+      13,
+      0
+    ]
+  },
+  "currentPages": {
+    "revision": "8106867",
+    "notes": [
+      "Single visits via the existing proxy. Bypassed HTTP cache and Cache Storage for this page. Milliseconds, no simulated latency. Connection reuse possible.",
+      "Volume picked after visiting /. Atlas fragment on direct navigation with ?visit=atlas. Early observations are upper bounds from browser automation and need not be first paint. The panel marker comes from the open dialog, followed by a check of its selected text. No 3D requests seen by that point."
+    ],
+    "measurements": [
+      {
+        "slug": "book",
+        "observed": "2026-12-26T13:27:21.530Z",
+        "firstByte": 195,
+        "htmlEnd": 427,
+        "titleSeen": 234,
+        "bookClicked": 355,
+        "early": {
+          "hash": "#journey=threshold",
+          "selected": "卷二\n隔门听声",
+          "links": 12,
+          "seen": 553,
+          "active": "visible"
+        },
+        "header": 3117,
+        "open": 3443,
+        "confirmed": "二\n隔门听声",
+        "transfer": 283061,
+        "garden": false
+      },
+      {
+        "slug": "map",
+        "observed": "2026-12-26T13:26:59.205Z",
+        "firstByte": 175,
+        "htmlEnd": 223,
+        "early": {
+          "hash": "#atlas=dicuiting",
+          "selected": "滴翠亭",
+          "links": 15,
+          "seen": 1841,
+          "active": "visible"
+        },
+        "header": 2359,
+        "open": 2686,
+        "confirmed": "滴翠亭",
+        "transfer": 283061,
+        "garden": false
+      }
+    ]
+  },
+  "linkSample": {
+    "revision": "2503600",
+    "asset": "/models/overview-shell-fast.glb",
+    "bytes": 325827,
+    "notes": "Immediately after HTML. h2, TLS, existing proxy or direct to connected origin. Times in seconds, except app handler in ms. Separate loopback requests on the server. No change to system routing.",
+    "loopback": [
+      0.001056,
+      0.000644,
+      0.000978
+    ],
+    "samples": [
+      {
+        "run": 1,
+        "route": "proxy",
+        "first": 0.157915,
+        "total": 7.489263,
+        "appMs": 0.1
+      },
+      {
+        "run": 1,
+        "route": "direct",
+        "first": 0.344169,
+        "total": 28.917718,
+        "appMs": 0.1
+      },
+      {
+        "run": 2,
+        "route": "proxy",
+        "first": 0.158181,
+        "total": 7.536733,
+        "appMs": 0.1
+      },
+      {
+        "run": 2,
+        "route": "direct",
+        "first": 0.351411,
+        "total": 36.189389,
+        "appMs": 0.1
+      },
+      {
+        "run": 3,
+        "route": "proxy",
+        "first": 0.178099,
+        "total": 0.826909,
+        "appMs": 0.1
+      },
+      {
+        "run": 3,
+        "route": "direct",
+        "first": 0.328834,
+        "total": 35.76369,
+        "appMs": 0.1
+      }
+    ]
+  }
+}
