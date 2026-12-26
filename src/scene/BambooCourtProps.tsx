@@ -5,7 +5,8 @@ import {RainProps} from '../repertory/RainProps';
 import {bambooCourtProps} from './bambooCourtJoinery';
 
 export default function BambooCourtProps({score,phase}:StageShot){
-  const id=score.id;
+  // The six alternate replies are staged at the same window.
+  const id=score.id.startsWith('original80.048.rhyme/if-')?'original80.048.rhyme/window':score.id;
   const parts=useMemo(()=>bambooCourtProps({id}),[id]);
   useLayoutEffect(()=>parts?.dispose,[parts]);
   const pose=()=>parts?.update(phase.current);

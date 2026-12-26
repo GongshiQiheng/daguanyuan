@@ -9,16 +9,19 @@ function hand(rig:Rig,side:'left'|'right',target:XYZ,grasp=.24,weight=1){
   morph(rig[side+'Hand'],'grasp',grasp);
 }
 
-export function festivalAct(rig:Rig,p:Performance,id:string,t:number){
+export const leadGesture=(guide:boolean,t:number)=>guide?between(t,.317,.873,.243):between(t,.064,.878,.272);
+
+export function festivalAct(rig:Rig,p:Performance,id:string,t:number,fitted=false){
   const code=p.scene.id,b=p.beat.id;
   if(code===lanternGate&&b==='lead'){
-    const bow=between(t,.317,.873,.243);
+    if(fitted)return;
     if(id==='baoyu'){
+      const bow=leadGesture(true,t);
       rig.body.rotation.x+=.121*bow;
       hand(rig,'right',[-.246,1.156-.078*bow,.011],.489,bow);
       hand(rig,'left',[-.214,1.214-.078*bow,.023],.219,bow);
     }else{
-      const indicate=between(t,.064,.878,.272);
+      const indicate=leadGesture(false,t);
       hand(rig,'right',[.146,1.184,-.287],.113,indicate);
     }
     return;

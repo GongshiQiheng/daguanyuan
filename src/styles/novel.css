@@ -1,0 +1,153 @@
+/* Keep the player on stage while opening the journal beside the garden. */
+.garden-site.simulation-open .workspace{display:flex;flex-direction:row;min-height:0}
+.garden-site.simulation-open .garden-main{flex:1 1 0;min-width:0;min-height:0;width:auto;height:auto;align-self:stretch}
+.garden-site .simulation-panel:not(.expanded){
+ width:clamp(410px,39vw,635px);flex:0 0 auto;max-width:none;min-height:0;height:auto;max-height:none;
+ border-left:1px solid #c7ae7959;background:linear-gradient(120deg,#19383a,#112c33 58%,#142a2e)
+}
+.garden-site .simulation-panel[hidden]{display:none}
+.garden-site .sim-heading{min-height:61px;padding:13px clamp(16px,1.7vw,30px) 10px;border-top:0}
+.garden-site .sim-heading h2{font:24px/1.3 var(--serif);letter-spacing:.1em;color:#fff1ce}
+.garden-site .simulation-panel .sim-expand{color:#e1c695;font-size:13px;padding-inline:6px}
+.garden-site .simulation-panel .sim-scroll{padding:15px clamp(15px,1.7vw,29px) 45px;min-height:0;overflow:auto;flex:1 1 0;scrollbar-gutter:stable}
+.garden-site .simulation-panel .sim-primary-dock{padding:0 clamp(15px,1.7vw,29px) 14px;border-bottom:1px solid #bbaf8433}
+.garden-site .simulation-panel .sim-primary{min-height:46px;background:linear-gradient(105deg,#963827,#ac4935);border:1px solid #d09f6d;color:#fff1d4;font:16px var(--serif);letter-spacing:.08em;border-radius:3px}
+.garden-site .simulation-panel .sim-primary:hover{background:#b34b38}
+.garden-site .sim-run-controls>button:nth-child(2){border-color:#e4c88a66;border-radius:3px}
+.garden-site .sim-tabs{background:transparent;border:0;border-bottom:1px solid #dbc59647;gap:2px;padding:0;margin:0 0 18px}
+.garden-site .sim-tabs>button,.garden-site .sim-tabs summary{padding:5px 8px;gap:6px;font:15px/1.4 var(--serif);letter-spacing:.1em;min-height:40px;border-radius:0;color:#ddd7c6}
+.garden-site .sim-tabs>button[aria-pressed=true]{color:#ffdfa3;background:linear-gradient(0deg,#dcb77819,transparent);border:0;box-shadow:inset 0 -2px #e3c288}
+.garden-site .sim-tabs summary{font-size:14px}
+.garden-site .sim-tabs button:hover,.garden-site .sim-tabs summary:hover{background:#dbc4911f}
+.garden-site .sim-story,.garden-site .sim-story>section{border-color:#d8c99a40;background:transparent;box-shadow:none}
+.garden-site .sim-story{padding:18px 0 10px;margin-block:8px 12px;border:0;border-top:1px solid #d5c68b42;border-radius:0}
+.garden-site .simulation-panel .sim-story h3{font:20px/1.5 var(--serif);color:#fff2d8;letter-spacing:.05em}
+.garden-site .simulation-panel .sim-note,.garden-site .simulation-panel .sim-story p.sim-note{font-size:13px;line-height:1.75;letter-spacing:.035em;color:#c2c7b9}
+.garden-site .simulation-panel :is(textarea,input,select){font-size:15px;line-height:1.7;border-color:#d9c89653;background:#081e224d;border-radius:3px;color:var(--text)}
+.garden-site .simulation-panel select option{background:#143238}
+.garden-site .simulation-panel :is(textarea,input,select):focus-visible{outline:1px solid #e3c388;outline-offset:0}
+.garden-site .simulation-panel label{line-height:1.6}
+.garden-site .sim-options{border-top-color:#eed8a74a}
+.garden-site .simulation-panel .sim-auto-option{line-height:1.5}
+.garden-site .sim-story .sim-narrative{font:17px/2.08 var(--serif)}
+.garden-site .simulation-panel.expanded .sim-story .sim-narrative{font-size:19px}
+.garden-site .sim-scroll .sim-branch-hero{background:#d6c7910d;border-color:#dec4894a}
+.garden-site .sim-scroll .sim-branch-premise{font:18px/1.68 var(--serif);letter-spacing:.05em}
+.garden-site .simulation-panel .story-prelude{margin:0 0 7px;padding:0;background:none;border:0}
+.story-prelude header,.try-fiction>div,.try-fiction>div>div,.story-prelude header button{display:flex;align-items:center;gap:8px}
+.garden-site .story-prelude h3{font:19px/1.5 var(--serif);margin:0;letter-spacing:.11em}
+.garden-site .story-prelude header{justify-content:space-between;margin-bottom:8px}
+.garden-site .story-prelude header button{min-height:34px;margin-right:-4px;color:#f1cf97;font-size:13px;gap:4px}
+.story-strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.garden-site .story-strips button{position:relative;text-align:left;color:#fff3d8;border:1px solid #dbbf8d66;border-radius:3px;isolation:isolate;min-height:104px;aspect-ratio:1.29;padding:0;overflow:hidden;align-self:stretch}
+.story-strips img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;display:block;object-fit:cover;transition:transform .28s;object-position:center 35%}
+.story-strips button::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#071a20ef,#071d2496 37%,transparent 77%)}
+.story-strips button span{position:absolute;bottom:11px;left:12px;right:4px;font:clamp(16px,1.14vw,20px)/1.35 var(--serif);letter-spacing:.12em;text-shadow:0 1px 4px #031413b0}
+.story-strips button small{display:block;font:12px/1.5 system-ui;margin-bottom:3px;letter-spacing:.08em;color:#fce0aa}
+.story-strips button:hover{border-color:#f6d294}
+.story-strips button:hover img{transform:scale(1.065)}
+@media(prefers-reduced-motion:reduce){.story-strips button:hover img{transform:none}}
+.garden-site .story-prelude>p{margin:9px 0 0;padding:0;font-size:12px;line-height:1.75;color:#d3cebd}
+.garden-site .simulation-panel .unlock-online{font-size:13px;letter-spacing:.03em;color:#f3d19a;display:flex;gap:8px;align-items:center;padding:5px 0;min-height:37px;max-width:max-content;background:none;border:0}
+.garden-site .simulation-panel .unlock-online:hover{color:white}
+.garden-site .try-fiction{padding:10px 18px;background:radial-gradient(at 96% 0%,#dae0c6,transparent 53%),#f4e9d1;color:#29403d;overflow:hidden;border:1px solid #d8bb83;border-radius:3px;box-shadow:inset 0 0 0 4px #f5f0db55,inset 0 0 0 5px #a2824938;margin:0 0 20px}
+.garden-site .try-fiction>div:first-child>span{font:19px/1.4 var(--serif);letter-spacing:.08em;color:#7e3227}
+.try-fiction>div small{font:11px/1.5 system-ui;letter-spacing:.08em;color:#64583f}
+.garden-site .try-fiction button{display:flex;align-items:center;justify-content:center;color:#3a5148;border:0;gap:6px;padding:0;min-height:34px}
+.garden-site .try-fiction>div>div{margin-left:auto;font:12px/1.3 system-ui;gap:2px}
+.garden-site .try-fiction>div>div button{padding:2px 6px;min-width:28px}
+.garden-site .try-fiction button:hover{color:#7b301d;background:#957a4222}
+.garden-site .try-fiction button:focus-visible{outline:2px solid #8e532e;outline-offset:1px}
+.garden-site .try-fiction button.try-this{margin:6px 0 0;gap:16px;text-align:left;justify-content:space-between;min-height:80px;width:100%;padding:12px 17px 13px;color:#ffefd4;border-radius:2px;background:linear-gradient(108deg,#254f4b,#163938)}
+.try-this small{font:12px/1.5 system-ui;color:#efcf93;display:block;margin-bottom:5px;letter-spacing:.08em}
+.try-this strong{font:clamp(17px,1.44vw,22px)/1.4 var(--serif);letter-spacing:.06em}
+.garden-site .try-fiction button.try-this:hover{background:#1a3533}
+.try-this svg{color:#f5d493;margin-right:6px}
+.garden-site .try-fiction>div:last-child{justify-content:space-between;font-size:12px;letter-spacing:.03em;color:#584f38;margin-top:4px}
+.garden-site .try-fiction>div:last-child button{font-size:13px;padding:2px 6px;color:#793f2a}
+.garden-site .if-fork-map{padding:6px 0 12px;font-size:13px}
+.garden-site .simulation-panel .sim-if{margin:16px 0 0}
+.garden-site .simulation-panel .sim-if label{font:22px/1.4 var(--serif);margin-bottom:12px}
+.garden-site .simulation-panel .sim-if textarea{padding:13px 14px;font:16px/1.8 var(--serif);min-height:106px}
+.garden-site .simulation-panel .sim-branch-button{justify-content:center;gap:12px;padding:12px 18px;letter-spacing:.09em;font:16px var(--serif);background:#9f412f;border:1px solid #deb67a;border-radius:3px;color:#fff2d8}
+.garden-site .sim-examples-disclosure summary{font-size:13px}
+.garden-site .sim-stage-person{padding:12px 17px;background:linear-gradient(100deg,#10282def,#173336e3);border:1px solid var(--edge);border-radius:3px}
+.garden-site .sim-stage-person h2{font:23px/1.35 var(--serif);letter-spacing:.1em}
+.garden-site .sim-stage-person h2 span{font:13px system-ui;letter-spacing:.05em;color:#e3c995}
+.garden-site .sim-stage:not(.immersive) .sim-stage-roster{left:20px;background:var(--hud);padding:4px;gap:4px;border-radius:3px;border:1px solid var(--edge)}
+.garden-site .sim-stage-roster button{padding:4px 11px 4px 6px;min-height:44px;border-radius:2px;color:#fff1d6;font:15px/1.3 var(--serif);letter-spacing:.06em}
+.garden-site .sim-stage-roster button[aria-pressed=true]{background:#3b5b51;box-shadow:inset 0 -2px #d6b77b}
+.garden-site .sim-stage-roster img{width:31px;height:34px}
+.garden-site .sim-stage-book{background:var(--hud);border-color:var(--edge)}
+.garden-site .sim-stage-views.action-disclosure{background:var(--hud);border-color:var(--edge);border-radius:3px}
+.playbill .story-doors,.court-performance .field-again{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px}
+.playbill .story-doors{margin:10px 0 16px}
+.playbill .story-doors button{font-size:13px;display:flex;align-items:center;gap:7px;min-height:40px;padding:4px 11px;letter-spacing:.04em;background:#d3bea838;border:1px solid #ad835638;color:#304945;border-radius:2px}
+.playbill .story-doors button:hover{background:#d3bea86e}
+.court-performance .field-again{padding-top:6px;margin-top:9px;border-top:1px solid #806b473d}
+.court-performance .field-note .field-again button{font:15px/1.5 var(--serif);color:#6f3327;justify-content:flex-start;width:100%;text-align:left;padding-inline:3px}
+.field-again button svg:last-child{margin-left:auto}
+
+@media(max-width:1050px) and (min-width:761px){
+ .garden-site .simulation-panel:not(.expanded){width:clamp(368px,45vw,465px)}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-roster{left:10px;max-width:calc(100% - 130px);gap:2px}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-roster button{padding:6px;font-size:14px}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-roster img{display:none}
+}
+@media(max-width:760px) and (min-height:511px){
+ .garden-site.simulation-open .workspace{flex-direction:column}
+ .garden-site .simulation-panel:not(.expanded){width:100%;height:59%;max-height:none;border-top:1px solid #ccae75aa;border-left:none}
+ .garden-site .sim-heading{min-height:47px;padding:7px 14px}
+ .garden-site .sim-heading h2{font-size:21px}
+ .garden-site .simulation-panel .sim-primary-dock{padding:0 13px 9px}
+ .garden-site .simulation-panel .sim-primary{min-height:42px;font-size:15px}
+ .garden-site .simulation-panel .sim-scroll{padding:9px 15px max(32px,env(safe-area-inset-bottom));scrollbar-gutter:auto}
+ .garden-site .sim-tabs{margin-bottom:11px}
+ .garden-site .sim-tabs>button,.garden-site .sim-tabs summary{padding-inline:7px;font-size:14px;letter-spacing:.03em}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-roster{display:flex;gap:2px;left:10px;top:10px;flex-wrap:nowrap;max-width:calc(100% - 123px);padding:2px}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-roster button{padding:0;min-height:32px;min-width:33px;width:auto;max-width:46px;flex:1;overflow:hidden;font-size:0;gap:0}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-roster img{display:block;width:33px;height:33px;object-fit:contain}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-person{padding:5px 12px;min-height:38px;gap:6px}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-person h2{font-size:17px;white-space:nowrap}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-person h2 span{margin-left:8px;display:inline;font-size:12px}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-bottom{inset:auto auto 9px 10px;width:max-content;max-width:calc(100% - 22px)}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-dialogue,.garden-site .sim-stage:not(.immersive) .sim-stage-person p{display:none}
+ .garden-site .try-fiction{padding:10px 13px;margin-bottom:12px}
+ .garden-site .try-fiction>div{gap:4px}
+ .garden-site .try-fiction>div:first-child>span{font-size:16px}
+ .try-fiction>div small{letter-spacing:0}
+ .garden-site .try-fiction button.try-this{padding-inline:12px}
+ .garden-site .if-fork-map{padding:6px 2px}
+ .garden-site .simulation-panel .sim-if{margin-top:11px}
+ .garden-site .simulation-panel .sim-if label{font-size:18px;margin:4px 0 8px}
+ .garden-site .simulation-panel .sim-if textarea{font-size:16px;padding:8px 11px}
+ .garden-site .simulation-panel .sim-scroll input{font-size:16px}
+}
+@media(max-width:490px){
+ .garden-site .story-strips{gap:5px}
+ .garden-site .story-strips button{min-height:103px;aspect-ratio:auto}
+ .story-strips button span{left:7px;bottom:9px;font-size:15px;letter-spacing:.03em}
+ .story-strips button small{font-size:11px}
+ .garden-site .story-prelude h3{font-size:17px}
+ .garden-site .sim-tabs>button,.garden-site .sim-tabs summary{font-size:13px;padding-inline:3px}
+ .garden-site .sim-story article .sim-narrative{font-size:16px;letter-spacing:.04em}
+ .garden-site .sim-stage.immersive .sim-stage-roster button{font-size:13px;padding-inline:6px}
+}
+@media(max-width:359px){
+ .try-fiction>div small{display:none}
+ .try-fiction .try-this small{display:block}
+ .try-this strong{font-size:16px}
+ .story-strips button span{font-size:14px;left:6px}
+}
+@media(max-height:510px){
+ .garden-site .simulation-panel:not(.expanded){width:clamp(310px,46vw,438px)}
+ .garden-site .sim-heading{min-height:42px;padding:3px 12px}
+ .garden-site .sim-heading h2{font-size:18px}
+ .garden-site .simulation-panel .sim-primary-dock{padding:0 12px 4px}
+ .garden-site .simulation-panel .sim-scroll{padding:8px 12px 27px}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-person{min-height:38px;padding:3px 8px}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-person h2{font-size:16px}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-person h2 span{display:inline;margin:0 0 0 10px}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-roster{display:none}
+ .garden-site .sim-stage:not(.immersive) .sim-stage-bottom{bottom:7px;left:7px;right:7px}
+}

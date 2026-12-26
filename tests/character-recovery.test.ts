@@ -1,6 +1,6 @@
 import {act,createElement,Fragment} from 'react';
 import {createRoot,extend} from '@react-three/fiber';
-import {Group,Scene} from 'three';
+import {Group,Mesh,PlaneGeometry,Scene,ShaderMaterial} from 'three';
 import {afterEach,expect,it,vi} from 'vitest';
 import {useCharacterRecovery,pendingCharacter,reportCharacterFailure} from '../src/scene/characterRecovery';
 import GardenCharacter from '../src/scene/GardenCharacter';
@@ -43,7 +43,9 @@ afterEach(()=>{
 // Actual React/Suspense and R3F reconciliation with an inert renderer.
 // The two loaders below control only when a rig becomes available.
 async function mount(ids:('daiyu'|'baoyu')[]=['daiyu']){
-  extend({Group});
+  // Register the same primitives as the live character, including its
+  // projected shadow. A missing primitive triggers the load boundary.
+  extend({Group,Mesh,PlaneGeometry,ShaderMaterial});
   vi.spyOn(console,'error').mockImplementation(()=>{});
   const scene=new Scene();
   const root=createRoot({} as HTMLCanvasElement);
@@ -74,6 +76,7 @@ it('keeps the base character during a stalled or failed portrait, a retry and a 
   const {find,stop}=await mount();
   try{
     await vi.waitFor(()=>expect(find('low')?.visible).toBe(true));
+    expect(find('walking-shadow')).toBeInstanceOf(Mesh);
     useSimulation.setState({cameraMode:'portrait'});
     await vi.waitFor(()=>expect(suspended).toBe(pending));
     expect(find('low')?.visible).toBe(true);
@@ -93,6 +96,7 @@ it('keeps the base character during a stalled or failed portrait, a retry and a 
     expect(find('low')?.visible).toBe(true);
     failed=false;pending=null;finish();
     await vi.waitFor(()=>expect(find('high')?.visible).toBe(true));
+    expect(find('walking-shadow')).toBeInstanceOf(Mesh);
     expect(notice()).toBeUndefined();
     expect(find('low')).toBeUndefined();
   }finally{stop()}

@@ -1,3 +1,4 @@
+import {showAccess} from './AccessGate';
 import {GitBranch, Pause, Play, StepForward} from 'lucide-react';
 import {canContinue} from '../simulation/readingLimit';
 import {useGarden} from '../state/store';
@@ -15,7 +16,7 @@ export function SimulationRunControls({compact = false}: {compact?: boolean}) {
   const branch=s.journal?.active==='if'?currentBranch(s.journal):null,origin=branch?branchOrigin(branch):null;
   const firstIf=!!branch&&(currentWorld(s.journal!).continuation?.sequence??0)===(origin?.sequence??0);
   return <div className={'sim-run-controls ' + (compact ? 'compact' : '')}>
-    <button className="sim-primary" disabled={busy||complete||beyond} onClick={() => { useSimulation.setState({automatic: false}); void s.next(); }}><StepForward size={16}/>{complete?'本版本已演绎完毕':needsNewScene?'请从画卷重新入局':beyond?'已到阅读进度':branch?(firstIf?'推演这个如果':'继续分支故事'):playback?`演绎第${chapter}回`:compact ? '自由续演' : '推演下一段故事'}</button>
+    <button className="sim-primary" disabled={busy||complete||beyond} onClick={() => { useSimulation.setState({automatic: false}); if(!s.accessToken&&!s.immersive)showAccess();else void s.next(); }}><StepForward size={16}/>{complete?'本版本已演绎完毕':needsNewScene?'请从画卷重新入局':beyond?'已到阅读进度':branch?(firstIf?'推演这个如果':'继续分支故事'):playback?`演绎第${chapter}回`:compact ? '自由续演' : '推演下一段故事'}</button>
     {busy && s.phase === 'executing' ? <button onClick={s.pause}>{s.paused ? <Play size={15}/> : <Pause size={15}/>}<span>{s.paused ? '继续本步' : '暂停'}</span></button> : !busy && !branch && <button onClick={() => useSimulation.setState({ifComposerOpen:true,automatic:false,immersive:false,recordView:'events'})}><GitBranch size={15}/><span>开启 IF 分支</span></button>}
   </div>;
 }

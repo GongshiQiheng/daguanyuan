@@ -1,4 +1,4 @@
-import {Vector2,Vector3,type Matrix4,type Group,type Object3D} from 'three';
+import {Vector2,Vector3,type Matrix4,type Object3D} from 'three';
 import type {Rig} from './rig';
 
 // The garden's sun shadow atlas covers buildings and remains still while
@@ -10,9 +10,9 @@ export function actorShadow(anchor:Matrix4,night:boolean,atGate:boolean){
   const middle=new Vector3();
   const joints=Array.from({length:9},()=>new Vector3());
   const uniforms={joints:{value:joints},density:{value:night?.255:.401},slope:{value:slope}};
-  const update=(rig:Rig,holder:Group)=>{
+  const update=(rig:Rig,holder:Object3D,walking=false)=>{
     holder.getWorldPosition(middle);
-    middle.y=floor+.006;
+    middle.y=walking?middle.y+.012:floor+.006;
     middle.x+=.64*slope.x;middle.z+=.64*slope.y;
     const point=(i:number,part:Object3D,y=0,z=0)=>{
       const q=part.localToWorld(joints[i].set(0,y,z)).sub(middle);
@@ -39,6 +39,13 @@ uniform vec3 joints[9];
 uniform float density;
 uniform vec2 slope;
 varying vec2 p;
+#ifdef PLANTED_SHOES
+uniform vec3 feet[2];
+float shoe(vec3 foot){
+  float d=length(p-foot.xz);
+  return (1.-smoothstep(.028,.172+.45*foot.y,d))*(1.-smoothstep(.0,.135,foot.y));
+}
+#endif
 float segment(vec3 a,vec3 b,float r0,float r1){
   vec2 pa=p-a.xz-a.y*slope;
   vec2 dir=b.xz-a.xz+(b.y-a.y)*slope;
@@ -59,6 +66,10 @@ void main(){
   shape=max(shape,segment(joints[7],joints[8],.112,.039));
   float close=1.-smoothstep(.041,.494,length((p-joints[0].xz)*vec2(1.,1.16)));
   float alpha=shape*density+.467*close*close;
+  #ifdef PLANTED_SHOES
+    float contact=max(shoe(feet[0]),shoe(feet[1]));
+    alpha=shape*density+.282*close*close+.293*contact;
+  #endif
   if(alpha<.002)discard;
   gl_FragColor=vec4(.043,.045,.049,alpha);
 }

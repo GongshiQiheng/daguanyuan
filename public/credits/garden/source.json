@@ -1,0 +1,11 @@
+{
+  "font": "mashanzheng",
+  "original": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/mashanzheng/MaShanZheng-Regular.ttf",
+  "sha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+  "license": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/mashanzheng/OFL.txt",
+  "licenseSHA256": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08",
+  "subset": "src/assets/garden-titles.woff2",
+  "weight": null,
+  "subsetSHA256": "cc09108a05ecbac28529ffebb5b0fa456fb854c5f45e44cf17b06a5f54887b8b",
+  "codepoints": 59
+}

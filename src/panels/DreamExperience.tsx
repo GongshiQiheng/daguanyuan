@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {ArrowRight, BookOpen, Download, Heart, ImagePlus, LoaderCircle, RefreshCw, X} from 'lucide-react';
-import {useDreams, downloadDream} from '../dreams/store';
+import {useDreams, downloadDream, hasDreamAlbum} from '../dreams/store';
 import {captureMoment} from '../dreams/moments';
 import type {ArtMoment, DreamEntry} from '../dreams/types';
 import {useGarden} from '../state/store';
@@ -48,7 +48,7 @@ function Workshop({moment}: {moment: ArtMoment}) {
         <p className="sim-note">使用页面顶部已解锁的访问口令。</p>
         <small>仅将这一幕的文字与本站画法、人物和空间参考发送给生图服务。</small>
         <label className="dream-auto"><input type="checkbox" checked={d.automatic} onChange={e => d.setAutomatic(e.target.checked)}/>后续关键剧情自动作画并收藏</label>
-        {!d.config?.configured && <p className="dream-error">{d.config?.error || '生图服务暂不可用，剧情记录与现有画册可以继续使用。'}</p>}
+        {!d.initialized&&!d.config?<p role="status">正在连接画册…</p>:!d.config?.configured&&<p className="dream-error">{d.config?.error || '生图服务暂不可用，剧情记录与现有画册可以继续使用。'}</p>}
         {d.error && <p className="dream-error" role="alert">{d.error}</p>}
         <button className="dream-create" disabled={d.busy || !d.config?.configured}>{d.busy ? <LoaderCircle size={18} className="dream-working"/> : <ImagePlus size={18}/>}{d.retrying ? '继续这幅画作' : '绘制这一幅'}</button>
         <p className="dream-cost">同一剧情与画意只提交一次。绘制期间可继续游园，完成后收入梦藏。{d.config?.configured && `今日本站还可作画 ${d.config.remaining} 次。`}</p>
@@ -68,7 +68,8 @@ function Album() {
     <div className="dream-album-summary"><span>已收 {finished} 幅</span><p>{garden.spoilerLimit !== null ? `已隐藏第${garden.spoilerLimit}回以后的画作。` : '书中一幕、一念生枝、人物心声与同席相逢，都会留下不同的画。'}</p></div>
     {d.notice && <p className="dream-error" role="status">{d.notice}</p>}{d.error && <p className="dream-error" role="alert">{d.error}</p>}
     <div className="dream-shelf">{entries.map(entry => <Painting key={entry.job.id} entry={entry}/>)}
-      {!entries.length && <div className="dream-empty"><BookOpen size={36}/><h3>{favorites ? '珍藏尚待落印' : '空白的一页，等你入梦'}</h3><p>{favorites ? '在喜欢的画作旁轻点心形，就能在这里重逢。' : '走进一幕剧情，作出自己的选择。为它作画之后，这里会留下你的版本、人物与那一刻的心事。'}</p><button onClick={close}>回园寻一刻 <ArrowRight size={17}/></button></div>}
+      {!entries.length&&!d.initialized&&<p role="status">正在整理画册…</p>}
+      {!entries.length&&d.initialized&&<div className="dream-empty"><BookOpen size={36}/><h3>{favorites ? '珍藏尚待落印' : '空白的一页，等你入梦'}</h3><p>{favorites ? '在喜欢的画作旁轻点心形，就能在这里重逢。' : '走进一幕剧情，作出自己的选择。为它作画之后，这里会留下你的版本、人物与那一刻的心事。'}</p><button onClick={close}>回园寻一刻 <ArrowRight size={17}/></button></div>}
     </div><footer>画作保存在本机画册，并可下载原图与剧情记录。收藏不会改变故事走向；AI画面属于艺术演绎。</footer>
   </dialog>;
 }
@@ -99,7 +100,17 @@ function dreamNode(entry: DreamEntry, baseline: StoryNode): StoryNode {
 }
 export default function DreamExperience() {
   const d = useDreams(), s = useSimulation(), garden = useGarden();
-  useEffect(() => {void useDreams.getState().initialize();}, []);
+  const requested=s.open||s.libraryOpen||d.collectionOpen||d.workshopOpen||!!d.candidate;
+  useEffect(() => {
+    if(d.initialized)return;
+    const load=()=>{void useDreams.getState().initialize()};
+    if(requested){load();return;}
+    if(!hasDreamAlbum())return;
+    // Let the first visible frame through. The upper bound also works for
+    // the paper garden and for a direct chapter link without a 3D canvas.
+    const timer=window.setTimeout(load,garden.loaded?800:12000);
+    return ()=>window.clearTimeout(timer);
+  }, [requested,garden.loaded,d.initialized]);
   useEffect(() => {useDreams.setState({accessToken: s.accessToken});}, [s.accessToken]);
   const entry = d.entries.find(e => e.job.id === d.viewing && e.image && (garden.spoilerLimit === null || e.job.moment.chapter <= garden.spoilerLimit)), baseline = garden.data?.editionCatalog?.nodes[0];
   return createPortal(<>{d.collectionOpen && <Album/>}{d.workshopOpen && d.candidate && <Workshop key={d.candidate.snapshotId} moment={d.candidate}/>}{entry && baseline && <MotionComic cue={{nodeId: entry.job.id, serial: 0, kind: 'story'}} node={dreamNode(entry, baseline)} painting={entry}/>}{!s.open && !s.libraryOpen && !s.comicCue && !d.collectionOpen && !d.workshopOpen && !entry && <div className="dream-toast"><DreamStatus/></div>}</>, document.body);

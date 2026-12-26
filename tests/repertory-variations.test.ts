@@ -5,6 +5,7 @@ import fiction from '../data/canon/repertory-variations.json';
 import {validateVariations} from '../scripts/validate-repertory-variations.mjs';
 import type {Repertory,RepertoryScene,Variation} from '../src/repertory/data';
 import {allowedRepertory} from '../src/repertory/reading';
+import {rememberEnding,compareEndings} from '../src/repertory/TrialEcho';
 import {variationFor} from '../src/repertory/Variations';
 import {stagePlan,propState,viewAt} from '../src/repertory/director';
 import {answerContacts,boltAt} from '../src/repertory/alternateDoor';
@@ -19,18 +20,52 @@ const v=fiction.variations as Variation[];
 const scene=(i:number)=>book.scenes.find(s=>s.id===v[i].sceneId)!;
 
 describe('separate local variations',()=>{
-  it('publishes three explicit forks outside the book and honours progress',()=>{
-    expect(validateVariations(fiction,catalogue)).toEqual({forks:3,alternatives:6,beats:18});
+  it('shows the difference only after both endings from the same reviewed fork',()=>{
+    for(const original of v){
+      const fork=structuredClone(original);
+      const [left,right]=fork.options;
+      const initial=new Set<string>();
+      const first=rememberEnding(initial,fork,left);
+      expect(rememberEnding(first,fork,left)).toBe(first);
+      expect(rememberEnding(first,fork,{...right})).toBe(first);
+      expect(compareEndings(first,fork)).toBeUndefined();
+      const completed=rememberEnding(first,original,original.options[1]);
+      expect(compareEndings(completed,fork)).toBe(fork.contrast);
+      expect(compareEndings(completed,{...fork,chapterSha256:'0'.repeat(64)})).toBeUndefined();
+      expect(initial.size).toBe(0);
+      for(const other of v)if(other!==original)expect(compareEndings(completed,other)).toBeUndefined();
+    }
+  });
+  it('publishes eleven explicit forks outside the book and honours each chapter boundary',()=>{
+    expect(validateVariations(fiction,catalogue)).toEqual({forks:11,alternatives:22,beats:66});
     expect(book.scenes.every(s=>s.beats.every(b=>!b.id.startsWith('if-')))).toBe(true);
-    expect(allowedRepertory(book,25).fiction?.variations).toEqual([]);
-    expect(allowedRepertory(book,26).fiction?.variations).toEqual([v[0]]);
-    expect(allowedRepertory(book,47).fiction?.variations).toHaveLength(2);
-    expect(allowedRepertory(book,48).fiction?.variations).toEqual(v);
+    expect(allowedRepertory(book,17).fiction?.variations).toEqual([]);
+    expect(allowedRepertory(book,76).fiction?.variations).toEqual(v);
     for(const [i,fork] of v.entries()){
       expect(variationFor(book,scene(i))).toBe(fork);
+      const chapter=scene(i).chapter;
+      const before=allowedRepertory(book,chapter-1),at=allowedRepertory(book,chapter);
+      expect(variationFor(before,scene(i))).toBeUndefined();
+      expect(variationFor(at,scene(i))).toBe(fork);
+      const models=new Set(at.characters.filter(c=>c.modelId).map(c=>c.id));
+      for(const o of fork.options)for(const b of o.beats){
+        expect(stagePlan(scene(i),b,models,true)?.visible).toEqual(b.actors);
+      }
       expect(variationFor(book,{...scene(i),chapterSha256:'f'.repeat(64)})).toBeUndefined();
       expect(variationFor(book,{...scene(i),id:'saved.original80.if.example.4'})).toBeUndefined();
     }
+  });
+  it('keeps each new exchange between the same two performers with an assigned response',()=>{
+    const bad=(edit:(v:Variation)=>void)=>{
+      const copy=structuredClone(fiction);
+      edit(copy.variations.find(f=>f.sceneId==='original80.076.tea') as Variation);
+      expect(()=>validateVariations(copy,book)).toThrow();
+    };
+    bad(s=>s.options[0].beats.pop());
+    bad(s=>s.options[0].beats[1].actors[1].cue='talk');
+    bad(s=>s.options[0].beats[0].actors[1].slot='inner');
+    bad(s=>s.options[0].beats[0].actors[1]=s.options[1].beats[0].actors[1]);
+    bad(s=>s.options[0].beats[0].voices.push('original80.076.tea'));
   });
   it('refuses dialogue disguised as source text, offstage actors, mixed sides, commands or moved cuts',()=>{
     const bad=(edit:(v:Variation)=>void)=>{

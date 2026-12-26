@@ -73,3 +73,4 @@ output/** -text
 # Preserve verbatim upstream text and its verified digest.
 /assets/demo/fonts/mashanzheng-OFL.txt whitespace=-blank-at-eol
 /assets/demo/fonts/hanaminb-OFL.txt whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/public/credits/garden/mashanzheng-OFL.txt whitespace=-blank-at-eol

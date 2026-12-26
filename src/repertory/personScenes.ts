@@ -1,6 +1,6 @@
 import {cardFor} from '../../server/ensemble.mjs';
 import type {Repertory,RepertoryScene} from './data';
-import {stagePlan} from './director';
+import {stagePlan} from './stagePlan';
 
 export const personLabels={
   visible:'入画',

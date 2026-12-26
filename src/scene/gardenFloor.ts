@@ -70,7 +70,7 @@ const shoreline=`
   float grass=smoothstep(.53,.79,.37*lump+.38*mottle+.25*fibre+wet*.41);
   vec3 turf=vec3(.089,.112,.055)*(.41+.67*mottle+.34*grit+.54*fibre);
   vec3 sand=vec3(.233,.199,.124)*(.38+.41*grit+.32*fibre+.24*lump);
-  diffuseColor.rgb=mix(sand,turf,grass)*(.962-.72*wet);
+  diffuseColor.rgb=mix(sand,turf,grass)*(.946-.53*wet);
   diffuseColor.a=smoothstep(4.24,4.96,p.y)*(1.-smoothstep(8.,9.,abs(p.x)))*
     (1.-smoothstep(6.62,7.12,nearShore));
 `;
@@ -85,8 +85,10 @@ export function gardenFloor(id:string){
   vec2 p=vBorder.xz-vec2(${origin});
   float mottle=grainAt(p*2.37);
   float lump=grainAt(p*7.12+.52*mottle);
-  float fibre=grainAt(p*38.+lump*.74);
-  float grit=grainAt(p*86.1+fibre*.42);
+  vec2 grainSize=fwidth(p);
+  float pixel=max(grainSize.x,grainSize.y);
+  float fibre=mix(.5,grainAt(p*38.+lump*.74),1.-smoothstep(.011,.033,pixel));
+  float grit=mix(.5,grainAt(p*86.1+fibre*.42),1.-smoothstep(.003,.013,pixel));
   ${site?bamboo:shoreline}
   `;
   // Set roughness before calculating lighting. Keep the near layer below

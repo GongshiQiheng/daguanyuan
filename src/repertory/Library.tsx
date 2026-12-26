@@ -8,7 +8,7 @@ import {matchesScene} from './reading';
 import type {StageScene} from './saved';
 import {costume} from './staging';
 import {wardrobe} from './wardrobe';
-import {canPerform} from './director';
+import {canPerform} from './stagePlan';
 import {RenderGuard} from './RenderGuard';
 import {continuationEntry,personLabels,personScenes,type PersonRole,type PersonScene} from './personScenes';
 import './personScenes.css';

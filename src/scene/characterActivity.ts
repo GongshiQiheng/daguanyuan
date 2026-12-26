@@ -1,6 +1,11 @@
 import {MathUtils, Object3D, Vector3} from 'three';
 import {reach, morph, type Rig} from '../repertory/rig';
+import {manner} from '../repertory/actorDelivery';
+import {freeHands} from '../repertory/actorHands';
+import {swingHem} from '../repertory/pairedCostume';
+import {resetStudyHands} from '../repertory/visitBambooHands';
 import {applyHandPose} from './characterHands';
+import {restHands} from './characterRest';
 
 export type ActivityProps = {book:Object3D|null; board:Object3D|null; brush:Object3D|null; cup:Object3D|null};
 
@@ -61,7 +66,8 @@ function lookAtPage(rig:Rig,page:Object3D,focus:Vector3,breath:number){
 
 // Hands, paper and pen use a single local frame. A courtyard action can
 // take place anywhere, so the support is carried with the actor.
-export function performActivity(rig:Rig,props:ActivityProps,pose:string,t:number,motion:boolean,phase:number){
+export function performActivity(rig:Rig,props:ActivityProps,pose:string,t:number,motion:boolean,phase:number,id?:string){
+  resetStudyHands(rig);
   const {book,board,brush,cup}=props;
   const stride=motion&&pose==='move'?Math.sin(8*t):0;
   const breath=motion?Math.sin(t*1.96+phase):0;
@@ -77,6 +83,7 @@ export function performActivity(rig:Rig,props:ActivityProps,pose:string,t:number
     for(const eye of [rig.leftEye,rig.rightEye])if(eye)eye.rotation.set(.006*breath,.043*glance,0);
   }
   rig.skirt.rotation.x=.014*Math.abs(stride);
+  swingHem(rig.skirt,rig.leftArm.position.y);
   rig.leftLeg.rotation.x=stride*.14;
   rig.rightLeg.rotation.x=-stride*.14;
   for(const name of ['leftArm','rightArm','leftForearm','rightForearm','leftHand','rightHand'])
@@ -112,11 +119,19 @@ export function performActivity(rig:Rig,props:ActivityProps,pose:string,t:number
     grip('left',cup,-.021,-.063,0,.48);
     grip('right',cup,.071,-.007,.005,.71);
   } else if(pose!=='move'){
-    grip('left',rig.body,.018,y-.345,.213,.29,rest?.83:.96);
-    if(talk){
-      const gesture=motion?.5+.5*Math.sin(t*2.28):.5;
-      grip('right',rig.body,.203,y-.298+.128*gesture,.312+.094*gesture,.17);
-    }else grip('right',rig.body,-.015,y-.304,.253,.29,rest?.85:.93);
+    const note=id?manner(id):undefined;
+    const shift=(note?.tilt??0)*.71,rise=(note?.chin??0)*.88;
+    rig.head.rotation.x+=rise;
+    rig.head.rotation.z+=shift;
+    rig.body.rotation.y-=shift*1.34;
+    const gesture=motion?.5+.5*Math.sin(t*(note?.pace??3.8)*.61+(note?.beat??0)):.5;
+    const lower=id==='baoyu'&&!talk?(pose==='listen'?.76:.937)+.045*breath:0;
+    const composed=!talk&&id&&restHands(rig,id,breath);
+    if(!composed&&(!id||!freeHands(rig,id,talk?.41+.54*gesture:0,breath,1,lower))){
+      grip('left',rig.body,.018,y-.345,.213,.29,rest?.83:.96);
+      if(talk)grip('right',rig.body,.203,y-.298+.128*gesture,.312+.094*gesture,.17);
+      else grip('right',rig.body,-.015,y-.304,.253,.29,rest?.85:.93);
+    }
   }
   for (const limb of ['leftArm','rightArm','leftForearm','rightForearm'])
     rig['cloth_'+limb]?.quaternion.copy(rig[limb].quaternion);

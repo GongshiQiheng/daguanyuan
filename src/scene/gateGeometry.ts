@@ -1,4 +1,5 @@
 import {BufferGeometry,Color,Float32BufferAttribute,Uint8BufferAttribute,Vector3} from 'three';
+import {arrivalLights,arrivalSide,grottoLantern} from './arrivalLights.ts';
 
 type Point = [number, number, number];
 type Pair = [number, number];
@@ -221,14 +222,14 @@ function landscape(g:Carving,low:boolean){
 function osmanthus(g:Carving,x:number,low:boolean,buds:Point[]){
   const z=13.2;
   const at=(dx:number,y:number,dz:number):Point=>[x+dx,floor+y,z+dz];
-  const n=low?10:16;
+  const n=low?12:22;
   // Terraced foot, celadon bowl, lip, soil.
   for(const [y,r,h,t,color] of [[0,.67,.07,.61,slate],[.07,.57,.16,.56,0x8e9a8f],[.16,.44,.24,.42,slate],
     [.24,.41,.38,.569,0x65918a],[.38,.569,.84,.721,0x759990],[.84,.721,.91,.72,warm],
     [.91,.72,.968,.755,0x466867],[.968,.755,1.045,.763,0x79a098],[1.045,.667,1.063,.637,0x534836]]){
     g.spindle(at(0,y,0),at(0,h,0),r,t,n,color);
   }
-  if(!low){
+  {
     // Pale petals follow the facets of the bowl.
     for(let i=0;i<n;i++){
       const petal=(a:number,y:number):Point=>{
@@ -236,8 +237,17 @@ function osmanthus(g:Carving,x:number,low:boolean,buds:Point[]){
         return at(r*Math.cos(a),y,r*Math.sin(a));
       };
       const a=tau*(i+.5)/n;
-      g.quad(petal(a,.404),petal(a+.127,.61),petal(a,.79),petal(a-.127,.61),pale,.91);
+      const turn=tau*.41/n;
+      g.quad(petal(a,.404),petal(a+turn,.61),petal(a,.79),petal(a-turn,.61),pale,.91);
     }
+  }
+  const tufts=low?12:42;
+  for(let j=0;j<tufts;j++){
+    const a=tau*.382*j,d=.18+.34*g.random();
+    const tip=1.113+.118*g.random();
+    const atSoil=(t:number,r:number,y:number):Point=>at(r*Math.cos(t),y,r*Math.sin(t));
+    g.quad(atSoil(a,d,1.059),atSoil(a+.094,d+.04,1.091),atSoil(a+.11,d+.109,tip),
+      atSoil(a-.088,d+.04,1.092),j%3?0x486337:0x7d9144);
   }
   const sign=Math.sign(x);
   const neck=at(sign*.138,1.411,-.07),fork=at(-sign*.093,1.81,.043);
@@ -247,25 +257,37 @@ function osmanthus(g:Carving,x:number,low:boolean,buds:Point[]){
   const canopy=(center:Point,r:number)=>{
     const [cx,cy,cz]=center;
     const near=(a:number,t:number,h:number):Point=>[cx+r*t*Math.cos(a),cy+r*h,cz+r*t*Math.sin(a)];
-    const slices=low?6:10;
-    const color=cy>3?0x84934e:g.random()<.5?0x59764a:0x486946;
-    const base=g.point(near(0,0,-.574),0x345137);
+    const slices=low?6:9;
+    const color=cy>3?0x486032:g.random()<.5?0x314d35:0x395238;
+    const base=g.point(near(0,0,-.395),0x243c32);
     for(let i=0;i<slices;i++){
-      const a=tau*i/slices,t=.91+g.random()*.2;
-      g.point(near(a,t,-.23+g.random()*.34),color,.53+.3*g.random());
-      g.point(near(a+.12,t*.8,.25+g.random()*.26),color,.9+.32*g.random());
+      const a=tau*i/slices,t=.52+g.random()*.13;
+      g.point(near(a,t,-.19+g.random()*.23),color,.53+.3*g.random());
+      g.point(near(a+.12,t*.8,.15+g.random()*.17),color,.9+.32*g.random());
     }
-    const top=g.point(near(0,0,.694),0x9eac5b);
+    const top=g.point(near(0,0,.39),0x58723e);
     for(let i=0;i<slices;i++){
       const a=base+1+i*2,b=base+1+(i+1)%slices*2;
       g.indices.push(base,b,a,a,b,b+1,b+1,a+1,a,a+1,b+1,top);
     }
-    for(let i=0;i<(low?12:44);i++){
-      const angle=tau*g.random(),h=g.random()*.91-.29,t=Math.sqrt(1-1.4*h*h);
-      const a=near(angle,t*.64,h-.112),b=near(angle-.12,t*.958,h+.029);
-      const c=near(angle,t*(1.11+.16*g.random()),h+g.random()*.46-.165),d=near(angle+.14,t*.96,h+.051);
-      g.quad(a,b,c,d,h<.06?0x445f35:i%3?0x7c9049:0xa0ac59,.73+.38*g.random());
-      if(i%(low?4:6)===1)buds.push(near(angle,t*.976,h+.022));
+    // Folded sprays grow from inside the shaded crown to the outer edge.
+    // Alternate height and direction to leave small pockets of sky between.
+    const sprays=low?18:67;
+    for(let i=0;i<sprays;i++){
+      const angle=tau*.382*i+cx+.19*g.random(),h=(i+g.random())/sprays-.36,t=Math.sqrt(1-1.4*h*h);
+      const rise=h+.12*g.random(),radius=t*(.91+.28*g.random());
+      const origin=near(angle,t*.27,h*.36-.035);
+      const ridge=near(angle,radius*.71,rise+.053);
+      const width=(low?.21:.135)+.073*g.random();
+      const leaf=h<.06?0x305332:i%5===0?0x859b4d:i%2?0x57793f:0x416638;
+      const v=g.point(origin,leaf,.42);
+      g.point(near(angle-width,radius*.7,rise-.064),leaf,.74);
+      g.point(ridge,leaf,1.12);
+      g.point(near(angle+width,radius*.71,rise-.028),leaf,.87);
+      g.point(near(angle,radius,rise+g.random()*.35-.174),leaf,1.15);
+      g.indices.push(v,v+1,v+2,v,v+2,v+3,v+1,v+4,v+2,v+2,v+4,v+3);
+      if(!low&&i%6===1)g.spindle(center,ridge,.012,.006,3,0x564d33);
+      if(i%(low?6:9)===1)buds.push(near(angle,radius*.86,rise+.043));
     }
   };
   for(let i=0;i<10;i++){
@@ -298,4 +320,46 @@ export function gateGeometry(low:boolean){
     }
   }
   return {geometry:g.finish(),evergreen};
+}
+
+// Temporary lanterns for the acted scene. Gate-local coordinates, with feet
+// on the measured inner court (+.075) and a clear five-metre passage.
+export function processionGeometry(low:boolean){
+  const g=new Carving();
+  const sides=low?8:12;
+  for(const side of [-1,1])for(const row of arrivalLights){
+    const x=arrivalSide*side,z=row-137;
+    const lift=(y:number):Point=>[x,y,z];
+    const rod=(from:number,to:number,r:number,tip:number,paint:number,n=sides)=>
+      g.spindle(lift(from),lift(to),r,tip,n,paint);
+    rod(.075,.157,.31,.27,0x403a36);
+    rod(.157,.216,.252,.18,0xb88949);
+    rod(.216,.36,.164,.116,0x603528);
+    rod(.36,1.344,.061,.05,0x783323);
+    rod(1.316,1.4,.097,.22,0x85592e);
+    rod(1.4,1.472,.21,.206,0xd09a58);
+    rod(1.472,1.596,.173,.28,0xff953a);
+    rod(1.596,1.9,.28,.28,0xffdd8c);
+    rod(1.9,2.024,.28,.173,0xff953a);
+    rod(2.024,2.098,.207,.216,0xc77d32);
+    rod(2.098,2.178,.22,.056,0x673724);
+    rod(2.178,2.245,.049,.02,0xffbf67);
+    for(let i=0;i<sides;i+=2){
+      const a=tau*i/sides;
+      const at=(y:number):Point=>[x+.28*Math.cos(a),y,z+.28*Math.sin(a)];
+      g.spindle(at(1.586),at(1.91),.012,.012,3,0xba622a);
+    }
+  }
+  // A single hanging lamp on the stone shoulder, north of the aisle.
+  // Its bracket enters the rock in both tiers and the turn remains clear.
+  const [x,y,z]=grottoLantern;
+  const hanging=(t:number):Point=>[x,y+t,z-137];
+  g.spindle([x,2.83,z-138.45],hanging(.54),.03,.024,5,0x684030);
+  for(const [a,b,r,s,paint] of [
+   [.25,.54,.014,.014,0xc89158],[.2,.25,.141,.071,0x8f4c26],
+   [.1,.2,.193,.127,0xff993c],[-.1,.1,.193,.193,0xffdf86],
+   [-.2,-.1,.127,.193,0xff8d36],[-.23,-.2,.127,.129,0xb2612c],
+   [-.43,-.23,.039,.022,0xd23d23],
+  ])g.spindle(hanging(a),hanging(b),r,s,sides,paint);
+  return g.finish();
 }

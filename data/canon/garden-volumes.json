@@ -1,0 +1,569 @@
+{
+  "version": 1,
+  "reviewStatus": "staging_checked",
+  "kind": "reading_companion",
+  "note": "循迹提问与回看短评，为园中演出创作。正确判断依据所指原文，另一个选项是待辨的假设。题名、顺序、物件图记和转场属于导览编排。",
+  "volumes": [
+    {
+      "id": "inscription",
+      "title": "初入此园",
+      "lead": "山石挡在眼前。宝玉会怎样替曲径题名？",
+      "after": "从石后的一句旧诗，到省亲夜里的重重灯彩，园子有了名字，也有了看它的人。",
+      "steps": [
+        {
+          "sceneId": "original80.017.naming-path",
+          "beatId": "moment",
+          "seal": "题额",
+          "question": "宝玉想把什么写在山径上？",
+          "answer": "借来的一句旧诗",
+          "other": "刚写的一首新诗",
+          "insight": "先有山遮住正景，再有一个“幽”字引人往前。"
+        },
+        {
+          "sceneId": "original80.018.guide",
+          "beatId": "lead",
+          "seal": "宫灯",
+          "question": "元春起身时，命谁在前面引路？",
+          "answer": "宝玉",
+          "other": "贾政",
+          "insight": "先前跟着父亲试题匾额的人，如今走在姐姐的前面。"
+        }
+      ]
+    },
+    {
+      "id": "threshold",
+      "title": "隔门听声",
+      "lead": "一道门，一扇窗。为什么两次都有人误会黛玉？",
+      "after": "晴雯没听出黛玉的声音，小红又信了黛玉来过。门把人隔开，纸窗却挡不住话。",
+      "steps": [
+        {
+          "sceneId": "original80.026.closed-door",
+          "beatId": "reply-2",
+          "seal": "门闩",
+          "question": "晴雯第二次回绝时，听出门外是谁了吗？",
+          "answer": "还没听出来",
+          "other": "已认出是黛玉",
+          "insight": "黛玉听清了里面的笑语，晴雯却始终没听出她的声音。",
+          "readExcerpt": true
+        },
+        {
+          "sceneId": "original80.027.farewell",
+          "beatId": "part",
+          "seal": "花阴",
+          "question": "院门开了，黛玉为什么闪到一旁？",
+          "answer": "怕当众问话叫宝玉难堪",
+          "other": "已经和宝玉说开了",
+          "insight": "黛玉原本想问。她等到院门又关上，才转回身来。",
+          "readExcerpt": true
+        },
+        {
+          "sceneId": "original80.027.butterflies",
+          "beatId": "believe",
+          "seal": "蝶扇",
+          "question": "小红凭什么认定黛玉听见了私话？",
+          "answer": "信了宝钗的话",
+          "other": "隔窗亲眼看见了黛玉",
+          "insight": "宝钗隔窗唤的是“颦儿”。小红信以为真，其实黛玉并没在亭外。"
+        },
+        {
+          "sceneId": "original80.027.visitors",
+          "beatId": "moment",
+          "seal": "纸窗",
+          "question": "小红和坠儿为什么忽然改口说笑？",
+          "answer": "又有人上了亭子",
+          "other": "帕子的事已经说清了",
+          "insight": "新来的人一上亭，话头便断了。小红还惦着那番话会不会传出去。"
+        }
+      ]
+    },
+    {
+      "id": "linen",
+      "title": "两方旧帕",
+      "lead": "送帕的人一路不解，收帕的人却要掌灯。",
+      "after": "一样是帕子，栏边的是寻常起居，案上的却有了说不出口的心事。",
+      "steps": [
+        {
+          "sceneId": "original80.034.railing",
+          "beatId": "moment",
+          "seal": "栏杆",
+          "question": "晴雯刚进来，春纤为什么忙着摆手？",
+          "answer": "黛玉已经睡下",
+          "other": "不许碰栏边晾的帕子",
+          "insight": "栏边晾着手帕。另有两方旧帕，正由晴雯送进屋来。"
+        },
+        {
+          "sceneId": "original80.034.revisit",
+          "beatId": "deliver",
+          "seal": "旧帕",
+          "question": "旧帕放下时，谁还没弄清宝玉的用意？",
+          "answer": "晴雯",
+          "other": "黛玉",
+          "insight": "有些话托人转交，送信的人却不必懂。黛玉终于叫人把灯掌起来。"
+        }
+      ]
+    },
+    {
+      "id": "begonia",
+      "title": "一炷香的工夫",
+      "lead": "诗未写成，梦甜香快要烧尽。谁还在看秋色？",
+      "after": "秋爽斋推宝钗的含蓄，藕香榭赞黛玉的立意。隔了一席，榜首换了人。",
+      "steps": [
+        {
+          "sceneId": "original80.037.poetry-club",
+          "beatId": "transcribe",
+          "seal": "梦甜香",
+          "question": "香只剩一寸，宝玉写到哪里了？",
+          "answer": "才有了四句",
+          "other": "早已誊清全诗",
+          "insight": "宝钗已经誊好，宝玉还在着急，黛玉却等大家读过三稿才提笔。"
+        },
+        {
+          "sceneId": "original80.037.plan-chrysanthemum",
+          "beatId": "moment",
+          "seal": "菊题",
+          "question": "湘云想凑成一册，宝钗添到几题？",
+          "answer": "十二题",
+          "other": "十题",
+          "insight": "夜里的两个人把诗题当成了字画册页来排。"
+        },
+        {
+          "sceneId": "original80.038.crab-feast",
+          "beatId": "moment",
+          "seal": "茶炉",
+          "question": "贾母称赞茶具干净，湘云提到了谁？",
+          "answer": "宝钗",
+          "other": "黛玉",
+          "insight": "昨夜一道拟题的两个人，今日又一起张罗茶酒。"
+        },
+        {
+          "sceneId": "original80.038.chrysanthemum",
+          "beatId": "moment",
+          "seal": "菊梦",
+          "question": "这一次，谁的三首诗占全了前三？",
+          "answer": "黛玉",
+          "other": "宝钗",
+          "insight": "从咏菊、问菊到菊梦，李纨看中的还有立意。"
+        }
+      ]
+    },
+    {
+      "id": "guest",
+      "title": "刘姥姥游园",
+      "lead": "跟着一双初来的眼睛，看一看姑娘们的住处。",
+      "after": "贾母看出一窗纱的颜色不相配，刘姥姥也早明白鸳鸯席前那番叮嘱的用意。",
+      "steps": [
+        {
+          "sceneId": "original80.040.tower",
+          "beatId": "careful",
+          "seal": "桌牙",
+          "question": "大观楼下，李纨怕众人搬运时磕坏什么？",
+          "answer": "桌牙",
+          "other": "楼梯扶手",
+          "insight": "热闹还没开始，先要有人把一张张桌子搬妥。"
+        },
+        {
+          "sceneId": "original80.040.visit-bamboo",
+          "beatId": "name",
+          "seal": "书架",
+          "question": "满架的书，原来是谁屋里的？",
+          "answer": "黛玉",
+          "other": "宝玉",
+          "insight": "刘姥姥原以为走进了少爷的书房。贾母指着外孙女，才解开她的疑惑。"
+        },
+        {
+          "sceneId": "original80.040.window-gauze",
+          "beatId": "gauze",
+          "seal": "窗纱",
+          "question": "听贾母细辨，这匹纱的正经名字是什么？",
+          "answer": "软烟罗",
+          "other": "蝉翼纱",
+          "insight": "两种料子看着相像。贾母认得它，还想着窗外翠竹和窗上颜色。"
+        },
+        {
+          "sceneId": "original80.040.granny-banquet",
+          "beatId": "explain",
+          "seal": "筷子",
+          "question": "鸳鸯来赔不是，刘姥姥什么时候就明白了？",
+          "answer": "先前受嘱咐时",
+          "other": "鸳鸯赔不是时",
+          "insight": "先前的耳语，到这时才说透。刘姥姥早知道她们想逗贾母开心。"
+        },
+        {
+          "sceneId": "original80.040.plain-room",
+          "beatId": "moment",
+          "seal": "定瓶",
+          "question": "宝钗屋里雪洞一般，案上的花插在哪里？",
+          "answer": "土定瓶",
+          "other": "金漆大花觚",
+          "insight": "同一趟游园，潇湘馆满架书，蘅芜苑的几枝菊花却衬得屋里格外空。",
+          "readExcerpt": true
+        },
+        {
+          "sceneId": "original80.041.revisit",
+          "beatId": "moment",
+          "seal": "茶杯",
+          "question": "那只茶杯最后托人带给谁？",
+          "answer": "刘姥姥",
+          "other": "贾母",
+          "insight": "一只杯子离开庵门。宝玉还惦记着明日客人要回家。"
+        },
+        {
+          "sceneId": "original80.041.granny-sleep",
+          "beatId": "moment",
+          "seal": "床帐",
+          "question": "刘姥姥坐上床时，原先打的什么主意？",
+          "answer": "坐下歇一歇",
+          "other": "特意来借宿",
+          "insight": "原想歇脚，酒意和走路的疲乏却一起涌了上来。",
+          "readExcerpt": true
+        }
+      ]
+    },
+    {
+      "id": "poet",
+      "title": "竹下推敲",
+      "lead": "香菱想学诗。书页里的一缕烟，会把她带回哪里？",
+      "after": "读诗读到看见旧日炊烟，学诗学到听错窗外闲话。香菱走进了诗里。",
+      "steps": [
+        {
+          "sceneId": "original80.048.learn-poetry",
+          "beatId": "return",
+          "seal": "炊烟",
+          "question": "读到“墟里上孤烟”，香菱想起哪一幕？",
+          "answer": "上京时泊舟看见的炊烟",
+          "other": "刚才园里烧茶的烟",
+          "insight": "她记得傍晚岸边的几棵树，记得青烟直上。一句诗让她又回到了船上。",
+          "readExcerpt": true
+        },
+        {
+          "sceneId": "original80.048.rhyme",
+          "beatId": "mishear",
+          "seal": "竹窗",
+          "question": "探春劝香菱歇歇，她却在琢磨什么？",
+          "answer": "“闲”字押不押韵",
+          "other": "什么时候该去吃饭",
+          "insight": "一句平常的劝告到了香菱耳朵里，也成了诗里的字。"
+        },
+        {
+          "sceneId": "original80.048.picture",
+          "beatId": "recognize",
+          "seal": "画绢",
+          "question": "画才成了三分，香菱先认出了哪两个人？",
+          "answer": "宝钗和黛玉",
+          "other": "探春和惜春",
+          "insight": "认出画中人的香菱，转眼也被探春打趣了一回。"
+        }
+      ]
+    },
+    {
+      "id": "snow",
+      "title": "雪里争联",
+      "lead": "雪落在谁的诗里？跟着一阵北风去看。",
+      "after": "从一夜北风写起，诗句落了纸。另一头，寒天却让惜春的画笔停住了。",
+      "steps": [
+        {
+          "sceneId": "original80.049.snow-gathering",
+          "beatId": "moment",
+          "seal": "雪帽",
+          "question": "宝玉邀黛玉踏雪往哪儿去？",
+          "answer": "稻香村",
+          "other": "暖香坞",
+          "insight": "斗篷和雪帽都穿戴起来，先去稻香村商量明日的诗会。"
+        },
+        {
+          "sceneId": "original80.049.revisit",
+          "beatId": "moment",
+          "seal": "手镯",
+          "question": "平儿决定留下烤肉，先褪下了什么？",
+          "answer": "手镯",
+          "other": "戒指",
+          "insight": "本来只是替凤姐回话。手镯一褪，她也成了围炉的人。"
+        },
+        {
+          "sceneId": "original80.050.snow-poem",
+          "beatId": "line",
+          "seal": "北风",
+          "question": "凤姐起句，先说的是哪种声音？",
+          "answer": "昨夜的北风",
+          "other": "檐下的滴水",
+          "insight": "先写夜里的风，才接到眼前的雪。李纨把这开头记了下来。"
+        },
+        {
+          "sceneId": "original80.050.quick-verse",
+          "beatId": "moment",
+          "seal": "联句",
+          "question": "谁笑得直不起腰，叫众人没听清诗句？",
+          "answer": "湘云",
+          "other": "宝琴",
+          "insight": "联句一声追着一声，湘云索性大声喊出来。"
+        },
+        {
+          "sceneId": "original80.050.plum",
+          "beatId": "moment",
+          "seal": "红梅",
+          "question": "宝玉回来，肩上扛了什么？",
+          "answer": "一枝红梅",
+          "other": "一把雪伞",
+          "insight": "丫鬟迎上来接下花枝。梅花可入瓶，欠的诗却还得交。"
+        },
+        {
+          "sceneId": "original80.050.brazier",
+          "beatId": "moment",
+          "seal": "手炉",
+          "question": "湘云催诗，拿铜火箸敲的是什么？",
+          "answer": "手炉",
+          "other": "酒盏",
+          "insight": "一个拿火箸打拍子，一个提笔等他念，宝玉可躲不开了。"
+        },
+        {
+          "sceneId": "original80.050.urge",
+          "beatId": "ask",
+          "seal": "画胶",
+          "question": "惜春把画收起，担心天冷会怎样？",
+          "answer": "胶凝涩，画不好",
+          "other": "绢太薄，被风吹破",
+          "insight": "雪天正好联诗，惜春却嫌天冷把画胶冻涩了。"
+        }
+      ]
+    },
+    {
+      "id": "flowers",
+      "title": "花事又一春",
+      "lead": "枝条编成篮，牡丹落在签上，诗社也换了名字。",
+      "after": "花篮被挂起来，花签被夺回去。到了桃花开时，旧日的诗社又有了新名。",
+      "steps": [
+        {
+          "sceneId": "original80.059.revisit",
+          "beatId": "moment",
+          "seal": "柳篮",
+          "question": "黛玉把玩过花篮，让紫鹃如何安放？",
+          "answer": "挂起来",
+          "other": "收进箱里",
+          "insight": "莺儿的巧手叫人称赞，嫩枝编的小东西也值得留在眼前。"
+        },
+        {
+          "sceneId": "original80.063.flower-lots",
+          "beatId": "return",
+          "seal": "花签",
+          "question": "宝玉看着芳官出神，谁夺了花签？",
+          "answer": "湘云",
+          "other": "芳官",
+          "insight": "签是宝钗抽的，诗是宝玉反复念的，最后由湘云掷还原主。"
+        },
+        {
+          "sceneId": "original80.064.revisit",
+          "beatId": "moment",
+          "seal": "题名",
+          "question": "咏史诗是黛玉写的，谁添了《五美吟》的题名？",
+          "answer": "宝玉",
+          "other": "宝钗",
+          "insight": "他看完便提笔题在诗后。诗有了题名，兴致还没尽。"
+        },
+        {
+          "sceneId": "original80.070.peach-club",
+          "beatId": "moment",
+          "seal": "桃花",
+          "question": "诗社重新开张，众人议定谁做社主？",
+          "answer": "黛玉",
+          "other": "李纨",
+          "insight": "海棠换作桃花，作诗的人又聚到了一起。"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "title": "开箱之夜",
+      "lead": "角门落了锁。有人自己倒空了箱子，有人替旁人解围。",
+      "after": "倒空的箱子里没有搜出私弊。再回到怡红院，晴雯连好衣服也带不走。",
+      "steps": [
+        {
+          "sceneId": "original80.074.search-chest",
+          "beatId": "empty",
+          "seal": "空箱",
+          "question": "众人正想代劳，谁亲手倒空了箱子？",
+          "answer": "晴雯",
+          "other": "袭人",
+          "insight": "袭人先打开箱子让人看。轮到晴雯，她让满箱东西都落在地上。"
+        },
+        {
+          "sceneId": "original80.074.search-bamboo",
+          "beatId": "search",
+          "seal": "扇套",
+          "question": "紫鹃屋里搜出的那些物件，曾经是谁用过的？",
+          "answer": "宝玉",
+          "other": "贾环",
+          "insight": "旧日来往留下的物件，到了抄检的夜里，竟要凤姐出面解释。"
+        },
+        {
+          "sceneId": "original80.077.expulsion",
+          "beatId": "moment",
+          "seal": "衣物",
+          "question": "晴雯被架走时，王夫人只许带走什么？",
+          "answer": "贴身衣服",
+          "other": "整箱衣裳",
+          "insight": "这一回，连自己箱中的东西也不能由自己做主了。"
+        }
+      ]
+    },
+    {
+      "id": "moon",
+      "title": "寒塘鹤影",
+      "lead": "把书翻回中秋。山上有人听笛，山下有人联诗。谁站在石后？",
+      "after": "从山上听笛，到水边联句，再到庵中续诗。夜深了，诗里却响起了清晨的鸡鸣。",
+      "steps": [
+        {
+          "sceneId": "original80.075.round",
+          "beatId": "half",
+          "seal": "圆桌",
+          "question": "中秋席上桌椅都是圆的，座位却怎样？",
+          "answer": "还空着半边",
+          "other": "已经坐满了",
+          "insight": "桌椅取团圆的意思。空着的半边，让贾母想起从前的中秋。"
+        },
+        {
+          "sceneId": "original80.076.flute",
+          "beatId": "tears",
+          "seal": "笛声",
+          "question": "第二遍笛声传来，谁忍不住落了泪？",
+          "answer": "贾母",
+          "other": "吹笛的人",
+          "insight": "还是桂花阴里的一管笛，吹得慢些，听来却换了滋味。"
+        },
+        {
+          "sceneId": "original80.076.moon-poem",
+          "beatId": "verse",
+          "seal": "鹤影",
+          "question": "湘云有了鹤影，黛玉以什么相对？",
+          "answer": "花魂",
+          "other": "桂香",
+          "insight": "石子惊起水中的暗影，诗句从寒塘转到天上的冷月。"
+        },
+        {
+          "sceneId": "original80.076.miaoyu-arrives",
+          "beatId": "appear",
+          "seal": "山石",
+          "question": "栏外传来赞诗声，转出来的到底是谁？",
+          "answer": "妙玉",
+          "other": "紫鹃",
+          "insight": "妙玉从山石后转出来，连赞两声好诗，却劝她们别再往下联了。"
+        },
+        {
+          "sceneId": "original80.076.tea",
+          "beatId": "pass",
+          "seal": "诗笺",
+          "question": "庵中续诗，鸡鸣写在了何处？",
+          "answer": "稻香村",
+          "other": "藕香榭",
+          "insight": "庵里的钟声，村里的鸡鸣。妙玉把凄清的夜色写到了天明。"
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "弦外有声",
+      "lead": "琴弦会断，老鸦会叫。人心里的吉凶又从哪里来？",
+      "after": "从琴谱里的手法到檐外的鸦声，再到炕桌上不见的玉，听见、猜想和看见各有分量。",
+      "steps": [
+        {
+          "sceneId": "cheng120.086.revisit",
+          "beatId": "moment",
+          "seal": "琴谱",
+          "question": "黛玉拆开谱字，教宝玉读的是什么？",
+          "answer": "手指按弦与弹奏的手法",
+          "other": "一首诗的平仄",
+          "insight": "宝玉眼里的难字，到了黛玉指下便有了动作。"
+        },
+        {
+          "sceneId": "cheng120.087.revisit",
+          "beatId": "moment",
+          "seal": "断弦",
+          "question": "琴弦突然断了，妙玉如何回应？",
+          "answer": "站起来就走",
+          "other": "上前替黛玉接弦",
+          "insight": "一声断响，馆外静听的人也坐不住了。"
+        },
+        {
+          "sceneId": "cheng120.091.revisit",
+          "beatId": "moment",
+          "seal": "檐声",
+          "question": "老鸦飞过，黛玉怎样看待这几声叫唤？",
+          "answer": "人的吉凶不在鸟声里",
+          "other": "要看飞向何处才知道",
+          "insight": "宝玉问吉凶，黛玉却把人的事和鸟声分开。"
+        },
+        {
+          "sceneId": "cheng120.092.school-leave",
+          "beatId": "word",
+          "seal": "口信",
+          "question": "谁派人递信，定下明日的消寒会？",
+          "answer": "贾母",
+          "other": "贾政",
+          "insight": "袭人和麝月还在争，老太太那边的口信便到了。"
+        },
+        {
+          "sceneId": "cheng120.094.revisit",
+          "beatId": "moment",
+          "seal": "炕桌",
+          "question": "循着宝玉的话回看炕桌，袭人看见玉了吗？",
+          "answer": "桌上并没有玉",
+          "other": "玉还在原处",
+          "insight": "宝玉记得自己把玉放在这里，袭人见到的却是空处。"
+        }
+      ]
+    },
+    {
+      "id": "embers",
+      "title": "余纸与空门",
+      "lead": "要一方有字的帕子，等一句没有说完的话。",
+      "after": "从火里抢出的只剩残纸，重回旧地，耳边却还留着往日的声音。",
+      "steps": [
+        {
+          "sceneId": "cheng120.097.revisit",
+          "beatId": "old-cloth",
+          "seal": "字帕",
+          "question": "雪雁翻出白绫绢子，黛玉要的却是哪一方？",
+          "answer": "题过诗的旧帕",
+          "other": "没有落字的新绢",
+          "insight": "帕上有字，才是她要的那一方。紫鹃听到这里才明白。"
+        },
+        {
+          "sceneId": "cheng120.098.revisit",
+          "beatId": "moment",
+          "seal": "半句",
+          "question": "黛玉叫了两声宝玉，哪一个字后再没出声？",
+          "answer": "好",
+          "other": "来",
+          "insight": "那句话停在半途。书里没有替她把后半句补上。",
+          "readExcerpt": true
+        },
+        {
+          "sceneId": "cheng120.098.last-words",
+          "beatId": "moment",
+          "seal": "南归",
+          "question": "宝玉追问临终的话，谁补说了扶柩回南的心愿？",
+          "answer": "探春",
+          "other": "雪雁",
+          "insight": "紫鹃从烧帕焚稿讲起，探春又补上临终的嘱托。"
+        },
+        {
+          "sceneId": "cheng120.108.revisit",
+          "beatId": "moment",
+          "seal": "空馆",
+          "question": "宝玉说馆中有人哭，袭人认为是什么缘故？",
+          "answer": "想起黛玉从前在这里伤心",
+          "other": "另有人在里面等他",
+          "insight": "宝玉说自己听得分明，袭人却说是他疑心。"
+        },
+        {
+          "sceneId": "cheng120.112.revisit",
+          "beatId": "moment",
+          "seal": "空门",
+          "question": "天亮后，女尼看见妙玉静室的门窗怎样？",
+          "answer": "门窗大开",
+          "other": "仍从里面紧闭",
+          "insight": "五更时分只听到动静，直到天亮才看清门窗，妙玉已不在房里。"
+        }
+      ]
+    }
+  ]
+}

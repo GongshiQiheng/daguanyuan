@@ -3,6 +3,10 @@ import {Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useS
 import {Canvas, useThree} from '@react-three/fiber';
 import {useGLTF} from '@react-three/drei';
 import {cloneActorRig,disposeActorRig} from './actorRig';
+import {finishActor} from './actorFinish';
+import {manner} from './actorDelivery';
+import {freeHands} from './actorHands';
+import {resetStudyHands} from './visitBambooHands';
 import * as THREE from 'three';
 import {ChevronLeft, ChevronRight, RotateCcw} from 'lucide-react';
 import {applyHandPose} from '../scene/characterHands';
@@ -17,48 +21,67 @@ const views={face:'面容',cloth:'衣饰',whole:'全身'};
 const moods={calm:'静观',smile:'浅笑',sorrow:'含愁',surprise:'惊讶'};
 type View = keyof typeof views;
 type Mood = keyof typeof moods;
-type StudyProps={url:string;id:string;angle:number;mood:Mood;view:View;ready:(url:string)=>void};
+type StudyProps={url:string;id:string;outfit:string;angle:number;mood:Mood;view:View;ready:(url:string)=>void};
 
-function Model({url,id,angle,mood,view,ready}:StudyProps) {
+function Model({url,id,outfit,angle,mood,view,ready}:StudyProps) {
   const source=useGLTF(url,import.meta.env.BASE_URL+'draco/').scene;
   useStageResource(url,source,'actor');
-  const handles=useMemo(viewResources,[source]);
-  useLayoutEffect(()=>handles.dispose,[handles]);
   const {camera,size,invalidate}=useThree();
-  const {model,rig,top,chin,brow}=useMemo(()=>{
+  const {model,rig,top,chin,brow,finish,handles}=useMemo(()=>{
     const model=cloneActorRig(source);
+    const handles=viewResources();
     handles.prepare(model);
+    const finish=finishActor(model,id,outfit);
     const rig=rigOf(model,id);
-    applyHandPose(rig,'wait',0,false,0,true);
-    for(const limb of ['leftArm','rightArm','leftForearm','rightForearm']){
-      rig['cloth_'+limb]?.quaternion.copy(rig[limb].quaternion);
-    }
     model.updateMatrixWorld(true);
     const head=new THREE.Box3().setFromObject(rig.head,true);
     const face=new THREE.Box3().setFromObject(rig.face,true);
-    return {model,rig,top:head.max.y,chin:face.min.y,brow:face.max.y};
-  },[source,id,handles]);
-  useLayoutEffect(()=>()=>disposeActorRig(model),[model]);
+    return {model,rig,top:head.max.y,chin:face.min.y,brow:face.max.y,finish,handles};
+  },[source,id,outfit]);
+  useLayoutEffect(()=>()=>{finish.dispose();handles.dispose();disposeActorRig(model)},[model,finish,handles]);
   useLayoutEffect(()=>{
-    for(const part of [rig.face,rig.lashes,rig.brows]){
-      morph(part,'smile',mood==='smile'?.61:0);
-      morph(part,'sorrow',mood==='sorrow'?.43:0);
-      morph(part,'surprise',mood==='surprise'?.81:0);
-      morph(part,'speak',0);morph(part,'blink',0);
+    const note=manner(id);
+    const calm=mood==='calm';
+    const soft=id==='baochai'||id==='baoyu'||id==='xiangyun';
+    resetStudyHands(rig);
+    for(const part of ['leftArm','rightArm','leftForearm','rightForearm','leftHand','rightHand'])rig[part].rotation.set(0,0,0);
+    applyHandPose(rig,'wait',0,false,0,true);
+    // Open sleeves for the garment study. In the full portrait let the
+    // hands share the expression without hiding a period-specific prop.
+    if(view==='whole'&&outfit===id)freeHands(rig,id,mood==='surprise'?.83:mood==='smile'?.47:0,0);
+    for(const limb of ['leftArm','rightArm','leftForearm','rightForearm']){
+      rig['cloth_'+limb]?.quaternion.copy(rig[limb].quaternion);
     }
-    rig.head.rotation.set(mood==='sorrow'?.102:mood==='surprise'?-.046:0,0,mood==='smile'?-.048:0);
+    const angleY=angle*Math.PI/180;
+    // Meet the viewer on a slight turn. The eyes release before a profile
+    // so a rear view never twists either pupil back towards the camera.
+    const eyeLine=-Math.sin(angleY)*(1-THREE.MathUtils.smoothstep(Math.abs(angleY),.36,1.42));
+    const turn=THREE.MathUtils.clamp(eyeLine*.57,-.158,.158);
+    for(const part of [rig.face,rig.lashes,rig.brows]){
+      morph(part,'smile',mood==='smile'?.36+.29*note.accent:calm&&soft?.087:0);
+      morph(part,'sorrow',mood==='sorrow'?.43:calm&&id==='daiyu'?.054:0);
+      morph(part,'surprise',mood==='surprise'?.65:0);
+      morph(part,'speak',mood==='surprise'?.35*note.opening:0);
+      morph(part,'blink',mood==='smile'?.087*note.accent:mood==='sorrow'?.121:calm?soft?.051:.072:0);
+    }
+    morph(rig.brows,'question',mood==='surprise'?.285:mood==='smile'?.085*note.accent:
+      calm&&id==='wangxifeng'?.139:0);
+    morph(rig.face,'round',mood==='surprise'?.39:0);
+    rig.head.rotation.set(mood==='sorrow'?.102:mood==='surprise'?-.046:mood==='smile'?note.chin:.67*note.chin,
+      .21*turn,mood==='smile'?1.35*note.tilt:mood==='sorrow'?note.tilt:.47*note.tilt);
     for(const eye of [rig.leftEye,rig.rightEye])if(eye)eye.rotation.set(
-      mood==='sorrow'?.092:mood==='surprise'?-.067:0,
-      -.068*Math.sin(angle*Math.PI/180),0);
+      mood==='sorrow'?.092:mood==='surprise'?-.067:.011-.34*note.chin,
+      (mood==='sorrow'?.39:1)*turn-.69*eye.position.x,0);
+    finish.update(0,true);
     const aspect=size.width/Math.max(1,size.height);
     const height=view==='whole'?top*1.132:view==='cloth'?Math.max(1.29,.92/aspect):Math.max(top-chin+.209,.52,.407/aspect);
-    const y=view==='whole'?top*.493:view==='cloth'?brow*.595:top-height*.426;
+    const y=view==='whole'?top*.493:view==='cloth'?Math.max(brow*.595,top-height*.466):top-height*.426;
     if(camera instanceof THREE.PerspectiveCamera){
       camera.position.set(0,y+height*(view==='whole'?.052:.008),height*.5/Math.tan(camera.fov*Math.PI/360));
       camera.lookAt(0,y,0);camera.updateProjectionMatrix();
     }
     invalidate();ready(url);
-  },[view,mood,angle,rig,top,chin,brow,camera,size,ready,url,invalidate]);
+  },[view,mood,angle,rig,top,chin,brow,camera,size,ready,url,invalidate,finish,id,outfit]);
   return <group rotation-y={angle*Math.PI/180}>
     <primitive object={model} dispose={null}/>
   </group>;
@@ -126,11 +149,11 @@ export default function PortraitStudy({person,looks,watch,initial}:{person:Reper
         <Canvas frameloop="demand" dpr={[1,1.8]} camera={{near:.025,far:18,fov:27,position:[0,1.46,1.48]}}
           gl={{antialias:true,alpha:true,toneMapping:THREE.ACESFilmicToneMapping,toneMappingExposure:1.05}}>
           <Context fail={fallback}/>
-          <hemisphereLight args={['#fff5eb','#c08c80',1.29]}/>
-          <directionalLight position={[-3.6,2.9,4.6]} color="#fff0e2" intensity={2.06}/>
-          <directionalLight position={[3.1,1.6,3.8]} color="#d7ebff" intensity={.66}/>
+          <hemisphereLight args={['#fff5eb','#c08c80',1.14]}/>
+          <directionalLight position={[-4.1,3.3,3.7]} color="#fff0e2" intensity={2.16}/>
+          <directionalLight position={[3.1,1.6,3.8]} color="#d7ebff" intensity={.72}/>
           <directionalLight position={[2.1,2.2,-2.2]} color="#ffe6c8" intensity={2.23}/>
-          <Suspense fallback={null}><Model {...{url,id,mood,view,angle,ready}}/></Suspense>
+          <Suspense fallback={null}><Model {...{url,id,outfit,mood,view,angle,ready}}/></Suspense>
         </Canvas>
         {loaded!==url&&<p role="status" className="study-status">正在展开衣冠…</p>}
       </RenderGuard>:<div className="study-status" role="alert">暂时无法显示立体造型

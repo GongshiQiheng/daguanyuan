@@ -51,7 +51,7 @@ export function characterFrame(box:Box3,direction:Vector3,width:number,height:nu
   if(mode==='portrait') {
     subject.min.set(center.x-.25,box.min.y+portraitHeight-.27,center.z-.24);
     subject.max.set(center.x+.25,Math.max(subject.min.y+.52,box.max.y+.025),center.z+.24);
-  } else if(mode==='follow') subject.expandByVector(new Vector3(2.2,.3,2.2));
+  } else if(mode==='follow') subject.expandByVector(new Vector3(1.25,.22,1.25));
   // Symmetric breathing room keeps the subject on-axis and clear of the stage captions.
   const padding=insets ? .08 : Math.min(.60,Math.max(.22,150/Math.max(height,1)));
   return fitBox(subject,direction,width,height,fov,padding,insets);

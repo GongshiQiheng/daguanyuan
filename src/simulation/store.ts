@@ -26,8 +26,8 @@ export interface ComicCue {nodeId: string; serial: number; kind: 'story' | 'if';
 interface Playback {id: number; command: SceneCommand; progress: () => number; done: () => void}
 interface SimulationState {
   editionId: EditionId; editionJournals: Partial<Record<EditionId, Journal>>;
-  libraryOpen: boolean; comicCue: ComicCue | null; comicAutomatic: boolean;
-  selectEdition: (id: EditionId) => void; enterStory: (id: string, play?: boolean) => void;
+  libraryOpen: boolean; libraryFocus?:string; comicCue: ComicCue | null; comicAutomatic: boolean;
+  selectEdition: (id: EditionId) => void; enterStory: (id: string, play?: boolean, beforeOpen?: () => void) => void;
   openComic: (id: string, kind?: 'story' | 'if', text?: string) => void; closeComic: () => void;
   open: boolean; ifComposerOpen: boolean; openWorld: (branch: 'main' | 'if') => void; journal: Journal | null; preview: WorldState | null;
   phase: 'ready' | 'deciding' | 'reviewing' | 'executing' | 'parsing' | 'conversing'; actor: AgentId | null;
@@ -132,7 +132,7 @@ export const useSimulation = create<SimulationState>((set, get) => ({
   paused: false, automatic: false, playback: null, playbackProgress: 0, director: true, sceneReady: false,
   focused: null, focusRevision: 0, sceneRevision: 0, provider: 'remote', remoteLabel: '故事推演', accessToken: savedAccess(), error: '', storageNotice: '',
   backgroundNotice: '',
-  immersive: false, cameraMode: 'follow', playbackRate: 1, recordView: 'events', participationView: 'chat',
+  immersive: false, cameraMode: 'close', playbackRate: 1, recordView: 'events', participationView: 'chat',
   conversationDrafts: {},
   inspectionTarget: null, inspectionRevision: 0,
   readingProgress: '',
@@ -181,16 +181,18 @@ export const useSimulation = create<SimulationState>((set, get) => ({
     persist(journal);
     if (storageNotice && !get().storageNotice) set({storageNotice});
   },
-  enterStory: (id, play = true) => {
+  enterStory: (id, play = true, beforeOpen) => {
     const data = useGarden.getState().data, garden = useGarden.getState(), journal = get().journal;
     if (!data || !journal || get().phase !== 'ready') return;
     const node = data.editionCatalog?.nodes.find(n => n.id === id && n.editions.includes(get().editionId));
     if (!node || garden.spoilerLimit !== null && node.chapter > garden.spoilerLimit) return;
     try {
       const next = forkStory(journal, data, id);
+      // Restore a staged scene’s original season and time before the world borrows them.
+      beforeOpen?.();
       if (!get().open) get().toggle();
       commit(next);
-      set({libraryOpen: false, ifComposerOpen: false, comicCue: null, automatic: false, error: '', focused: node.focus, recordView: 'participate', participationView: 'choice', sceneRevision: get().sceneRevision + 1, focusRevision: get().focusRevision + 1});
+      set({libraryOpen: false, libraryFocus:undefined, ifComposerOpen: false, comicCue: null, automatic: false, error: '', focused: node.focus, recordView: 'participate', participationView: 'choice', sceneRevision: get().sceneRevision + 1, focusRevision: get().focusRevision + 1});
       useDreams.getState().offer({...captureMoment(next, data, 'story', node.focus), title: node.title});
       if (play && get().comicAutomatic && !(useDreams.getState().config?.configured && useDreams.getState().accessToken && useDreams.getState().automatic)) get().openComic(id);
     } catch (error) { set({error: (error as Error).message}); }

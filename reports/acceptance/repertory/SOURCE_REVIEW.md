@@ -57,7 +57,7 @@
 
 ## 虚构试演
 
-界面标记为“如果 · 虚构试演”，[独立试演数据](../../../data/canon/repertory-variations.json)标注为 `fiction`、`staging_checked`。3 处分岔点，各有两种另拟回应，共 6 种、18 拍。只有分岔前的原著片段和返回原著的位置可以核对校本。
+界面标记为“如果 · 虚构试演”，[独立试演数据](../../../data/canon/repertory-variations.json)标注为 `fiction`、`staging_checked`。11 处分岔点，各有两种另拟回应，共 22 种、66 拍。只有分岔前的原著片段和返回原著的位置可以核对校本。
 
 试演的对白、动作和结局均属虚构，没有校本段号，不计入上面的原著场次、镜头、人物和段落覆盖，也不计入主线或 IF 推演，不写入人物记忆。返回原著时从分岔后的下一拍继续。
 
@@ -66,6 +66,14 @@
 | 26 回《门里没听清》 | `original80.026.closed-door/call-2` 第 21 段 `[109, 181)` | `reply-2` 第 21 段 `[181, 221)` | 晴雯仍未认出黛玉。她搬出宝玉的吩咐，不能据此认定宝玉授意拒客。 |
 | 27 回《蝶影到窗前》 | `original80.027.butterflies/hear` 第 5 段 `[0, 81)` | `open` 第 5 段 `[320, 391)` | 亭里两人商量推窗。第 6 段宝钗故意叫颦儿，黛玉没有在亭边露面。 |
 | 48 回《窗内窗外说韵》 | `original80.048.rhyme/window` 第 18 段 `[128, 149)` | `mishear` 第 18 段 `[149, 186)` | 香菱误把劝歇当作论韵。第 11 段黛玉定十四寒，试演另拟的新句不在原诗中。 |
+| 18 回《火树照园门》 | `original80.018.guide/lead` 第 16 段 `[24, 46)` | `lights` 第 16 段 `[46, 62)` | 元春命宝玉导引。下镜接园门前的灯光。书中第 11 段提及元春教幼弟读书，试演中的问字与答话为另拟。 |
+| 34 回《两方旧帕》 | `original80.034.revisit/deliver` 第 8 段 `[180, 265)` | `inscribe` 第 9 段 `[133, 197)` | 高亮止于晴雯回去，下一拍黛玉掌灯题帕。第 7 段记宝玉自己拿帕，书中未写晴雯折返。 |
+| 37 回《一炷香开社》 | `original80.037.poetry-club/transcribe` 第 11 段 `[206, 243)` | `first-drafts` 第 11 段 `[274, 331)` | 宝玉赶到案前动笔。邀人借字、商议先领罚都是题外设想。 |
+| 40 回《笑声慢一拍》 | `original80.040.granny-banquet/whisper` 第 6 段 `[480, 539)` | `pause` 第 7 段 `[68, 125)` | 书中不逐字写席前耳语，接着写刘姥姥起身逗笑。两种私下商量的办法均为另拟。 |
+| 50 回《北风先起句》 | `original80.050.snow-poem/line` 第 1 段 `[180, 228)` | `continue` 第 1 段 `[296, 322)` | 凤姐起句之后离席，写下并续上起句的是李纨。另拟的留客与抹名均在起句之后。 |
+| 63 回《牡丹花签》 | `original80.063.flower-lots/sing` 第 6 段 `[62, 113)` | `return` 第 8 段 `[3, 57)` | 宝钗请芳官唱曲。书中下一拍写宝玉反复念签诗，湘云夺签掷还。宝钗追问的两种口吻为另拟。 |
+| 74 回《旧物免疑》 | `original80.074.search-bamboo/spare` 第 8 段 `[97, 166)` | `search` 第 8 段 `[204, 268)` | 书中凤姐与黛玉说话，王善保家的带人去查丫鬟房。第 8 段写紫鹃与黛玉的物件分不清，两条回应从这一层设想。 |
+| 76 回《庵中续诗》 | `original80.076.tea/copy` 第 54 段 `[235, 264)` | `write` 第 54 段 `[503, 555)` | 原文由妙玉提笔续诗。停在鹤影花魂或请茶声收尾，均为另拟。 |
 
 | 类别 | 分岔问题 | 另拟回应 | 试演结果 | 试演拍次 |
 |---|---|---|---|---|
@@ -75,6 +83,22 @@
 | 虚构 · 27 回 | 倘若宝钗不借黛玉的名字 | 避开纸窗 `back` | 小红听见了脚步，始终没看见是谁。 | `if-back`、`if-wonder`、`if-pause` |
 | 虚构 · 48 回 | 倘若探春再多说一句 | 把话说明白 `rest` | 香菱听懂了劝歇的话，暂把韵脚放下。 | `if-ask`、`if-rest`、`if-breathe` |
 | 虚构 · 48 回 | 倘若探春再多说一句 | 接一个韵 `rhyme` | 香菱有了一个新句子，还没有写成整首诗。 | `if-rhyme`、`if-search`、`if-verse` |
+| 虚构 · 18 回 | 若宝玉临进园还想说句家常话 | 请教一个字 `old-lesson` | 宝玉到底没敢问她几时再回来。他把话藏在了一个字里。 | `if-old-lesson`、`if-old-quiz`、`if-old-return` |
+| 虚构 · 18 回 | 若宝玉临进园还想说句家常话 | 轻唤一声姐姐 `call-sister` | 元春让出半步。宝玉不再走在她前头。 | `if-lamplight`、`if-lamp-sister`、`if-lamp-side` |
+| 虚构 · 34 回 | 若黛玉又叫回了晴雯 | 托她捎句回话 `return-message` | 晴雯回去，替黛玉捎走了比「收下了」更要紧的一句话。 | `if-message-ask`、`if-message-care`、`if-message-last` |
+| 虚构 · 34 回 | 若黛玉又叫回了晴雯 | 只问帕子是谁拣的 `whose-hand` | 帕子是他自己拿的。黛玉听到这里便不再多问，晴雯仍旧不解。 | `if-linen-correct`、`if-linen-pick`、`if-linen-new` |
+| 虚构 · 37 回 | 若宝玉向姐姐妹妹讨个主意 | 向宝钗借一个字 `borrow-rhyme` | 宝钗一字未借。宝玉自己从拈定的韵脚里想出了下一句。 | `if-rhyme-loan`、`if-rhyme-end`、`if-rhyme-find` |
+| 虚构 · 37 回 | 若宝玉向姐姐妹妹讨个主意 | 请黛玉断个输赢 `take-fine` | 宝玉认了罚，换得慢慢作完这首诗的工夫。 | `if-quatrain`、`if-quatrain-law`、`if-quatrain-pay` |
+| 虚构 · 40 回 | 若刘姥姥也给鸳鸯出个难题 | 雇她抬筷子 `lift-together` | 满桌人还不知就里，想看笑话的鸳鸯先笑弯了腰。 | `if-hire-help`、`if-hire-who`、`if-hire-pair` |
+| 虚构 · 40 回 | 若刘姥姥也给鸳鸯出个难题 | 请这一桌的客 `invite-all` | 鸳鸯答应去换筷子，刘姥姥认下了一桌子请客的账。 | `if-feast-light`、`if-feast-promise`、`if-feast-host` |
+| 虚构 · 50 回 | 若凤姐在席上多留片刻 | 留下听第二句 `snow-door` | 凤姐暂且不走了。她要听听李纨怎样把屋外的雪接进诗里。 | `if-wind-home`、`if-wind-open`、`if-wind-stay` |
+| 虚构 · 50 回 | 若凤姐在席上多留片刻 | 央李纨抹了名 `snow-name` | 凤姐让人把名字留了下来，风再大也肯认账。 | `if-wind-erase`、`if-wind-credit`、`if-wind-large` |
+| 虚构 · 63 回 | 若宝钗自己来问那一句签诗 | 问他念的是谁 `lot-listener` | 宝玉想把花比作人，宝钗一句话，叫人都转过来看他。 | `if-lot-person`、`if-lot-puzzle`、`if-lot-beholder` |
+| 虚构 · 63 回 | 若宝钗自己来问那一句签诗 | 请他略过两个字 `lot-silence` | 宝玉有心替宝钗遮掩，偏把她不爱听的两个字说得最响。 | `if-lot-omit`、`if-lot-blurt`、`if-lot-hush` |
+| 虚构 · 74 回 | 若黛玉披衣起来，留凤姐说句话 | 问清来意 `search-ask` | 凤姐说破来意。黛玉要让被查的人自己开箱，当面答话。 | `if-search-noise`、`if-search-answer`、`if-search-witness` |
+| 虚构 · 74 回 | 若黛玉披衣起来，留凤姐说句话 | 先同她算笔账 `search-pledge` | 凤姐应下了这笔账。等会儿谁翻的箱子，谁就得当面收好。 | `if-search-count`、`if-search-surety`、`if-search-order` |
+| 虚构 · 76 回 | 若妙玉把收笔的主意让给客人 | 听黛玉说留白 `moon-space` | 妙玉不再添字。三个人守着一张没写满的诗笺，看了好一会儿。 | `if-moon-ink`、`if-moon-round`、`if-moon-blank` |
+| 虚构 · 76 回 | 若妙玉把收笔的主意让给客人 | 听湘云说茶声 `moon-tea` | 末一句让给了炉上的水。妙玉把要续的诗换成了要续的茶。 | `if-tea-ask`、`if-tea-hear`、`if-tea-host` |
 
 分岔点绑定的章散列如下。按校本回目、各段原字以双换行连接并在末尾补一个换行，再对 UTF-8 文本计算 SHA-256。试演数据文件的独立散列见文末。
 
@@ -83,6 +107,14 @@
 | 26 | 88161cfd5e40d0eab62f25056f35680779b873dbd7ed7f7d1ce8dd28d12aa9b2 |
 | 27 | 0fa2491284db797c17e7d8ec7d3be9ff9ae9e2a390bb3faba81500e4d468cd11 |
 | 48 | 7583753cc3a22714b95c6e927da1f949b8bae5e5ace2b984cc2ef9bc86105e8f |
+| 18 | 85ecec24f4055c24b6dd80dafdba6faaf541080e06e733d3ecaf0068059e1a6b |
+| 34 | 6a8bbef5fb4d59750fa44d2fbb20d31035495581daa8da29c41f1bd9257fe069 |
+| 37 | 235d4c3526b860b51df3843810f25feaeb6eb3ec609566021656f911a4f17ef5 |
+| 40 | f2f1f74cdcfd6441f30bd705e8dc9378d281e08f59083e17f09b05b48dc05792 |
+| 50 | 9ad92adbb32426b73639b3ee37f95b9a0b69f8e21792dd7e21817402e7c26267 |
+| 63 | 87bc054193baf2a4f6508a23e6dc2ddbcee2ab0dcf2266492302959ec9e8e750 |
+| 74 | 4ac7f4fe8a55a00105c5705b4379eeb7f775f6c148d6ee2a0d46f9a43948527b |
+| 76 | 7318d4260c3b5d3c46c0a3591e089cb2bede0c80bfe2adfdd45b12e5817afee7 |
 
 ## 模型出场清单
 
@@ -324,7 +356,7 @@
 | 18 | 大观园园门前 | 宝玉导引 | 贾宝玉、贾元春 | 6 | 16 段 `[24, 46)` | `original80.018.guide/lead` |
 | 18 | 大观园园门前 | 灯光火树 | 贾宝玉、贾元春 | 7 | 16 段 `[46, 62)` | `original80.018.guide/lights` |
 | 26 | 怡红院门内外 | 黛玉叩门 | 林黛玉 | 5 | 21 段 `[69, 109)` | `original80.026.closed-door/call-1` |
-| 26 | 怡红院门内外 | 晴雯隔门应声 | 晴雯 | 6 | 21 段 `[109, 181)` | `original80.026.closed-door/call-2` |
+| 26 | 怡红院门内外 | 晴雯隔门听唤 | 晴雯 | 6 | 21 段 `[109, 181)` | `original80.026.closed-door/call-2` |
 | 26 | 怡红院门内外 | 黛玉收手 | 林黛玉 | 6 | 21 段 `[181, 221)` | `original80.026.closed-door/reply-2` |
 | 26 | 怡红院门内外 | 笑声传到门外 | 林黛玉 | 9 | 21 段 `[333, 406)` | `original80.026.closed-door/laughter` |
 | 27 | 怡红院门口 | 门开之后 | 薛宝钗、贾宝玉、林黛玉、袭人 | 7 | 1 段 `[0, 97)` | `original80.027.farewell/part` |
@@ -441,31 +473,32 @@
 | data/canon/corpus/manifest.json | 8ce1dd7beb4c4bc18329c0bdb6e4054a6496fd48db69f6ddb6285cb22d4f7a20 |
 | data/canon/repertory.json | 4f0cc8287de9b40f5ee538f14646e00f0244f3dc327b0d7ca157525cd2957cbe |
 | data/canon/repertory-motifs.json | 31806366c0ac48be9b4250fc2a350cbd4f9eb986c5b3f2d6733f1bd0539435d8 |
-| data/canon/repertory-variations.json | 8cae3186a731de06dabaa9f7a036febae8e37423baf916089599c7ee3c9bc964 |
-| src/repertory/director.ts | 074b5d059f5a6de7e593fec13c363457601ab4f56e5555f8cf79e53fb8b12e87 |
+| data/canon/repertory-variations.json | 31234d76e75fa79eea3242207be5ab87803ef78b74739fc08b87436d71f36db4 |
+| src/repertory/director.ts | adf52ddf42cb3d101d59ddc19a3fbb33eef94bf8e007e0a052b0789959788777 |
+| src/repertory/stagePlan.ts | 7f2f6604e1c7a52af4ef09bb28c7f02d68f93f4d6411493966feb37444c4944d |
 | src/repertory/staging.ts | 9ef78834463bdc3c9e98c119df15b6502e3fdbb1261140185cbf6f77c416e2f3 |
 | config/playhouses.json | 7ef361329fae5ee759f227d08503bfdd8fcfd713f6a2ddecfdfbccd6114563e5 |
 | config/simulation.characters.json | 68932016632d68f8eac67f693cae4eb6a9cd57c2c30c46e1adf479f4c26e5012 |
 | config/character-extras.json | 35f8670ed125151ed99e7fde0712c2cdf33c603ce140a0c1113ad731c0033e23 |
-| data/canon/garden-shots.json | ab64f6e791cc2faac2832c36f260ed480dac9121742eae6c823b9d9e3cfa2d02 |
-| src/scene/sitePlacements.ts | b0dec20bdf58306febce7ad4abed61bcb3d2fffa12126e027319227fceaab52c |
+| data/canon/garden-shots.json | 4830d41bd9e466a34816bf2a05f0abd9b62e0bee3855e66b9d40a21cc0bf4414 |
+| src/scene/sitePlacements.ts | cfbc9883dfd6d5a8e3daebe68c549484b1f7c82505ca5040a2f7a6fca4dee8a6 |
 | src/scene/bambooCourtShots.ts | 7479a25dd3e569e29de9a3967305024f6ae2f60a06f7556f8ded67caf5eb1723 |
 | src/scene/pavilionShots.ts | 0c8d8053a42723084dcfee99d4a87f689ed38a06fc427232e0ef593302d2766a |
 | src/scene/towerShots.ts | b68e4bf9559d8fb86844e5b8f04453884df025e2a5e7163fa7bb707d46eaeb2a |
 | src/scene/pictureShots.ts | 48bd817a35d8f0cae31b9684073f59c2ade22d76c5093a07c1d77cf436d7c3cd |
 | src/scene/festivalShots.ts | c68f658e26652156b5fd4e7a8c250e93cf77030187377356f76a459bd6ff6fca |
-| src/repertory/festival.ts | 9d33f66a0734afc2595efc7bdf89aeb4b1f2cfab66f4bc5f423495cf0bf2031b |
+| src/repertory/festival.ts | c7e67e6e97374113ee3af5f7cf422a3883aeb1b4b1c15004797500e7e46504d1 |
 | src/repertory/pictureCamera.ts | a6e390bed6238b74823c020086dfce0ba494897a644ee4617823bdffb8432d95 |
 | src/repertory/studyVisitsCamera.ts | 0e53baa4c0469d890e1369e60017097635a69b4c01431ef5477cadf06e0bc7b9 |
 | src/repertory/studyVisitsActions.ts | eec3f6977027da3aca30f0e128cfdf3ebac17c073cb8fd1a92f942ad53ab3b41 |
 | src/repertory/studyVisitsPen.ts | d0dcc6da00b7057223768725261a815a801cfca42c36c47c07e1cc667e3053f0 |
 | src/repertory/creekArrival.ts | 60dbc20c20c655c17a13261ef2e421189fc8b9a82900e0e078e87ea3775fd656 |
 | src/repertory/manuscript.ts | 18e336dc248ab952ca6c3682d12a375f4c2d79606eddf107d979343506fee515 |
-| src/scene/CourtCast.tsx | 73dd8f387934b519a33546539c35bdf132ec75ef12b1450042ce04647c95a940 |
+| src/scene/CourtCast.tsx | 7d279fc565c6c1879f8ed2ade01f1e4269a8c737243e7f763ec51bf06661af83 |
 | src/scene/interiorSets.ts | b2678e618786980c946a2f2501787e20b1236fc71d4dcd5d9d0df9a3de41be8a |
 | src/scene/studyScale.ts | 3ee731fcf25d5b0d9f4f5b2eb02c0980865a83e620e09dae425badafa579ed86 |
 | src/scene/studyObjects.ts | 835991868d239c81848965d75e91fe4230eec0ecb1cb9d1dd4911f3a0ea95cb0 |
-| src/repertory/courtProgram.ts | 107cd53cc33a9b633cfe9b7ed3af7b9d780dbf17ba3a8ec543a0a6e8cd614267 |
+| src/repertory/courtProgram.ts | 2b85892f412e29a798844e029da07c9194b2fcb055e18c241b79d42aef9c5d8f |
 
 ## 原创小景的独立记录
 
@@ -485,5 +518,5 @@
 | src/repertory/BranchBird.tsx | 88b24077a4914385c7cce4a844ac937d6c94516b4719f587e8b4aad3d9ed99b0 |
 | src/repertory/bambooFolio.ts | 8ce5a6939c85c2ffad94a0fe71a8a6ed0d1ac3bdb636cd7b72bca386af2ea556 |
 | src/repertory/pageTurn.ts | 475b8fb8df9e5177d9f20eadcc7fec8cbabd1f465cb8c96e54e8569ecef0e4ab |
-| src/repertory/stageGaze.ts | 2a5c2cd838b4fb5d487f50692cdac42b086cdb5b3d820271aa0c109cbccedcce |
+| src/repertory/stageGaze.ts | 50a166ffc9b340caf0cf3d22e06644711bb5a108e891412104ce2552c839ca58 |
 | src/repertory/sound.ts | 3ec124c45d41a744a8f6dc2ae04725f28fd07874d23128212b1f4b3b046d47c4 |

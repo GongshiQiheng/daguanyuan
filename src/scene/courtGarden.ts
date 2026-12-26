@@ -34,17 +34,23 @@ function tuft(g:GardenInk,x:number,y:number,z:number,size:number,reed=false){
 
 function bank(g:GardenInk,compact:boolean){
   const {stone,between:b}=g;
-  // The walk is at y=.025. The bank rises to .18 by its southern rim,
-  // then falls to the water. Bleed the lowest stones into the lake.
+  // The walk is at y=.025. Near the stage keep the clear, shallow
+  // tread where the poem is spoken. Vary the outer courses separately.
+  const lip=(x:number)=>8.51+x*(.065-x*(.0021+.000036*x));
+  // Miaoyu walks across the inner course from behind the pierced rock.
+  // Recess only this section, preserving the open water at the splash.
+  const recess=(x:number)=>Math.max(0,Math.min(1,(x+3.6)/1.14,(1.55-x)/.91));
   for(let row=0;row<3;row++){
     let x=-8.7;
     while(x<8.9){
-      const z=6.78+.51*row+.067*x+b(-.173,.127);
-      const h=.14+.05*row+.087*Math.min(1,Math.abs(x)/6);
-      const r=b(.24,.71);
-      stone(row===2?'#657069':row===1?'#788279':'#738477',x,h-.104,z,r,b(.187,.373),b(.26,.48),b(-.59,.54),compact?6:9);
+      const outer=row===2,ledge=Math.min(1,Math.abs(x)/6);
+      const z=lip(x)-1.73+.55*row+b(-.145,.173)+(outer?.43*ledge*Math.sin(x*1.28):(.57-.34*row)*recess(x));
+      const h=.053+.038*row+.072*ledge;
+      const r=b(.28,.78);
+      const tone=outer?'#68736b':row===1?'#798479':'#748373';
+      stone(tone,x,h,z,r,b(.177,.328)+ledge*b(-.074,.124),b(.27,.53),b(-.72,.61),compact?6:9);
       if(row===0){
-        for(let j=0;j<6;j++){
+        for(let j=0;j<4;j++){
           const s=b(.084,.185);
           stone(j%3?'#687468':'#8a826b',x+b(-r,r),.012,z-b(.31,.493),s,b(.42,.81)*s,b(.59,.88)*s,b(-1,1),5);
         }
@@ -53,8 +59,8 @@ function bank(g:GardenInk,compact:boolean){
       x+=r*b(1.14,1.77);
     }
   }
-  for(let i=0;i<67;i++){
-    const x=b(-7.84,7.86),z=6.11+x*.061+b(-.074,.21);
+  for(let i=0;i<(compact?32:42);i++){
+    const x=b(-7.84,7.86),z=6.11+x*.061+b(-.074,.21)+.73*recess(x);
     const r=b(.14,.45);
     stone(i%2?'#59635b':'#7c7c66',x,.006,z,r,b(.162,.263),r*.76,b(0,pi),7);
     tuft(g,x,.069,z-.086,b(.12,.39));
@@ -62,9 +68,23 @@ function bank(g:GardenInk,compact:boolean){
   }
   for(const [x,h] of [[-7,.79],[-5.5,1.23],[-4.16,1.05],[-3.49,.69],[-2.83,.47],
     [-1.49,.26],[-1.08,.46],[.19,.71],[1.04,1.02],[2.78,.88],[3.52,.77],[5.38,1.12],[6,.77],[7.6,.84]]){
-    for(let j=0;j<(compact?4:7);j++){
-      const px=x+b(-.41,.41),pz=7.045+.068*px+b(-.44,.71);
+    for(let j=0;j<(compact?3:5);j++){
+      const px=x+b(-.41,.41),pz=7.045+.068*px+b(-.44,.71)+.211*recess(px);
       tuft(g,px,.15,pz,h*b(.43,1.14),true);
+    }
+  }
+  // Interrupted low outcrops follow the measured waterline. Extend the
+  // reeds into the shallows, leaving both the terrace and crane reveal free.
+  for(const [centre,size] of [[-15.3,.89],[-12.6,1.21],[-10,.84],[-7.8,.56],[-5.4,.61],
+    [4.6,.44],[7.4,.81],[9.88,1.02],[13.3,1.42],[15.4,.86],[18.87,.69]]){
+    const n=compact?6:9;
+    for(let i=0;i<n;i++){
+      const x=centre+b(-1.24,1.31),reach=i/n;
+      const z=lip(x)-1.59+reach*2.25+b(-.17,.31);
+      const r=b(.56,.97)*(.9-.52*reach)*size;
+      const y=.139-.256*reach*reach;
+      stone(i%3?'#7e8678':'#928b79',x,y,z,r,r*b(.51,.87),r*b(.69,1.1),b(-1.1,1.1),i<3&&!compact?8:6);
+      if(i%2===0)tuft(g,x+.17,y-.115,z+.06,size*b(.47,1.11),reach>.39);
     }
   }
 }
@@ -153,24 +173,25 @@ function herbGarden(g:GardenInk){
   }
 }
 
-// The bridge in the fast panorama retains its deck and the smallest tips
-// of the carved stonework. Span the gaps between them in the near view.
+// Follow the two authored dicui stations. The fast deck includes level
+// stone landings at each end of its arch.
 function pavilion(g:GardenInk,compact:boolean){
   const {blade,stalk,stone,between:b}=g;
   const stoneTrim='#aaa78d',grey='#939687';
   const edge=(s:number,i:number,y=0)=>{
-    const z=-1.25+i*.82;
-    return new Vector3(-5+s*1.36,.787+y+Math.sin(Math.PI*Math.max(0,z-1.41)/11.27)*.43,z);
+    const z=-1.25+i*.845,t=Math.max(0,Math.min(1,z/16));
+    const height=Math.max(.408,z<1.5?.787:0,.6-.38*t+.8*Math.sin(Math.PI*t));
+    return new Vector3(-5+s*1.36,height+y,z);
   };
   for(const s of [-1,1]){
     const n=compact?8:10;
-    for(let i=0;i<=18;i++){
+    for(let i=0;i<=20;i++){
       if(i<5&&s===1)continue;
       const tilt=(d:number,h:number)=>edge(s,i+d,h);
       stalk(grey,tilt(0,0),tilt(0,1.02),.081,.077,8,.53);
       stalk(stoneTrim,tilt(0,.91),tilt(0,1.043),.123,.105,8);
       stone(stoneTrim,...tilt(0,1.064).toArray(),.116,.127,.116,.15,n);
-      if(i===18)continue;
+      if(i===20)continue;
       for(const h of [.178,.81])stalk(stoneTrim,tilt(0,h),tilt(1,h),.056,.056,8);
       for(const sign of [-1,1]){
         const mid=tilt(.5,.49+.28*sign);

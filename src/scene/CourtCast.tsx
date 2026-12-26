@@ -78,7 +78,7 @@ function Furnish({cast}:{cast:SiteCast}){
 // full performance. Its leaves open for the visitors in the next chapter.
 function MoonGate({cast}:{cast:SiteCast}){
   const {score,phase}=cast;
-  const locked=score.beat.id!=='part';
+  const locked=!cast.shot.fiction&&score.beat.id!=='part';
   const url=setURL('gate'),source=useGLTF(url,import.meta.env.BASE_URL+'draco/').scene;
   useStageResource(url,source,'set');
   const {door,pose,dispose}=useMemo(()=>{
@@ -107,7 +107,7 @@ function MoonGate({cast}:{cast:SiteCast}){
   useFrame(()=>pose(score,phase.current));
   useLayoutEffect(()=>()=>{gate.wood.dispose();gate.silk.dispose()},[gate]);
   return <>
-    <primitive object={door} position-z={-.02} dispose={null}/>
+    <primitive object={door} position-z={cast.shot.fiction?0:-.02} dispose={null}/>
     <mesh name="garden-moon-gate" geometry={gate.wood} receiveShadow>
       <meshStandardMaterial vertexColors roughness={.74}/>
     </mesh>
@@ -121,7 +121,7 @@ function MoonGate({cast}:{cast:SiteCast}){
   </>;
 }
 
-function OnStage({cast,anchor}:{cast:SiteCast;anchor:THREE.Matrix4}){
+function OnStage({cast,anchor,windows}:{cast:SiteCast;anchor:THREE.Matrix4;windows:THREE.Matrix4}){
   const {score,phase,still,report,playing,paint}=cast;
   const invalidate=useThree(s=>s.invalidate);
   useLayoutEffect(()=>{report(true);return()=>report(false)},[report]);
@@ -134,8 +134,6 @@ function OnStage({cast,anchor}:{cast:SiteCast;anchor:THREE.Matrix4}){
       <PictureProps score={score} phase={phase}/>
       {score.scene.id==='original80.040.tower'&&<TowerProps score={score} phase={phase} garden/>}
       {score.set==='gate'&&<MoonGate cast={cast}/>}
-      {score.set==='bamboo'&&<BambooCourtProps score={score} phase={phase}/>}
-      {score.set==='pavilion'&&<PavilionWindow score={score} phase={phase}/>}
       {score.set==='snow'&&<WinterProps score={score} phase={phase}/>}
       {usesFurniture(cast)&&<Furnish cast={cast}/>}
       {['original80.037.plan-chrysanthemum','original80.038.crab-feast','original80.038.chrysanthemum','original80.041.revisit'].includes(score.scene.id)&&
@@ -144,6 +142,9 @@ function OnStage({cast,anchor}:{cast:SiteCast;anchor:THREE.Matrix4}){
       {score.beat.id==='water'&&<Pebble phase={phase} waterY={waterLevel-anchor.elements[13]}/>}
       {score.beat.id==='crane'&&<Crane phase={phase} waterY={waterLevel-anchor.elements[13]}/>}
     </group>
+    {(score.set==='bamboo'||score.set==='pavilion')&&<group matrixAutoUpdate={false} matrix={windows} name="court-windows">
+      {score.set==='bamboo'?<BambooCourtProps score={score} phase={phase}/>:<PavilionWindow score={score} phase={phase}/>}
+    </group>}
     {score.visible.map(actor=><ArticulatedActor key={actor.id} anchor={anchor} actor={actor}
       score={score} phase={phase} still={still}/>)}
   </>;
@@ -151,9 +152,17 @@ function OnStage({cast,anchor}:{cast:SiteCast;anchor:THREE.Matrix4}){
 
 function Company({place,shot,cast}:{place:ScenePlace;shot:SiteShot;cast:SiteCast}){
   const {score,revision}=cast;
-  const anchor=useMemo(()=>{
-    const {base,yaw}=placementFor(shot);
-    return new THREE.Matrix4().makeRotationY(yaw).setPosition(...toGarden(place,base));
+  const {anchor,windows}=useMemo(()=>{
+    const fixed=(s:SiteShot)=>{
+      const {base,yaw}=placementFor(s);
+      return new THREE.Matrix4().makeRotationY(yaw).setPosition(...toGarden(place,base));
+    };
+    // Rooms stay fixed to the original sill. Alternate movements may step
+    // back from the thicker papered screen or shorten a stride on a stair.
+    const anchor=fixed(shot);
+    const windows=shot.fiction&&(shot.sceneId==='original80.027.butterflies'||shot.sceneId==='original80.048.rhyme')?
+      fixed({...shot,beatId:shot.fiction.after,fiction:undefined}):anchor;
+    return {anchor,windows};
   },[place,shot]);
   const urls=useMemo(()=>[
     ...score.set==='gate'||usesFurniture(cast)?[setURL(score.set)]:[],
@@ -161,7 +170,7 @@ function Company({place,shot,cast}:{place:ScenePlace;shot:SiteShot;cast:SiteCast
   ],[score,shot]);
   useLayoutEffect(()=>reserveStage(urls),[urls,revision]);
   return <RenderGuard key={revision} fallback={null} onFailure={()=>{retryStage(urls);cast.fail()}}>
-    <Suspense fallback={null}><OnStage cast={cast} anchor={anchor}/></Suspense>
+    <Suspense fallback={null}><OnStage cast={cast} anchor={anchor} windows={windows}/></Suspense>
   </RenderGuard>;
 }
 

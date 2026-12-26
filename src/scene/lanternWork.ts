@@ -1,4 +1,35 @@
-import {BufferGeometry,Color,Float32BufferAttribute} from 'three';
+import {BufferGeometry,Color,Float32BufferAttribute,type MeshStandardMaterial} from 'three';
+import {stoneTools} from './gateSurfaces';
+
+// The base, turned metal and lacquer share one instance and one draw.
+// Work in the lamp's own coordinates so the stone courses stay registered
+// at every path elevation and in the water's reflection.
+export function lampFinish(shader:Parameters<MeshStandardMaterial['onBeforeCompile']>[0]){
+ shader.vertexShader='varying vec3 vPost;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+   '#include <begin_vertex>\nvPost=transformed;');
+ shader.fragmentShader='varying vec3 vPost;\n'+stoneTools+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
+#include <roughnessmap_fragment>
+float height=vPost.y;
+float closePost=1.-smoothstep(13.,36.,length(vViewPosition));
+float postPixel=length(fwidth(vPost));
+if(height<.317){
+ vec2 face=vec2(vPost.x+.71*vPost.z,height+.17*vPost.z);
+ float age=gateGrain(face*8.7);
+ float sand=gateGrain(face*31.4+age*.61);
+ float pores=gateGrain(face*117.+.47*sand);
+ float dust=1.-smoothstep(.005,.015,postPixel);
+ float stone=.78+.18*(age-.5)+.37*(sand-.5)+.37*dust*(pores-.5);
+ float floorDamp=smoothstep(.03,.23,height+.071*(age-.5));
+ diffuseColor.rgb*=stone*mix(vec3(.44,.55,.48),vec3(1.),floorDamp);
+ roughnessFactor=.92;
+}else if(height>.418&&height<1.976){
+ float line=sin(271.*vPost.x+187.*vPost.z+.53*sin(7.3*height));
+ float aged=gateGrain(vec2(vPost.x+vPost.z,height)*vec2(87.,3.2));
+ diffuseColor.rgb*=.85+closePost*(.18*line+.25*(aged-.5));
+ roughnessFactor=.51;
+}else roughnessFactor=.414;
+`);
+}
 
 // The far mesh preserves only a simplified paper light. Fit an octagonal
 // frame around it at the path node, without editing the artist's scene.
@@ -26,10 +57,14 @@ export function lanternWork(){
   vertices.length=colors.length=0;
   return g;
  };
- const stone='#a29e8d',iron='#3b3833',wood='#782e24',bronze='#b98942';
+ const stone='#898d83',iron='#3b3833',wood='#742b21',bronze='#b48546';
  // The terrain under the poles varies from -14.1 cm to +18.9 cm.
- course(-.19,.225,.245,.225,stone);
- course(.245,.225,.317,.119,'#bcb8a1');
+ course(-.19,.225,.166,.225,stone);
+ course(.166,.225,.18,.211,'#76796e');
+ course(.18,.211,.208,.211,'#555e57');
+ course(.208,.211,.223,.229,stone);
+ course(.223,.229,.245,.229,'#9c9d8f');
+ course(.245,.229,.317,.119,'#9c9c8e');
  course(.317,.119,.38,.119,iron);
  course(.38,.119,.418,.074,bronze);
  course(.418,.074,1.976,.065,wood);

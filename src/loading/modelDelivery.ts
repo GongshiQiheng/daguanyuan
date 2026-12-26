@@ -3,16 +3,19 @@ import type {DRACOLoader, GLTFLoader, GLTFParser} from 'three-stdlib';
 import {DefaultLoadingManager,type BufferGeometry} from 'three';
 import {versionAsset} from './assetDelivery';
 import {courtImages,courtLoads} from './courtImages';
+import {setCourtImageMode} from './courtTextures';
 
 // three-stdlib 2.36.1 passes a sixth failure callback from GLTFLoader, but
 // its bundled Draco adapter ignores it. Keep the native worker pool, task
 // cache, attribute conversion and file loader. Only adapt this Drei instance.
-type DecoderWorker = Worker & {_callbacks:Record<number,{reject:(reason:Error)=>void}>};
+type DecoderWorker = Worker & {_taskLoad:number;_callbacks:Record<number,{reject:(reason:Error)=>void}>};
 type Decoder = DRACOLoader & {
   decoderPending:Promise<void>|null;
   _initDecoder:()=>Promise<void>;
+  workerLimit:number;
   workerPool:DecoderWorker[];
   _getWorker:(id:number,cost:number)=>Promise<DecoderWorker>;
+  _releaseTask:(worker:DecoderWorker,id:number)=>void;
   decodeGeometry:(data:ArrayBuffer,task:object)=>Promise<BufferGeometry>;
   decodeDracoFile:(data:ArrayBuffer,done:(g:BufferGeometry)=>void,ids:object,types:object,
     colorSpace:string,fail:(error:Error)=>void)=>void;
@@ -22,6 +25,10 @@ function recoverDecoder(source:DRACOLoader){
   if(adapted.has(source))return;
   adapted.add(source);
   const decoder=source as Decoder;
+  // Each decoder worker owns a private WASM heap. Keep the library's
+  // parallelism on desktop and honour any smaller limit the caller set.
+  const memory=(globalThis.navigator as Navigator&{deviceMemory?:number})?.deviceMemory;
+  if(memory&&memory<=4&&decoder.workerLimit>2)decoder.setWorkerLimit(2);
   const init=decoder._initDecoder.bind(decoder);
   decoder._initDecoder=()=>{
     if(decoder.decoderPending)return decoder.decoderPending;
@@ -35,7 +42,25 @@ function recoverDecoder(source:DRACOLoader){
   };
   const acquire=decoder._getWorker.bind(decoder);
   const watched=new WeakSet<DecoderWorker>();
+  const release=decoder._releaseTask.bind(decoder);
+  let idle:ReturnType<typeof setTimeout>|undefined;
+  function quiet(){
+    return decoder.workerPool.length>0&&decoder.workerPool.every(w=>
+      w._taskLoad===0&&!Object.keys(w._callbacks).length);
+  }
+  decoder._releaseTask=(worker,id)=>{
+    release(worker,id);
+    if(idle!==undefined||!quiet())return;
+    // Reading or performing for a long time may need no more meshes.
+    // Drop the heaps only after the last task. The loaded decoder and
+    // worker source stay valid so the next view needs no new download.
+    idle=setTimeout(()=>{
+      idle=undefined;
+      if(quiet())for(const w of decoder.workerPool.splice(0))w.terminate();
+    },90000);
+  };
   decoder._getWorker=async(id,cost)=>{
+    if(idle!==undefined){clearTimeout(idle);idle=undefined;}
     const worker=await acquire(id,cost);
     if(!watched.has(worker)){
       watched.add(worker);
@@ -66,6 +91,9 @@ export function configureBaseLoader(loader:GLTFLoader,setup?:Setup){
   if(configured.has(loader))return;
   configured.add(loader);
   loader.register(parser=>{
+    // Safari's TextureLoader uses <img> rather than fetch. Let the actual
+    // parser choose, so we never download both transport formats there.
+    setCourtImageMode('isImageBitmapLoader' in parser.textureLoader);
     // Plugins run after Drei supplies its decoder and before Draco preload.
     const decoder=loader.dracoLoader as Decoder|null;
     if(decoder)recoverDecoder(decoder);

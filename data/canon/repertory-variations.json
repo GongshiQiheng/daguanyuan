@@ -14,6 +14,7 @@
       },
       "context": "黛玉第二次叫门，声音比先前高了些。",
       "question": "倘若晴雯认出了黛玉的声音",
+      "contrast": "门没开，黛玉问明了谁在生气。门一开，进不进去便由她了。",
       "options": [
         {
           "id": "ask",
@@ -143,6 +144,7 @@
       },
       "context": "宝钗听见亭内谈帕子，两个人还没推窗。",
       "question": "倘若宝钗不借黛玉的名字",
+      "contrast": "同一扇纸窗，一回传来宝钗的名字，一回只听见桥板响。",
       "options": [
         {
           "id": "hail",
@@ -287,6 +289,7 @@
       },
       "context": "探春隔窗劝香菱歇一歇，香菱还在想韵脚。",
       "question": "倘若探春再多说一句",
+      "contrast": "香菱停下来，听见了竹叶响。多走几步，竹影便落进诗里。",
       "options": [
         {
           "id": "rest",
@@ -390,6 +393,1246 @@
                   "id": "xiangling",
                   "cue": "talk",
                   "slot": "outer"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "original80.018.guide",
+      "chapterSha256": "85ecec24f4055c24b6dd80dafdba6faaf541080e06e733d3ecaf0068059e1a6b",
+      "after": "lead",
+      "anchor": {
+        "paragraphId": "collated-018-p0016",
+        "start": 24,
+        "end": 46
+      },
+      "context": "元春命宝玉引路，一行人走到园门前。",
+      "question": "若宝玉临进园还想说句家常话",
+      "contrast": "问「归」字，宝玉盼的是下一回。唤声「姐姐」，两人便能挨着走完这一段。",
+      "options": [
+        {
+          "id": "old-lesson",
+          "title": "请教一个字",
+          "result": "宝玉到底没敢问她几时再回来。他把话藏在了一个字里。",
+          "beats": [
+            {
+              "id": "if-old-lesson",
+              "durationMs": 6000,
+              "text": "宝玉欠身道：“娘娘教我认的字，我如今倒忘了一个。”",
+              "direction": "从灯下两人推近宝玉。他一揖过后才敢抬眼。",
+              "actors": [
+                {
+                  "id": "baoyu",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "yuanchun",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-old-quiz",
+              "durationMs": 6000,
+              "text": "元春抿嘴一笑。“都敢往匾上题字了，还来哄我？哪一个？”",
+              "direction": "从宝玉一边看元春。她抬手虚指门楣，又看回弟弟。",
+              "actors": [
+                {
+                  "id": "yuanchun",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "baoyu",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-old-return",
+              "durationMs": 6400,
+              "text": "“是个‘归’字。只求娘娘常回来，考考我可还记得。”",
+              "direction": "留住宝玉在掌心写字的手。元春的笑意渐收。",
+              "actors": [
+                {
+                  "id": "baoyu",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "yuanchun",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        },
+        {
+          "id": "call-sister",
+          "title": "轻唤一声姐姐",
+          "result": "元春让出半步。宝玉不再走在她前头。",
+          "beats": [
+            {
+              "id": "if-lamplight",
+              "durationMs": 4800,
+              "text": "宝玉才要举步，又回过身来，低低唤了声“姐姐”。",
+              "direction": "宝玉朝园里偏了偏身，又转回元春跟前。",
+              "actors": [
+                {
+                  "id": "baoyu",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "yuanchun",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-lamp-sister",
+              "durationMs": 5900,
+              "text": "元春怔了怔。“我还当你守着这些人，再不肯这样叫我了。”",
+              "direction": "照住元春先怔后笑的脸。她压低声音，凑近些。",
+              "actors": [
+                {
+                  "id": "yuanchun",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "baoyu",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-lamp-side",
+              "durationMs": 5400,
+              "text": "“还往前头赶什么？来，挨着我走这一段。”",
+              "direction": "元春招手。宝玉和她一同转向园内，机位留在门外。",
+              "actors": [
+                {
+                  "id": "yuanchun",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "baoyu",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "original80.034.revisit",
+      "chapterSha256": "6a8bbef5fb4d59750fa44d2fbb20d31035495581daa8da29c41f1bd9257fe069",
+      "after": "deliver",
+      "anchor": {
+        "paragraphId": "collated-034-p0008",
+        "start": 180,
+        "end": 265
+      },
+      "context": "两方旧帕已经搁下。晴雯出了门，还是猜不透。",
+      "question": "若黛玉又叫回了晴雯",
+      "contrast": "晴雯一回替黛玉捎去一句叮嘱，一回替宝玉带来一个准信。",
+      "options": [
+        {
+          "id": "return-message",
+          "title": "托她捎句回话",
+          "result": "晴雯回去，替黛玉捎走了比「收下了」更要紧的一句话。",
+          "beats": [
+            {
+              "id": "if-message-ask",
+              "durationMs": 5800,
+              "text": "晴雯回转来。“我就说呢，白跑这一趟，连句回话也没有？”",
+              "direction": "晴雯近前一步，双手一摊。黛玉把目光落向案头。",
+              "actors": [
+                {
+                  "id": "qingwen",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "daiyu",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-message-care",
+              "durationMs": 6500,
+              "text": "黛玉低声道：“你只说我收下了。还有……叫他好生养着。”",
+              "direction": "黛玉本已摆手，话到半截，手还悬着。",
+              "actors": [
+                {
+                  "id": "daiyu",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "qingwen",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-message-last",
+              "durationMs": 6000,
+              "text": "晴雯抿嘴道：“头一句我倒忘了。后头这句，保管一个字也错不了。”",
+              "direction": "晴雯掩笑，轻轻点头。黛玉垂下了眼睛。",
+              "actors": [
+                {
+                  "id": "qingwen",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "daiyu",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        },
+        {
+          "id": "whose-hand",
+          "title": "只问帕子是谁拣的",
+          "result": "帕子是他自己拿的。黛玉听到这里便不再多问，晴雯仍旧不解。",
+          "beats": [
+            {
+              "id": "if-linen-correct",
+              "durationMs": 4800,
+              "text": "“姑娘叫我回来，可是这帕子拿错了？”",
+              "direction": "晴雯侧耳听，循黛玉的眼光往案上看。",
+              "actors": [
+                {
+                  "id": "qingwen",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "daiyu",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-linen-pick",
+              "durationMs": 5800,
+              "text": "黛玉摇头。“我只问你，是他亲手拣的，还是你随手拿的？”",
+              "direction": "黛玉摇头，目光从案头移到晴雯脸上。",
+              "actors": [
+                {
+                  "id": "daiyu",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "qingwen",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-linen-new",
+              "durationMs": 6100,
+              "text": "“他自己拿的！若由着我拣，早替姑娘换两条新的了。”",
+              "direction": "晴雯指了指自己。黛玉若有所悟，微微一笑。",
+              "actors": [
+                {
+                  "id": "qingwen",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "daiyu",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "original80.037.poetry-club",
+      "chapterSha256": "235d4c3526b860b51df3843810f25feaeb6eb3ec609566021656f911a4f17ef5",
+      "after": "transcribe",
+      "anchor": {
+        "paragraphId": "collated-037-p0011",
+        "start": 206,
+        "end": 243
+      },
+      "context": "梦甜香只剩一寸。宝钗已经誊清，宝玉还欠着半首。",
+      "question": "若宝玉向姐姐妹妹讨个主意",
+      "contrast": "找宝钗，宝玉从一个字想出了六个。找黛玉，他认了罚，余下四句慢慢想。",
+      "options": [
+        {
+          "id": "borrow-rhyme",
+          "title": "向宝钗借一个字",
+          "result": "宝钗一字未借。宝玉自己从拈定的韵脚里想出了下一句。",
+          "beats": [
+            {
+              "id": "if-rhyme-loan",
+              "durationMs": 5500,
+              "text": "宝玉凑近了些。“好姐姐，我不瞧你的诗，只借个末尾的字。”",
+              "direction": "从案前看宝玉探身。宝钗的手往稿子前一拦。",
+              "actors": [
+                {
+                  "id": "baoyu",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "baochai",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-rhyme-end",
+              "durationMs": 5500,
+              "text": "宝钗笑道：“末了那一个字，才拈韵的时候，你不也有了么？”",
+              "direction": "宝钗侧脸，抬手只比了一个。宝玉先愣住。",
+              "actors": [
+                {
+                  "id": "baochai",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "baoyu",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-rhyme-find",
+              "durationMs": 6200,
+              "text": "“有了，有了！这一个字倒把前头六个都带出来了。”",
+              "direction": "宝玉拿手指在空中一数，低头寻稿。宝钗让开了手。",
+              "actors": [
+                {
+                  "id": "baoyu",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "baochai",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        },
+        {
+          "id": "take-fine",
+          "title": "请黛玉断个输赢",
+          "result": "宝玉认了罚，换得慢慢作完这首诗的工夫。",
+          "beats": [
+            {
+              "id": "if-quatrain",
+              "durationMs": 5200,
+              "text": "宝玉回头道：“林妹妹，我就交这四句，算不算一首？”",
+              "direction": "宝玉向黛玉摊开手，她慢慢从窗前回过脸。",
+              "actors": [
+                {
+                  "id": "baoyu",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "daiyu",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-quatrain-law",
+              "durationMs": 6400,
+              "text": "黛玉笑道：“好一首绝句。只可惜咱们今儿作的是律诗。”",
+              "direction": "从宝玉这边看黛玉。笑过上半句，她才拿手截住下半句。",
+              "actors": [
+                {
+                  "id": "daiyu",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "baoyu",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-quatrain-pay",
+              "durationMs": 6400,
+              "text": "“也罢，我先认罚。余下四句慢慢儿想，省得糟蹋了花。”",
+              "direction": "宝玉朝黛玉作揖。镜头稍退，黛玉点头还礼。",
+              "actors": [
+                {
+                  "id": "baoyu",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "daiyu",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "original80.040.granny-banquet",
+      "chapterSha256": "f2f1f74cdcfd6441f30bd705e8dc9378d281e08f59083e17f09b05b48dc05792",
+      "after": "whisper",
+      "anchor": {
+        "paragraphId": "collated-040-p0006",
+        "start": 480,
+        "end": 539
+      },
+      "context": "鸳鸯刚嘱咐过席上的规矩，刘姥姥掂了掂那双沉筷子。",
+      "question": "若刘姥姥也给鸳鸯出个难题",
+      "contrast": "说好合抬筷子，鸳鸯先笑了。讨双轻筷子，姥姥便揽下了一桌酒席。",
+      "options": [
+        {
+          "id": "lift-together",
+          "title": "雇她抬筷子",
+          "result": "满桌人还不知就里，想看笑话的鸳鸯先笑弯了腰。",
+          "beats": [
+            {
+              "id": "if-hire-help",
+              "durationMs": 6200,
+              "text": "刘姥姥悄声道：“姑娘，这么沉的家伙，你们吃饭也雇人么？”",
+              "direction": "刘姥姥抬了抬手腕，像是吃不住分量。鸳鸯侧耳。",
+              "actors": [
+                {
+                  "id": "liulaolao",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "yuanyang",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-hire-who",
+              "durationMs": 4500,
+              "text": "鸳鸯凑过来。“姥姥要雇个什么样儿的？”",
+              "direction": "镜头靠近鸳鸯。她往刘姥姥身边探了探。",
+              "actors": [
+                {
+                  "id": "yuanyang",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "liulaolao",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-hire-pair",
+              "durationMs": 6000,
+              "text": "“也不用再找。你抬这一头，我抬那一头，咱们合抬着吃！”",
+              "direction": "刘姥姥比出两头的间隔。鸳鸯赶紧拿袖子遮笑，弯下腰去。",
+              "actors": [
+                {
+                  "id": "liulaolao",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "yuanyang",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        },
+        {
+          "id": "invite-all",
+          "title": "请这一桌的客",
+          "result": "鸳鸯答应去换筷子，刘姥姥认下了一桌子请客的账。",
+          "beats": [
+            {
+              "id": "if-feast-light",
+              "durationMs": 6200,
+              "text": "“好姑娘，给我换双轻省的罢。哄老太太一笑，我自有个法儿。”",
+              "direction": "刘姥姥先轻轻推辞，话到后头便挺直了身子。",
+              "actors": [
+                {
+                  "id": "liulaolao",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "yuanyang",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-feast-promise",
+              "durationMs": 5500,
+              "text": "鸳鸯笑着应了。“要是不笑，我只找姥姥讨去。”",
+              "direction": "鸳鸯点头，拿手一指刘姥姥。刘姥姥忍笑候着。",
+              "actors": [
+                {
+                  "id": "yuanyang",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "liulaolao",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-feast-host",
+              "durationMs": 6500,
+              "text": "“你只管说，今儿这一席是我请的。看老太太信不信！”",
+              "direction": "刘姥姥一手朝席面让去，一手按住自己胸口。鸳鸯笑起来。",
+              "actors": [
+                {
+                  "id": "liulaolao",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "yuanyang",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "original80.050.snow-poem",
+      "chapterSha256": "9ad92adbb32426b73639b3ee37f95b9a0b69f8e21792dd7e21817402e7c26267",
+      "after": "line",
+      "anchor": {
+        "paragraphId": "collated-050-p0001",
+        "start": 180,
+        "end": 228
+      },
+      "context": "凤姐拿北风起了个头，众人相视而笑。",
+      "question": "若凤姐在席上多留片刻",
+      "contrast": "凤姐一回要听北风刮到谁家，一回肯叫嫌风冷的人来找她。",
+      "options": [
+        {
+          "id": "snow-door",
+          "title": "留下听第二句",
+          "result": "凤姐暂且不走了。她要听听李纨怎样把屋外的雪接进诗里。",
+          "beats": [
+            {
+              "id": "if-wind-home",
+              "durationMs": 6400,
+              "text": "凤姐摆手道：“慢着！我这北风刮了一夜，到底刮到谁家门上了？”",
+              "direction": "把凤姐和李纨并收在案后。凤姐一扬手，李纨抬起头。",
+              "actors": [
+                {
+                  "id": "wangxifeng",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "liwan",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-wind-open",
+              "durationMs": 6200,
+              "text": "李纨笑道：“可巧刮到我家了。好妹妹，偏劳你替我开一开门。”",
+              "direction": "李纨一本正经，朝门口做了个请的手势。",
+              "actors": [
+                {
+                  "id": "liwan",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "wangxifeng",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-wind-stay",
+              "durationMs": 6000,
+              "text": "“好嫂子，连你也支使我！今儿我偏要看你自个儿开。”",
+              "direction": "凤姐转身欲行又不走了，站定看向李纨。李纨低头忍笑。",
+              "actors": [
+                {
+                  "id": "wangxifeng",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "liwan",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        },
+        {
+          "id": "snow-name",
+          "title": "央李纨抹了名",
+          "result": "凤姐让人把名字留了下来，风再大也肯认账。",
+          "beats": [
+            {
+              "id": "if-wind-erase",
+              "durationMs": 6100,
+              "text": "凤姐压低了声儿。“我走了，好歹替我把那个凤字儿抹了罢。”",
+              "direction": "凤姐朝李纨凑近，横着一抹。李纨侧脸听。",
+              "actors": [
+                {
+                  "id": "wangxifeng",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "liwan",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-wind-credit",
+              "durationMs": 6400,
+              "text": "李纨敛住笑。“旁人一句也不肯让，独你占了头一句，倒不认了？”",
+              "direction": "李纨手掌朝上，等她答话。凤姐瞥了一眼门外。",
+              "actors": [
+                {
+                  "id": "liwan",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "wangxifeng",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-wind-large",
+              "durationMs": 5800,
+              "text": "“那就写大些。明儿谁嫌风冷，只管找我算账去！”",
+              "direction": "凤姐两手比出字的大小。李纨撑不住，也笑了。",
+              "actors": [
+                {
+                  "id": "wangxifeng",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "liwan",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "original80.063.flower-lots",
+      "chapterSha256": "87bc054193baf2a4f6508a23e6dc2ddbcee2ab0dcf2266492302959ec9e8e750",
+      "after": "sing",
+      "anchor": {
+        "paragraphId": "collated-063-p0006",
+        "start": 62,
+        "end": 113
+      },
+      "context": "宝钗请芳官唱曲。宝玉拿着牡丹花签，反复念着签上的诗。",
+      "question": "若宝钗自己来问那一句签诗",
+      "contrast": "问他念的是谁，满席都看着他。请他略去两个字，他偏偏念得最响。",
+      "options": [
+        {
+          "id": "lot-listener",
+          "title": "问他念的是谁",
+          "result": "宝玉想把花比作人，宝钗一句话，叫人都转过来看他。",
+          "beats": [
+            {
+              "id": "if-lot-person",
+              "durationMs": 5400,
+              "text": "宝钗笑问：“这么一句，你念了几遍了？念的是花，还是人？”",
+              "direction": "从花签稍稍抬起机位。宝钗指了指签，宝玉抬眼。",
+              "actors": [
+                {
+                  "id": "baochai",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "baoyu",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-lot-puzzle",
+              "durationMs": 5900,
+              "text": "宝玉一怔。“我要说花，恐怕委屈了人。要说人，又怕……”",
+              "direction": "宝玉捏着花签，话说了半截。宝钗不催，只等他开口。",
+              "actors": [
+                {
+                  "id": "baoyu",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "baochai",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-lot-beholder",
+              "durationMs": 6300,
+              "text": "“你只顾看花。我们这一席人，倒都在看那看花的人呢。”",
+              "direction": "宝钗抬手把一桌人圈了进来，目光最后回到宝玉脸上。",
+              "actors": [
+                {
+                  "id": "baochai",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "baoyu",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        },
+        {
+          "id": "lot-silence",
+          "title": "请他略过两个字",
+          "result": "宝玉有心替宝钗遮掩，偏把她不爱听的两个字说得最响。",
+          "beats": [
+            {
+              "id": "if-lot-omit",
+              "durationMs": 5300,
+              "text": "宝钗道：“照你这么念也罢。只是里头有两个字，我不爱听。”",
+              "direction": "宝钗的视线落在签上，又轻轻摇了摇头。",
+              "actors": [
+                {
+                  "id": "baochai",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "baoyu",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-lot-blurt",
+              "durationMs": 5700,
+              "text": "宝玉忙道：“谁说姐姐无情了？往后我再不念这两个字。”",
+              "direction": "他左手还拿着签，右手已急忙抬起。宝钗一愣。",
+              "actors": [
+                {
+                  "id": "baoyu",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "baochai",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-lot-hush",
+              "durationMs": 5800,
+              "text": "宝钗抿嘴道：“我才求你略过去，你倒单拣出来说给人听。”",
+              "direction": "宝钗把笑意藏进袖里，宝玉低下头去看签。",
+              "actors": [
+                {
+                  "id": "baochai",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "baoyu",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "original80.074.search-bamboo",
+      "chapterSha256": "4ac7f4fe8a55a00105c5705b4379eeb7f775f6c148d6ee2a0d46f9a43948527b",
+      "after": "spare",
+      "anchor": {
+        "paragraphId": "collated-074-p0008",
+        "start": 97,
+        "end": 166
+      },
+      "context": "凤姐按住正要起身的黛玉，叫她安心睡下。",
+      "question": "若黛玉披衣起来，留凤姐说句话",
+      "contrast": "一问来意，黛玉替丫头们讨一句回话。一算账，凤姐便叫谁翻的箱子谁收好。",
+      "options": [
+        {
+          "id": "search-ask",
+          "title": "问清来意",
+          "result": "凤姐说破来意。黛玉要让被查的人自己开箱，当面答话。",
+          "beats": [
+            {
+              "id": "if-search-noise",
+              "durationMs": 5600,
+              "text": "黛玉轻声问：“凤姐姐，若只来瞧我，何苦惊动这许多人？”",
+              "direction": "从两人之间望向廊口，黛玉先朝外听了听。",
+              "actors": [
+                {
+                  "id": "daiyu",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "wangxifeng",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-search-answer",
+              "durationMs": 6300,
+              "text": "凤姐收了笑。“妹妹既问，我也不瞒你。今夜奉命，来查丫头们的箱子。”",
+              "direction": "凤姐侧身避开门口，略微俯身，话只说给黛玉听。",
+              "actors": [
+                {
+                  "id": "wangxifeng",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "daiyu",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-search-witness",
+              "durationMs": 6300,
+              "text": "“那就请她们自个儿开。有什么要问的，也容她们当面回一句。”",
+              "direction": "黛玉抬眼，掌心向外一拦。凤姐停步听完。",
+              "actors": [
+                {
+                  "id": "daiyu",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "wangxifeng",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        },
+        {
+          "id": "search-pledge",
+          "title": "先同她算笔账",
+          "result": "凤姐应下了这笔账。等会儿谁翻的箱子，谁就得当面收好。",
+          "beats": [
+            {
+              "id": "if-search-count",
+              "durationMs": 6400,
+              "text": "“我同紫鹃的东西搁在一处。凤姐姐，明儿少了什么，我问谁要去？”",
+              "direction": "黛玉拿手指点一点，像在心里过账，随后看定凤姐。",
+              "actors": [
+                {
+                  "id": "daiyu",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "wangxifeng",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-search-surety",
+              "durationMs": 5500,
+              "text": "凤姐一听就明白了。“好个林妹妹，倒先拿我作了保人！”",
+              "direction": "凤姐抬手点着自己，短短一笑。黛玉没接话。",
+              "actors": [
+                {
+                  "id": "wangxifeng",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "daiyu",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-search-order",
+              "durationMs": 6400,
+              "text": "她回身吩咐：“都听见了？各人开的箱子，照原样收拾好，我看过才许走。”",
+              "direction": "凤姐转向廊外抬手示意，镜头退开，留下没挪步的黛玉。",
+              "actors": [
+                {
+                  "id": "wangxifeng",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "daiyu",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "original80.076.tea",
+      "chapterSha256": "7318d4260c3b5d3c46c0a3591e089cb2bede0c80bfe2adfdd45b12e5817afee7",
+      "after": "copy",
+      "anchor": {
+        "paragraphId": "collated-076-p0054",
+        "start": 235,
+        "end": 264
+      },
+      "context": "寒塘边联的诗已经抄在纸上。妙玉正要替二人续下去。",
+      "question": "若妙玉把收笔的主意让给客人",
+      "contrast": "黛玉留了半幅空纸，湘云留了一壶水声。诗都停在这里。",
+      "options": [
+        {
+          "id": "moon-space",
+          "title": "听黛玉说留白",
+          "result": "妙玉不再添字。三个人守着一张没写满的诗笺，看了好一会儿。",
+          "beats": [
+            {
+              "id": "if-moon-ink",
+              "durationMs": 5900,
+              "text": "妙玉笑问：“我再添上几行，岂不把你们那只鹤压在纸底下了？”",
+              "direction": "先看妙玉垂眼，手在纸面上方停住。黛玉循着她的手看去。",
+              "actors": [
+                {
+                  "id": "miaoyu",
+                  "cue": "talk",
+                  "slot": "center"
+                },
+                {
+                  "id": "daiyu",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-moon-round",
+              "durationMs": 6500,
+              "text": "黛玉道：“我只怕你替我们添个团圆，连今夜这点月色也改了。”",
+              "direction": "黛玉向窗外抬眼，嘴上在笑，声气却轻了。",
+              "actors": [
+                {
+                  "id": "daiyu",
+                  "cue": "talk",
+                  "slot": "left"
+                },
+                {
+                  "id": "miaoyu",
+                  "cue": "listen",
+                  "slot": "center"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-moon-blank",
+              "durationMs": 6200,
+              "text": "妙玉收了手。“那就空着罢。你瞧这半幅纸，倒真像一片月色。”",
+              "direction": "妙玉收回手，低眼看纸。镜头缓缓抬高，留下案前两人。",
+              "actors": [
+                {
+                  "id": "miaoyu",
+                  "cue": "talk",
+                  "slot": "center"
+                },
+                {
+                  "id": "daiyu",
+                  "cue": "listen",
+                  "slot": "left"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            }
+          ]
+        },
+        {
+          "id": "moon-tea",
+          "title": "听湘云说茶声",
+          "result": "末一句让给了炉上的水。妙玉把要续的诗换成了要续的茶。",
+          "beats": [
+            {
+              "id": "if-tea-ask",
+              "durationMs": 6300,
+              "text": "妙玉道：“这两句冷得好。要再往下接，你先替我寻一点声响来。”",
+              "direction": "妙玉把手向湘云一让。湘云略侧了侧脸。",
+              "actors": [
+                {
+                  "id": "miaoyu",
+                  "cue": "talk",
+                  "slot": "center"
+                },
+                {
+                  "id": "xiangyun",
+                  "cue": "listen",
+                  "slot": "right"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-tea-hear",
+              "durationMs": 6600,
+              "text": "湘云忽地笑了。“你听，炉上那壶水，不是早替咱们接了一句么？”",
+              "direction": "镜头稍近，湘云侧耳听了一会儿，抬手一指。",
+              "actors": [
+                {
+                  "id": "xiangyun",
+                  "cue": "talk",
+                  "slot": "right"
+                },
+                {
+                  "id": "miaoyu",
+                  "cue": "listen",
+                  "slot": "center"
+                }
+              ],
+              "voices": [],
+              "paragraphIds": [],
+              "observations": []
+            },
+            {
+              "id": "if-tea-host",
+              "durationMs": 6000,
+              "text": "“我倒糊涂了，竟要同一壶水争末一句。罢，且吃茶。”",
+              "direction": "妙玉转手相邀。湘云笑着点头，二人的目光都离了诗稿。",
+              "actors": [
+                {
+                  "id": "miaoyu",
+                  "cue": "talk",
+                  "slot": "center"
+                },
+                {
+                  "id": "xiangyun",
+                  "cue": "listen",
+                  "slot": "right"
                 }
               ],
               "voices": [],

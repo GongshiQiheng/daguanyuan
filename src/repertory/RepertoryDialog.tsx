@@ -1,3 +1,4 @@
+import {StoryDoors} from '../journey/StoryBridge';
 import {StoryLinks} from './StoryLinks';
 import {chapterSelection,chapterStarts,entranceLens,unseenVoice,previewLine} from './readingChapter';
 import {personScenes} from './personScenes';
@@ -6,19 +7,21 @@ import {GardenLink} from './GardenLink';
 import {resolveShot} from './address';
 import {stillPhase} from './stagePhase';
 import {Passage,useLines,type PlayLine} from './Passages';
-import {Choices,variationFor,type VariationProps} from './Variations';
+import {TrialEcho} from './TrialEcho';
+import {Choices,TrialLocation,variationFor,type VariationProps} from './Variations';
 import {lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
-import {ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Captions, Clapperboard, Expand, Eye, Feather, Info, List, Minimize2, Pause, Play, RotateCcw, Users, Volume2, VolumeX, X} from 'lucide-react';
+import {ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Captions, Clapperboard, Expand, Eye, Feather, Info, List, Minimize2, Pause, Play, RotateCcw, Users, X} from 'lucide-react';
 import {useGarden} from '../state/store';
+import {useSimulation} from '../simulation/store';
 import {closeReplay, type ReplayRequest} from './navigation';
 import {isSaved, placeForBeat, type StageScene} from './saved';
 import {fromSide,viewpoints} from './viewpoint';
-import {costume} from './staging';
+import {costume,type Lens} from './staging';
 import {type Onlooker, type RepertoryScene, type Repertory, type MotifRun,type VariationTake} from './data';
 import {allowedRepertory, fetchRepertory, firstScene, formatTime, loadChapter, locationNames, observationNames, sourceNumber, subtitleAt, subtitlePhrases} from './reading';
-import {useStageAudio, useStageSound, type StageSound} from './sound';
-import {RenderGuard} from './RenderGuard';
-import {canPerform, stagePlan, type Lens} from './director';
+import {retryChunk} from '../loading/retryChunk';
+import {RenderGuard,stageUnavailable,supportsStage} from './RenderGuard';
+import {canPerform, stagePlan} from './stagePlan';
 import {useTimeline} from './useTimeline';
 import Library, {edition, type Shelf} from './Library';
 import {Portrait} from './Portrait';
@@ -26,6 +29,7 @@ import './repertory.css';
 
 const MorningStudy=lazy(()=>import('./MorningStudy').then(m=>({default:m.MorningStudy})));
 const Playhouse=lazy(()=>import('./Playhouse'));
+const StageSoundButton=retryChunk(()=>import('./StageSoundButton'));
 function useNarrow() {
   const [compact,set]=useState(()=>window.innerWidth<=760);
   useEffect(()=>{
@@ -86,7 +90,7 @@ export default function RepertoryDialog({request}:{request: ReplayRequest}) {
 
 type ReaderProps={entered:boolean;enter:()=>void;dismiss:()=>void;data:Pick<Repertory,'characters'|'scenes'|'trails'|'relations'|'motifs'|'fiction'>;request:ReplayRequest;shelf:Shelf|null;open:(s:Shelf|null)=>void};
 function Reader({data,request,shelf,open,entered,enter,dismiss}:ReaderProps) {
-  const sound=useStageSound();
+  const preview=useSimulation(s=>s.libraryOpen);
   const [continuous,setContinuous]=useState(false);
   const compact=useNarrow();
   const [bookmark]=useState(readBookmark);
@@ -98,7 +102,11 @@ function Reader({data,request,shelf,open,entered,enter,dismiss}:ReaderProps) {
   },linked?request.path:bookmark.path):{});
   const [scene,setScene]=useState(()=>pageStart?.scene??firstScene(data,request,bookmark.scene));
   const [passage,setPassage]=useState<{id:string;take:number}>();
-  const [prompt,setPrompt]=useState<{id:string;take:number}>();
+  const [prompt,setPrompt]=useState<{id:string;take:number}|undefined>(()=>{
+    if(!request.choices||!linked)return;
+    const fork=variationFor(data,linked.scene);
+    if(fork?.after===linked.scene.beats[linked.index]?.id)return {id:linked.scene.id,take:0};
+  });
   const [queue,setQueue]=useState<string[]>(()=>origin.trail===undefined?[]:data.trails[origin.trail].sceneIds);
   const [directory,setDirectory]=useState<Shelf>(()=>({view:'scenes',trail:origin.trail}));
   const [run,trace]=useState<MotifRun|undefined>(origin.run);
@@ -108,7 +116,7 @@ function Reader({data,request,shelf,open,entered,enter,dismiss}:ReaderProps) {
   const [take,restart]=useState(0);
   const [fresh,setFresh]=useState(false);
   const [entrance,begin]=useState(pageStart?.index??0);
-  const [reading,read]=useState(!!request.fullText);
+  const [reading,read]=useState(()=>!!request.fullText||(!request.choices&&!!linked&&!supportsStage()));
   const [fromStart,startChapter]=useState(!!request.fullText);
   const [lens,setLens]=useState<Lens>('director');
   // Returning from a manual seek opens a paused frame, even with reduced
@@ -207,14 +215,14 @@ function Reader({data,request,shelf,open,entered,enter,dismiss}:ReaderProps) {
           <button onClick={()=>open(run?{view:'motifs',motifId:run.motif.id}:directory.view==='scenes'?directory:{view:'scenes'})}><List size={18}/>目录</button>
           <button onClick={()=>open({view:'people'})}><Users size={17}/>人物谱</button>
         </>}
-        {hasScene&&<button aria-pressed={reading} aria-label={reading?'返回三维演出':'专注阅读'} onClick={()=>{read(!reading);startChapter(false);focusStage(false)}}>{reading?<Clapperboard size={17}/>:<BookOpen size={17}/>}<span>{reading?'看演出':'阅读'}</span></button>}
+        {hasScene&&<button aria-pressed={reading} aria-label={reading?stageUnavailable()?'看图文分镜':'返回三维演出':'专注阅读'} onClick={()=>{read(!reading);startChapter(false);focusStage(false)}}>{reading?<Clapperboard size={17}/>:<BookOpen size={17}/>}<span>{reading?stageUnavailable()?'看分镜':'看演出':'阅读'}</span></button>}
         <button className="replay-icon replay-close" onClick={closeReplay} aria-label="退出回放"><X size={22}/></button>
       </div>
     </header>
-    <Screen fromChoices={!!fork&&prompt?.id===scene.id&&prompt.take===take} fromText={passage?.id===scene.id&&passage.take===take} inbound={!!linked&&!fresh||offsetMs!==undefined} offsetMs={offsetMs} initialSide={linked&&!fresh?request.side:undefined} {...{playLine,take,run,fork,option,tryTake,sound,continuous,setContinuous,scene,data,available,reading,focus,focusStage,lens,setLens,still,reduce,open}}
+    <Screen fromChoices={!!fork&&prompt?.id===scene.id&&prompt.take===take} fromText={passage?.id===scene.id&&passage.take===take} inbound={!!linked&&!fresh||offsetMs!==undefined} offsetMs={offsetMs} initialSide={linked&&!fresh?request.side:undefined} {...{playLine,take,run,fork,option,tryTake,continuous,setContinuous,scene,data,available,reading,focus,focusStage,lens,setLens,still,reduce,open}}
       {...{fullScene,returnTo,follow,fullCast,directory,path,switchTrail,pages,fromStart,turnPage}} filtered={queue.length>0} nextTitle={relatedScenes[current+1]?.title}
       episode={isEpisode?request.episode:undefined}
-      start={run?0:entrance} blocked={!!shelf} studying={!!shelf?.study}
+      start={run?0:entrance} blocked={!!shelf||preview} studying={!!shelf?.study}
       previous={!isEpisode&&!option&&current>0?()=>page(-1):undefined} next={!isEpisode&&!option&&current<count-1?()=>page(1):undefined}
       count={isEpisode?0:count} which={current+1} />
     </>:<div className="library-cover" aria-hidden="true"><span>大观园</span><small>循景入书 · 因人见园</small></div>}
@@ -229,12 +237,12 @@ interface ScreenProps extends VariationProps {
   take:number;run?:MotifRun;fullScene:(index:number,ms:number)=>void;
   returnTo?:MotifRun;follow:(run:MotifRun,offset?:number)=>void;fullCast:boolean;directory:Shelf;
   path?:ReplayRequest['path'];switchTrail:(index?:number)=>void;nextTitle?:string;filtered:boolean;
-  sound:StageSound; continuous:boolean;setContinuous:(on:boolean)=>void;
+  continuous:boolean;setContinuous:(on:boolean)=>void;
   scene:StageScene; data:ReaderProps['data']; available:Set<string>; reading:boolean; focus:boolean; focusStage:(v:boolean)=>void;
   lens:Lens; setLens:(v:Lens)=>void; still:boolean; reduce:(v:boolean)=>void; open:(s:Shelf)=>void;
   episode?:ReplayRequest['episode']; start:number; blocked:boolean; studying:boolean; previous?:()=>void; next?:()=>void; count:number; which:number;
 }
-function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take,run,fork,option,tryTake,fullScene,returnTo,follow,fullCast,directory,path,switchTrail,pages,fromStart,turnPage,nextTitle,filtered,sound,continuous,setContinuous,scene,data,available,reading,focus,focusStage,lens,setLens,still,reduce,open,episode,start,blocked,studying,previous,next,count,which}:ScreenProps){
+function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take,run,fork,option,tryTake,fullScene,returnTo,follow,fullCast,directory,path,switchTrail,pages,fromStart,turnPage,nextTitle,filtered,continuous,setContinuous,scene,data,available,reading,focus,focusStage,lens,setLens,still,reduce,open,episode,start,blocked,studying,previous,next,count,which}:ScreenProps){
   const compact=useNarrow();
   const node=run?.motif.nodes[run.position];
   // One motif step may be one of several beats in the very same scene.
@@ -270,10 +278,13 @@ function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take
   };
   const [brokenChunk,disableStage]=useState(false);
   // A closer look borrows this WebGL slot. Keep the story clock mounted.
-  const stage=!!plan&&!reading&&!brokenChunk&&!studying;
+  const stage=!!plan&&!reading&&!brokenChunk&&!studying&&supportsStage();
   const allowPortrait=plan&&!['gate','pavilion','bamboo'].includes(plan.set);
   const actualLens=lens==='portrait'&&!allowPortrait?'director':lens;
-  useStageAudio(sound,stage?plan:null,clock,still);
+  // A text-only visitor has no dependency on choreography or footsteps.
+  // Once unlocked, keep the user's sound choice across reading and study.
+  const [wasOnStage,rememberStage]=useState(stage);
+  useEffect(()=>{if(stage)rememberStage(true)},[stage]);
   const [chapter,setChapter]=useState<{title:string;paragraphs:Record<string,string>}|null>(episode??null);
   // Copy only the approved opening of the public elegy onto the silk.
   // The same chapter bytes are checked and loaded for the reading pane.
@@ -340,10 +351,11 @@ function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take
     change(reading||fromText?'text':fromChoices?'choices':'action');
     if(reading)clock.setPlay(false);
   },[reading,fromText,fromChoices,clock.setPlay,scene.id,take]);
+  const finale=!!option&&at.done&&panel==='action';
   useEffect(()=>{
     const readingRoot=scroll.current;
     if(readingRoot)readingRoot.scrollTop=0;
-    if(panel==='action'&&readingRoot){
+    if(panel==='action'&&readingRoot&&!finale){
       const selected=readingRoot.querySelector<HTMLElement>('[aria-current="step"]');
       if(selected && !node && selected.getBoundingClientRect().bottom>readingRoot.getBoundingClientRect().bottom-32)
         readingRoot.scrollTop=Math.max(0,selected.getBoundingClientRect().top-readingRoot.getBoundingClientRect().top-26);
@@ -352,12 +364,13 @@ function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take
       const current=readingRoot?.querySelector<HTMLElement>('mark')??(allText?readingRoot?.querySelector<HTMLElement>('[data-current="true"]'):null);
       if(current&&readingRoot)readingRoot.scrollTop=Math.max(0,current.getBoundingClientRect().top-readingRoot.getBoundingClientRect().top-65);
     }
-  },[sourceIndex,panel,chapter,allText,take,node,fromStart,fullPage]);
+  },[sourceIndex,panel,chapter,allText,take,node,fromStart,fullPage,finale]);
   const prevBeat=()=>index?jump(index-1):previous?.();
   const nextBeat=()=>index<clip.beats.length-1?jump(index+1):next?.();
   useEffect(()=>{
     const key=(e:globalThis.KeyboardEvent)=>{
-      if(blocked||e.altKey||e.ctrlKey||e.metaKey||(e.target as HTMLElement)?.closest('input,select,textarea,[contenteditable]'))return;
+      if(blocked||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+      if(e.target instanceof Element&&(e.target.closest('dialog:not(.replay)')||e.target.closest('input,select,textarea,[contenteditable]')))return;
       if(e.key==='ArrowLeft'){e.preventDefault();if(fullPage){if(prior)turnPage(prior)}else prevBeat()}
       else if(e.key==='ArrowRight'){e.preventDefault();if(fullPage){if(following)turnPage(following)}else nextBeat()}
       else if(e.code==='Space'&&!(e.target as HTMLElement)?.closest('button,a,summary')){e.preventDefault();toggle()}
@@ -384,17 +397,15 @@ function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take
         </Suspense></RenderGuard>:<div className="folio">
           <div className="folio-leaf">
             <span>{episode?'推演正文':option?'如果 · 虚构试演':'第 '+scene.chapter+' 回'}</span><h2>{title}</h2>
-            <p>{caption}</p><small>{reading?'专注阅读':brokenChunk?'三维组件未能载入 · 继续阅读':'图文转场 · 未设三维镜头'}</small>
+            <p>{caption}</p><small>{reading?'专注阅读':brokenChunk?'三维组件未能载入 · 继续阅读':stageUnavailable()?'图文分镜 · 当前设备无法显示三维演出':'图文转场 · 未设三维镜头'}</small>
           </div>
         </div>}
         <div aria-hidden="true" className="frame-edge"/>
         <div className="stage-topline">
-          {option?<span className="fiction-label">如果 · 虚构试演</span>:<GardenLink path={path} scene={scene} index={sourceIndex} offset={()=>(still&&plan?stillPhase(plan):clock.phase.current)*beat.durationMs} side={side} label={sides&&side?sides[side==='inner'?1:0]+' · '+location:location}/>}
-          {stage&&<div className="stage-options">
+          {option&&fork?<TrialLocation fork={fork} option={option} index={index} offset={()=>(still&&plan?stillPhase(plan):clock.phase.current)*beat.durationMs}/>:<GardenLink path={path} scene={scene} index={sourceIndex} offset={()=>(still&&plan?stillPhase(plan):clock.phase.current)*beat.durationMs} side={side} label={sides&&side?sides[side==='inner'?1:0]+' · '+location:location}/>}
+          {(stage||wasOnStage)&&<div className="stage-options" style={stage?undefined:{display:'none'}}>
             <button aria-label="演出字幕" title={subtitles?'关闭字幕':'显示字幕'} aria-pressed={subtitles} className="replay-icon" onClick={()=>showSubtitles(on=>!on)}><Captions size={18}/></button>
-            {sound.supported&&<button aria-label="演出音效" title={sound.enabled?'关闭演出音效':'开启演出音效'} aria-pressed={sound.enabled} className="replay-icon" onClick={sound.toggle}>
-              {sound.enabled?<Volume2 size={18}/>:<VolumeX size={18}/>}
-            </button>}
+            <StageSoundButton args={{plan:stage?plan:null,clock,still}}/>
             <button className="replay-icon" aria-label={focus?'退出大画面':'大画面'} onClick={()=>focusStage(!focus)}>{focus?<Minimize2 size={17}/>:<Expand size={17}/>}</button></div>}
         </div>
         {stage&&subtitles&&<div className="stage-caption" aria-live="polite" aria-atomic="true">
@@ -469,6 +480,10 @@ function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take
       <div className="bill-scroll" ref={scroll}>
         {panel==='choices'&&<Choices {...{fork,option,tryTake}}/>}
         {panel==='action'&&<>
+          {option&&fork&&at.done&&<section className="witness trial-finale" aria-label="试演落幕">
+            <h3>这一种回应 · {option.title}</h3><p>{option.result}</p>
+            {!blocked&&<TrialEcho fork={fork} option={option}/>}
+          </section>}
           {!side&&node&&<p className="motif-note">{node.note}</p>}
           <ol className="beat-list">
             {clip.beats.map((b,i)=><li key={b.id}>
@@ -477,7 +492,6 @@ function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take
               </button>
             </li>)}
           </ol>
-          {option&&at.done&&<section className="witness"><h3>这一种回应</h3><p>{option.result}</p></section>}
           {cut&&<section className="witness">
             <h3><Eye size={15}/>从这一侧看</h3><p>{cut.knowledge}</p>
           </section>}
@@ -486,6 +500,7 @@ function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take
               {speakers.includes(a.id)&&<span>说话</span>}{name(a.id)}
             </button>)}
           </div>}
+          {!side&&!option&&!episode&&!run&&<StoryDoors sceneId={scene.id} chapter={scene.chapter} pause={()=>clock.setPlay(false)}/>}
           {!cut&&!run&&!!relatedObjects?.length&&<div className="next-object">
             {relatedObjects.map(m=><button key={m.id} onClick={()=>open({view:'motifs',motifId:m.id})}>
               循物追看 · {m.title}<ChevronRight size={14}/></button>)}</div>}
@@ -499,7 +514,7 @@ function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take
             chooseCast({id:scene.id,take,all:smallGroup});setPlay(false);ready('');
           }}>{smallGroup?'显示本镜全部 '+beat.actors.length+' 人':'只看主要三人'}</button>}
           <details className="director-note"><summary><Info size={14}/>取景说明</summary>
-            <p>{location} · {episode?'按已存行动布置':locationNames[scene.certainty]}</p>
+            <p>{location} · {episode?'按已存行动布置':option?'沿用原场地点，情节另拟':locationNames[scene.certainty]}</p>
             <p>{cut?'镜头留在同一侧。切换视角沿用此刻进度，原文保留完整叙述。':beat.direction}</p>
             <p>{episode?'虚构情节，重看不结算。':option?'本段对白和动作均为虚构，未写入原著或推演存档。':'分镜文字为意译。走位、布景、灯光和机位为艺术设计。'}</p>
           </details>
@@ -549,7 +564,9 @@ function Screen({fromChoices,fromText,inbound,offsetMs,initialSide,playLine,take
         <button disabled={!following} onClick={()=>turnPage(following)}>下一回<ArrowRight size={15}/></button>
       </div>:option?<div className="bill-footer choice-footer">
         <button onClick={()=>tryTake()}><ArrowLeft size={15}/>回到原著</button>
-        <button onClick={()=>{change('choices');clock.setPlay(false)}}>换个如果<ChevronRight size={15}/></button>
+        {at.done&&fork&&panel==='action'?fork.options.filter(o=>o!==option).map(o=>
+          <button key={o.id} onClick={()=>tryTake(o)}>换看「{o.title}」<ChevronRight size={15}/></button>):
+          <button onClick={()=>{change('choices');clock.setPlay(false)}}>换个如果<ChevronRight size={15}/></button>}
       </div>:count>0&&<div className="bill-footer">
         <button disabled={!previous} onClick={previous}><ArrowLeft size={15}/>{run?'上一处':'上一场'}</button>
         <button aria-label="打开回放目录" onClick={()=>open(run?{view:'motifs',motifId:run.motif.id}:directory)}>{which} / {count}</button>

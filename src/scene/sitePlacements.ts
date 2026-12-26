@@ -169,7 +169,7 @@ const shots:Record<string,Placement>={
     base:[-1.35,.025,5.56],yaw:Math.PI-.14,eye:[-.4,1.57,2.31],aim:[-1.31,.94,5.61],night:true,season:'autumn',spread:.357,
   }
 };
-export const placementFor=(shot:SiteShot)=>shots[shot.sceneId+'/'+shot.beatId];
+export const placementFor=(shot:SiteShot)=>shot.fiction?.blocking??shots[shot.sceneId+'/'+(shot.fiction?.after??shot.beatId)];
 export function toGarden(place:Pick<ScenePlace,'position'>,point:Vec3):Vec3{
   return [place.position[0]+point[0],place.position[1]+point[1],place.position[2]+point[2]];
 }
@@ -185,13 +185,14 @@ export function sitePoint(place:Pick<ScenePlace,'position'>,shot:SiteShot,[x,y,z
 export const followsDeparture=(shot:SiteShot)=>
   shot.sceneId==='original80.027.farewell'||shot.sceneId==='original80.026.closed-door'&&shot.beatId==='laughter';
 
-export const tracksShot=(shot:SiteShot)=>shot.sceneId===arrival||followsDeparture(shot)||!!festivalShots[shot.sceneId+'/'+shot.beatId]||
+export const tracksShot=(shot:SiteShot)=>!!shot.fiction||shot.sceneId===arrival||followsDeparture(shot)||!!festivalShots[shot.sceneId+'/'+shot.beatId]||
   !!pictureShots[shot.sceneId+'/'+shot.beatId]||
   [titleShot,basketShot].includes(shot.sceneId+'/'+shot.beatId)||
   shot.sceneId==='cheng120.087.revisit'||shot.sceneId==='cheng120.097.revisit'||shot.sceneId==='cheng120.112.revisit';
 
 export function siteFrame(place:ScenePlace,shot:SiteShot,width:number,height:number,phase=0){
   const p=placementFor(shot);
+  if(shot.fiction?.camera)return shot.fiction.camera(place,shot,width,height,phase,p);
   const aspect=width/Math.max(1,height);
   const key=shot.sceneId+'/'+shot.beatId;
   if(shot.sceneId===arrival){

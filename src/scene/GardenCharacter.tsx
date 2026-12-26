@@ -5,18 +5,24 @@ import {useFrame} from '@react-three/fiber';
 import * as THREE from 'three';
 import {viewResources} from '../repertory/viewResources';
 import {cloneActorRig,disposeActorRig} from '../repertory/actorRig';
+import {finishActor} from '../repertory/actorFinish';
+import {fitPairCostume} from '../repertory/pairedCostume';
+import {deliveryAt} from '../repertory/actorDelivery';
 import type {AgentId} from '../simulation/types';
 import {useGarden} from '../state/store';
 import {useSimulation} from '../simulation/store';
-import {characterAsset, characterDetail, facePerformance, type CharacterDetail} from './characterPresentation';
+import {characterAsset, characterDetail, type CharacterDetail} from './characterPresentation';
+import {meetEyes,phraseAt,type Exchange} from './characterExchange';
 import {prepareCharacterVisibility} from './characterVisibility';
+import {CharacterShadow} from './characterShadow';
 
 import {performActivity, writingPoint} from './characterActivity';
 import {morph,rigOf} from '../repertory/rig';
 import {reserveCharacter,retryStage,useStageResource} from '../repertory/resources';
 import {BoundVolume,BrushModel,PorcelainCup} from '../repertory/Props';
 
-type Props = {id: AgentId; pose: string; paused: boolean; motion: boolean; rate: number; tea: boolean};
+type Props = {id: AgentId; pose: string; paused: boolean; motion: boolean; rate: number; tea: boolean;
+  exchange?:Exchange; listening?:boolean};
 
 function CarriedPaper({time}:{time:{current:number}}) {
   const marks=useRef<THREE.InstancedMesh>(null);
@@ -46,16 +52,18 @@ function CarriedPaper({time}:{time:{current:number}}) {
   </>;
 }
 
-function PaintedFigure({id, pose, paused, motion, rate, detail,onLoaded,tea}: Props & {detail: CharacterDetail;onLoaded:()=>void}) {
+function PaintedFigure({id, pose, paused, motion, rate, detail,onLoaded,tea,exchange,listening=false}: Props & {detail: CharacterDetail;onLoaded:()=>void}) {
   const url=characterAsset(id,detail,import.meta.env.BASE_URL);
   const {scene} = useGLTF(url, import.meta.env.BASE_URL+'draco/');
   useStageResource(url,scene,'actor');
-  const surfaces=useMemo(viewResources,[scene]);
-  useLayoutEffect(()=>surfaces.dispose,[surfaces]);
-  const {model,rig}=useMemo(()=>{
+  const {model,rig,finish,surfaces}=useMemo(()=>{
     const model=cloneActorRig(scene);
+    model.userData.simulationSubject=id;
+    const surfaces=viewResources();
     surfaces.prepare(model);
-    const rig=rigOf(model,id);
+    const finish=finishActor(model,id);
+    fitPairCostume(model,id,true);
+    const rig=rigOf(model,id,false);
     // The authored placeholders remain hidden in the clone. Only mounted,
     // interactive props take their public names for picking and inspection.
     for(const part of ['book','brush']){
@@ -63,35 +71,53 @@ function PaintedFigure({id, pose, paused, motion, rate, detail,onLoaded,tea}: Pr
       if(placeholder)placeholder.name=id+'_unused_'+part;
     }
     prepareCharacterVisibility(model);
-    return {model,rig};
-  },[id,scene,surfaces]);
+    return {model,rig,finish,surfaces};
+  },[id,scene]);
   const book=useRef<THREE.Group>(null),brush=useRef<THREE.Group>(null);
   const board=useRef<THREE.Group>(null),cup=useRef<THREE.Group>(null);
   const time=useRef(0),turn=useRef(0);
   const variation=['baoyu','daiyu','baochai','wangxifeng'].indexOf(id);
   useEffect(()=>{
     onLoaded();
-    return ()=>disposeActorRig(model);
-  },[model,onLoaded]);
+    return ()=>{finish.dispose();surfaces.dispose();disposeActorRig(model)};
+  },[model,onLoaded,finish,surfaces]);
   const updatePose=useCallback((delta:number)=>{
     if(!motion)time.current=0;
     else time.current+=Math.min(delta,.1)*rate;
     const t=time.current;
     turn.current=t/6%1;
-    const acting=facePerformance(t,variation,pose,motion);
+    const line=motion&&pose==='talk'?phraseAt(exchange?.line,exchange?.seconds??0):null;
+    const acting=deliveryAt(id,t,line?.voice??0,!motion);
+    performActivity(rig,{book:book.current,board:board.current,brush:brush.current,cup:cup.current},pose,t,motion,variation,id);
+    const nod=exchange&&exchange.seconds?meetEyes(rig,id,exchange,listening,!motion):0;
+    if(line){
+      rig.head.rotation.x+=.045*line.stress-.038*line.brow;
+      rig.head.rotation.z+=.036*line.brow;
+    }
     for(const item of [rig.face,rig.lashes,rig.brows]){
       morph(item,'blink',acting.blink);
       morph(item,'speak',acting.speak);
-      morph(item,'smile',tea?.23:pose==='talk'?.106:0);
+      morph(item,'surprise',.139*(line?.stress??0)*(1-acting.blink));
+      morph(item,'smile',(tea?.17:pose==='talk'?.088:0)+.175*nod);
     }
-    performActivity(rig,{book:book.current,board:board.current,brush:brush.current,cup:cup.current},pose,t,motion,variation);
-  },[motion,pose,rate,rig,tea,variation]);
-  useLayoutEffect(()=>{updatePose(0)},[updatePose]);
+    morph(rig.face,'round',acting.round);
+    morph(rig.brows,'question',acting.brow+(.28*nod+.41*(line?.brow??0))*(1-acting.blink));
+    finish.update(t,!motion);
+  },[motion,pose,rate,rig,tea,variation,finish,id,exchange,listening]);
+  useLayoutEffect(()=>{
+    // The garden bakes only stationary occluders. A moving teacup must
+    // not linger as a black mark when the next turn starts.
+    for(const prop of [book.current,board.current,cup.current]){
+      prop?.traverse(part=>{if(part instanceof THREE.Mesh)part.castShadow=false});
+    }
+    updatePose(0);
+  },[updatePose]);
   useFrame((_state,delta)=>{
     if(!paused&&!document.hidden)updatePose(delta);
   },-3);
   return <>
     <primitive object={model} dispose={null}/>
+    <CharacterShadow rig={rig}/>
     <group name={id+'_book'} ref={pose==='read'?book:undefined} visible={pose==='read'}>
       {pose==='read'&&<BoundVolume phase={turn} still={!motion}/>}
     </group>

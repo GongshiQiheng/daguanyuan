@@ -1,0 +1,13 @@
+.replay .witness.trial-finale{border:0;margin:0 0 12px;padding:0}
+.replay .witness.trial-finale h3{margin:0 0 6px;color:var(--seal)}
+.trial-echo{background:#b77a2710;border-left:2px solid #b98648;padding:6px 10px;margin:4px 0 10px;font:15px/1.65 var(--serif);text-align:left}
+.trial-echo b{display:block;color:#863b2d;font:600 12px/1.65 var(--serif);letter-spacing:.08em}
+@media(max-width:390px){
+ .replay .choice-footer button:last-child{min-width:0;white-space:normal;text-align:right}
+ .replay .choice-footer button:first-child{flex:none}
+ .trial-echo{font-size:14px}
+}
+@media(max-height:570px){
+ .court-performance.in-trial .trial-ending{max-height:calc(100dvh - 155px)}
+ .court-performance.in-trial .trial-ending footer{position:sticky;bottom:-12px;background:#faf2df;box-shadow:0 1px 0 2px #faf2df}
+}

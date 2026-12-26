@@ -4,6 +4,8 @@ import type {ShotAddress} from './address';
 import type {SavedReading} from './saved';
 
 export type ReplayRequest = {
+  /** A local entry may request the checked fork at this exact beat. */
+  choices?:boolean;
   sketch?: 'morning';
   eventId?: string;
   personId?: string;

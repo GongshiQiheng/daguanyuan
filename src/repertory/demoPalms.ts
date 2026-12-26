@@ -57,7 +57,7 @@ export function fingerNormals(hand:Mesh){
 
 // MPFB hand landmarks, in mm from wrist scaled to a 164 mm hand. Keep
 // the paint in the rest pose so the ends of the nails track every curl.
-function pigment(mesh:Surface,wrist:number,sign:number,id:string){
+function pigment(mesh:Surface,wrist:number,sign:number,shortened:boolean){
   const {position:p,normal:n,color}=mesh.geometry.attributes;
   if(!n||!color)return;
   let length=0;
@@ -65,7 +65,6 @@ function pigment(mesh:Surface,wrist:number,sign:number,id:string){
   if(length<.09)return;
   const ink=new Float32BufferAttribute(new Float32Array(p.count*3),3);
   const mm=164/length;
-  const shortened=id!=='baoyu';
   const nails=[[-30,shortened?125:121],[-13,153],[6.2,164],[29,155],[42,shortened?111:106]];
   const base=new Color(),rose=new Color('#BB6A5B'),pink=new Color('#E9A899'),tip=new Color('#F6D9C4');
   for(let i=0;i<p.count;i++){
@@ -89,12 +88,19 @@ function pigment(mesh:Surface,wrist:number,sign:number,id:string){
     ink.setXYZ(i,base.r,base.g,base.b);
   }
   mesh.geometry.setAttribute('color',ink);
-  mesh.material.roughness=.59;
+}
+
+// The public cast uses the original hand proportions. Paint in bind space
+// so folds, fingertip colour and nail beds follow the existing grip morph.
+export function finishHand(hand:Surface,anchor:number,side:string){
+  pigment(hand,anchor+.065,side==='left'?1:-1,false);
+  fingerNormals(hand);
 }
 
 export function fitDemoPalm(hand:Surface,anchor:number,id:string,side:string){
   fitHand(hand,anchor,id);
-  pigment(hand,anchor+.065,side==='left'?1:-1,id);
+  pigment(hand,anchor+.065,side==='left'?1:-1,id!=='baoyu');
+  hand.material.roughness=.59;
   if(id==='qingwen')prepareLatchGrip(hand,anchor+.065,side);
   fingerNormals(hand);
 }

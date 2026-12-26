@@ -8,12 +8,21 @@ import {useTexture} from '@react-three/drei';
 import * as THREE from 'three';
 import {Water} from 'three/addons/objects/Water.js';
 import {waterInView,waterLevel,waterShape} from './waterGeometry';
+import {moonOffset,shelterGLSL,shelterUniforms,sunOffset} from './gardenShelter';
+import type {GardenSeason} from './seasonMaterials';
 import {useGarden} from '../state/store';
 import type {Manifest} from '../data/types';
+
+// The lake deepens from the warmer sediment at its planted edge to cooler,
+// darker green. Colour is interpreted, the outline and islands remain fixed.
+const pondTints:Record<GardenSeason,string>={
+ spring:'#619785',summer:'#508984',autumn:'#698c78',winter:'#7697a5',
+};
 
 // Planar reflection is of this real scene. Shallow colour follows the same
 // reviewed shore mask; small multi-scale slopes replace the former sine grid.
 const fragment=`
+${shelterGLSL}
 uniform sampler2D mirrorSampler;
 uniform sampler2D normalSampler;
 uniform sampler2D surfaceZones;
@@ -52,24 +61,37 @@ void main(){
   crest=falloff*(.26+.62*pow(max(0.,sin(ripple)),4.));
  }
  vec3 normal=normalize(vec3(slopes.x,1.0,slopes.y));
- vec2 uv=mirrorCoord.xy/mirrorCoord.w+slopes*(.032+1.25/far);
+ vec2 reflectedUv=mirrorCoord.xy/mirrorCoord.w;
+ vec2 border=min(reflectedUv,1.-reflectedUv);
+ float rim=smoothstep(.0,.045,min(border.x,border.y));
+ vec2 uv=reflectedUv+slopes*(.032+1.25/max(.6,far))*rim;
  // A tiny roughness footprint softens distant foliage reflections while the
  // irregular wave normal breaks up their silhouette. All samples are live 3D.
  vec2 blur=vec2(.00085,.0016);
  vec3 reflected=texture2D(mirrorSampler,uv).rgb*.5;
  reflected+=(texture2D(mirrorSampler,uv+blur).rgb+texture2D(mirrorSampler,uv-blur).rgb)*.25;
- float shore=texture2D(surfaceZones,vec2((p.x+384.0)/768.0,(384.0-p.y)/768.0)).g;
+ vec2 bank=texture2D(surfaceZones,vec2((p.x+384.0)/768.0,(384.0-p.y)/768.0)).rg;
+ float shore=bank.g;
  float theta=clamp(dot(view,normal),0.0,1.0);
  float fresnel=.025+.975*pow(1.0-theta,5.0);
- float reflectionWeight=clamp(.052+night*.08+fresnel*.84,0.0,.94);
- vec3 depth=mix(waterColor*.74,waterColor*vec3(1.29,1.20,.93),shore*.72);
+ float reflectionWeight=clamp(.101+night*.052+fresnel*.86,0.0,.94);
+ vec3 depth=mix(waterColor*.73,waterColor*vec3(1.64,1.27,.88),shore*.84);
+ // Retain the reflected bridge while cooling only the water under it.
+ // Restore a dark wet contact line at the shore, weighted by real roots.
+ vec2 cover=texture2D(gardenShelterMap,shelterUV(p)).rg;
+ float under=smoothstep(.29,1.49,max(cover.r,cover.g)*25.5);
+ float direct=gardenRay(worldPosition.xyz);
+ float shading=shelterWeight(worldPosition.xyz)*max(under,direct);
+ float foot=smoothstep(.59,.93,shore+.026*a.x)*(.33+.34*bank.r);
+ depth*=1.-vec3(.56,.49,.35)*shading;
+ depth*=1.-foot;
  vec3 halfVector=normalize(view+sunDirection);
  float glint=pow(max(dot(normal,halfVector),0.0),160.0)*.85;
  // Slope-dependent broad sky response remains visible over the open pond,
  // where a uniform scene background otherwise creates a featureless mirror.
  float skyResponse=clamp(dot(normal,normalize(vec3(-.4,1.,.65))),0.0,1.0);
  depth*=.78+.30*skyResponse+slopes.x*.55+slopes.y*.30;
- vec3 colour=mix(depth,reflected,reflectionWeight)+sunColor*glint*(1.0-night*.68);
+ vec3 colour=mix(depth,reflected,reflectionWeight)+sunColor*glint*(1.0-night*.68)*(1.-shading);
  if(wake.w>.5){
   vec3 moon=normalize(vec3(-.276,.145,.96));
   float along=max(0.,dot(normalize(-view.xz),normalize(moon.xz)));
@@ -85,6 +107,7 @@ void main(){
 
 export default function GardenWater({manifest}:{manifest:Manifest}){
  const quality=useGarden(s=>s.qualityLevel),night=useGarden(s=>s.timeOfDay==='night'),motion=useSceneryMotion(160);
+ const season=useGarden(s=>s.season);
  const {invalidate}=useThree();
  const shot=useCourt(liveShot);
  const mid=shot?.placeId==='aojingxiguan';
@@ -96,16 +119,19 @@ export default function GardenWater({manifest}:{manifest:Manifest}){
  const surface=useMemo(()=>{
   const normals=source.clone();normals.wrapS=normals.wrapT=THREE.RepeatWrapping;normals.colorSpace=THREE.NoColorSpace;normals.needsUpdate=true;
   const lake=new THREE.ShapeGeometry(waterShape(manifest.lake)),inView=waterInView(lake);
-  const water=new Water(lake,{textureWidth:quality==='high'?768:320,textureHeight:quality==='high'?768:320,waterNormals:normals,sunDirection:new THREE.Vector3(-80,62,42).normalize(),sunColor:0xffe8c4,waterColor:0x244138,fog:true});
+  const water=new Water(lake,{textureWidth:quality==='high'?768:320,textureHeight:quality==='high'?768:320,waterNormals:normals,sunDirection:new THREE.Vector3(...sunOffset).normalize(),sunColor:0xffe8c4,waterColor:0x244138,fog:true});
   water.material.fragmentShader=fragment;water.material.uniforms.surfaceZones={value:zones};water.material.uniforms.night={value:0};
+  Object.assign(water.material.uniforms,shelterUniforms);
   water.material.uniforms.wake={value:new THREE.Vector4(0,0,-1,0)};
   water.rotation.x=-Math.PI/2;water.position.y=waterLevel;
   const render=water.onBeforeRender,lastCamera=new THREE.Matrix4(),lastLens=new THREE.Matrix4();
-  let last=0,dirty=true;
+  let last=0,dirty=true,lastShade=false;
   water.onBeforeRender=function(renderer,scene,camera,geometry,material,group){
    const now=performance.now(),changed=!lastCamera.equals(camera.matrixWorld)||!lastLens.equals(camera.projectionMatrix);
    const cast=useCourt.getState().cast;
    const dancing=water.material.uniforms.wake.value.w>0&&cast?.playing;
+   const shaded=shelterUniforms.gardenLightSlope.value.w===1;
+   if(shaded!==lastShade)dirty=true;
    // A paused view has no future water timer to correct a stale reflection.
    if(changed&&cast&&!cast.playing)dirty=true;
    if(!dirty&&now-last<(dancing?(quality==='high'?90:154):1500)&&(!changed||now-last<(quality==='high'?75:130)))return;
@@ -113,17 +139,17 @@ export default function GardenWater({manifest}:{manifest:Manifest}){
    // during a paused performance, must repaint on the first visible frame.
    if(!inView(camera,water.matrixWorld)){dirty=true;return}
    render.call(this,renderer,scene,camera,geometry,material,group);
-   lastCamera.copy(camera.matrixWorld);lastLens.copy(camera.projectionMatrix);last=now;dirty=false;
+   lastCamera.copy(camera.matrixWorld);lastLens.copy(camera.projectionMatrix);last=now;dirty=false;lastShade=shaded;
   };
   return {water,normals,refresh:()=>{dirty=true}};
  },[manifest,quality,source,zones]);
  useEffect(()=>{
-  surface.water.material.uniforms.waterColor.value.set(night?'#2e4651':'#82aaa7');
+  surface.water.material.uniforms.waterColor.value.set(night?'#2e4651':pondTints[season]);
   surface.water.material.uniforms.sunColor.value.set(night?'#b2c7d2':'#ffe8c4');
-  surface.water.material.uniforms.sunDirection.value.set(...(night?[-74,98,76]:[-80,62,42])).normalize();
+  surface.water.material.uniforms.sunDirection.value.set(...(night?moonOffset:sunOffset)).normalize();
   surface.water.material.uniforms.night.value=night?1:0;
   surface.refresh();invalidate();
- },[surface,night,mid,invalidate]);
+ },[surface,night,mid,season,invalidate]);
  useFrame((_,dt)=>{
   const {wake,time}=surface.water.material.uniforms;
   const cast=useCourt.getState().cast;

@@ -1,4 +1,77 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#182B33"/><meta name="description" content="走入大观园，在三维园林中阅读《红楼梦》的地点、人物与诗意。"/><link rel="icon" type="image/svg+xml" href="/src/assets/garden-mark.svg?no-inline"/><title>大观园 · 入梦</title><style>html,body{margin:0;background:#182B33;color:#F2E9D8}.entry{box-sizing:border-box;max-width:40rem;margin:auto;padding:16vh 24px;font-family:STSong,"Songti SC",SimSun,serif;line-height:1.9}.entry h1{font-size:30px;font-weight:400}.entry p{color:#C8C2B5}.entry a{display:inline-block;color:#F2E9D8;min-height:44px;line-height:44px;text-underline-offset:5px}.entry a:focus-visible{outline:2px solid #F2E9D8;outline-offset:4px}.entry nav{display:flex;gap:24px;flex-wrap:wrap}</style></head><body>
-<!-- THESIS: A continuous inhabited literary garden fills the viewport. OWN-WORLD: charcoal tile, warm timber, jade water, botanical greens and quiet ivory reading surfaces. STORY: enter, orbit, select a courtyard, inspect its rooms, open sourced literature and compare the approved reference. FIRST VIEWPORT: full-scale real WebGL landscape, distant main tower, foreground gates and water, a restrained top navigation and bottom route control. FORM: immersive garden fixed by the user; historical seed 41ecba8d has no surviving original output and is unverified. FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance -->
-<div id="root"><main class="entry"><h1>大观园 · 入梦</h1><p role="status">正在展开园林。网络较慢时，可以先读园中人物与故事。</p><nav aria-label="入园方式"><a href="./reading.html">打开轻量阅读</a><a href="./">重新载入园景</a></nav><noscript><p>当前浏览器未启用脚本，轻量阅读仍可使用。</p></noscript></main></div><script type="module" src="/src/main.tsx"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#142c30"/>
+  <meta name="description" content="走进《红楼梦》的大观园。在亭台和花木间寻访书中人，跟随十二卷故事入戏，对读原文，试演另一种选择。"/>
+  <link rel="icon" type="image/svg+xml" href="/src/assets/garden-mark.svg?no-inline"/>
+  <title>大观园 · 入梦</title>
+  <style>
+    html,body{margin:0;background:#142c30;color:#f7edd5}
+    #root:not(:empty)+.entry{display:none}
+    .entry{position:fixed;inset:0;overflow:auto;isolation:isolate;text-align:center;box-sizing:border-box;
+      min-width:0;background:#152e34;font-family:STSong,"Songti SC",SimSun,serif;line-height:1.8}
+    .entry-sky,.arrival-sky{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+    .entry-sky{z-index:-1}
+    .entry>div{padding:clamp(21px,16vh,210px) 15px 14px}
+    .entry h1{font-weight:400;font-size:clamp(39px,5vw,70px);line-height:1.45;letter-spacing:.14em;padding-left:.14em;margin:0}
+    .entry h1 span{font-size:.52em;vertical-align:middle;color:#ebcc91}
+    .entry p{color:#ecdfc5;font-size:15px;margin:1.2em 0 .3em;letter-spacing:.09em}
+    .entry p[role=status]:after{display:block;content:"";height:1px;width:180px;margin:13px auto 0;background:linear-gradient(90deg,transparent,#e0bc77,transparent)}
+    .entry a{color:#ffebc3;min-height:44px;line-height:44px;font-size:14px;text-underline-offset:5px;text-decoration-color:#cfb98e99}
+    .entry a:focus-visible{outline:2px solid #f2e9d8;outline-offset:4px}
+    .entry nav{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+    .entry>div>small{font-size:13px;letter-spacing:.38em;color:#edd5a6}
+    @media(max-height:520px){.entry>div{padding-top:6vh}.entry p{margin:.4em 0}.entry>div>small{display:none}}
+    @media(prefers-reduced-motion:no-preference){.entry p[role=status]:after{animation:welcome-glow 2s ease-in-out infinite alternate}@keyframes welcome-glow{from{opacity:.44;transform:scaleX(.63)}to{opacity:1}}}
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<main class="entry">
+  <svg class="entry-sky" aria-hidden="true" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="distant" x2="0" y2="1">
+        <stop stop-color="#10252b"/><stop offset=".47" stop-color="#285052"/><stop offset=".71" stop-color="#819584"/><stop offset="1" stop-color="#152d32"/>
+      </linearGradient>
+      <linearGradient id="water" x2=".04" y2="1"><stop stop-color="#516e69"/><stop offset=".4" stop-color="#214448"/><stop offset="1" stop-color="#10282e"/></linearGradient>
+      <radialGradient id="halo"><stop stop-color="#f5daa0" stop-opacity=".46"/><stop offset="1" stop-color="#e1d6a2" stop-opacity="0"/></radialGradient>
+      <g id="pavilion" fill="#173538" stroke="#e0c68a" stroke-width="1.75" stroke-linejoin="round">
+        <path d="M-61 -70Q-20 -67 0 -101Q20 -67 61 -70Q51 -61 43 -60H-43Q-51 -61 -61 -70Z"/>
+        <path d="M-44 -58H44M-39 -56V-12M-19 -56V-12M39 -56V-12M19 -56V-12M-46 -12H46V-6H-46Z"/>
+        <path d="M-43 -36H43M-43 -29H43M0 -101V-110M-61 -70l-5 -8M61 -70l5 -8" fill="none"/>
+        <circle r="3" cy="-109" fill="#ecd29b"/>
+      </g>
+      <g id="dream-gate">
+        <path d="M0 0H1440V860H0Z" fill="url(#distant)"/>
+        <circle cx="833" cy="490" r="189" fill="url(#halo)"/>
+        <circle cx="833" cy="490" r="35" fill="#eed4a0"/>
+        <path fill="#739084" d="M0 340L75 379 132 366 241 454 282 443 316 475 374 447 426 493 462 478 547 503 575 524 651 498 763 563 828 551 888 523 939 534 985 515 1066 495 1144 426 1220 456 1264 398 1358 367 1440 410V860H0Z"/>
+        <path fill="#496e69" d="M0 468L109 441 211 468 258 501 312 485 382 523 423 555 455 535 585 575 644 559 760 613 883 592 954 558 1007 571 1085 506 1150 520 1206 449 1298 504 1386 413 1440 424V860H0Z"/>
+        <path fill="#305554" d="M0 468Q137 434 296 558L410 602Q468 559 573 613T882 637Q1019 585 1083 578L1187 545 1264 510 1367 567 1440 501V860H0Z"/>
+        <path d="M0 671H1440V860H0Z" fill="url(#water)"/>
+        <path d="M0 550Q301 589 396 645L520 663 562 675H0ZM1440 551L1326 591 1227 611 1075 655 983 675H1440Z" fill="#18393c"/>
+        <use href="#pavilion" x="693" y="648"/>
+        <path d="M430 674C580 675 598 634 693 641Q739 642 796 659Q903 677 983 675L1004 680H434Z" fill="#17353a"/>
+        <g fill="none" stroke-linecap="round">
+          <path d="M372 675Q554 675 620 645L649 641H744L791 657Q862 678 1043 675" stroke="#d5b985" stroke-width="2"/>
+          <path d="M505 666V645Q570 640 617 621L645 620M563 654V633M606 648V623M741 619L778 624Q847 649 918 649V671M767 648V624M826 663V640M875 669V644" stroke="#dab77b"/>
+          <path d="M652 690H751M670 699H735M624 705H688M726 705H773M744 716H666M676 728H716M699 743H723M658 756H748" stroke="#ecd398" stroke-opacity=".46" stroke-width="2"/>
+          <path d="M190 692H538M900 718H1172M403 722H610M771 693H933M982 775H1400M209 805H676M1034 734H1222M70 756H530M625 777H830" stroke="#62837a" stroke-width="2"/>
+          <path d="M536 462q9 -2 18 6q5 -10 16 -12M577 474q9 -2 18 6q5 -10 16 -12M569 443q6 -1 12 3q5 -8 14 -8" stroke="#dfca9f" stroke-width="2"/>
+        </g>
+      </g>
+    </defs>
+    <use href="#dream-gate"/>
+  </svg>
+  <div>
+    <small>红楼梦</small>
+    <h1>大观园<span> · 入梦</span></h1>
+    <p role="status">正在展开园林与书页…</p>
+    <nav aria-label="入园方式"><a href="./reading.html">打开轻量阅读</a><a href="./">重新载入园景</a></nav>
+    <noscript><p>当前浏览器未启用脚本，轻量阅读仍可使用。</p></noscript>
+  </div>
+</main>
+<script type="module" src="/src/main.tsx"></script>
+</body></html>

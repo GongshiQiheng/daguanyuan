@@ -2,13 +2,23 @@
 
 在三维大观园中循景读《红楼梦》。可从一回、一处院落或一位人物进入演出，回到原文看选段，也能沿故事线追看一件物品或一段关系。
 
-[在线游园](https://daguanyuan.inspiralai.com/) 使用现有火山引擎服务器，部署与回退见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。以下三维演出与加载升级已在本地实现，线上版本另行记录。
+[在线游园](https://daguanyuan.inspiralai.com/) · [隔门听声](https://daguanyuan.inspiralai.com/#journey=threshold) · [寒塘鹤影](https://daguanyuan.inspiralai.com/#journey=moon) · [轻量阅读](https://daguanyuan.inspiralai.com/reading.html)
+
+当前版本以网站为入口。第一次来可以从“隔门听声”开始，在怡红院听两边的话，判断晴雯究竟听出了什么。看完一场，选“对读”核对原文，或试演另一种回答。浏览和试演无需口令。服务器部署与回退见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
 ![中秋夜，凸碧山庄击鼓传桂的三维实景](reports/acceptance/world/gallery/lead.webp)
 
+## 循迹入戏
+
+- **十二卷**串起 15 处园景、29 回中的 51 场选演，共 111 个园中镜头。每场有一个线索，答对可收一枚行笺。分享卷册只带卷名，进度保存在本机。
+- **步游**沿 15 条路线看院门、窗下、案头和水岸。可以从院中入戏，散场后再沿来路走。打开“园图”可换一处看戏。
+- **如果**有 11 处可以另演，22 种选择均有明确的虚构标记。可以比较两种结果，再回到原著下一镜。试演不改主世界。
+
+[本次网站升级与实测](docs/world/UPGRADE.md) · [浏览器实景与验收依据](reports/acceptance/website/README.md)
+
 ## 园中看戏
 
-[查看本轮浏览器实录和对照](reports/acceptance/world/index.html) · [园中看戏短片](reports/acceptance/world/garden.mp4) · [黛玉晨读试镜](reports/acceptance/world/morning.mp4) · [升级记录和实测](docs/world/UPGRADE.md)
+[早期实录和对照](reports/acceptance/world/index.html) · [园中看戏短片](reports/acceptance/world/garden.mp4) · [黛玉晨读试镜](reports/acceptance/world/morning.mp4)
 
 - **原著重游**提供 120 回全文和 233 场选演。可从下划线读到对应的镜头，切换人物、全文和场次。后 40 回标为程高续回。[逐回选段](reports/acceptance/repertory/CHAPTER_COVERAGE.md)记录文本覆盖。
 - **人物谱**列出 112 个身份，100 人有可入画的模型。选人物可直达本人出场的镜头，另列画外声与仅提及。服饰和骨骼见[人物模型](docs/CHARACTERS.md)。
@@ -81,6 +91,8 @@ npm run build
 
 ## 游园操作
 
+- 步游时按住 W / S 前进或后退，A / D 转向，也可用方向键。拖动画面环看，按 F 转回前路，按 M 看园图。手机可按住前进、后退或拖动步游进度条。
+- 按 H 或点相机取景，再点“留影”保存画面。园中环境声和演出音效分别开启。
 - 拖动旋转，滚轮缩放，右键平移；手机支持触摸旋转及双指操作。
 - 点击画布名签、索引或小地图进入景点；“俯瞰”查看统一布局，“院落全貌”“屋内陈设”“剖视结构”分别控制对应视角。露天景点不显示不存在的屋内视角。
 - 晨光／月夜切换照明；园景图录支持放大、左右切换和进入三维景点，载入失败可重试。

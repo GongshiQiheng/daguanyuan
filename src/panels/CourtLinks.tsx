@@ -1,3 +1,5 @@
+import {showBook,useVisit} from '../journey/visit';
+import {openingVolume,visibleTitle} from '../journey/volumes';
 import {useState} from 'react';
 import {ArrowLeft,ChevronDown,ChevronRight,Drama,Play} from 'lucide-react';
 import {useGarden} from '../state/store';
@@ -7,6 +9,7 @@ import './court.css';
 
 export function CourtLinks({placeId}:{placeId:string}){
   const limit=useGarden(s=>s.spoilerLimit),fixed=useGarden(s=>s.tourState.status!=='idle');
+  const shelf=useVisit(s=>s.ledger);
   const stop=useCourt(s=>s.stop);
   const [expanded,expand]=useState(false);
   if(fixed)return null;
@@ -20,7 +23,9 @@ export function CourtLinks({placeId}:{placeId:string}){
   const second=groups.find(group=>group[0].chapter!==focus[0].chapter)??groups[1];
   const shown=long&&!expanded?groups.filter(group=>group===focus||group===second):groups;
   const hasLater=shown.some(group=>group[0].chapter>80);
+  const volume=groups.length?openingVolume(shelf,limit,placeId):undefined;
   return <div className="court-links">
+    {volume&&<button className="volume-place-link" onClick={()=>showBook(volume)}><Drama size={15}/>循迹入戏 · {visibleTitle(volume,limit)}<ChevronRight size={15}/></button>}
     {prev&&<button className="court-back" onClick={()=>revisit({shot:{sceneId:prev.sceneId,beatId:prev.beatId},
       offsetMs:prev.offset,side:prev.side,path:prev.path})}>
       <ArrowLeft size={16}/>回到《{prev.title}》第 {prev.index+1} 镜

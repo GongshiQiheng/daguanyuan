@@ -60,8 +60,9 @@ void main(){
  float y=view.y;
  vec2 v=view.xz;
  vec3 sky=mix(haze,zenith,1.-exp(-max(y,0.)*10.5));
- float veil=smoothstep(.46,.73,relief(v*7.+y*vec2(35.,105.)));
- sky=mix(sky,haze,.42*veil*smoothstep(.01,.10,y));
+ float draft=grain(v*5.6+vec2(3.14,7.31));
+ float veil=smoothstep(.42,.79,relief(v*11.+y*vec2(22.,61.)+.85*draft));
+ sky=mix(sky,haze,.36*veil*smoothstep(.01,.10,y));
  if(daylight<.5){
   // A fixed azimuth makes the moon pass behind buildings and foliage.
   // The view ray is also used by the real reflection pass on the pond.
@@ -70,19 +71,33 @@ void main(){
   float shine=exp(-d*12.)*.097+exp(-d*65.)*.34;
   float radius=.0081+.0137*midAutumn;
   float face=1.-smoothstep(radius-.0009,radius+.0009,d);
-  float cirrus=smoothstep(.44,.85,relief(v*21.+y*vec2(84.,530.)));
-  sky+=vec3(.7,.83,.99)*shine;
+  float cirrus=smoothstep(.34,.79,relief(v*13.+y*vec2(26.,67.)));
+  float gauze=1.-smoothstep(.06,.33,y);
+  sky+=vec3(.7,.83,.99)*shine+vec3(.024,.034,.042)*gauze;
   float craters=relief(vec2(view.x*131.,view.y*136.)+vec2(3.,9.));
   sky=mix(sky,vec3(1.,.925,.70)*(1.-midAutumn*.21*craters),face);
   sky+=vec3(.05,.065,.09)*midAutumn*exp(-d*7.);
-  sky=mix(sky,haze,cirrus*.19);
+  sky=mix(sky,haze,cirrus*.34);
  }
  float air=1.-smoothstep(50.,230.,cameraPosition.y);
  float dip=min(abs(cameraPosition.y)*.00136,.23);
- float peak=relief(v*13.+vec2(83.,19.))*.066-.002-dip;
- float hill=relief(v*21.+vec2(18.,33.))*.052-.019-dip;
- sky=mix(sky,ridge,air*.64*(1.-smoothstep(peak-.002,peak+.002,y)));
- sky=mix(sky,foothill,air*.72*(1.-smoothstep(hill-.0015,hill+.0015,y)));
+ float massif=grain(v*6.7+vec2(1.27,2.13));
+ float peak=relief(v*13.+vec2(83.,19.))*.068+.043*(massif-.49)-.002-dip;
+ float hill=relief(v*21.+vec2(18.,33.))*.055-.019-dip;
+ // Let warm haze settle below the crests. Subordinate spurs follow the
+ // view ray, keeping the shoreline reflection and sky continuous on orbit.
+ float spur=grain(v*92.+vec2(34.,-58.)*(y+dip));
+ float folds=grain(v*41.+vec2(11.,-27.)*(y+dip));
+ float shoulder=.007*(folds-.55)+.003*(spur-.5);
+ float lowMist=smoothstep(.003,.040,peak-y);
+ // The same folds that shape the silhouette shade its lit faces. Let
+ // mist settle in the low valleys without painting another outline.
+ float lightFace=smoothstep(.34,.87,.37*folds+.43*spur+.2*massif);
+ float valley=smoothstep(.001,.027,hill-y);
+ vec3 highCountry=mix(ridge,haze,.315*lowMist)*(.907+.153*lightFace);
+ vec3 nearCountry=mix(foothill,ridge,.43*valley)*(.824+.23*lightFace+.073*folds);
+ sky=mix(sky,highCountry,air*.68*(1.-smoothstep(peak-.0009,peak+.0009,y-shoulder)));
+ sky=mix(sky,nearCountry,air*.76*(1.-smoothstep(hill-.0008,hill+.0008,y-.65*shoulder)));
  vec3 horizon=mix(vec3(.0185,.0467,.0704),vec3(.768,.799,.680),daylight);
  float earthLine=-abs(cameraPosition.y)/(max(128.,length(cameraPosition)+35.)+250.);
  sky=mix(horizon,sky,smoothstep(earthLine+.002,earthLine+.059,y));

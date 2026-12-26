@@ -1,7 +1,7 @@
 import {Float32BufferAttribute,Matrix3,Mesh,MeshStandardMaterial,Quaternion,Vector2,Vector3,Vector4,
   type BufferGeometry,type Object3D} from 'three';
 import type {Performance} from './director';
-import {dressDemoHair,sculptDemoFace} from './demoFeatures';
+import {dressDemoHair,relaxSmile,sculptDemoFace} from './demoFeatures';
 import {ease} from './staging';
 
 type Surface=Mesh<BufferGeometry,MeshStandardMaterial>;
@@ -18,6 +18,34 @@ const bridge=`
     float ridge=exp2(-1.443*dot(d,d))*smoothstep(72.,86.,p.z);
     vec3 plane=normalize(vec3(.044*p.x,.015*(rise-14.),1.));
     objectNormal=normalize(mix(objectNormal,plane,.52*ridge));
+  }
+`;
+
+// The jaw turns under the chin in only two rings on the streamed heads.
+// Keep its outline, but grade the lighting from the flat underside into
+// the round throat rather than letting the first neck ring catch a seam.
+const jawTurn=`
+  {
+    vec3 p=position*1000.;
+    float lower=1.-smoothstep(features.x-32.,features.x-11.,p.y);
+    float throat=lower*smoothstep(-18.,21.,p.z)*(1.-smoothstep(50.,82.,p.z));
+    float chin=smoothstep(-86.,-42.,p.y);
+    vec3 roll=normalize(vec3(.026*p.x,-.16-.78*chin,1.));
+    objectNormal=normalize(mix(objectNormal,roll,.41*throat));
+    vec2 zygoma=vec2((abs(p.x)-39.)/19.,(p.y+6.)/34.);
+    float cheek=exp2(-1.443*dot(zygoma,zygoma))*smoothstep(38.,69.,p.z);
+    vec3 plane=normalize(vec3(.016*p.x,.011*(p.y-3.),1.));
+    objectNormal=normalize(mix(objectNormal,plane,.19*cheek));
+  }
+`;
+
+const reflectedCollar=`
+  {
+    float throat=(1.-smoothstep(features.x-41.,features.x-9.,vRestFace.y))*
+      (1.-smoothstep(45.,92.,vRestFace.z))*smoothstep(-36.,9.,vRestFace.z);
+    float soft=throat*(1.-smoothstep(2.6,5.6,vViewPosition.z));
+    totalDiffuse=mix(totalDiffuse,.72*totalDiffuse+diffuseColor.rgb*vec3(.152,.143,.129),soft);
+    totalSpecular*=1.-.31*soft;
   }
 `;
 
@@ -89,7 +117,28 @@ const faceLight=`
     totalSpecular+=samplerWet*vec3(.94,.94,1.);
   }
 `;
-function complexion(material:MeshStandardMaterial,feeling:Vector4,id:string){
+// At a face distance the coarse mesh's central lip bevel can read as
+// an open mouth. Warm the bevel and preserve a crisp inner line. Fade
+// this with jaw motion, leaving the moving lip and lining visible.
+const lipFinish=`
+  {
+    float x=abs(vRestFace.x);
+    float dy=vRestFace.y-features.x-.0046*x*x;
+    float lip=wash(vec2(x/18.5,dy/5.6));
+    float ruby=smoothstep(.35,.71,1.-diffuseColor.g/max(.01,diffuseColor.r));
+    float d=length(fwidth(vRestFace.xy));
+    float detail=closeUp*(1.-smoothstep(2.1,5.,d));
+    float tint=lip*ruby*detail*(1.-smoothstep(.008,.087,samplerJaw));
+    float seam=wash(vec2(x/17.,dy/(.58+.19*d)));
+    vec3 rouge=vec3(.345,.094,.086);
+    diffuseColor.rgb=mix(diffuseColor.rgb,rouge,.54*tint);
+    diffuseColor.rgb*=1.-.33*seam*tint;
+    float nose=wash(vec2((x-8.6)/3.65,(vRestFace.y-features.y-6.)/10.1));
+    diffuseColor.rgb*=1.-.119*nose*detail;
+  }
+`;
+
+function complexion(material:MeshStandardMaterial,feeling:Vector4,id:string,rest?:{value:number}){
   const before=material.onBeforeCompile,key=material.customProgramCacheKey();
   material.onBeforeCompile=function(shader,renderer){
     before.call(this,shader,renderer);
@@ -97,17 +146,19 @@ function complexion(material:MeshStandardMaterial,feeling:Vector4,id:string){
     shader.uniforms.samplerFeeling={value:feeling};
     shader.uniforms.samplerLid={value:id==='baoyu'?6.16:id==='daiyu'||id==='baochai'?7.41:7.94};
     const vertex='#include <defaultnormal_vertex>';
-    shader.vertexShader=shader.vertexShader.replace(vertex,bridge+'\n'+vertex);
-    shader.fragmentShader='uniform vec4 samplerFeeling;\nuniform float samplerLid;\n'+shader.fragmentShader
-      .replace(physical,expression+'\n'+physical)
-      .replace(transmission,faceLight+'\n'+transmission);
+    shader.vertexShader=shader.vertexShader.replace(vertex,bridge+(rest?jawTurn:'')+'\n'+vertex);
+    if(rest)shader.uniforms.samplerJaw=rest;
+    shader.fragmentShader=(rest?'uniform float samplerJaw;\n':'')+
+      'uniform vec4 samplerFeeling;\nuniform float samplerLid;\n'+shader.fragmentShader
+      .replace(physical,expression+(rest?lipFinish:'')+'\n'+physical)
+      .replace(transmission,faceLight+(rest?reflectedCollar:'')+'\n'+transmission);
   };
-  material.customProgramCacheKey=()=>key+'|sampler-cheek-v2';
+  material.customProgramCacheKey=()=>key+(rest?'|portrait-bevel-v2':'|sampler-cheek-v2');
 }
 
 // The painted irises use two separate regions of the same 256 px map. A
 // highlight travels just inside the painted catchlight as the pupils turn.
-const cornea=`
+const cornea=(web:boolean)=>`
   #ifdef USE_MAP
   {
     vec2 center=vMapUv.x<.5?vec2(.289,.710):vec2(.706,.298);
@@ -120,20 +171,21 @@ const cornea=`
     float ridges=.74+.26*cos(28.*atan(lens.y,lens.x)+3.6*r)*(1.-smoothstep(.057,.174,pixel));
     vec2 point=lens+vec2(.345,.299)+samplerPupil;
     float glint=(1.-smoothstep(.051,.155+.29*pixel,length(point)))*nearIris;
+    ${web?'totalDiffuse*=1.-.26*nearIris*(1.-smoothstep(.52,.94,r));':''}
     totalDiffuse+=vec3(.051,.023,.009)*lower*ridges*nearIris;
-    totalSpecular+=vec3(.73,.72,.69)*glint;
+    totalSpecular+=${web?'vec3(.36,.35,.31)':'vec3(.73,.72,.69)'}*glint;
   }
   #endif
 `;
-function eyes(material:MeshStandardMaterial,offset:Vector2){
+function eyes(material:MeshStandardMaterial,offset:Vector2,web=false){
   const before=material.onBeforeCompile,key=material.customProgramCacheKey();
   material.onBeforeCompile=function(shader,renderer){
     before.call(this,shader,renderer);
     shader.uniforms.samplerPupil={value:offset};
     shader.fragmentShader='uniform vec2 samplerPupil;\n'+shader.fragmentShader
-      .replace(transmission,cornea+'\n'+transmission);
+      .replace(transmission,cornea(web)+'\n'+transmission);
   };
-  material.customProgramCacheKey=()=>key+'|sampler-pupil-v1';
+  material.customProgramCacheKey=()=>key+(web?'|portrait-pupil-v1':'|sampler-pupil-v1');
 }
 
 // The original gold chain and the jade terminal share materials with the
@@ -200,41 +252,48 @@ function questioningBrow(mesh:Mesh,side:number){
   mesh.morphTargetInfluences=[...values,0];
 }
 
-export function fitDemoPortrait(model:Object3D,id:string){
+/** Fit after viewResources.prepare, once per actor view. Web performances
+ * also use the streamed child, winter, ceremonial and background costumes.
+ * Keep their head mount and hair silhouette when the fit is not known. */
+export function fitPortrait(model:Object3D,id:string,outfit=id,sampler=false){
   const get=(name:string)=>model.getObjectByName(id+'_'+name);
   const face=get('face'),eye=get('rightEye'),head=get('cranium');
-  if(head&&['qingwen','xiaohong','zhuier'].includes(id)){
+  if(sampler&&head&&['qingwen','xiaohong','zhuier'].includes(id)){
     head.scale.multiplyScalar(id==='qingwen'?.956:.971);
     head.position.y-=.007;
     head.position.z-=id==='qingwen'?.007:.004;
   }
   const brow=get('brows');
   if(brow instanceof Mesh)questioningBrow(brow,['daiyu','baoyu','xiaohong'].includes(id)?-1:1);
-  const feeling=new Vector4(),pupil=new Vector2();
+  const feeling=new Vector4(),pupil=new Vector2(),jaw={value:0};
   if(face instanceof Mesh&&face.material instanceof MeshStandardMaterial){
-    sculptDemoFace(face,id);
-    complexion(face.material,feeling,id);
+    sculptDemoFace(face,id,!sampler);
+    complexion(face.material,feeling,id,sampler?undefined:jaw);
   }
-  if(eye instanceof Mesh&&eye.material instanceof MeshStandardMaterial)eyes(eye.material,pupil);
+  if(eye instanceof Mesh&&eye.material instanceof MeshStandardMaterial)eyes(eye.material,pupil,!sampler);
+  if(!sampler&&eye){
+    for(const mesh of [face,get('lashes')])if(mesh instanceof Mesh)relaxSmile(mesh,eye.position.y);
+  }
   const hair=get('cranium_Combed_dark_hair');
-  if(hair instanceof Mesh)dressDemoHair(hair,id);
-  const hangingParts=['Brushed_gold_thread','Polished_jade_and_enamel','Combed_dark_hair'].map(name=>{
+  const loose=sampler||outfit===id&&['daiyu','baochai','qingwen','xiaohong','zhuier','wangxifeng'].includes(id);
+  const rolls=loose&&hair instanceof Mesh?dressDemoHair(hair,id,!sampler):undefined;
+  const hangingParts=(loose?['Brushed_gold_thread','Polished_jade_and_enamel','Combed_dark_hair']:
+    ['Brushed_gold_thread','Polished_jade_and_enamel']).map(name=>{
     const part=get('cranium_'+name);
     if(part instanceof Mesh&&part.material instanceof MeshStandardMaterial)return hanging(part,name==='Combed_dark_hair');
   }).filter(part=>part!==undefined);
   const gravity=new Vector3(),inverse=new Quaternion();
   return {
-    update(score:Performance,t:number,still:boolean,idle=0){
+    rolls,
+    update(time:number,still:boolean,tear=0){
       if(face instanceof Mesh){
-        const tear=id==='daiyu'&&score.set==='gate'&&score.beat.id==='laughter'?ease(t,.21,.876):
-          id==='baoyu'&&score.id==='immersive/fall'?ease(t,.252,.84):0;
         feeling.set(coefficient(face,'sorrow'),coefficient(face,'surprise'),coefficient(face,'blink'),tear);
+        jaw.value=coefficient(face,'speak');
       }
       if(eye)pupil.set(eye.rotation.y*.59,-eye.rotation.x*.51);
       if(!head||!hangingParts.length)return;
       gravity.set(0,-1,0).applyQuaternion(head.getWorldQuaternion(inverse).invert());
       if(!still){
-        const time=t*score.beat.durationMs/1000+idle;
         gravity.x+=.032*Math.sin(time*6.04+.25);
         gravity.z+=.019*Math.sin(time*4.21+.59);
       }
@@ -242,5 +301,17 @@ export function fitDemoPortrait(model:Object3D,id:string){
       for(const part of hangingParts)part.update(gravity);
     },
     dispose(){for(const part of hangingParts)part.dispose()},
+  };
+}
+
+export function fitDemoPortrait(model:Object3D,id:string){
+  const portrait=fitPortrait(model,id,id,true);
+  return {
+    update(score:Performance,t:number,still:boolean,idle=0){
+      const tear=id==='daiyu'&&score.set==='gate'&&score.beat.id==='laughter'?ease(t,.21,.876):
+        id==='baoyu'&&score.id==='immersive/fall'?ease(t,.252,.84):0;
+      portrait.update(t*score.beat.durationMs/1000+idle,still,tear);
+    },
+    dispose:portrait.dispose,
   };
 }

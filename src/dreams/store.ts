@@ -5,6 +5,12 @@ import {savedDreams, saveDream} from './vault';
 const preferenceKey = 'daguanyuan.dream-settings.v1', identityKey = 'daguanyuan.dream-owner.v1';
 let initializing: Promise<void> | undefined, timer: ReturnType<typeof setTimeout> | undefined, refreshing = false;
 let identity = '', offered = '';
+// Reading and walking should never mint an album identity. A returning
+// visitor may still have a drawing in progress while the garden opens.
+export function hasDreamAlbum() {
+  try {return !!identity || /^[a-f0-9]{64}$/.test(localStorage.getItem(identityKey) || '');}
+  catch {return false;}
+}
 function owner() {
   if (identity) return identity;
   try {identity = localStorage.getItem(identityKey) || '';} catch { /* Memory-only capability. */ }
@@ -48,7 +54,7 @@ export const useDreams = create<DreamState>((set, get) => ({
   initialize: () => initializing ??= (async () => {
     try {const settings = JSON.parse(localStorage.getItem(preferenceKey) || '{}'); if (typeof settings.automatic === 'boolean') set({automatic: settings.automatic});} catch { /* Default preference. */ }
     try {const entries = await savedDreams(); set({entries: entries.map(e => ({...e, ...(e.image ? {url: URL.createObjectURL(e.image)} : {})})).sort((a, b) => b.job.createdAt.localeCompare(a.job.createdAt))});} catch {set({notice: '本机画册暂不可用，完成后请下载原图留存。'});}
-    set({initialized: true}); await get().refresh();
+    await get().refresh(); set({initialized: true});
   })(),
   refresh: async () => {
     if (refreshing) return; refreshing = true;

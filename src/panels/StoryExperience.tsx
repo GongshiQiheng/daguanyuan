@@ -1,3 +1,6 @@
+import {closeBook} from '../journey/visit';
+import {leaveCourt} from '../repertory/court';
+import {closeReplay} from '../repertory/navigation';
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {ArrowLeft, ArrowRight, BookOpen, Clapperboard, GitBranch, Pause, Play, RotateCcw, X} from 'lucide-react';
 import {createPortal} from 'react-dom';
@@ -28,13 +31,13 @@ export function EditionPicker({compact = false}: {compact?: boolean}) {
   </div>;
 }
 export function StoryButton() {
-  return <button className="story-nav" aria-label="剧情画卷" onClick={() => useSimulation.setState({libraryOpen: true, automatic: false})}><Clapperboard size={16}/><span>剧情画卷</span></button>;
+  return <button className="story-nav" aria-label="剧情画卷" onClick={() => useSimulation.setState({libraryOpen:true,libraryFocus:undefined,automatic:false})}><Clapperboard size={16}/><span>剧情画卷</span></button>;
 }
 export function StoryEntry() {
   const s = useSimulation(), data = useGarden(g => g.data);
   const node = data?.editionCatalog?.nodes.find(n => n.id === (s.journal && currentWorld(s.journal).storyNodeId));
   return <div className="sim-story-entry"><EditionPicker/>
-    <button disabled={s.phase !== 'ready'} onClick={() => useSimulation.setState({libraryOpen: true, automatic: false})}><Clapperboard size={18}/><span><strong>{node ? node.title : '选择一幕，走进书中'}</strong><small>{node ? `第${node.chapter}回 · 改编起点` : '全彩动态漫画 · 从关键剧情入局'}</small></span><ArrowRight size={16}/></button><div className="dream-entry-pair"><DreamButton capture/><DreamButton/></div>
+    <button disabled={s.phase !== 'ready'} onClick={() => useSimulation.setState({libraryOpen:true,libraryFocus:undefined,automatic:false})}><Clapperboard size={18}/><span><strong>{node ? node.title : '选择一幕，走进书中'}</strong><small>{node ? `第${node.chapter}回 · 改编起点` : '全彩动态漫画 · 从关键剧情入局'}</small></span><ArrowRight size={16}/></button><div className="dream-entry-pair"><DreamButton capture/><DreamButton/></div>
   </div>;
 }
 function Evidence({node}: {node: StoryNode}) {
@@ -47,10 +50,16 @@ function Evidence({node}: {node: StoryNode}) {
 function StoryLibrary() {
   const s = useSimulation(), garden = useGarden(), ref = useRef<HTMLDialogElement>(null);
   const nodes = storyNodes(garden.data?.editionCatalog, s.editionId, garden.spoilerLimit);
-  const [picked, setPicked] = useState(nodes[0]?.id ?? '');
+  const [picked,setPicked]=useState(s.libraryFocus??nodes[0]?.id??'');
   const node = nodes.find(n => n.id === picked) ?? nodes[0], edition = editionFor(s.editionId, garden.data?.editionCatalog);
   useModal(ref);
-  const close = () => useSimulation.setState({libraryOpen: false});
+  const close = () => useSimulation.setState({libraryOpen: false,libraryFocus:undefined});
+  const enterFromPreview=()=>{
+    if(!node)return;
+    s.enterStory(node.id,true,s.libraryFocus?()=>{
+      closeReplay();leaveCourt();closeBook();
+    }:undefined);
+  };
   return <dialog ref={ref} className="story-library" aria-labelledby="story-library-title" onCancel={e => {e.preventDefault(); close();}}>
     <header><div><h2 id="story-library-title">满纸红楼，一幕入梦</h2><p>选一本书，从一处心事开始。</p></div><button className="icon-button" aria-label="关闭剧情画卷" onClick={close}><X size={21}/></button></header>
     <div className="story-dream-tools"><DreamButton/><p>让你经历的剧情，长成新的画卷。</p></div><EditionPicker/>
@@ -63,9 +72,9 @@ function StoryLibrary() {
       {garden.spoilerLimit !== null && <p>已按第 {garden.spoilerLimit} 回隐藏后续剧情。</p>}
     </section>
     {node && <section className="story-preview" aria-label="剧情画卷预览"><div className="story-preview-image"><img src={`/comics/${node.art}-mobile.webp`} alt={node.title + ' · 全彩剧情插画'} width={768} height={512}/><span>AI 绘制 · 剧情演绎</span></div><div className="story-preview-copy"><h3>{node.title}</h3><p>{node.summary}</p>
-      <div className="story-preview-actions"><button className="story-primary" disabled={s.phase !== 'ready'} onClick={() => useDreams.setState({candidate: storyMoment(node, s.editionId), retrying: null, workshopOpen: true, error: ''})}><Clapperboard size={16}/>为此幕作画</button><button disabled={s.phase !== 'ready'} onClick={() => s.enterStory(node.id)}><GitBranch size={16}/>从此幕入局</button><button className="story-reference-play" disabled={s.phase !== 'ready'} onClick={() => s.openComic(node.id)}><Play size={16}/>展开动态漫画</button></div><p className="story-reference-note">可先看预设分镜，也可按这一幕重新作画。</p>
+      <div className="story-preview-actions"><button className="story-paint" disabled={s.phase !== 'ready'} onClick={() => useDreams.setState({candidate: storyMoment(node, s.editionId), retrying: null, workshopOpen: true, error: ''})}><Clapperboard size={16}/>为此幕作画</button><button className="story-primary" disabled={s.phase !== 'ready'} onClick={enterFromPreview}><GitBranch size={16}/>从此幕入局</button><button className="story-reference-play" disabled={s.phase !== 'ready'} onClick={() => s.openComic(node.id)}><Play size={16}/>展开动态漫画</button></div><p className="story-reference-note">可先看预设分镜，也可按这一幕重新作画。</p>
       {s.error && <p className="sim-error" role="alert">{s.error}</p>}
-      <p className="story-save-note">入局会创建独立 IF 线，保留主世界。三种版本分别存档。</p><Evidence node={node}/></div></section>}
+      <p className="story-save-note">入局会创建独立 IF 线，主世界保留。{s.journal?.if?'已有 IF 线将移入世界线。':'三种版本分别存档。'}后续在线推演需口令。</p><Evidence node={node}/></div></section>}
     </div><DreamStatus/><footer>{edition.coverage}</footer>
   </dialog>;
 }

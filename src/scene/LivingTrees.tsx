@@ -1,87 +1,160 @@
+import {firstCanopy} from './groundResources';
 import {bankTrees} from './GardenBanks';
-import {Suspense,useDeferredValue,useEffect,useMemo,useRef,useState} from 'react';
+import {Suspense,useDeferredValue,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {useGLTF,useTexture} from '@react-three/drei';
 import * as THREE from 'three';
 import type {Manifest} from '../data/types';
 import {useGarden} from '../state/store';
 import {useThree,useFrame} from '@react-three/fiber';
 import {finishMaterials} from './materials';
+import {treeSurface} from './livingCrown';
+import {shelterUniforms} from './gardenShelter';
 import {tintCanopy,type GardenSeason} from './seasonMaterials';
 import aesthetics from '../../config/garden.sunwen.json';
-import {placements} from '../../config/urban-instances-fast.json';
 const speciesNames=aesthetics.planting.species;
 type Placement={position:[number,number,number];scale:[number,number,number];rotation:number;species?:number;placeId?:string|null};
 // Keep the planted city tree locations, timber trunks and solid inner crowns.
 // Reuse the current atlas batches to soften the geometric outer silhouettes.
-const cityCrowns:Placement[]=placements.tree.map(([x,y,z,rotation,sx,sy,sz],i)=>({
+export function streetCrowns(rows:readonly number[][]):Placement[]{
+ return rows.map(([x,y,z,rotation,sx,sy,sz],i)=>({
  position:[x,y,z],rotation,
  scale:[sx*1.48,sy*1.38,sz*1.48],
  species:[0,1,2,0,4][i%5],
-}));
+ }));
+}
 /** Camera-facing tree impostors are an overview LOD of the actual authored mesh.
  * Architecture, terrain, foreground planting and nearby crowns remain 3D.
  */
-function DistantGrove({points,onReady,variant=0,species=0,coarse=false,season}:{points:Placement[];onReady?:(ready:boolean)=>void;variant?:number;species?:number;coarse?:boolean;season:GardenSeason}){
- const quality=useGarden(s=>s.qualityLevel);
- const url=useDeferredValue(import.meta.env.BASE_URL+`textures/vegetation/canopy-atlas${coarse?'-fast':quality==='low'?'-low':''}.webp`);
- const atlas=useTexture(url);
- const map=useMemo(()=>{const t=atlas.clone();t.colorSpace=THREE.SRGBColorSpace;t.repeat.set(1/5,1/speciesNames.length);t.offset.set(variant/5,(speciesNames.length-1-species)/speciesNames.length);t.needsUpdate=true;return t},[atlas,variant,species]);
+function DistantGrove({points,map,species,season}:{points:Placement[];map:THREE.Texture;species:number;season:GardenSeason}){
  const night=useGarden(s=>s.timeOfDay==='night'),last=useRef(Number.NaN);
  const {camera,invalidate}=useThree();
- const dummy=useMemo(()=>new THREE.Object3D(),[]),previousRotation=useRef(new THREE.Quaternion()),direction=useMemo(()=>new THREE.Vector3(),[]),cameraUp=useMemo(()=>new THREE.Vector3(),[]);
+ const previousRotation=useRef(new THREE.Quaternion()),direction=useMemo(()=>new THREE.Vector3(),[]);
+ const view=useMemo(()=>({value:new THREE.Vector2()}),[]);
+ const basis=useMemo(()=>({value:new THREE.Matrix3()}),[]);
  const mesh=useMemo(()=>{
-  const material=new THREE.MeshBasicMaterial({map,alphaTest:.34,side:THREE.DoubleSide,fog:true,toneMapped:false});
+  const material=new THREE.MeshBasicMaterial({map,alphaTest:.27,alphaToCoverage:true,side:THREE.DoubleSide,fog:true,toneMapped:false});
   material.onBeforeCompile=shader=>{
-   shader.vertexShader='varying float vCrownHeight;\n'+shader.vertexShader
-    .replace('#include <begin_vertex>','#include <begin_vertex>\nvCrownHeight=uv.y;');
-   shader.fragmentShader='varying float vCrownHeight;\n'+shader.fragmentShader
+   shader.uniforms.uCrownView=view;
+   shader.uniforms.uCrownBasis=basis;
+   shader.uniforms.uCrownRow={value:new THREE.Vector2(speciesNames.length-1-species,1/speciesNames.length)};
+   shader.uniforms.gardenLightSlope=shelterUniforms.gardenLightSlope;
+   // One batch per species. Pick the nearest azimuth of the same planted
+   // tree instead of changing the image when a neighbour enters the LOD.
+   shader.vertexShader=`
+attribute float crownTurn;
+uniform vec2 uCrownView;
+uniform mat3 uCrownBasis;
+uniform vec2 uCrownRow;
+uniform vec4 gardenLightSlope;
+varying vec2 vCrownLight;
+`+shader.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
+float quadrant=mod(floor(uCrownView.x-crownTurn+.5),4.);
+vMapUv=(uv+vec2(mix(quadrant,4.,uCrownView.y),uCrownRow.x))*vec2(.2,uCrownRow.y);
+vec3 keyRay=mat3(viewMatrix)*normalize(vec3(-gardenLightSlope.x,1.,-gardenLightSlope.y));
+vCrownLight=vec2(uv.y,dot(uv-.5,keyRay.xy*vec2(1.55,1.05))+.21*keyRay.z);`)
+    .replace('#include <project_vertex>',`
+// Preserve the atlas camera's root anchor. Use the same garden camera basis
+// in the lake's mirrored pass so the reflection stays attached to the tree.
+vec3 sizeTree=vec3(instanceMatrix[0].x,instanceMatrix[1].y,instanceMatrix[2].z);
+vec3 rootTree=instanceMatrix[3].xyz;
+rootTree.y+=uCrownView.y*2.5*sizeTree.y;
+vec2 card=transformed.xy*vec2(sizeTree.x,mix(sizeTree.y,sizeTree.z,uCrownView.y));
+card.y+=(1.-uCrownView.y)*(2.5*24./26.)*sizeTree.y;
+vec4 mvPosition=modelViewMatrix*vec4(rootTree+uCrownBasis*vec3(card,0.),1.);
+gl_Position=projectionMatrix*mvPosition;`);
+   shader.fragmentShader='#define GARDEN_CROWN\nvarying vec2 vCrownLight;\n'+shader.fragmentShader
     .replace('#include <map_fragment>',`#include <map_fragment>
-float openSky=smoothstep(.20,.94,vCrownHeight);
-diffuseColor.rgb*=mix(vec3(.52,.59,.66),vec3(1.08,1.03,.84),openSky);`);
+float openSky=smoothstep(.21,.91,vCrownLight.x);
+float key=smoothstep(-.46,.51,vCrownLight.y);
+diffuseColor.rgb*=mix(vec3(.42,.51,.57),vec3(1.08,1.04,.89),openSky);
+diffuseColor.rgb*=mix(vec3(.70,.80,.87),vec3(1.22,1.13,.99),key);`);
   };
-  material.customProgramCacheKey=()=>'garden-crown-height';
+  material.customProgramCacheKey=()=>'garden-crown-row';
   tintCanopy(material,season,species);
-  const m=new THREE.InstancedMesh(new THREE.PlaneGeometry(6.25,6.25),material,points.length);
+  const face=new THREE.PlaneGeometry(6.25,6.25);
+  face.setAttribute('crownTurn',new THREE.InstancedBufferAttribute(new Float32Array(points.length),1));
+  const m=new THREE.InstancedMesh(face,material,points.length);
   m.name='Tree silhouette LOD — rendered from the 3D source';m.frustumCulled=false;
   return m;
- },[map,points.length,season,species]);
- useEffect(()=>{
-  const color=new THREE.Color();
+ },[map,points.length,season,species,view,basis]);
+ useLayoutEffect(()=>{
+  const color=new THREE.Color(),matrix=new THREE.Matrix4();
+  const turns=mesh.geometry.getAttribute('crownTurn');
   for(const [i,p] of points.entries()){
+   matrix.makeScale(...p.scale).setPosition(...p.position);
+   mesh.setMatrixAt(i,matrix);
+   turns.setX(i,p.rotation/(Math.PI/2));
    const tint=(Math.round(p.position[0]*7+p.position[2]*11)%5+5)%5;
    const leafy=species<5;
    mesh.setColorAt(i,color.setRGB(.88+tint*.045,.89+tint*.027,(leafy?.69:.9)+tint*.025));
   }
+  turns.needsUpdate=true;
+  mesh.instanceMatrix.needsUpdate=true;
   if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
   last.current=Number.NaN;invalidate();
  },[points,mesh,invalidate,species]);
- useEffect(()=>{onReady?.(true)},[onReady,map]);
  useEffect(()=>{mesh.material.color.set(night?'#8097a7':'#ffffff');invalidate()},[mesh,night,invalidate]);
  useEffect(()=>()=>{mesh.geometry.dispose();mesh.material.dispose();mesh.dispose()},[mesh]);
- useEffect(()=>()=>map.dispose(),[map]);
  useFrame(()=>{
   if(Number.isFinite(last.current)&&Math.abs(previousRotation.current.dot(camera.quaternion))>.999995)return;
   camera.getWorldDirection(direction);const overhead=Math.abs(direction.y)>.78;
-  const azimuth=((Math.round(Math.atan2(direction.x,direction.z)/(Math.PI/2))+variant)%4+4)%4;
-  map.offset.x=(overhead?4:azimuth)/5;
-  cameraUp.set(0,1,0).applyQuaternion(camera.quaternion);
-  for(const [i,p]of points.entries()){
-   dummy.position.fromArray(p.position);
-   // The source camera targets z=2.5 from [0,-24,10] (or the top view).
-   // Anchor its projected root to the planted point at every camera pitch.
-   dummy.position.addScaledVector(cameraUp,(overhead?2.5*.01/26:2.5*24/26)*p.scale[1]);
-   dummy.scale.set(p.scale[0],overhead?p.scale[2]:p.scale[1],1);dummy.quaternion.copy(camera.quaternion);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
-  }
-  mesh.instanceMatrix.needsUpdate=true;last.current=1;previousRotation.current.copy(camera.quaternion);
+  const azimuth=Math.atan2(-direction.x,-direction.z)/(Math.PI/2);
+  view.value.set(azimuth,Number(overhead));
+  // Orbiting updates one uniform instead of rewriting every tree matrix.
+  basis.value.setFromMatrix4(camera.matrixWorld);
+  last.current=1;previousRotation.current.copy(camera.quaternion);
  });
  return <primitive object={mesh}/>;
 }
-function Grove({points,detail,species,season,lod='near'}:{points:Placement[];detail:boolean;species:number;season:GardenSeason;lod?:'near'|'middle'}){
+function Grove({points,detail,species,lod='near'}:{points:Placement[];detail:boolean;species:number;season:GardenSeason;lod?:'near'|'middle'}){
  const {gl,invalidate}=useThree();
  const gltf=useGLTF(import.meta.env.BASE_URL+'models/vegetation/'+(lod==='middle'?'broadleaf-low':speciesNames[species])+'.glb');
- const meshes=useMemo(()=>{gltf.scene.updateMatrixWorld(true);const result:THREE.InstancedMesh[]=[];const dummy=new THREE.Object3D();gltf.scene.traverse(o=>{if(!(o instanceof THREE.Mesh))return;const geometry=o.geometry.clone();geometry.applyMatrix4(o.matrixWorld);const material=(Array.isArray(o.material)?o.material:[o.material]).map(source=>{const m=source.clone();if(m instanceof THREE.MeshStandardMaterial&&/leaves|twig/.test(m.name)){m.alphaTest=.35;m.transparent=false;m.side=THREE.DoubleSide;tintCanopy(m,season,species)}return m});const m=new THREE.InstancedMesh(geometry,material.length===1?material[0]:material,points.length);m.name=lod==='middle'?'Living tree middle LOD':'Living tree canopy';m.userData.lod=lod;m.userData.ownsMaterial=true;m.castShadow=detail;m.receiveShadow=true;for(const [i,p] of points.entries()){dummy.position.fromArray(p.position);dummy.scale.fromArray(p.scale);dummy.rotation.set(0,p.rotation,0);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix)}m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere();result.push(m)});return result},[gltf,points,detail,lod,season,species]);
- useEffect(()=>()=>{for(const m of meshes){m.geometry.dispose();if(m.userData.ownsMaterial){for(const material of Array.isArray(m.material)?m.material:[m.material])material.dispose()}m.dispose()}},[meshes]);
- useEffect(()=>{for(const m of meshes)finishMaterials(m);gl.shadowMap.needsUpdate=true;invalidate()},[meshes,gl,invalidate]);
+ const capacity=Math.max(16,points.length);
+ // Camera sampling changes the placement list frequently. Retain the same
+ // mesh buffers and material programs while a species stays in view.
+ const meshes=useMemo(()=>{
+  gltf.scene.updateMatrixWorld(true);
+  const result:THREE.InstancedMesh[]=[];
+  gltf.scene.traverse(o=>{
+   if(!(o instanceof THREE.Mesh))return;
+   const geometry=o.geometry.clone();
+   geometry.applyMatrix4(o.matrixWorld);
+   const material=(Array.isArray(o.material)?o.material:[o.material]).map(source=>{
+    const m=source.clone();
+    if(m instanceof THREE.MeshStandardMaterial)treeSurface(geometry,m,species);
+    return m;
+   });
+   const mesh=new THREE.InstancedMesh(geometry,material.length===1?material[0]:material,capacity);
+   mesh.name=lod==='middle'?'Living tree middle LOD':'Living tree canopy';
+   mesh.userData.lod=lod;
+   mesh.receiveShadow=true;
+   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+   finishMaterials(mesh);result.push(mesh);
+  });
+  return result;
+ },[gltf,capacity,lod,species]);
+ useLayoutEffect(()=>{
+  const pose=new THREE.Object3D();
+  for(const mesh of meshes){
+   mesh.count=points.length;
+   mesh.castShadow=detail;
+   for(const [i,p] of points.entries()){
+    pose.position.fromArray(p.position);
+    pose.scale.fromArray(p.scale);
+    pose.rotation.set(0,p.rotation,0);
+    pose.updateMatrix();
+    mesh.setMatrixAt(i,pose.matrix);
+   }
+   mesh.instanceMatrix.needsUpdate=true;
+   mesh.computeBoundingSphere();
+  }
+  gl.shadowMap.needsUpdate=true;invalidate();
+ },[points,meshes,gl,invalidate,detail]);
+ useEffect(()=>()=>{for(const m of meshes){
+  m.geometry.dispose();
+  for(const material of Array.isArray(m.material)?m.material:[m.material])material.dispose();
+  m.dispose();
+ }},[meshes]);
  return <group>{meshes.map(m=><primitive object={m} key={m.uuid}/>)}</group>;
 }
 // R3F restarts its clock whenever the replay pauses/resumes the garden.
@@ -95,8 +168,20 @@ export function treeEyeSampler(){
   return position.clone();
  };
 }
-export default function LivingTrees({manifest,onReady,coarse=false,suspendNear=false,season='summer'}:{manifest:Manifest;season?:GardenSeason;onReady?:(ready:boolean)=>void;coarse?:boolean;suspendNear?:boolean}){
+export default function LivingTrees({manifest,streetTrees,onReady,coarse=false,suspendNear=false,season='summer'}:{manifest:Manifest;streetTrees:number[][];season?:GardenSeason;onReady?:(ready:boolean)=>void;coarse?:boolean;suspendNear?:boolean}){
+ const cityCrowns=useMemo(()=>streetCrowns(streetTrees),[streetTrees]);
  const selected=useGarden(s=>s.selectedPlaceId),quality=useGarden(s=>s.qualityLevel),interior=useGarden(s=>!!s.hotspotId?.endsWith('-study')&&!s.cutaway),closeView=useGarden(s=>s.closeView),{camera,size}=useThree();
+ // Keep the current atlas visible until its replacement arrives. A new
+ // near-tree boundary must also use that ready atlas for its fallback; a
+ // second suspended fallback would briefly hide the whole forest.
+ const url=useDeferredValue(coarse?firstCanopy:import.meta.env.BASE_URL+`textures/vegetation/canopy-atlas${quality==='low'?'-low':''}.webp`);
+ const atlas=useTexture(url);
+ const map=useMemo(()=>{
+  const t=atlas.clone();t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;
+  return t;
+ },[atlas]);
+ useEffect(()=>{onReady?.(true)},[onReady,map]);
+ useEffect(()=>()=>map.dispose(),[map]);
  const [eye,setEye]=useState(()=>camera.position.clone()),sample=useMemo(treeEyeSampler,[]);
  useFrame(()=>{const next=sample(eye,camera.position,!!selected);if(next)setEye(next)});
  const groups=useMemo(()=>{
@@ -128,7 +213,16 @@ export default function LivingTrees({manifest,onReady,coarse=false,suspendNear=f
   const middle:Placement[]=[];
   for(const point of middle)chosen.add(point);
   const far=points.filter(x=>!chosen.has(x)).concat(cityCrowns);
-  return {middle,near:Array.from({length:speciesNames.length},(_,s)=>near.filter(x=>(x.species??0)===s)),far:Array.from({length:speciesNames.length*2},(_,v)=>far.filter((x,i)=>(x.species??0)===Math.floor(v/2)&&i%2===v%2))};
- },[manifest,selected,quality,eye,interior,closeView,camera,size.width,coarse,suspendNear]);
- return <>{groups.middle.length>0&&<Suspense fallback={null}><Grove season={season} points={groups.middle} species={0} detail={false} lod="middle"/></Suspense>}{groups.far.map((points,v)=><DistantGrove season={season} key={v} variant={v%2} species={Math.floor(v/2)} points={points} onReady={onReady} coarse={coarse}/>)}{groups.near.map((points,s)=>points.length>0&&<Suspense key={s} fallback={<DistantGrove points={points} season={season} species={s} coarse={coarse}/>}><Grove season={season} species={s} points={points} detail={quality==='high'}/></Suspense>)}</>;
+  return {middle,near:Array.from({length:speciesNames.length},(_,s)=>near.filter(x=>(x.species??0)===s)),far:Array.from({length:speciesNames.length},(_,s)=>far.filter(x=>(x.species??0)===s))};
+ },[manifest,selected,quality,eye,interior,closeView,camera,size.width,coarse,suspendNear,cityCrowns]);
+ return <>
+  {groups.middle.length>0&&<Suspense fallback={null}>
+   <Grove season={season} points={groups.middle} species={0} detail={false} lod="middle"/>
+  </Suspense>}
+  {groups.far.map((points,s)=><DistantGrove season={season} key={s} species={s} points={points} map={map}/>)}
+  {groups.near.map((points,s)=>points.length>0&&<Suspense key={s}
+    fallback={<DistantGrove points={points} season={season} species={s} map={map}/>}>
+   <Grove season={season} species={s} points={points} detail={quality==='high'}/>
+  </Suspense>)}
+ </>;
 }

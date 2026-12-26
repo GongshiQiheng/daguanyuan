@@ -2,6 +2,13 @@ import {useEffect, useState} from 'react';
 import {useSimulation} from '../simulation/store';
 import {rememberAccess, verifyAccess} from '../simulation/access';
 
+export function showAccess(){
+  const section=document.querySelector<HTMLDetailsElement>('.access-key');
+  if(!section)return;
+  section.open=true;
+  section.querySelector<HTMLElement>('input:not(:disabled),.access-unlocked button')?.focus({preventScroll:true});
+}
+
 export default function AccessGate() {
   const token = useSimulation(s => s.accessToken);
   const [draft, setDraft] = useState(''), [editing, setEditing] = useState(false);

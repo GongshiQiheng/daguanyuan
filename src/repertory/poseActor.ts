@@ -12,6 +12,10 @@ import {listening,stillFeet,strokeBeard} from './listening';
 import {bambooPose} from './visitBambooMoves';
 import {bambooHands,resetStudyHands} from './visitBambooHands';
 import {speechAt} from './speech';
+import {deliveryAt} from './actorDelivery';
+import {freeHands,speakingGestures} from './actorHands';
+import {grounded,namingGaze,pairBalance,pairBody,pairHands,pairedRole,resetBalance} from './pairedActing';
+import {exchangeAt} from './stageExchange';
 import {demoActing,demoSpeech} from './demoActing';
 import {demoAvailable} from './demoCast';
 import {inFall,playFall} from './demoFall';
@@ -94,6 +98,7 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   resetSlip(rig);
   if(a.id==='baochai')resetFanWrist(rig);
   resetStudyHands(rig);
+  resetBalance(rig);
   if(a.id==='xiangyun')resetPoemHands(rig);
   const mark = actorMark(score,a,t);
   const code=sceneCode(score.scene);
@@ -121,7 +126,11 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   const poem=lunar?moonExpression(beat.id,a.id,t):null;
   const mood=poem??emotions(score,a,t);
   const response=listening(score,a,t,phase);
+  const exchange=demo||response?undefined:exchangeAt(score,a,t);
+  if(exchange)mood.smile+=exchange.smile*(1-mood.smile);
   const study=bambooPose(score.id,a.id,t);
+  const duet=!demo&&!reading&&!fan&&!sit&&!mode&&!reclining&&!study?pairedRole(score,a.id):undefined;
+  const planted=duet&&(grounded(duet)||beat.id==='lead');
   if(study){
     mood.smile=Math.max(mood.smile,study.smile);
     mood.surprise=Math.max(mood.surprise,study.surprise);
@@ -164,6 +173,7 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
       body.rotation.y=response.stance+response.twist;
       body.rotation.x+=.012*response.lift+.035*response.dip;
     }
+    if(planted)pairBody(rig,duet,t,breathing,speech.gesture);
   }
   if (skirt) skirt.rotation.x = stride*.021;
   if (head) {
@@ -185,14 +195,19 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   for(const eye of [rig.leftEye,rig.rightEye])if(eye)eye.rotation.set(
     THREE.MathUtils.clamp((reading?.107:0)+mark.nod*.22,-.095,.095),
     THREE.MathUtils.clamp(gaze*.32+.023*breathing,-.148,.148),0);
-  const face = facePerformance(clock+.3, phase, 'talk', !still);
+  const voice=poem?.voice??speech.voice;
+  const face = demo?{...facePerformance(clock+.3,phase,'talk',!still),round:0,brow:0}:deliveryAt(a.id,clock,voice,still);
+  if(!demo){
+    morph(rig.face,'round',face.round);
+    morph(rig.brows,'question',(face.brow+(exchange?.brow??0)*(1-face.blink))*(1-mood.surprise)*(1-mood.sorrow));
+  }
   for(const mesh of [rig.face,rig.lashes,rig.brows]){
     const eyelids=score.id==='original80.066.revisit/moment'?1-ease(t,.183,.267):
       code==='103.revisit'&&a.id==='zhenshiyin'?1-ease(t,.377,.518):asleep?(code==='082.revisit'?1-ease(t,.308,.581):
       code==='098.revisit'?ease(t,.413,.824):1):0;
     const crying=code==='026.closed-door'&&beat.id==='laughter'&&a.id==='daiyu'?ease(t,.731,.872)*.866:0;
     morph(mesh,'blink',Math.max(eyelids,crying,face.blink));
-    morph(mesh,'speak',face.speak*(poem?.voice??speech.voice)+Math.abs(laughing)*.27);
+    morph(mesh,'speak',face.speak*(demo?voice:1)+Math.abs(laughing)*.27);
     morph(mesh,'smile',mood.smile);
     morph(mesh,'surprise',mood.surprise*(1-face.blink));
     morph(mesh,'sorrow',Math.min(.56,mood.sorrow));
@@ -201,7 +216,7 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   for(const part of ['leftArm','leftForearm','rightArm','rightForearm','leftHand','rightHand'])rig[part].rotation.set(0,0,0);
   applyHandPose(rig, moving ? 'move' : 'wait',clock,!still,0,true);
   const featured=demoAvailable&&demo&&!reading&&!sit&&!mode&&!reclining;
-  if (!featured&&!study && (a.cue === 'gesture' || speech.gesture || a.cue === 'observe') && score.set!=='gate') {
+  if (!featured&&!study&&!duet && (a.cue === 'gesture' || speech.gesture || a.cue === 'observe') && score.set!=='gate') {
     const gesture = a.cue==='gesture'||a.cue==='observe'
       ? between(t,.12,.93,.25)*(a.cue==='gesture'?1:.66) : speech.gesture*.66;
     rig.rightArm.rotation.x = THREE.MathUtils.lerp(rig.rightArm.rotation.x,-.26,gesture);
@@ -213,9 +228,13 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   // not meet inside a single sleeve. Walkers release this pose on departure.
   const fold=score.set==='lunargate'?1-.119*Math.abs(mark.stride):falling?0:1-Math.abs(mark.stride);
   const formality=sit?.24:['tanchun','baochai','daiyu','liwan','wangxifeng','jiamu','yingchun','xichun','xiangling','miaoyu','xiren','pinger'].includes(a.id)?.98:.54;
-  if(featured){
+  const openReply=!demo&&!duet&&a.cue==='talk'&&!response&&!study&&!sit&&!mode&&!reclining&&!reading&&!fan&&
+    speakingGestures.has(score.id)&&freeHands(rig,a.id,speech.gesture*(.77+.117*Math.sin(clock*3.4+phase)),breathing,fold);
+  if(duet){
+    pairHands(rig,duet,t,breathing,speech.gesture,stride,beat.id==='lead');
+  }else if(featured){
     demoActing(rig,score,a,t,still,{...mood,...speech,stride:mark.stride,fan:!!fan},rest);
-  }else if(fold>.02&&!reading){
+  }else if(fold>.02&&!reading&&!openReply){
     const y=rig.leftArm.position.y-.337+(sit?.044:0);
     const localHand=(x:number,dy:number,z:number)=>rig.body.localToWorld(new THREE.Vector3(x,y+dy,z));
     const settle=response?.settle??0,wrist=response?.wrist??0;
@@ -329,7 +348,8 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   poseClap(rig,score,a.id,t);
   if(lunar)poemHands(rig,beat.id,a.id,t);
   if(score.scene.id===promise&&a.id==='wangxifeng')placeBangle(rig,beat.id,t);
-  stageGaze(rig,score,a,t,book,breathing,waterY,response,study);
+  stageGaze(rig,score,a,t,book,breathing,waterY,response,study,exchange);
+  if(duet)namingGaze(rig,duet,t,breathing);
   if(study)bambooHands(rig,score.id,a.id,t);
   if(response?.stroke)strokeBeard(rig,t);
   householdAct(rig,score,a.id,t);
@@ -337,13 +357,14 @@ export function poseActor(rig: Rig, root: THREE.Group, score: Performance, a: Re
   visitAct(rig,root,score,a.id,t,drop,low?.lean??0);
   towerAct(rig,score,a.id,t);
   pictureAct(rig,score,a.id,t);
-  festivalAct(rig,score,a.id,t);
+  festivalAct(rig,score,a.id,t,duet==='guide'||duet==='command');
   studyAct(rig,score,a.id,t);
   if(!falling&&!footwork(rig,score,a,t,mark,root.position.y,still)){
     if(rig.leftLeg)rig.leftLeg.rotation.x=stride*.164;
     if(rig.rightLeg)rig.rightLeg.rotation.x=-stride*.164-(mode==='rescue'?rescueAt(t).stamp*.163:0);
   }
-  if(response||study||score.id===basketShot&&a.id!=='zijuan'||score.scene.id===towerScene&&a.id==='liwan')stillFeet(rig,response?.stance??0);
+  if(duet)pairBalance(rig,response?.stance??0,!!planted);
+  else if(response||study||score.id===basketShot&&a.id!=='zijuan'||score.scene.id===towerScene&&a.id==='liwan')stillFeet(rig,response?.stance??0);
   if(mode==='stone')plantFoldedFeet(rig,drop);
   if(mode==='seated'||mode==='laughSeated')plantFoldedFeet(rig,drop,a.id==='xiangyun'?.117:.201);
   if(score.id===mossShot)actOnMoss(rig,root,a.id,t,drop);

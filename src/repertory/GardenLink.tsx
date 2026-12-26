@@ -3,9 +3,10 @@ import {useSimulation} from '../simulation/store';
 import {useGarden} from '../state/store';
 import type {ReadingPath} from './readingPath';
 import {atSite,enterCourt,leaveCourt,liveShot,rememberPage,resumeCourt,useCourt} from './court';
-import {closeReplay} from './navigation';
+import {closeBook,headFor} from '../journey/visit';
 import {isSaved,type StageScene} from './saved';
 import {locationNames} from './reading';
+import {stageUnavailable} from './RenderGuard';
 
 export function gardenDestination(scene:StageScene){
   if(isSaved(scene)||scene.certainty==='display_only'||scene.certainty==='unmodeled')return null;
@@ -21,7 +22,7 @@ export function GardenLink({scene,label,index,offset,side,path}:{scene:StageScen
   const beat=scene.beats[index];
   // An audience member who chose one side of a wall may not see
   // the other cast until they explicitly switch to the common view.
-  const mapped=!side&&place&&beat&&atSite({sceneId:scene.id,beatId:beat.id},place.id);
+  const mapped=!side&&!stageUnavailable()&&place&&beat&&atSite({sceneId:scene.id,beatId:beat.id},place.id);
   const visit=()=>{
     const garden=useGarden.getState();
     if(!place||isSaved(scene)||garden.tourState.status!=='idle'||useSimulation.getState().open||
@@ -31,15 +32,15 @@ export function GardenLink({scene,label,index,offset,side,path}:{scene:StageScen
     const ms=Math.min(Math.round(offset()),beat.durationMs-1);
     const resumed=mapped&&resumeCourt(mapped,ms);
     if(!resumed)leaveCourt();
+    closeBook();
     rememberPage({placeId:place.id,sceneId:scene.id,beatId:beat.id,title:scene.title,
       chapter:scene.chapter,index,path,offset:ms,side:side==='inner'||side==='outer'?side:undefined});
     if(resumed){
-      requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('.court-heading button')?.focus({preventScroll:true}));
+      requestAnimationFrame(()=>document.querySelector<HTMLElement>('.court-performance')?.focus({preventScroll:true}));
       return;
     }
-    closeReplay();
     useGarden.setState({tab:'places'});
-    garden.choosePlace(place.id);
+    headFor(place.id);
     if(mapped){
       enterCourt(mapped,ms);
       if(useCourt.getState().session)return;

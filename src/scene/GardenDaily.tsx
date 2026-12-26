@@ -4,12 +4,19 @@ import {useFrame, useThree, type RootState, type ThreeEvent} from '@react-three/
 import * as THREE from 'three';
 import {viewResources} from '../repertory/viewResources';
 import {cloneActorRig,disposeActorRig} from '../repertory/actorRig';
+import {finishActor} from '../repertory/actorFinish';
+import {fitPairCostume,swingHem} from '../repertory/pairedCostume';
 import type {Manifest, Vec3} from '../data/types';
 import {actorURL, reserveStage, retryStage, useStageResource} from '../repertory/resources';
 import {revisit, useReplay} from '../repertory/navigation';
 import {useGarden} from '../state/store';
 import {applyHandPose} from './characterHands';
-import {facePerformance} from './characterPresentation';
+import {deliveryAt,manner} from '../repertory/actorDelivery';
+import {freeHands} from '../repertory/actorHands';
+import {resetStudyHands} from '../repertory/visitBambooHands';
+import {CharacterShadow} from './characterShadow';
+import {dailyAttention} from './characterExchange';
+import {morph} from '../repertory/rig';
 import type {GardenSeason} from './seasonMaterials';
 import {dailyGuestName, dailyPose, dailyStep, dailyStop} from './dailySchedule';
 import {HeldObject, PoemSheet} from './DailyObjects';
@@ -19,10 +26,12 @@ type Stop = NonNullable<ReturnType<typeof dailyStop>>;
 type Pose = ReturnType<typeof dailyPose>;
 type Props = {manifest: Manifest; season: GardenSeason};
 
-function prepareFigure(source: THREE.Object3D, id: string) {
+function prepareFigure(source: THREE.Object3D, id: string,empty:boolean) {
   const model = cloneActorRig(source), rig: Record<string,THREE.Object3D> = {};
   const surfaces=viewResources();
   surfaces.prepare(model);
+  const finish=finishActor(model,id);
+  if(empty)fitPairCostume(model,id);
   model.traverse(object=>{
     if (object.name.startsWith(id+'_')) rig[object.name.slice(id.length+1)] = object;
     if (object instanceof THREE.Mesh) {
@@ -37,45 +46,63 @@ function prepareFigure(source: THREE.Object3D, id: string) {
     return {leg,base:leg.position.clone(),left:i===0};
   });
   const phase = [...id].reduce((sum,c)=>sum+c.charCodeAt(0),0)%11;
+  const note=manner(id);
   const scale = rig.body.getWorldScale(new THREE.Vector3()).y;
   const headY = rig.head.getWorldPosition(new THREE.Vector3()).y + scale*.07;
 
-  function animate(pose: Pose,seconds: number,motion: boolean,root:THREE.Group,object:THREE.Group,stop:Stop,index:number) {
+  function animate(pose: Pose,seconds: number,motion: boolean,root:THREE.Group,object:THREE.Group,stop:Stop,index:number,other?:Pose) {
     const t = motion ? seconds : 0;
     const {stride,voice,reach,lift,leftSwing} = pose;
     const breath = motion ? Math.sin(t*1.78+phase) : 0;
     const glance = motion ? Math.sin(t*.59+phase) : 0;
+    const face = deliveryAt(id,t,voice,!motion);
+    const {listen,incline}=dailyAttention(stop,index,pose,other);
+    const attention=listen+.58*voice;
     rig.body.rotation.z = .006*breath+.011*stride;
     rig.skirt.rotation.x = Math.abs(stride)*.02;
-    const incline=stop.people[1]==='jialan' ? (index===0?.16:-.16)*(1-pose.speed) : 0;
-    rig.head.rotation.set(.015+.023*breath+.038*voice*Math.sin(t*4)+.11*pose.nod+incline,
-      glance*.071+pose.look,.021*glance-.035*voice);
-    for(const eye of [rig.leftEye,rig.rightEye])if(eye)eye.rotation.set(.04*pose.nod,.12*pose.look+.023*glance,0);
+    swingHem(rig.skirt,rig.leftArm.position.y);
+    rig.head.rotation.set(.016+.019*breath-.041*face.stress+.095*pose.nod+incline+note.chin*attention,
+      glance*.057*(1-attention)+pose.look,.021*glance+note.tilt*(attention+.73*pose.nod));
+    for(const eye of [rig.leftEye,rig.rightEye])if(eye)eye.rotation.set(
+      .2*incline-.049*pose.nod-note.chin*attention,
+      THREE.MathUtils.clamp((.23+.061*listen)*pose.look+.018*glance,-.19,.19),0);
     for (const {leg,base,left} of shoes) {
       leg.position.copy(base);
       leg.position.z += left ? reach : -reach;
       leg.position.y += left===leftSwing ? lift : 0;
     }
-    const face = facePerformance(t,phase,'talk',motion);
-    for (const mesh of [rig.face,rig.lashes] as THREE.Mesh[]) {
-      if (!mesh?.morphTargetDictionary || !mesh.morphTargetInfluences) continue;
-      const {blink,speak} = mesh.morphTargetDictionary;
-      if (blink!==undefined) mesh.morphTargetInfluences[blink] = face.blink;
-      if (speak!==undefined) mesh.morphTargetInfluences[speak] = face.speak*voice;
+    for (const part of [rig.face,rig.lashes,rig.brows]) {
+      morph(part,'blink',face.blink);
+      morph(part,'speak',face.speak);
+      morph(part,'smile',(.122*voice+.223*pose.nod+.057*listen)*note.accent);
     }
+    morph(rig.face,'round',face.round);
+    morph(rig.brows,'question',face.brow+.223*listen*(1-face.blink));
+    resetStudyHands(rig);
     for (const key of ['leftArm','rightArm','leftForearm','rightForearm','leftHand','rightHand']) {
       rig[key].rotation.set(0,0,0);
     }
     applyHandPose(rig,'wait',t,motion,0,true,-stride*.11);
-    rig.rightArm.rotation.x -= voice*.21;
-    rig.rightForearm.rotation.x -= voice*(.88+.1*Math.sin(t*4));
-    rig.rightForearm.rotation.z = -.35*voice;
+    rig.rightArm.rotation.x -= voice*(.11+.1*note.accent);
+    rig.rightForearm.rotation.x -= .81*voice+.26*face.stress;
+    rig.rightForearm.rotation.z = -.33*voice*note.accent;
     poseDailyHands(rig,root,object,stop,index,pose,t,motion);
+    if(stop.objects[index]==='none')freeHands(rig,id,.59*voice+.255*face.stress,breath,1-pose.speed);
+    if(stop.objects[index]==='volume'){
+      const book=1-Math.max(voice,listen,pose.nod);
+      rig.head.rotation.x=THREE.MathUtils.lerp(rig.head.rotation.x,.304+.023*breath,book*(1-.61*pose.speed));
+      rig.head.rotation.y*=1-.95*book;
+      for(const eye of [rig.leftEye,rig.rightEye]){
+        eye.rotation.x=THREE.MathUtils.lerp(eye.rotation.x,.195,book);
+        eye.rotation.y=THREE.MathUtils.lerp(eye.rotation.y,.058*glance,book);
+      }
+    }
+    finish.update(t,!motion);
     for (const key of ['leftArm','rightArm','leftForearm','rightForearm']) {
       rig['cloth_'+key]?.quaternion.copy(rig[key].quaternion);
     }
   }
-  return {model,animate,headY,scale,dispose(){surfaces.dispose();disposeActorRig(model)}};
+  return {model,rig,animate,headY,scale,dispose(){finish.dispose();surfaces.dispose();disposeActorRig(model)}};
 }
 
 /** Hide the DOM button behind walls and screens when the visitor orbits.
@@ -120,69 +147,41 @@ export function labelSightline(headY:number) {
   };
 }
 
-// A soft moving contact shadow is separate from the cached sun map. Limit its
-// length on a raised deck so the shadow cannot hang over open water.
-function FootShadow({deck}:{deck:boolean}) {
-  const night = useGarden(s=>s.timeOfDay==='night');
-  const uniforms = useMemo(()=>({
-    sun:{value:night?new THREE.Vector2(74/98,76/98):new THREE.Vector2(80/62,42/62)},
-    opacity:{value:deck?0:night?.16:.31},
-  }),[night,deck]);
-  return <mesh rotation={[-Math.PI/2,0,0]} position={[0,.012,0]}>
-    <planeGeometry args={[5.7,4.3]}/>
-    <shaderMaterial key={String(night)+'/'+String(deck)} uniforms={uniforms} transparent depthWrite={false}
-      vertexShader={'varying vec2 p; void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'}
-      fragmentShader={`varying vec2 p;
-        uniform vec2 sun;
-        uniform float opacity;
-        void main(){
-          vec2 axis=normalize(sun);
-          float u=dot(p,axis)/length(sun);
-          float v=abs(dot(p,vec2(axis.y,-axis.x)));
-          float hem=.23+.10*smoothstep(.70,1.05,u)-.19*smoothstep(1.14,1.49,u);
-          float blur=.045+.091*max(0.,u);
-          float body=(1.-smoothstep(hem-blur,hem+blur,v))*smoothstep(-.17,.01,u)*(1.-smoothstep(1.49,1.82,u));
-          float contact=.57*pow(1.-smoothstep(.04,.39,length(p)),1.8);
-          gl_FragColor=vec4(.028,.037,.033,max(contact,opacity*body));
-        }`}/>
-  </mesh>;
-}
-
 type FigureProps = {stop: Stop; index: number; motion: boolean; elapsed: RefObject<number>};
 function Figure({stop,index,motion,elapsed}: FigureProps) {
   const id = stop.people[index],url = actorURL(id);
   const source = useGLTF(url,import.meta.env.BASE_URL+'draco/').scene;
   useStageResource(url,source,'actor');
-  const figure = useMemo(()=>prepareFigure(source,id),[source,id]);
+  const empty=stop.objects[index]==='none';
+  const figure = useMemo(()=>prepareFigure(source,id,empty),[source,id,empty]);
   const group = useRef<THREE.Group>(null), label = useRef<HTMLButtonElement>(null);
-  const shadow = useRef<THREE.Group>(null), holder = useRef<THREE.Group>(null);
+  const holder = useRef<THREE.Group>(null);
   const name = useGarden(s=>s.data?.characters.find(p=>p.id===id)?.name) ?? dailyGuestName(id);
   const labels = useGarden(s=>s.labels);
   const updateLabel = useMemo(()=>labelSightline(figure.headY),[figure.headY]);
   const inspect = ()=>revisit({personId:id,library:true});
   const update = () => {
     const pose = dailyPose(stop,elapsed.current,index,motion);
+    const other=stop.companion&&dailyPose(stop,elapsed.current,1-index,motion);
     if (group.current) {
       group.current.position.fromArray(pose.position);
       group.current.rotation.y = pose.yaw;
-      if (shadow.current) shadow.current.rotation.y = -pose.yaw;
-      if (holder.current) figure.animate(pose,elapsed.current,motion,group.current,holder.current,stop,index);
+      if (holder.current) figure.animate(pose,elapsed.current,motion,group.current,holder.current,stop,index,other);
     }
-    return pose;
+    return {pose,other};
   };
   useLayoutEffect(()=>{update();});
   useEffect(()=>figure.dispose,[figure]);
   useFrame(state=>{
-    const current = update();
+    const {pose,other} = update();
     if (!group.current || !label.current) return;
-    const other = stop.companion && dailyPose(stop,elapsed.current,1-index,motion).position;
-    const neighbor = other?.map((v,i)=>v-current.position[i]) as Vec3|undefined;
+    const neighbor = other?.position.map((v,i)=>v-pose.position[i]) as Vec3|undefined;
     updateLabel(state,group.current,label.current,neighbor);
   },-3);
   return <group ref={group} name={'daily-'+id} userData={{dailyPerson:id}}>
     <primitive object={figure.model} dispose={null} onClick={(event:ThreeEvent<MouseEvent>)=>{event.stopPropagation();inspect();}}/>
     <HeldObject item={stop.objects[index]!} {...{holder,elapsed,motion}}/>
-    <group ref={shadow} scale={figure.scale}><FootShadow deck={stop.start[1]>1}/></group>
+    <CharacterShadow rig={figure.rig} deck={stop.start[1]>1}/>
     {labels && name && <Html position={[0,figure.headY+.36*figure.scale,0]} center zIndexRange={[15,1]}>
       <button ref={label} type="button" className="sim-person-label" style={{visibility:'hidden'}} data-daily-person={id}
         aria-haspopup="dialog" aria-label={'查看'+name+'的人物关系与相关原著'} title={stop.activity+' · '+(stop.staging??'查看人物与原著')}

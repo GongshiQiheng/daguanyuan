@@ -17,7 +17,7 @@ function blocks(path:string){
  }));
  return {sha:sha(b),pieces,nodes:d.nodes.map((n:{mesh?:number})=>({...n,mesh:undefined}))};
 }
-afterEach(()=>{vi.restoreAllMocks();vi.resetModules()});
+afterEach(()=>{vi.unstubAllGlobals();vi.restoreAllMocks();vi.resetModules()});
 describe('progressive garden',()=>{
  it('ships every original Draco block once with unchanged material and transforms',()=>{
   const source=blocks(wholeGarden),shell=blocks(firstGarden),accents=blocks(gardenAccents);
@@ -32,6 +32,22 @@ describe('progressive garden',()=>{
  it('defers expensive tree upgrades only on constrained links',()=>{
   expect(limitBackground({effectiveType:'4g',downlink:5})).toBe(false);
   for(const hint of [{effectiveType:'3g'},{saveData:true},{downlink:1.5}])expect(limitBackground(hint)).toBe(true);
+ });
+ it.each([true,false])('hints the four entry maps only once unless data saving is on (%s)',async saveData=>{
+  const d=await import('../src/loading/assetDelivery');
+  vi.spyOn(d,'cachedAssetAvailable').mockResolvedValue(false);
+  vi.spyOn(d,'versionAsset').mockImplementation(path=>path+'?v=content');
+  const a=await import('../src/loading/arrival');
+  const hints:HTMLLinkElement[]=[];
+  vi.stubGlobal('navigator',{connection:{saveData}});
+  vi.stubGlobal('document',{createElement:()=>({}),head:{append:(node:HTMLLinkElement)=>hints.push(node)}});
+  await Promise.all([a.selectOverview(),a.selectOverview()]);
+  expect(hints).toHaveLength(saveData?0:4);
+  expect(new Set(hints.map(h=>h.href)).size).toBe(hints.length);
+  for(const hint of hints){
+   expect(hint).toMatchObject({rel:'preload',as:'image',crossOrigin:'anonymous',fetchPriority:'low'});
+   expect(hint.href).toMatch(/\.webp\?v=content$/);
+  }
  });
  it.each([true,false])('reuses an intact previous installation if available (%s)', async hit=>{
   const d=await import('../src/loading/assetDelivery');

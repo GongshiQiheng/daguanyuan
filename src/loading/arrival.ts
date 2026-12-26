@@ -1,14 +1,36 @@
-import {cachedAssetAvailable} from './assetDelivery';
+import {cachedAssetAvailable,primeGarden,savesData,versionAsset} from './assetDelivery';
+import {groundResources,firstCanopy} from '../scene/groundResources';
 
 export const wholeGarden='models/overview-fast.glb';
 export const firstGarden='models/overview-shell-fast.glb';
 export const gardenAccents='models/overview-fast-accents.glb';
 let selection:Promise<string>|undefined;
 
+// Three's TextureLoader uses <img crossorigin="anonymous">. Start the same
+// requests during module loading. A fetch() here would download them twice.
+function primeGardenMaps(){
+ if(typeof document==='undefined'||savesData())return;
+ for(const path of [...groundResources(true),firstCanopy]){
+  const hint=document.createElement('link');
+  hint.rel='preload';
+  hint.as='image';
+  hint.crossOrigin='anonymous';
+  hint.fetchPriority='low';
+  hint.href=versionAsset(path);
+  hint.onload=hint.onerror=()=>hint.remove();
+  document.head.append(hint);
+ }
+}
+
 // A verified copy from the previous version is as useful as both new pieces.
 // Resolve once so a cache eviction cannot change the layer during a visit.
 export function selectOverview(){
- return selection??=cachedAssetAvailable(wholeGarden).then(hit=>hit?wholeGarden:firstGarden);
+ return selection??=cachedAssetAvailable(wholeGarden).then(hit=>{
+  const model=hit?wholeGarden:firstGarden;
+  primeGarden(model);
+  primeGardenMaps();
+  return model;
+ });
 }
 
 type Connection = {saveData?:boolean;effectiveType?:string;downlink?:number};

@@ -85,7 +85,7 @@ export type MotifRun={motif:RepertoryMotif;position:number};
 export interface VariationTake {id:string;title:string;result:string;beats:RepertoryBeat[]}
 export interface Variation {
   sceneId:string;chapterSha256:string;after:string;anchor:NonNullable<RepertoryBeat['highlight']>;
-  question:string;context:string;options:VariationTake[];
+  question:string;context:string;contrast:string;options:VariationTake[];
 }
 export interface Repertory {
   version: 1;

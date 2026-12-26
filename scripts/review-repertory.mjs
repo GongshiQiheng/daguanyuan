@@ -161,6 +161,7 @@ const fictionSource = 'data/canon/repertory-variations.json';
 const manifest = 'data/canon/corpus/manifest.json';
 const sets = 'config/playhouses.json';
 const director = 'src/repertory/director.ts';
+const planning = 'src/repertory/stagePlan.ts';
 const staging = 'src/repertory/staging.ts';
 const data = read(source);
 const corpus = read(manifest);
@@ -363,7 +364,7 @@ for (let start=0;start<chapterStats.length;start+=10) {
       .map(ids => namesIn(ids,chapter))].join(' | ') + ' |'));
 }
 chapterDocument.push('','## 数据校验','','执行 `npm run data:review-repertory` 重新统计。原文、导演排演和模型清单的完整文件散列见[剧目复核](SOURCE_REVIEW.md#复算)。','',
-  ...sourceHashes([manifest,source,director,sets]));
+  ...sourceHashes([manifest,source,director,planning,sets]));
 
 // Verify distinctive words inside the marked passage and its continuation.
 // These tests guard the manually reviewed cuts; they cannot infer a plot.
@@ -380,6 +381,14 @@ const cuts = {
   'original80.026.closed-door': ['又高聲說道','晴雯偏生還沒聽出來','晴雯仍未认出黛玉。她搬出宝玉的吩咐，不能据此认定宝玉授意拒客。'],
   'original80.027.butterflies': ['你瞧瞧這手帕子','不如把這隔子都推開了','亭里两人商量推窗。第 6 段宝钗故意叫颦儿，黛玉没有在亭边露面。'],
   'original80.048.rhyme': ['菱姑娘，你閒閒罷','十五刪的，你錯了韻了','香菱误把劝歇当作论韵。第 11 段黛玉定十四寒，试演另拟的新句不在原诗中。'],
+  'original80.018.guide': ['命寶玉導引','早見燈光火樹','元春命宝玉导引。下镜接园门前的灯光。书中第 11 段提及元春教幼弟读书，试演中的问字与答话为另拟。'],
+  'original80.034.revisit': ['抽身回去','令掌燈','高亮止于晴雯回去，下一拍黛玉掌灯题帕。第 7 段记宝玉自己拿帕，书中未写晴雯折返。'],
+  'original80.037.poetry-club': ['我才有了四句','也走在案前寫了','宝玉赶到案前动笔。邀人借字、商议先领罚都是题外设想。'],
+  'original80.040.granny-banquet': ['悄悄的囑咐了劉姥姥','劉姥姥便站起身來','书中不逐字写席前耳语，接着写刘姥姥起身逗笑。两种私下商量的办法均为另拟。'],
+  'original80.050.snow-poem': ['昨夜聽見了一夜的北風','又吃了兩杯酒，自去了','凤姐起句之后离席，写下并续上起句的是李纨。另拟的留客与抹名均在起句之后。'],
+  'original80.063.flower-lots': ['芳官唱一支我們聽罷','湘雲忙一手奪了','宝钗请芳官唱曲。书中下一拍写宝玉反复念签诗，湘云夺签掷还。宝钗追问的两种口吻为另拟。'],
+  'original80.074.search-bamboo': ['睡罷，我們就走','因從紫鵑房中抄出','书中凤姐与黛玉说话，王善保家的带人去查丫鬟房。第 8 段写紫鹃与黛玉的物件分不清，两条回应从这一层设想。'],
+  'original80.076.tea': ['遂從頭寫出來','妙玉遂提筆一揮而就','原文由妙玉提笔续诗。停在鹤影花魂或请茶声收尾，均为另拟。'],
 };
 const trials = [
   '## 虚构试演',
@@ -644,7 +653,7 @@ const summary = [
   '',
   '运行 `npm run data:review-repertory` 重建本报告、逐回明细、逐拍出场表和物件复核。运行 `npm test -- tests/repertory-report.test.ts tests/repertory-data.test.ts tests/repertory-motifs.test.ts tests/repertory-variations.test.ts` 检查统计、角色、段号、物件、试演边界和反例。',
   '',
-  ...sourceHashes([manifest,source,motifSource,fictionSource,director,staging,sets,'config/simulation.characters.json','config/character-extras.json',
+  ...sourceHashes([manifest,source,motifSource,fictionSource,director,planning,staging,sets,'config/simulation.characters.json','config/character-extras.json',
     siteSource,'src/scene/sitePlacements.ts','src/scene/bambooCourtShots.ts','src/scene/pavilionShots.ts',
     'src/scene/towerShots.ts','src/scene/pictureShots.ts','src/scene/festivalShots.ts','src/repertory/festival.ts',
     'src/repertory/pictureCamera.ts','src/repertory/studyVisitsCamera.ts','src/repertory/studyVisitsActions.ts','src/repertory/studyVisitsPen.ts',

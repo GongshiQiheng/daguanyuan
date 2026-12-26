@@ -10,6 +10,11 @@ import {useTimeline} from '../repertory/useTimeline';
 import {useStageAudio,useStageSound,type StageSound} from '../repertory/sound';
 import {stagePhase} from '../repertory/stagePhase';
 import {useGarden} from '../state/store';
+import {playAtSite,routePosition} from '../journey/visit';
+import {TrialEcho} from '../repertory/TrialEcho';
+import {fictionCue} from '../repertory/fictionCue';
+import {showChoice} from '../journey/StoryBridge';
+import FieldNote from '../journey/FieldNote';
 import './court.css';
 
 export function useCourtPlayback(session:SiteSession,first:Performance,run?:CourtProgram){
@@ -66,7 +71,12 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
   const {at,playing,setPlay,toggle,seek}=clock;
   useStageAudio(sound,score,clock,still);
   const limit=useGarden(s=>s.spoilerLimit);
-  const next=loaded&&at.done?nextAtSite(shot,limit):undefined;
+  const trial=run.fiction;
+  const other=trial?.fork.options.find(o=>o!==trial.option);
+  const parallel=trial&&other&&fictionCue(trial.fork,other);
+  const part=!trial&&session.volume&&routePosition(shot.sceneId);
+  const journey=part&&session.volume===part.volume.id?part:undefined;
+  const next=!trial&&!journey&&loaded&&at.done?nextAtSite(shot,limit):undefined;
   const play=()=>{freeze(false);toggle()};
   const scrub=(n:number)=>{freeze(false);seek(n)};
   const button=at.done?'重播':clock.play?'暂停':'播放';
@@ -78,7 +88,25 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
     if(failed)retry();
     freeze(false);clock.jump(i);
   };
+  useEffect(()=>{
+    if(!loaded)return;
+    const keyboard=(event:KeyboardEvent)=>{
+      if(event.defaultPrevented||event.altKey||event.metaKey||event.ctrlKey||useReplay.getState().request||
+         (event.target instanceof Element&&event.target.closest('input,dialog,textarea,select,[contenteditable=true]')))return;
+      const key=event.key.toLowerCase();
+      if(key===' '&&!(event.target instanceof Element&&event.target.closest('button,a,summary'))){
+        event.preventDefault();
+        if(!event.repeat)play();
+      }else if(key==='arrowleft'||key==='arrowright'){
+        event.preventDefault();scrub(value+(key==='arrowleft'?-1500:1500));
+      }
+    };
+    window.addEventListener('keydown',keyboard);
+    return ()=>window.removeEventListener('keydown',keyboard);
+  });
   return <>
+    {journey&&<FieldNote key={journey.step.sceneId} sequence={journey} run={run} ready={loaded&&!failed&&graphics==='ready'} done={at.done}
+      pause={()=>setPlay(false)} recall={i=>{freeze(false);clock.jump(i);setPlay(true);}}/>}
     <div className="court-tools">
       {many&&<div className="court-cuts">
         <button aria-label="园中上一镜" title={run.shots[at.index-1]?.label} disabled={!at.index} onClick={()=>advance(at.index-1)}><ChevronLeft size={15}/></button>
@@ -92,13 +120,22 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
       </button>}
     </div>
     <div className="court-transport" data-ready={loaded} data-playing={playing}>
-      {graphics!=='ready'?<div className="court-note" role="status">{graphics==='lost'?'演出已暂停，等待恢复园景。':'此设备无法显示园中演出，可点「看全场」阅读分镜。'}</div>:
+      {graphics!=='ready'?<div className="court-note" role="status">{graphics==='lost'?'演出已暂停，等待恢复园景。':'此设备无法显示园中演出，可点「'+(trial?'换个如果':'看全场')+'」阅读分镜。'}</div>:
         failed?<div className="court-note" role="alert">
           {failed==='script'?(revision?'演出组件加载失败，请联网后刷新页面。':'演出组件未能载入，请检查网络。'):'造型未能载入。'}
           <button onClick={retry}>重试此镜</button>
         </div>:
         !loaded?<div className="court-note" role="status">正在布置园景和人物…</div>:
-        caption&&<p>{score.beat.text}</p>}
+        caption&&!(journey&&at.done)&&!(trial&&at.done)&&<p>{score.beat.text}</p>}
+      {trial&&at.done&&loaded&&<section className="trial-ending" aria-label="试演落幕">
+        <strong>这一种回应 · {trial.option.title}</strong>
+        <p>{trial.option.result}</p>
+        {!failed&&graphics==='ready'&&<TrialEcho fork={trial.fork} option={trial.option}/>}
+        <footer>
+          {parallel&&<button onClick={()=>playAtSite(parallel)}>换看「{parallel.label}」</button>}
+          <button onClick={()=>playAtSite(trial.resume)}>接看原著<ArrowRight size={15}/></button>
+        </footer>
+      </section>}
       {next&&<button className="court-next" onClick={()=>continueCourt(session)}>
         <small>下一场</small>
         <span>{next.chapter>80?'程高续回 · ':''}第 {next.chapter} 回 · {siteTitles[next.sceneId]??next.label}</span>
@@ -114,6 +151,7 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
             e.preventDefault();scrub(value+(e.key==='ArrowRight'?500:-500));
           }}} onChange={e=>scrub(+e.target.value)}/>
         <small>{placeholder}</small>
+        {trial?<button className="court-full" onClick={()=>{setPlay(false);showChoice(trial.fork);}}>换个如果<ArrowRight size={15}/></button>:
         <button className="court-full" onClick={()=>{
           setPlay(false);
           const page=useCourt.getState().stop;
@@ -121,7 +159,7 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
           revisit({shot:{sceneId:shot.sceneId,beatId:shot.beatId},
              path:path?.kind==='motif'?{...path,whole:true}:path,
              offsetMs:at.done||failed?0:Math.round(stage.current*score.beat.durationMs)});
-        }}>看全场<ArrowRight size={15}/></button>
+        }}>看全场<ArrowRight size={15}/></button>}
       </div>
     </div>
   </>;
@@ -130,7 +168,7 @@ function Scene({session,run,sound,caption,toggleCaption}:Options&{session:SiteSe
 export default function CourtPerformance({session}:{session:SiteSession}){
   const sound=useStageSound();
   const [caption,labels]=useState(true);
-  return <Programme key={shotKey(session.shot)} session={session}
+  return <Programme key={session.serial} session={session}
     sound={sound} caption={caption} toggleCaption={()=>labels(!caption)}/>;
 }
 
@@ -139,8 +177,8 @@ function Programme({session,...options}:Options&{session:SiteSession}){
   const shot=useCourt(liveShot)??entry;
   const place=useGarden(s=>s.data?.places.find(p=>p.id===entry.placeId));
   const [loaded,show]=useState<CourtProgram|null>(null),[failed,fail]=useState(false);
-  const exit=useRef<HTMLButtonElement>(null);
-  useLayoutEffect(()=>exit.current?.focus({preventScroll:true}),[]);
+  const theatre=useRef<HTMLElement>(null);
+  useLayoutEffect(()=>theatre.current?.focus({preventScroll:true}),[]);
   useEffect(()=>{
     if(limit!==null&&entry.chapter>limit){leaveCourt();return}
     if(failed)return;
@@ -152,10 +190,10 @@ function Programme({session,...options}:Options&{session:SiteSession}){
     }).catch(()=>{if(!task.signal.aborted)fail(true)});
     return()=>task.abort();
   },[entry,limit,failed]);
-  return <section className="court-performance" data-shot={shotKey(shot)} aria-label="园中看戏">
+  return <section ref={theatre} tabIndex={-1} className={'court-performance'+(entry.fiction?' in-trial':session.volume?' in-volume':'')} data-shot={shotKey(shot)} aria-label="园中看戏">
     <div className="court-heading">
-      <button ref={exit} aria-label="返回院落" onClick={leaveCourt}><X size={20}/></button>
-      <div><h2>{shot.label}</h2><small>{place?.name} · 第 {shot.chapter} 回<span>{shot.chapter>80?'程高续回':'园中编排'}</span></small></div>
+      <button aria-label="返回院落" onClick={leaveCourt}><X size={20}/></button>
+      <div><h2>{shot.label}</h2><small>{place?.name} · 第 {shot.chapter} 回<span>{shot.fiction?'虚构试演':shot.chapter>80?'程高续回':'园中编排'}</span></small></div>
     </div>
     {loaded?<Scene {...options} session={session} run={loaded}/>:<div className="court-transport">
       {failed?<div className="court-note" role="alert">剧目暂未打开。<button onClick={()=>fail(false)}>重试</button></div>:

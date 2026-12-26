@@ -81,7 +81,7 @@ describe('programmes at a single courtyard',()=>{
     castAt(final);
     continueCourt(session);
     const second=useCourt.getState().session!;
-    expect(second).toEqual({shot:next,offset:0,paused:false,origin});
+    expect(second).toEqual({serial:session.serial+1,shot:next,offset:0,paused:false,origin});
     expect(useCourt.getState().cast).toBeUndefined();
     const setting=placementFor(next);
     expect(useGarden.getState()).toMatchObject({season:setting.season,timeOfDay:setting.night?'night':'day',daily:false});

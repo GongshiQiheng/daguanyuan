@@ -3,6 +3,8 @@ import type {RepertoryActor} from './data';
 import type {Performance} from './director';
 import {morph,reach,type Rig} from './rig';
 import {between,compose,ease,forward,type Frame,type Lens,type PoseMark} from './staging';
+import {variantFrame,variantMark,variantMood} from './variantStage';
+import {variantGesture} from './variantMotion';
 
 // These are choreographies for the fictional continuations only. A saved
 // scene or another chapter may reuse a cue without inheriting the action.
@@ -45,6 +47,8 @@ export function altFan(p:Performance,t:number){
 }
 
 export function altMark(p:Performance,a:RepertoryActor,t:number):PoseMark|undefined{
+  const duet=variantMark(p,a,t);
+  if(duet)return duet;
   const id=a.id;
   switch(beat(p)){
     case 'if-hail':{
@@ -127,6 +131,8 @@ export function altMark(p:Performance,a:RepertoryActor,t:number):PoseMark|undefi
 }
 
 export function altFrame(p:Performance,t:number,lens:Lens,aspect:number):Frame|undefined{
+  const duet=variantFrame(p,t,lens,aspect);
+  if(duet)return duet;
   const b=beat(p);
   if(!b)return;
   const wide=lens==='wide',narrow=aspect<.72;
@@ -179,6 +185,8 @@ export function altFrame(p:Performance,t:number,lens:Lens,aspect:number):Frame|u
 }
 
 export function altMood(p:Performance,a:RepertoryActor,t:number){
+  const duet=variantMood(p,a,t);
+  if(duet)return duet;
   const b=beat(p);
   if(!b||!altMark(p,a,t))return;
   const red=a.id==='xiaohong',settle=ease(t,.24,.75);
@@ -202,7 +210,7 @@ export function altMood(p:Performance,a:RepertoryActor,t:number){
 
 export function altGesture(p:Performance,rig:Rig,id:string,t:number){
   const b=beat(p);
-  if(!b)return;
+  if(!b)return variantGesture(p,rig,id,t);
   const hand=(side:'left'|'right',x:number,dy:number,z:number,w:number,curl=.17)=>{
     if(!w)return;
     const target=rig.body.localToWorld(new Vector3(x,rig[side+'Arm'].position.y+dy,z));

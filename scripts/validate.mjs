@@ -42,13 +42,30 @@ for(const id of new Set([...Object.keys(gardenPrograms),...gardenShots.map(s=>s.
  const start=scene.beats.findIndex(b=>b.id===group[0].beatId);
  assert(group.every((s,i)=>scene.beats[start+i]?.id===s.beatId),'contiguous garden sequence '+id);
 }
+const notebook=z.strictObject({
+ version:z.literal(1),reviewStatus:z.literal('staging_checked'),kind:z.literal('reading_companion'),note:ids,
+ volumes:z.array(z.strictObject({id:ids,title:ids.max(12),lead:ids,after:ids,
+   steps:z.array(z.strictObject({sceneId:ids,beatId:ids,seal:ids.max(6),question:ids,answer:ids,other:ids,insight:ids,readExcerpt:z.boolean().optional()})).min(1)})).min(1),
+}).parse(read('data/canon/garden-volumes.json'));
+const sequences=notebook.volumes.flatMap(v=>v.steps);
+assert(new Set(notebook.volumes.map(v=>v.id)).size===notebook.volumes.length,'distinct journey volumes');
+assert(new Set(sequences.map(p=>p.sceneId)).size===sequences.length&&sequences.length===new Set(gardenShots.map(s=>s.sceneId)).size,'one reading per garden programme');
+for(const volume of notebook.volumes){
+ let prev=0;
+ for(const q of volume.steps){
+  const s=gardenShots.find(x=>x.sceneId===q.sceneId&&x.beatId===q.beatId);
+  assert([q.answer,q.other].every(a=>a!==q.insight&&!/[。！？]/.test(a)),'choices separate from commentary '+q.sceneId);
+  assert(s&&s.chapter>=prev&&q.answer!==q.other,'journey follows the cited garden scene '+q.sceneId);
+  prev=s.chapter;
+ }
+}
 const ensembleReport=validateEnsemble80();
 assert(ensembleReport.people===20,'reviewed end-of-chapter 80 identities');
 const cardModule=ensembleCards(readFileSync('data/canon/ensemble80.json','utf8'),book);
 const cardPath='server/ensemble-cards.mjs';
 if(!process.argv.includes('--publish'))assert(readFileSync(cardPath,'utf8')===cardModule,'continuation cards match the chapter 80 review');
 const choices=validateVariations(fiction,book);
-assert(choices.forks===3&&choices.alternatives===6&&choices.beats===18,'independent staged variations');
+assert(choices.forks===11&&choices.alternatives===22&&choices.beats===66,'independent staged variations');
 const repertoryBody=JSON.stringify({...book,motifs:motifData.motifs,fiction});
 assert(repertory.scenes>=213&&repertory.characters>=112,'checked public repertory');
 if(!process.argv.includes('--publish'))assert(readFileSync(repertoryOutput,'utf8')===repertoryBody,'published repertory matches canon');
@@ -208,8 +225,16 @@ for(const [id,set] of Object.entries(playhouses.sets)){
 const assets=read('assets/manifest.json');for(const a of assets.filter(a=>a.status==='approved')){assert(existsSync(a.licenseEvidencePath),'license '+a.assetId);assert(hash(a.sourceFile)===a.sourceSha256,'asset hash '+a.assetId);for(const dep of a.dependencies??[])assert(hash(dep.file)===dep.sha256,'asset dependency '+dep.file)}
 for(const a of assets.filter(a=>a.status==='approved'))for(const [i,file]of (a.derivativeFiles??[]).entries())assert(hash(file)===a.derivativeSha256[i],'derivative hash '+file);
 assert(hash('public/licenses/openstory/LICENSE.txt')===hash('third_party/openstory/LICENSE'),'OpenStory license matches reviewed source');
+const sound=read('assets/demo/audio/credits.json');
+for(const track of ['pond','trees','eaves']){
+ const file=sound.assets.find(s=>s.track===track);
+ assert(file?.source.startsWith('OpenAI Sound')&&/^[a-f0-9]{64}$/.test(file.sourceSHA256)&&
+  hash('assets/demo/audio/'+track+'.ogg')===file.sha256,'garden ambience '+track);
+}
+const face=read('public/credits/garden/source.json');
+assert(hash('src/assets/garden-titles.woff2')===face.subsetSHA256&&hash('public/credits/garden/mashanzheng-OFL.txt')===face.licenseSHA256,'garden display face and license');
 const walk=p=>readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(p+'/'+e.name):[p+'/'+e.name]);
-assert(walk('public').filter(f=>!corpusFiles.has(f)).every(f=>/^(public\/licenses\/openstory\/LICENSE\.txt|public\/models\/.*\.glb|public\/models\/characters-stream\/portraits\/[a-z0-9]+\.webp|public\/data\/(places|characters|events|sources|routes|relations|editionCatalog|comicArt|dreamReferences|repertory)\.json|public\/(scene-manifest|architecture-scenes|urban-context|asset-index)\.json|public\/textures\/.*\.(jpg|png|webp|hdr|json)|public\/comics\/[a-z0-9-]+\.webp(?:\.json)?|public\/dream-(style|characters|scenes)\/[a-z0-9-]+\.webp(?:\.json)?|public\/art\/[a-z0-9-]+\.(webp|json|webp\.json)|public\/draco\/(draco_decoder.js|draco_decoder.wasm|draco_wasm_wrapper.js|LICENSE|AUTHORS))$/.test(f)),'public file allowlist');
+assert(walk('public').filter(f=>!corpusFiles.has(f)).every(f=>/^(public\/licenses\/openstory\/LICENSE\.txt|public\/credits\/garden\/(mashanzheng-OFL\.txt|source\.json)|public\/models\/.*\.glb|public\/models\/characters-stream\/portraits\/[a-z0-9]+\.webp|public\/data\/(places|characters|events|sources|routes|relations|editionCatalog|comicArt|dreamReferences|repertory)\.json|public\/(scene-manifest|architecture-scenes|urban-context|asset-index)\.json|public\/textures\/.*\.(jpg|png|webp|hdr|json)|public\/comics\/[a-z0-9-]+\.webp(?:\.json)?|public\/dream-(style|characters|scenes)\/[a-z0-9-]+\.webp(?:\.json)?|public\/art\/[a-z0-9-]+\.(webp|json|webp\.json)|public\/draco\/(draco_decoder.js|draco_decoder.wasm|draco_wasm_wrapper.js|LICENSE|AUTHORS))$/.test(f)),'public file allowlist');
 for(const f of walk('public').filter(f=>/^public\/dream-/.test(f)))assert(dreamRefs.refs.some(r=>'public/'+r.path===f.replace(/\.json$/,'')),'no unreviewed dream reference '+f);
 for(const result of read('reports/acceptance/model-optimization.json')){
  assert(hash(result.file)===result.sha256,'optimized model hash '+result.file);

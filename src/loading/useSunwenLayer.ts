@@ -9,7 +9,7 @@ import {wornStones} from '../scene/courtStones';
 import {curvedPetals} from '../scene/courtPetals';
 import {onModelInterrupted} from './assetDelivery';
 
-export type LayerProps={fast?:boolean;detailed?:boolean;placeId?:string|null};
+export type LayerProps={fast?:boolean;detailed?:boolean;placeId?:string|null;onPlaced?:(id:string|null)=>void};
 type Layer='architecture'|'landscape';
 const base=import.meta.env.BASE_URL;
 onModelInterrupted(path=>useGLTF.clear(base+path));
@@ -19,7 +19,7 @@ onModelInterrupted(path=>useGLTF.clear(base+path));
 // Track by object as well as URL: a garden reset can replace an entire GLB.
 const sectors=new DetailResources(url=>useGLTF.clear(url));
 
-export function useSunwenLayer(layer:Layer,{placeId,fast=false,detailed=true}:LayerProps){
+export function useSunwenLayer(layer:Layer,{placeId,fast=false,detailed=true,onPlaced}:LayerProps){
  const url=base+'models/sunwen-'+layer+'-fast.glb';
  const global=useGLTF(url);
  const target=placeId&&!fast&&detailed?base+'models/sunwen-fast/'+placeId+'.glb':null;
@@ -44,6 +44,11 @@ export function useSunwenLayer(layer:Layer,{placeId,fast=false,detailed=true}:La
   });
   return group.children.length?batchOverview(group):null;
  },[current,model,layer]);
+ useLayoutEffect(()=>{
+  if(!onPlaced||!placeId||!target||current!==target)return;
+  onPlaced(placeId);
+  return ()=>onPlaced(null);
+ },[onPlaced,placeId,current,target]);
  useLayoutEffect(()=>current?sectors.retain(current,model.scene,2):undefined,[model,current]);
  useLayoutEffect(()=>{
   gl.shadowMap.needsUpdate=true;

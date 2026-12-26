@@ -28,7 +28,7 @@ class Ware extends Inlay {
 
 // Blend small radial contact shadows on the ground, and beneath objects on
 // each tabletop. Per-vertex opacity avoids textures and shadow-map refreshes.
-class Contacts {
+export class Contacts {
   points:number[]=[];
   tones:number[]=[];
   add(x:number,y:number,z:number,w:number,d:number,alpha:number){

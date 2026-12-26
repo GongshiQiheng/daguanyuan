@@ -13,12 +13,17 @@ import {idleClock} from './demoActing';
 import {fallFold,inFall,prepareFallFolds} from './demoFall';
 import {fitDemoPortrait} from './demoPortrait';
 import {fitDemoSleeves} from './demoTailoring';
+import {finishActor} from './actorFinish';
+import {pairedRole} from './pairedActing';
+import {variantDialogue} from './variantDialogue';
+import {speakingGestures} from './actorHands';
+import {fitPairCostume} from './pairedCostume';
 import type {RepertoryActor} from './data';
 import {propState,type Performance} from './director';
 import {useStageResource, actorURL} from './resources';
 import {drapeSeated,foldedLegs,holdsVolume,seatDrop,sits} from './movement';
 import {rigOf} from './rig';
-import {costume} from './staging';
+import {costume,ease} from './staging';
 import {bedSeat,inSedan,lyingDown} from './blocking';
 import {prepareRider} from './riding';
 import {floorPose,kneeFrame,prepareFolds} from './floorPose';
@@ -47,20 +52,22 @@ export function ArticulatedActor({score,actor,phase,still,anchor,demo=false,ambi
   const url = actorURL(role,demoAvailable&&demo?featured:score.detail);
   const src = useGLTF(url, import.meta.env.BASE_URL+'draco/').scene;
   useStageResource(url,src,'actor');
-  const handles=useMemo(viewResources,[src]);
-  useLayoutEffect(()=>handles.dispose,[handles]);
   const seated=sits(score,actor);
   const stoolScale=actorStool.scale(actor.id);
   const drop=foldedLegs(score,actor);
   const fallen=featured&&inFall(score,actor.id);
   const mode=fallen?'salute':floorPose(score,actor.id);
   const rider=score.set==='crossing'&&actor.id==='xuepan';
-  const {model,dispose,folds,portrait} = useMemo(()=>{
+  const pair=!demo&&(!!pairedRole(score,actor.id)||!!variantDialogue(score,actor.id)||
+    actor.cue==='talk'&&!seated&&!mode&&!holdsVolume(score,actor)&&speakingGestures.has(score.id));
+  const {model,dispose,folds,portrait,finish} = useMemo(()=>{
     const model=cloneActorRig(src);
     // Only this instance owns fitted cuff positions, pigment and dynamic
     // uniforms. Neither another player nor the cached GLB sees those edits.
-    const view=featured?viewResources():handles;
+    const view=viewResources();
     view.prepare(model);
+    const finish=demo?undefined:finishActor(model,actor.id,role);
+    if(pair)fitPairCostume(model,actor.id);
     const portrait=featured?fitDemoPortrait(model,actor.id):undefined;
     const trim=featured?fitDemoSleeves(model,actor.id):undefined;
     const folds=fallen?prepareFallFolds(model):mode?prepareFolds(model,actor.id,mode):undefined;
@@ -69,11 +76,12 @@ export function ArticulatedActor({score,actor,phase,still,anchor,demo=false,ambi
       release?.();
       trim?.();
       portrait?.dispose();
-      if(featured)view.dispose();
+      finish?.dispose();
+      view.dispose();
       disposeActorRig(model);
     };
-    return {model,dispose,folds,portrait};
-  },[src,drop,actor.id,mode,rider,handles,anchor,featured,fallen]);
+    return {model,dispose,folds,portrait,finish};
+  },[src,drop,actor.id,mode,rider,role,demo,featured,fallen,pair]);
   useLayoutEffect(()=>dispose,[dispose]);
   // A courtyard keeps a static shadow atlas for the architecture. Never
   // bake a moving actor's first pose into a later frame.
@@ -95,6 +103,10 @@ export function ArticulatedActor({score,actor,phase,still,anchor,demo=false,ambi
     if (holder.current) poseActor(rig,holder.current,score,actor,t,still,variation,book.current,fan.current,
       anchor?waterLevel-anchor.elements[13]:undefined,featured,idle);
     portrait?.update(score,t,still,idle);
+    if(finish){
+      const tear=actor.id==='daiyu'&&score.set==='gate'&&score.beat.id==='laughter'?ease(t,.21,.876):0;
+      finish.update(t*score.beat.durationMs*.001,still,tear);
+    }
     // poseActor resets the complete root transform on every seek. Solve
     // hands, gaze, cloth and feet locally before translating the whole rig.
     if(anchor&&holder.current&&local){

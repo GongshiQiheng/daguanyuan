@@ -1,3 +1,9 @@
+import {supportsStage} from '../repertory/RenderGuard';
+import {useRamble} from '../journey/ramble';
+import WalkingCamera from './WalkingCamera';
+import {GardenSigns,signBoard,SignProjector} from './GardenSigns';
+import FrameCapture from './FrameCapture';
+import {useVisit} from '../journey/visit';
 import {roomAt} from './interiorViews';
 import {trimGarden} from './trimGarden';
 import {applyLens, courtyardFrame, fitBox, gardenWelcomeFrame, lensFov} from './cameraFraming';
@@ -17,11 +23,10 @@ import {detailModel,finishModel,prioritizeAsset} from '../loading/assetDelivery'
 import {firstGarden,gardenAccents,slowArrival} from '../loading/arrival';
 import {useLoadingStages} from '../loading/stages';
 import {Canvas,useFrame,useThree,type ThreeEvent} from '@react-three/fiber';
-import {CameraControls,Html,Line,useGLTF,useProgress,useTexture} from '@react-three/drei';
+import {CameraControls,Line,useGLTF,useProgress,useTexture} from '@react-three/drei';
 import * as THREE from 'three';
 import {groundResources,pondResources} from './groundResources';
 import {DetailResources,zoneRetryKey} from './detailResources';
-import GardenWater from './GardenWater';
 import {GardenLights} from './GardenLights';
 import {waterLevel,waterShape} from './waterGeometry';
 import {Environment,useEnvironment} from '@react-three/drei';
@@ -30,11 +35,12 @@ import GroundCover from './GroundCover';
 import Understory from './Understory';
 import SunwenPlanting from './SunwenPlanting';
 import SunwenArchitecture from './SunwenArchitecture';
-import UrbanContext from './UrbanContext';
 import GardenHorizon from './GardenHorizon';
 import {prepareDecoder} from '../loading/modelDelivery';
 import SunwenLandscape from './SunwenLandscape';
 import {finishMaterials} from './materials';
+import {useGardenShelter} from './useGardenShelter';
+import {sunOffset,moonOffset} from './gardenShelter';
 import {batchOverview,distantSurfaceVisible,eventPlaceId} from './batchOverview';
 import {useGarden,relatedPlaces} from '../state/store';
 import type {Manifest,ScenePlace,Vec3} from '../data/types';
@@ -59,9 +65,32 @@ class ModelBoundary extends Component<BoundaryProps,{error:Error|null}>{
     retry={all=>{onRetry(error,all);this.setState({error:null})}}/></>;
  }
 }
+const CloisterPlum=lazy(()=>import('./CloisterPlum'));
+const EstateDress=lazy(()=>import('./EstateDress'));
+const ChamberFabric=lazy(()=>import('./ChamberFabric'));
 const StudyDetail=lazy(()=>import('./StudyDetail'));
 const WinterLodge=lazy(()=>import('./WinterLodge'));
 const QujingRockery=lazy(()=>import('./QujingRockery'));
+// Start the data and its owning script together, only after the shell can
+// be seen. Keep the lazy identity outside the inner Suspense. The existing
+// ModelBoundary removes this entire attempt on failure, so a retry gets a
+// new import and the original error remains visible in GardenRecovery.
+function StreetLayer({onTrees,children}:{onTrees:(rows:number[][])=>void;children:ReactNode}){
+ const [Street]=useStableState(()=>lazy(()=>{
+  useGLTF.preload(base+'models/urban-context.glb');
+  return import('./UrbanContext');
+ }));
+ return <Suspense fallback={null}><Street onTrees={onTrees}/>{children}</Suspense>;
+}
+function PondLayer({manifest}:{manifest:Manifest}){
+ const [Pond]=useStableState(()=>lazy(()=>{
+  useTexture.preload(pondResources);
+  return import('./GardenWater');
+ }));
+ return <Suspense fallback={<SimpleWater manifest={manifest}/>}>
+  <Pond manifest={manifest}/>
+ </Suspense>;
+}
 let arrivalPath:string|undefined;
 export function preloadGarden(path:string){
  if(arrivalPath)return;
@@ -83,6 +112,7 @@ function Overview({manifest,detailId,complete,onReady,accents}:{manifest:Manifes
  if(accents)clone.add(accents.clone(true));
  finishMaterials(clone,light,soil,zones);
  return batchOverview(clone)},[gltf,manifest.overview,light,soil,zones,accents]);
+ useGardenShelter(gltf.scene);
  const compactRock=useGarden(s=>s.qualityLevel==='low');
  const releases=useRef(new Map<THREE.Object3D,ReturnType<typeof setTimeout>>());
  useEffect(()=>{
@@ -97,10 +127,10 @@ function Overview({manifest,detailId,complete,onReady,accents}:{manifest:Manifes
   const material=Array.isArray(o.material)?o.material[0]:o.material;
   for(const [i,id] of (o.userData.batchPlaceIds as (string|null)[]).entries())o.setVisibleAt(i,distantSurfaceVisible(id,detailId,complete,material.name));
  }if(o.userData.entityType==='place')o.visible=o.userData.placeId!==detailId;if(o instanceof THREE.Mesh){o.castShadow=!(Array.isArray(o.material)?o.material:[o.material]).some(m=>m.name==='earth');o.receiveShadow=true;for(const m of Array.isArray(o.material)?o.material:[o.material])if(m instanceof THREE.MeshStandardMaterial&&['lantern','screen','silk','paper'].includes(m.name)){m.emissive.set('#ffc785');m.emissiveIntensity=time==='night'?(m.name==='lantern'?2.7:.32):0}}});onReady(true)},[scene,detailId,complete,time,onReady]);
- const click=(e:ThreeEvent<MouseEvent>)=>{if(useSimulation.getState().open||useCourt.getState().session)return;const id=eventPlaceId(e);if(id){e.stopPropagation();useGarden.getState().choosePlace(id)}};
+ const click=(e:ThreeEvent<MouseEvent>)=>{if(useSimulation.getState().open||useCourt.getState().session||useRamble.getState().trip)return;const id=eventPlaceId(e);if(id){e.stopPropagation();useGarden.getState().choosePlace(id)}};
  return <><primitive object={scene} onClick={click} onPointerOver={(e:ThreeEvent<PointerEvent>)=>{if(!useSimulation.getState().open&&!useCourt.getState().session&&eventPlaceId(e)){e.stopPropagation();document.body.style.cursor='pointer'}}} onPointerOut={()=>{document.body.style.cursor='auto'}}/>
-  {detailId==='qujingtongyou'&&<ModelBoundary><Suspense fallback={null}>
-   <QujingRockery target={scene} layer="overview" low={compactRock}/>
+  {(detailId==='qujingtongyou'||detailId==='daguanyuan_gate')&&<ModelBoundary><Suspense fallback={null}>
+   <QujingRockery target={scene} layer={detailId==='daguanyuan_gate'?'arrival':'overview'} low={compactRock}/>
   </Suspense></ModelBoundary>}
  </>;
 }
@@ -131,7 +161,13 @@ function Detail({place,onReady,requestedURL,finish}:DetailProps){
  },[g.scene,place.id]);
  useLayoutEffect(()=>{const release=cache.retain(url,g.scene,finish?1:low?2:3);scene.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true}});onReady(place.id,renderedTier);return()=>{onReady(null,renderedTier);release()}},[scene,g.scene,url,low,place.id,onReady,renderedTier,cache,finish]);
  useEffect(()=>{scene.traverse(o=>{if(o instanceof THREE.Mesh){const materials=Array.isArray(o.material)?o.material:[o.material];if(o.userData.roof||materials.every(m=>['roof','tile','tilelight','tiledark'].includes(m.name)))o.visible=!inside;for(const m of materials)if(m instanceof THREE.MeshStandardMaterial&&['lantern','screen','silk','paper'].includes(m.name)){m.emissive.set('#ffc785');m.emissiveIntensity=time==='night'?(m.name==='lantern'?2.7:.32):0}}})},[scene,inside,time]);
- return <group position={place.position}><primitive object={scene} dispose={null} onClick={(e:ThreeEvent<MouseEvent>)=>{e.stopPropagation();if(useSimulation.getState().open||useCourt.getState().session)return;const state=useGarden.getState();if(state.selectedPlaceId!==place.id)state.choosePlace(place.id)}}/>
+ return <group position={place.position}><primitive object={scene} dispose={null} onClick={(e:ThreeEvent<MouseEvent>)=>{e.stopPropagation();if(useSimulation.getState().open||useCourt.getState().session||useRamble.getState().trip)return;const state=useGarden.getState();if(state.selectedPlaceId!==place.id)state.choosePlace(place.id)}}/>
+  {place.id==='longcuian'&&!finish&&<ModelBoundary><Suspense fallback={null}>
+    <CloisterPlum scene={scene} low={low}/>
+  </Suspense></ModelBoundary>}
+  {['yihongyuan','nuanxiangwu','xiaoxiangguan'].includes(place.id)&&<ModelBoundary><Suspense fallback={null}>
+    <ChamberFabric scene={scene} placeId={place.id} low={low}/>
+  </Suspense></ModelBoundary>}
   {(place.id==='qiushuangzhai'||place.id==='nuanxiangwu')&&!finish&&<ModelBoundary><Suspense fallback={null}>
     <StudyDetail scene={scene} studio={place.id==='nuanxiangwu'}/>
   </Suspense></ModelBoundary>}
@@ -149,7 +185,7 @@ function Atmosphere({environment=true}:{environment?:boolean}){
  const acting=useCourt(s=>!!s.session);
  const sun=useRef<THREE.DirectionalLight>(null);
  const aim=useMemo(()=>{const target=new THREE.Object3D();if(place)target.position.fromArray(place.position);return target},[place]);
- const offset:Vec3=night?[-74,98,76]:[-80,62,42];
+ const offset=night?moonOffset:sunOffset;
  const position=offset.map((v,i)=>place?place.position[i]+v:2.35*v) as Vec3;
  const span=acting?19:daily?16:place?(place.id==='daguanlou'?88:31):164;
  const shadows=high||!!place;
@@ -197,12 +233,28 @@ function Atmosphere({environment=true}:{environment?:boolean}){
   </ModelBoundary>}
  </>;
 }
-function GardenLabel({place,chosen,related}:{place:ScenePlace;chosen:boolean;related:boolean}){const button=useRef<HTMLButtonElement>(null);const {camera,size}=useThree();const position=useMemo(()=>new THREE.Vector3(place.position[0],place.boundingBox.max[1]+2.5,place.position[2]),[place]);useFrame(()=>{if(!button.current)return;const p=position.clone().project(camera);button.current.style.visibility=p.z<1&&Math.abs(p.x)<(size.width<601?.74:.91)&&p.y<.76&&p.y>-.69?'visible':'hidden'});if(chosen&&size.width<601)return null;return <Html position={[0,place.boundingBox.max[1]-place.position[1]+2.5,0]} center zIndexRange={[12,0]} occlude={false}><button ref={button} className={'place-label '+(chosen?'selected':'')+(related?' related':'')} onClick={()=>useGarden.getState().choosePlace(place.id)} aria-label={'定位'+place.name}>{place.name}</button></Html>}
 const CourtCast=retryChunk(()=>import('./CourtCast'));
 function SiteCompany({place,shot}:{place:ScenePlace;shot:SiteShot}){
  const revision=useCourt(s=>s.cast?.revision);
  const fail=useCourt(s=>s.cast?.fail);
  return fail&&<CourtCast key={revision} args={{place,shot}} onFailure={()=>fail('script')}/>;
+}
+// Keep the lazy identity outside Suspense. If a retry is needed the model
+// boundary unmounts this entire attempt and the next one loads afresh.
+function WalkSet({place,children}:{place:ScenePlace;children:ReactNode}){
+ const [Room]=useStableState(()=>{
+   // The two reception buildings retain their joinery across performances.
+   // The rockery has no room. None of the three need the indoor props.
+   if(['daguanyuan_gate','daguanlou','qujingtongyou'].includes(place.id))return null;
+   if(place.id==='longcuian')return lazy(()=>import('./WalkCloister'));
+   if(['ouxiangxie','aojingxiguan','tubishanzhuang','luxuean','dicuiting'].includes(place.id))
+     return lazy(()=>import('./WalkPavilion'));
+   return lazy(()=>import('./WalkInterior'));
+ });
+ return <Suspense fallback={null}>
+   {Room&&<group position={place.position}><Room placeId={place.id}/></group>}
+   {children}
+ </Suspense>;
 }
 const NearGarden=lazy(()=>import('./NearGarden'));
 const GateDetails=lazy(()=>import('./GateDetails'));
@@ -307,14 +359,12 @@ function Markers({manifest}:{manifest:Manifest}){
  {!simulationOpen&&routePoints.length>1&&<><Line points={routePoints} color="#b67745" lineWidth={2}/><mesh ref={bead}><sphereGeometry args={[.65,10,8]}/><meshBasicMaterial color="#9c563e"/></mesh></>}
  {!simulationOpen&&manifest.places.map(p=>{const chosen=state.selectedPlaceId===p.id,related=focused&&marks.includes(p.id);return <group key={p.id} position={p.position}>
  {!chosen&&<mesh position={[0,3.6,0]} userData={{placeId:p.id}} onClick={e=>{e.stopPropagation();state.choosePlace(p.id)}}><boxGeometry args={[p.featured?32:22,7.2,p.featured?28:20]}/><meshBasicMaterial transparent opacity={0} depthWrite={false} colorWrite={false}/></mesh>}
- {(chosen||related)&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,.23,0]}><ringGeometry args={[17,17.35,64]}/><meshBasicMaterial color={chosen?'#9e573e':'#537e6d'} transparent opacity={.85} side={THREE.DoubleSide}/></mesh>}
- {state.labels&&!state.architecturalFocusId&&(!state.selectedPlaceId||chosen)&&(related||chosen||(!focused&&(p.featured||['daguanyuan_gate','ouxiangxie'].includes(p.id))))&&<GardenLabel place={p} chosen={chosen} related={related}/>}
-
+ {!chosen&&related&&state.labels&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,.23,0]}><ringGeometry args={[17,17.35,64]}/><meshBasicMaterial color="#537e6d" transparent opacity={.55} depthWrite={false} side={THREE.DoubleSide}/></mesh>}
  </group>})}
  <group visible={camera.position.y>0}/>
  </>;
 }
-function Metrics(){const {gl,scene,camera,controls}=useThree();const samples=useRef<number[]>([]);useFrame((_,dt)=>{if(import.meta.env.MODE!=='test')return;samples.current.push(dt*1000);if(samples.current.length>360)samples.current.shift();(window as any).__gardenMetrics={frames:samples.current,drawCalls:gl.info.render.calls,triangles:gl.info.render.triangles,geometries:gl.info.memory.geometries,textures:gl.info.memory.textures,dpr:gl.getPixelRatio(),renderer:gl.getContext().getParameter(gl.getContext().RENDERER)};(window as any).__gardenTest={gl,cast:()=>useCourt.getState().cast,state:()=>useGarden.getState(),project:(id:string)=>{const p=useGarden.getState().data!.manifest.places.find(p=>p.id===id)!;const vec=new THREE.Vector3(...p.position);vec.y+=3;vec.project(camera);return {x:(vec.x+1)/2*gl.domElement.clientWidth,y:(1-vec.y)/2*gl.domElement.clientHeight}},scene,controls,camera}});return null}
+function Metrics(){const {gl,scene,camera,controls,raycaster}=useThree();const samples=useRef<number[]>([]);useFrame((_,dt)=>{if(import.meta.env.MODE!=='test')return;samples.current.push(dt*1000);if(samples.current.length>360)samples.current.shift();(window as any).__gardenMetrics={frames:samples.current,drawCalls:gl.info.render.calls,triangles:gl.info.render.triangles,geometries:gl.info.memory.geometries,textures:gl.info.memory.textures,dpr:gl.getPixelRatio(),renderer:gl.getContext().getParameter(gl.getContext().RENDERER)};(window as any).__gardenTest={gl,raycaster,cast:()=>useCourt.getState().cast,state:()=>useGarden.getState(),project:(id:string)=>{const p=useGarden.getState().data!.manifest.places.find(p=>p.id===id)!;const vec=new THREE.Vector3(...p.position);vec.y+=3;vec.project(camera);return {x:(vec.x+1)/2*gl.domElement.clientWidth,y:(1-vec.y)/2*gl.domElement.clientHeight}},scene,controls,camera}});return null}
 function World({manifest}:{manifest:Manifest}){
  const {gl,invalidate}=useThree();const loaded=useGarden(s=>s.loaded);
  const [overviewReady,setOverviewReady]=useStableState(false);
@@ -328,8 +378,11 @@ function World({manifest}:{manifest:Manifest}){
  const setFinishId=useCallback((id:string|null,tier:DetailTier)=>setFinishStatus(previous=>id?{id,tier}:previous?.tier===tier?null:previous),[]);
  const setDetailId=useCallback((id:string|null,tier:DetailTier)=>setDetailStatus(previous=>id?{id,tier}:previous?.tier===tier?null:previous),[]);
  const hidden=useWorldHidden();
- const storyPlace=useSimulation(s=>s.open&&!hidden?(s.preview??(s.journal?currentWorld(s.journal):null))?.agents[s.focused??'baoyu'].location:null);
  const acting=useCourt(liveShot);
+ const trip=useRamble(s=>s.trip),line=useRamble(s=>s.line);
+ const walking=trip&&trip.id===selected&&!acting&&!hidden?trip:undefined;
+ const [walls,setWalls]=useStableState<string|null>(null),[roads,setRoads]=useStableState<string|null>(null);
+ const storyPlace=useSimulation(s=>s.open&&!hidden?(s.preview??(s.journal?currentWorld(s.journal):null))?.agents[s.focused??'baoyu'].location:null);
  const currentPlace=manifest.places.find(p=>p.id===(selected??storyPlace));
  const architecturalFocus=useGarden(s=>s.architecturalFocusId);
  // The overview already contains all courtyards. Keep it visible while a single
@@ -355,6 +408,9 @@ function World({manifest}:{manifest:Manifest}){
  const complete=structureReady&&(!finish||finishStatus?.id===detailId&&finishStatus?.tier===tier);
  const nearReady=!!architecturalFocus||structureReady;
  const sceneryReady=overviewReady||nearReady;
+ const [streetTrees,setStreetTrees]=useStableState<number[][]>([]);
+ const pathReady=walking&&complete&&overviewReady&&(!split||accents)&&roads===walking.id&&walls===walking.id&&
+   (walking.id!=='daguanyuan_gate'||streetTrees.length>0);
  // A visitor may go straight from the courtyard into a performance. Keep
  // the light canopy during entry on slow links, without evicting loaded trees.
  const [fineTrees,retain]=useStableState(false);
@@ -393,25 +449,38 @@ function World({manifest}:{manifest:Manifest}){
   <ModelBoundary><Suspense fallback={null}><SunwenArchitecture fast/></Suspense></ModelBoundary>
   <ModelBoundary><Suspense fallback={null}><SunwenLandscape fast/></Suspense></ModelBoundary>
  </>}>
-  <Suspense fallback={null}><SunwenArchitecture placeId={nearId} fast={!nearReady} detailed={stage>=3&&nearReady}/></Suspense>
-  <Suspense fallback={null}><SunwenLandscape placeId={nearId} fast={!nearReady} detailed={stage>=3&&nearReady}/></Suspense>
+  <Suspense fallback={null}><SunwenArchitecture placeId={nearId} fast={!nearReady} detailed={(stage>=3||!!walking)&&nearReady} onPlaced={walking?setWalls:undefined}/></Suspense>
+  <Suspense fallback={null}><SunwenLandscape placeId={nearId} fast={!nearReady} detailed={(stage>=3||!!walking)&&nearReady} onPlaced={walking?setRoads:undefined}/></Suspense>
  </ModelBoundary>}
- {sceneryReady&&<ModelBoundary label="园外街坊" onRetry={()=>useGLTF.clear(base+'models/urban-context.glb')}><Suspense fallback={null}><UrbanContext/>{nearReady&&nearId==='daguanyuan_gate'&&<Suspense fallback={null}><GateDetails manifest={manifest} low={quality==='low'}/></Suspense>}</Suspense></ModelBoundary>}
+ {sceneryReady&&<ModelBoundary label="园外街坊" onRetry={()=>useGLTF.clear(base+'models/urban-context.glb')}>
+  <StreetLayer onTrees={setStreetTrees}>
+   {nearReady&&nearId==='daguanyuan_gate'&&<Suspense fallback={null}><GateDetails manifest={manifest} low={quality==='low'}/></Suspense>}
+  </StreetLayer>
+ </ModelBoundary>}
  {split&&overviewReady&&<ModelBoundary label="全园" onRetry={()=>useGLTF.clear(base+gardenAccents)}><Suspense fallback={null}><Accents onReady={setAccents}/></Suspense></ModelBoundary>}
  {place&&core&&<DetailSlot key={place.id} place={place} requestedURL={base+core} onReady={setDetailId}/>}
+ {place&&structureReady&&(place.id==='daguanlou'||place.id==='daguanyuan_gate')&&<ModelBoundary><Suspense fallback={null}>
+   <group position={place.position}><EstateDress placeId={place.id}/></group>
+ </Suspense></ModelBoundary>}
  {place&&structureReady&&finish&&<DetailSlot key={finish} place={place} requestedURL={base+finish} finish onReady={setFinishId}/>}
- <ModelBoundary label="树影" onRetry={()=>{for(const suffix of ['', '-low', '-fast'])useTexture.clear(base+`textures/vegetation/canopy-atlas${suffix}.webp`);for(const name of ['scholar-tree','ginkgo','chinese-pine','shrub','willow','crabapple','white-blossom','red-maple'])useGLTF.clear(base+'models/vegetation/'+name+'.glb')}}><Suspense fallback={null}><LivingTrees season={season} manifest={manifest} coarse={!fineTrees} suspendNear={!!selected&&!structureReady}/></Suspense></ModelBoundary>
+ <ModelBoundary label="树影" onRetry={()=>{for(const suffix of ['', '-low', '-fast'])useTexture.clear(base+`textures/vegetation/canopy-atlas${suffix}.webp`);for(const name of ['scholar-tree','ginkgo','chinese-pine','shrub','willow','crabapple','white-blossom','red-maple'])useGLTF.clear(base+'models/vegetation/'+name+'.glb')}}><Suspense fallback={null}><LivingTrees streetTrees={streetTrees} season={season} manifest={manifest} coarse={!fineTrees} suspendNear={!!selected&&!structureReady}/></Suspense></ModelBoundary>
  {nearReady&&<ModelBoundary label="岸边草木" onRetry={()=>useGLTF.clear(base+'models/vegetation/ground-cover.glb')}><Suspense fallback={null}><GroundCover manifest={manifest}/></Suspense></ModelBoundary>}
  {nearReady&&<ModelBoundary label="竹下草木" onRetry={()=>useGLTF.clear([0,1].map(i=>base+`models/vegetation/fern-${i}.glb`))}><Suspense fallback={null}><Understory manifest={manifest}/></Suspense></ModelBoundary>}
  {nearReady&&<ModelBoundary label="庭院花木" onRetry={()=>useGLTF.clear(['iris','peony','lotus','chrysanthemum','orchid'].map(name=>base+`models/vegetation/${name}.glb`))}><Suspense fallback={null}><SunwenPlanting season={season} manifest={manifest}/></Suspense></ModelBoundary>}
- <ModelBoundary label="水面" fallback={<SimpleWater manifest={manifest}/>} onRetry={()=>useTexture.clear(pondResources)}><Suspense fallback={<SimpleWater manifest={manifest}/>}>{stage>=2||acting?.placeId==='aojingxiguan'||acting?.placeId==='dicuiting'?<GardenWater manifest={manifest}/>:<SimpleWater manifest={manifest}/>}</Suspense></ModelBoundary>
+ <ModelBoundary label="水面" fallback={<SimpleWater manifest={manifest}/>} onRetry={()=>useTexture.clear(pondResources)}>
+  {stage>=2||acting?.placeId==='aojingxiguan'||acting?.placeId==='dicuiting'?<PondLayer manifest={manifest}/>:<SimpleWater manifest={manifest}/>}
+ </ModelBoundary>
  {structureReady&&place&&['hengwuyuan','xiaoxiangguan','aojingxiguan','dicuiting'].includes(place.id)&&
    <ModelBoundary><Suspense fallback={null}><NearGarden place={place} compact={tier==='low'}/></Suspense></ModelBoundary>}
  {structureReady&&place&&season==='winter'&&['luxuean','daoxiangcun'].includes(place.id)&&
     <ModelBoundary><Suspense fallback={null}><WinterLodge place={place} compact={tier==='low'}/></Suspense></ModelBoundary>}
  {daily&&nearReady&&<ModelBoundary label="园中日常" onRetry={()=>useGarden.setState({daily:false})}><Suspense fallback={null}><GardenDaily manifest={manifest} season={season}/></Suspense></ModelBoundary>}
  {acting&&place&&structureReady&&place.id===acting.placeId&&<SiteCompany place={place} shot={acting}/>}
- <GardenSeasons manifest={manifest} season={season}/><GardenLights manifest={manifest} daily={!!daily}/>{!acting&&<Markers manifest={manifest}/>}<CameraManager manifest={manifest}/><SimulationActors/><Metrics/>
+ <GardenSeasons manifest={manifest} season={season}/><GardenLights manifest={manifest} daily={!!daily}/>{!acting&&!walking&&<Markers manifest={manifest}/>}
+ {pathReady&&line&&walking&&place?
+   <ModelBoundary label="步游" resetKey={walking.id} onRetry={()=>invalidate()}>
+    <WalkSet key={place.id} place={place}><WalkingCamera trip={walking} line={line}/></WalkSet>
+   </ModelBoundary>:<CameraManager manifest={manifest}/>}<SimulationActors/><Metrics/>
  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.35,0]} receiveShadow><planeGeometry args={[1800,1800]}/><meshStandardMaterial color="#a2aaa6" roughness={1}/></mesh>
  </>;
 }
@@ -456,7 +525,7 @@ function ContextHealth({onLost,onRestore}:{onLost:()=>void;onRestore:()=>void}){
  },[gl,onLost,onRestore]);
  return null;
 }
-export default function GardenScene({manifest}:{manifest:Manifest}){const [{contextLost,contextVersion},updateContext]=useStableState({contextLost:false,contextVersion:0});const loaded=useGarden(s=>s.loaded);const quality=useGarden(s=>s.qualityLevel);const selected=useGarden(s=>s.selectedPlaceId),closeView=useGarden(s=>s.closeView),hotspot=useGarden(s=>s.hotspotId);const playing=useGarden(s=>s.tourState.status==='playing');const webgl=useMemo(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch{return false}},[]);
+export default function GardenScene({manifest}:{manifest:Manifest}){const [{contextLost,contextVersion},updateContext]=useStableState({contextLost:false,contextVersion:0});const loaded=useGarden(s=>s.loaded);const quality=useGarden(s=>s.qualityLevel);const selected=useGarden(s=>s.selectedPlaceId),closeView=useGarden(s=>s.closeView),hotspot=useGarden(s=>s.hotspotId);const playing=useGarden(s=>s.tourState.status==='playing');const webgl=supportsStage();
  const onLost=useCallback(()=>updateContext(state=>({...state,contextLost:true})),[]);
  // Use one fresh renderer for both browser and manual recovery. Rebuilding
  // the scene restores shadow maps and forces a new cast readiness signal.
@@ -464,9 +533,11 @@ export default function GardenScene({manifest}:{manifest:Manifest}){const [{cont
   {contextLost:false,contextVersion:state.contextVersion+1}:state),[]);
  useLayoutEffect(()=>{if(!webgl)courtGraphics('unavailable')},[webgl]);
  const recovery=useMemo(recoveryQueue,[]);
+ const board=useMemo(signBoard,[]);
  const replay=useReplay(s=>s.request!==null);
  const simBusy=useSimulation(s=>s.phase!=='ready'||!!s.playback);
- const insets=useSceneInsets(useGarden(s=>s.panelOpen),useSimulation(s=>s.open));
- if(!webgl)return <div className="fallback"><h2>当前设备无法显示三维园景</h2><p>仍可通过地点、人物与回目索引阅读全部资料。</p></div>;
- return <div className="canvas-wrap" style={insets} data-testid="garden-canvas" data-scene-ready={loaded} aria-busy={!loaded}><Canvas key={contextVersion} frameloop={replay&&!simBusy?'never':playing?'always':'demand'} camera={{position:gardenWelcomeFrame(manifest,window.innerWidth,window.innerHeight,lensFov(window.innerWidth,window.innerHeight)).position,fov:38,near:.08,far:2400}} dpr={quality==='high'?[1,1.5]:1} shadows={quality==='high'} gl={{antialias:true,alpha:false,powerPreference:'high-performance',toneMapping:THREE.ACESFilmicToneMapping,toneMappingExposure:1.0}}><ContextHealth onLost={onLost} onRestore={restore}/>{!contextLost&&<RecoveryContext.Provider value={recovery}><World manifest={manifest}/></RecoveryContext.Provider>}</Canvas>{!contextLost&&<GardenRecovery queue={recovery}/>}{selected&&!hotspot&&<button className="court-framing" onClick={()=>useGarden.setState({closeView:!closeView})}>{closeView?'抬高看全院':'平视院景'}</button>}<Loading/>{contextLost&&<div className="fallback context-error" role="alert"><h2>三维场景已中断</h2><p>园景显示已中断，故事推演与存档继续进行。可用轻量画质重新载入。</p><button onClick={()=>{useGarden.setState({qualityLevel:'low',loaded:false});restore()}}>重新加载三维场景</button></div>}</div>;
+ const photographing=useVisit(s=>s.clean),walking=useRamble(s=>!!s.trip);
+ const insets=useSceneInsets(useGarden(s=>s.panelOpen)&&!photographing,useSimulation(s=>s.open));
+ if(!webgl)return <div className="fallback no-webgl" role="status"><h2>当前设备无法显示三维园景</h2><p>仍可通过地点、人物与回目索引阅读全部资料。</p><a href="./reading.html">打开轻量阅读</a></div>;
+ return <div className="canvas-wrap" style={insets} data-testid="garden-canvas" data-scene-ready={loaded} aria-busy={!loaded}><Canvas key={contextVersion} frameloop={replay&&!simBusy?'never':playing?'always':'demand'} camera={{position:gardenWelcomeFrame(manifest,window.innerWidth,window.innerHeight,lensFov(window.innerWidth,window.innerHeight)).position,fov:38,near:.08,far:2400}} dpr={quality==='high'?[1,1.5]:1} shadows={quality==='high'} gl={{antialias:true,alpha:false,powerPreference:'high-performance',toneMapping:THREE.ACESFilmicToneMapping,toneMappingExposure:1.0}}>{photographing&&!contextLost&&<FrameCapture/>}<ContextHealth onLost={onLost} onRestore={restore}/>{!contextLost&&<RecoveryContext.Provider value={recovery}><World manifest={manifest}/></RecoveryContext.Provider>}<SignProjector board={board}/></Canvas>{loaded&&!contextLost&&!photographing&&!walking&&<GardenSigns board={board} manifest={manifest}/>}{!contextLost&&<GardenRecovery queue={recovery}/>}{selected&&!walking&&!hotspot&&<button className="court-framing" onClick={()=>useGarden.setState({closeView:!closeView})}>{closeView?'抬高看全院':'平视院景'}</button>}<Loading/>{contextLost&&<div className="fallback context-error" role="alert"><h2>三维场景已中断</h2><p>园景显示已中断，故事推演与存档继续进行。可用轻量画质重新载入。</p><button onClick={()=>{useGarden.setState({qualityLevel:'low',loaded:false});restore()}}>重新加载三维场景</button></div>}</div>;
 }

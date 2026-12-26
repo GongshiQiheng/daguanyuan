@@ -1,3 +1,10 @@
+import {useState} from 'react';
+import {ArrowUpRight} from 'lucide-react';
+import {useGarden} from '../state/store';
+import {useSimulation} from '../simulation/store';
+import {playAtSite} from '../journey/visit';
+import {fictionCue} from './fictionCue';
+import {stageUnavailable} from './RenderGuard';
 import {ArrowLeft,GitFork,Play} from 'lucide-react';
 import type {Repertory,Variation,VariationTake} from './data';
 import {isSaved,type StageScene} from './saved';
@@ -22,13 +29,40 @@ export function matchesVariation(fork:Variation|undefined,query:string){
 export type VariationProps={
   fork?:Variation;option?:VariationTake;tryTake:(option?:VariationTake)=>void;
 };
+function usePermitsSite(){
+  const idle=useGarden(s=>s.tourState.status==='idle');
+  const ready=useSimulation(s=>s.phase==='ready');
+  return idle&&ready&&!stageUnavailable();
+}
+
+export function TrialLocation({fork,option,index,offset}:{fork:Variation;option:VariationTake;index:number;offset:()=>number}){
+  const allows=usePermitsSite();
+  const shot=fictionCue(fork,option,index);
+  return shot&&allows?<button className="garden-link fiction-label" aria-label={'在园中试演 · '+option.title} onClick={()=>{
+    const ms=Math.min(Math.round(offset()),option.beats[index].durationMs-1);
+    playAtSite(shot,ms);
+  }}>虚构试演<small>园中看</small><ArrowUpRight size={14}/></button>:<span className="fiction-label">如果 · 虚构试演</span>;
+}
+
 export function Choices({fork,option,tryTake}:VariationProps){
+  const [garden,place]=useState(false);
+  const allowed=usePermitsSite();
   if(!fork)return null;
+  const available=allowed&&fork.options.every(o=>fictionCue(fork,o));
+  const perform=(o:VariationTake)=>{
+    const shot=garden&&available&&fictionCue(fork,o);
+    if(shot)playAtSite(shot);
+    else tryTake(o);
+  };
   return <section className="variation-options">
     <small><GitFork size={15}/>如果 · 虚构试演</small>
     <h3>{fork.question}</h3>
     <p>{fork.context}</p>
-    {fork.options.map(o=><button key={o.id} onClick={()=>tryTake(o)} aria-pressed={o===option}>
+    {available&&<div className="choice-place" role="group" aria-label="试演场地">
+      <button aria-pressed={!garden} onClick={()=>place(false)}>小戏台</button>
+      <button aria-pressed={garden} onClick={()=>place(true)}>园中实景</button>
+    </div>}
+    {fork.options.map(o=><button key={o.id} onClick={()=>perform(o)} aria-pressed={o===option}>
       <strong>{o.title}</strong>
       <span>{o===option?'再看一次':Math.round(o.beats.reduce((n,b)=>n+b.durationMs,0)/1000)+' 秒'}<Play size={14}/></span>
     </button>)}

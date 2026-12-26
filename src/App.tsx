@@ -1,10 +1,17 @@
+import {closeBook,openRouteFragment,showBook,useVisit} from './journey/visit';
+import Entrance from './journey/Entrance';
+import Postcard from './journey/Postcard';
+import {photoMode} from './journey/photo';
+import {SoundSettings} from './journey/GardenSound';
+import {beginWalk,finishWalk,useRamble} from './journey/ramble';
+import {Camera,Footprints,Map as MapIcon} from 'lucide-react';
 import {leaveCourt,useCourt,type SiteSession} from './repertory/court';
 import {fetchRepertory} from './repertory/catalogue';
 import {selectOverview} from './loading/arrival';
 import {retryChunk} from './loading/retryChunk';
 import {CourtLinks} from './panels/CourtLinks';
 import {chapterLabel} from './repertory/chapter';
-import {RenderGuard} from './repertory/RenderGuard';
+import {RenderGuard,supportsStage} from './repertory/RenderGuard';
 import {parseShot} from './repertory/address';
 import {useReplay,revisit,closeReplay} from './repertory/navigation';
 import {dailyStop} from './scene/dailySchedule';
@@ -24,6 +31,12 @@ import {BookOpen,Compass,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,ChevronLeft,Ch
 import {useGarden,relatedPlaces} from './state/store';
 import {LocalCanonProvider} from './providers/LocalCanonProvider';
 import type {CanonData,CanonEvent,Source} from './data/types';
+const WalkPanel=retryChunk(()=>import('./journey/WalkPanel'));
+function WalkStatus({failed=false}:{failed?:boolean}){
+ return <button className="walk-status" onClick={()=>finishWalk()}>
+  <ArrowLeft size={16}/>{failed?'步游暂未加载，返回园中':'正在载入步游 · 返回'}
+ </button>;
+}
 const CourtPerformance=retryChunk(()=>{
  // Only after choosing a performance. The scene owns retry and error UI.
  void import('./scene/CourtCast').catch(()=>{});
@@ -44,11 +57,17 @@ function CourtEntry({session}:{session:SiteSession}){
      <button onClick={leaveCourt}>返回院落</button>
    </div>}/>;
 }
+const VisitBook=retryChunk(()=>import('./journey/VisitBook'));
+function ReadingBook(){
+ const active=useVisit(s=>!!s.opened);
+ return active?<VisitBook args={{}} loading={<button className="scene-loading replay-loading" onClick={closeBook}>正在铺开卷册 · 返回</button>} fallback={<div className="scene-loading replay-loading" role="alert">卷册未能打开，请检查网络。<button onClick={closeBook}>返回</button></div>}/>:null;
+}
 const BookIndex=lazy(()=>import('./panels/BookIndex'));
 
 // Start Three alongside the public reading data. A direct replay link still
 // avoids loading an independent garden until the visitor closes the scene.
 async function openGarden(){
+ if(!supportsStage())return import('./journey/PaperGarden');
  const [module,path]=await Promise.all([import('./scene/GardenScene'),selectOverview()]);
  module.preloadGarden(path);
  return module;
@@ -78,6 +97,10 @@ function OpenRepertory(){
  const request=useReplay(s=>s.request);
  useEffect(()=>{
    const follow=()=>{
+     if(openRouteFragment(location.hash)){
+       history.replaceState(history.state,'',location.pathname+location.search);
+       return;
+     }
      const shot=parseShot(location.hash);
      if(!shot||useReplay.getState().request?.episode)return;
      revisit({shot});
@@ -122,7 +145,7 @@ function DetailPanel(){const s=useGarden(),data=s.data!;const event=data.events.
  <><p className="detail-prose">沿着这一回的情节，在园中寻找人物与地点的交会。</p><div className="related-places">{relationPlaces.map(id=><button key={id} onClick={()=>s.choosePlace(id)}><MapPin size={14}/>{data.places.find(p=>p.id===id)?.name}<ArrowUpRight size={14}/></button>)}</div><h3>本回情节 <span>{events.length}</span></h3>{events.map(e=><EventRow key={e.id} event={e}/>)}</>}
  </div><div className="detail-footer"><BookOpen size={13}/>依据原著整理 · 摘要非逐字引文</div></aside>;
 }
-function MiniMap(){const s=useGarden(),m=s.data!.manifest;return <div className="minimap"><div><span>园图</span><button onClick={()=>{s.home();useGarden.setState({planView:true})}}>俯瞰 <Maximize size={11}/></button></div><svg viewBox="-156 -156 312 306" aria-label="大观园小地图"><rect x="-147" y="-147" width="294" height="284" rx="6" fill="var(--panel-secondary)"/><path d={waterMapPath(m.lake)} fill="var(--panel-hover)" fillRule="evenodd"/>{m.pathEdges.map((e,index)=>{const a=m.pathNodes.find(n=>n.id===e.from)!.position,b=m.pathNodes.find(n=>n.id===e.to)!.position;return <line key={e.from+'-'+e.to+'-'+index} x1={a[0]} y1={a[2]} x2={b[0]} y2={b[2]} stroke="var(--border)" strokeWidth="2"/>})}{m.places.map(p=><g key={p.id} role="button" tabIndex={0} aria-label={'地图选择'+p.name} onClick={()=>s.choosePlace(p.id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.choosePlace(p.id)}}}><circle cx={p.position[0]} cy={p.position[2]} r="9" fill="transparent"/><circle cx={p.position[0]} cy={p.position[2]} r={s.selectedPlaceId===p.id?5:3.5} fill={s.selectedPlaceId===p.id?'var(--accent)':'var(--text-muted)'} stroke="var(--text)" strokeWidth="1.5"/><title>{p.name}</title></g>)}</svg></div>}
+function MiniMap(){const s=useGarden(),m=s.data!.manifest;return <div className="minimap"><div><button onClick={()=>showBook(undefined,'map')} aria-label="打开全园图">园图</button><button onClick={()=>{s.home();useGarden.setState({planView:true})}}>俯瞰 <Maximize size={11}/></button></div><svg viewBox="-156 -156 312 306" aria-label="大观园小地图"><rect x="-147" y="-147" width="294" height="284" rx="6" fill="var(--panel-secondary)"/><path d={waterMapPath(m.lake)} fill="var(--panel-hover)" fillRule="evenodd"/>{m.pathEdges.map((e,index)=>{const a=m.pathNodes.find(n=>n.id===e.from)!.position,b=m.pathNodes.find(n=>n.id===e.to)!.position;return <line key={e.from+'-'+e.to+'-'+index} x1={a[0]} y1={a[2]} x2={b[0]} y2={b[2]} stroke="var(--border)" strokeWidth="2"/>})}{m.places.map(p=><g key={p.id} role="button" tabIndex={0} aria-label={'地图选择'+p.name} onClick={()=>s.choosePlace(p.id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.choosePlace(p.id)}}}><circle cx={p.position[0]} cy={p.position[2]} r="9" fill="transparent"/><circle cx={p.position[0]} cy={p.position[2]} r={s.selectedPlaceId===p.id?5:3.5} fill={s.selectedPlaceId===p.id?'var(--accent)':'var(--text-muted)'} stroke="var(--text)" strokeWidth="1.5"/><title>{p.name}</title></g>)}</svg></div>}
 function DailyDock(){
  const s=useGarden();
  const places=s.data!.places.filter(place=>dailyStop(place.id,s.timeOfDay));
@@ -135,22 +158,69 @@ function DailyDock(){
  </div>;
 }
 function TourBar(){const s=useGarden();const [chosen,setChosen]=useState('first-look');const route=s.data!.routes.find(r=>r.id===(s.tourState.routeId??chosen))!;const active=s.tourState.status!=='idle';return <footer className="tour-bar"><div className="tour-picker"><RouteIcon size={21}/><div><select aria-label="选择游园路线" id="route-select" value={route.id} disabled={active} onChange={e=>setChosen(e.target.value)}>{s.data!.routes.map(r=><option key={r.id} value={r.id}>{r.title}</option>)}</select></div></div><div className="tour-description">{active?<><strong>{s.data!.places.find(p=>p.id===route.orderedStops[s.tourState.index])?.name}</strong><span>{s.tourState.index+1} / {route.orderedStops.length} 站 · {s.tourState.status==='playing'?'沿路径游览中':'已暂停'}</span></>:<><strong>{route.description}</strong><span>{route.orderedStops.length} 处停留 · 策划路线，非原著完整行迹</span></>}</div><div className="tour-controls">{active?<><IconButton label="上一站" onClick={()=>s.tourStep(s.tourState.index-1)}><ChevronLeft size={18}/></IconButton><button className="tour-play" onClick={s.toggleTour}>{s.tourState.status==='playing'?<Pause size={15}/>:<Play size={15}/>}<span>{s.tourState.status==='playing'?'暂停':'继续'}</span></button><IconButton label="下一站" onClick={()=>s.tourStep(s.tourState.index+1)}><ChevronRight size={18}/></IconButton><IconButton label="退出导览" onClick={s.exitTour}><X size={18}/></IconButton></>:<button className="tour-play" onClick={()=>s.startTour(chosen)}><Play size={15}/>开始游园</button>}</div></footer>}
-function Settings(){const s=useGarden();if(!s.settingsOpen)return null;return <section className="settings-panel" aria-label="游园设置"><div className="settings-title"><h2>游园设置</h2><IconButton label="关闭设置" onClick={()=>useGarden.setState({settingsOpen:false})}><X size={16}/></IconButton></div><label>画面精度<select aria-label="画面精度" value={s.qualityLevel} onChange={e=>useGarden.setState({qualityLevel:e.target.value as 'high'|'low'})}><option value="high">精细 · 局部院落与阴影</option><option value="low">轻量 · 更流畅</option></select></label><label className="check-row"><input type="checkbox" checked={s.labels} onChange={e=>useGarden.setState({labels:e.target.checked})}/>显示地点名签</label><label className="check-row"><input type="checkbox" checked={s.motion} onChange={e=>useGarden.setState({motion:e.target.checked})}/>水面与路径动态</label><div className="setting-divider"/><label className="check-row"><input type="checkbox" checked={s.spoilerLimit!==null} onChange={e=>s.setSpoiler(e.target.checked)}/>避免剧透</label><label>已读至第 {s.readingProgress} 回<input aria-label="阅读进度" type="range" min={1} max={120} value={s.readingProgress} onChange={e=>s.setSpoiler(s.spoilerLimit!==null,Number(e.target.value))}/></label><p className="note">开启后，仅显示阅读进度内的情节、人物资料与来源。</p><div className="sound-status"><VolumeX size={15}/><span>演出音效默认关闭，可在原著重游的画面右上角开启</span></div></section>}
-function SourcePage(){const s=useGarden();if(!s.sourcesOpen)return null;const sources=s.data!.sources.filter(x=>s.spoilerLimit===null||x.chapter<=s.spoilerLimit);const unique=Array.from(new Map(sources.map(x=>[x.chapter,x])).values());return <section className="sources-page" aria-label="来源与说明"><button className="text-button" onClick={()=>useGarden.setState({sourcesOpen:false})}><ArrowLeft size={16}/>返回园林</button><h1>景有所依，文有所出。</h1><p className="source-intro">这是一座依据《红楼梦》整理的文学空间。<br/>园林帮助阅读，原著为每一次联想提供落点。</p><div className="source-columns"><div><h2>关于这座园</h2><p>本项目的方位、尺寸、建筑形制与镜头路线均为设计解释，不是唯一考据复原，也不是实体大观园的测绘模型。</p><p>“原著地点”指已有明确原文依据的地点；“展示位置”用于承载发生在首版节点之外或尚待定位的情节。所有导览均为策划串联。</p><h2>本轮空间依据</h2><p>参考用户图文索引中的成对总平面与鸟瞰，将省亲建筑群置于中部，曲水绕行，院落以山石、院墙和曲径相接。沁芳桥亭、藕香榭三向接岸，以及凸碧与凹晶的上下关系，另据第17、18、38、76回核对。</p><p>总图采用<a href="https://www.sohu.com/a/206191725_410481" target="_blank" rel="noreferrer">《红楼梦建筑图解》所载方案</a>作为构图解释。原著并未给出完整测绘平面，绝对位置、距离和游览路径仍属设计推演。参考书图仅供研究，未复制到本网站。</p><h2>底本与核查</h2><p>采用维基文库《紅樓夢》分回数字文本，记录获取日期、页面修订号、原始与规范化文本哈希。网页存在简繁及用字混合，不宣称为权威校勘本。</p><p>本版内容由执行代理逐条查阅，状态为 source_checked；未声称经人类红学专家审定。摘要与直接引文分开显示。</p><h2>素材与署名</h2><p>本项目使用的木石纹理、草丛、蕨类与环境光素材来自 <a href="https://polyhaven.com" target="_blank" rel="noreferrer">Poly Haven</a>，资产许可为 CC0 1.0。环境光与本地灯光共同呈现材质，水面在精细模式下实时反射三维场景。具体作者、哈希与衍生记录见项目资产清单。</p><h2>孙温绘本的色彩与园林</h2><p>建筑配色、彩绘檐带和花木疏密以清代孙温《红楼梦》绘本为美术依据。朱红、石绿、群青、粉白与淡金分层使用，留出庭院、石栏和水面的轮廓。图录展示有出处的绘本原图，可与三维园景对照；院落尺寸、种植位置和同景花期属于设计转译。</p><p>绘本数字图来自 <a href="https://github.com/changren-wcr/sunwen" target="_blank" rel="noreferrer">孙温《红楼梦》绘本资料库</a>，本地保存原图与校验记录。当前八类树形、庭院花卉和古建彩绘构件为本项目建模，草丛、蕨类和部分材质保留已审核的 CC0 来源。运行时全部使用本站资源。字体使用设备系统字体。</p><p>人物人体与皮肤采用 MakeHuman / MPFB 的 CC0 资源；林黛玉、薛宝钗、王熙凤的明式衣裙改编自 <a href="https://sketchfab.com/3d-models/ming-dynasty-group-embroidery-horse-skirt-set-48182a1d5ada4ddeafdb7e97b0930960" target="_blank" rel="noreferrer">Style3D CG 的明代团花祥云马面裙套装</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>），经减面、调色、身形适配、袖片重裁及骨骼绑定。人物服饰采用明式设计，属于文学人物艺术诠释。</p><p>原著为公版；数字整理依据维基文库页面的 CC BY-SA 4.0 / GFDL 声明署名。</p></div><div><h2>本版原文索引</h2><p className="note">{s.spoilerLimit!==null?'已按阅读进度隐藏后续来源。':'章节链接打开所记录修订版本。'}</p>{unique.map((source:Source)=><a className="source-chapter" key={source.chapter} href={source.url+(source.revisionId?`?oldid=${source.revisionId}`:'')} target="_blank" rel="noreferrer"><span><strong>{source.title}</strong><small>获取于 {source.retrievedAt.slice(0,10)} · 修订 {source.revisionId??'未取得'}</small></span><ArrowUpRight size={17}/></a>)}<p className="note">芦雪庵名称与形制已在第49回核对；雪日联诗地点依据第49—50回的连续场景确定。未核实的其他底本异名不进入默认数据。</p></div></div></section>}
-export default function App(){const s=useGarden();const session=useCourt(c=>c.session);const simOpen=useSimulation(state=>state.open);const hidden=useWorldHidden();const simImmersive=useSimulation(state=>state.immersive)&&!hidden;const [error,setError]=useState('');const [retry,setRetry]=useState(0);useEffect(()=>{let live=true;const controller=new AbortController();if(!parseShot(location.hash))void openGarden().catch(()=>{});new LocalCanonProvider().load(controller.signal).then(data=>{if(live){s.setData(data);setError('')}}).catch(e=>live&&setError(e.message));return()=>{live=false;controller.abort()}},[retry]);
- useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!e.defaultPrevented&&!(e.target as Element).closest('dialog')){if(useCourt.getState().session&&!useReplay.getState().request){leaveCourt();return}if(!useGarden.getState().settingsOpen&&!useGarden.getState().sourcesOpen&&useSimulation.getState().open)useSimulation.getState().toggle();useGarden.setState({settingsOpen:false,sourcesOpen:false,panelOpen:false});useGarden.getState().exitTour()}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[]);
+function Settings(){const s=useGarden();if(!s.settingsOpen)return null;return <section className="settings-panel" aria-label="游园设置"><div className="settings-title"><h2>游园设置</h2><IconButton label="关闭设置" onClick={()=>useGarden.setState({settingsOpen:false})}><X size={16}/></IconButton></div><label>画面精度<select aria-label="画面精度" value={s.qualityLevel} onChange={e=>useGarden.setState({qualityLevel:e.target.value as 'high'|'low'})}><option value="high">精细 · 局部院落与阴影</option><option value="low">轻量 · 更流畅</option></select></label><label className="check-row"><input type="checkbox" checked={s.labels} onChange={e=>useGarden.setState({labels:e.target.checked})}/>显示地点名签</label><label className="check-row"><input type="checkbox" checked={s.motion} onChange={e=>useGarden.setState({motion:e.target.checked})}/>水面与路径动态</label><div className="setting-divider"/><label className="check-row"><input type="checkbox" checked={s.spoilerLimit!==null} onChange={e=>s.setSpoiler(e.target.checked)}/>避免剧透</label><label>已读至第 {s.readingProgress} 回<input aria-label="阅读进度" type="range" min={1} max={120} value={s.readingProgress} onChange={e=>s.setSpoiler(s.spoilerLimit!==null,Number(e.target.value))}/></label><p className="note">开启后，仅显示阅读进度内的情节、人物资料与来源。</p><SoundSettings/><div className="sound-status"><VolumeX size={15}/><span>演出音效默认关闭，可在原著重游的画面右上角开启</span></div></section>}
+function SourcePage(){const s=useGarden();if(!s.sourcesOpen)return null;const sources=s.data!.sources.filter(x=>s.spoilerLimit===null||x.chapter<=s.spoilerLimit);const unique=Array.from(new Map(sources.map(x=>[x.chapter,x])).values());return <section className="sources-page" aria-label="来源与说明"><button className="text-button" onClick={()=>useGarden.setState({sourcesOpen:false})}><ArrowLeft size={16}/>返回园林</button><h1>景有所依，文有所出。</h1><p className="source-intro">这是一座依据《红楼梦》整理的文学空间。<br/>园林帮助阅读，原著为每一次联想提供落点。</p><div className="source-columns"><div><h2>关于这座园</h2><p>本项目的方位、尺寸、建筑形制与镜头路线均为设计解释，不是唯一考据复原，也不是实体大观园的测绘模型。</p><p>“原著地点”指已有明确原文依据的地点；“展示位置”用于承载发生在首版节点之外或尚待定位的情节。所有导览均为策划串联。</p><h2>本轮空间依据</h2><p>参考用户图文索引中的成对总平面与鸟瞰，将省亲建筑群置于中部，曲水绕行，院落以山石、院墙和曲径相接。沁芳桥亭、藕香榭三向接岸，以及凸碧与凹晶的上下关系，另据第17、18、38、76回核对。</p><p>总图采用<a href="https://www.sohu.com/a/206191725_410481" target="_blank" rel="noreferrer">《红楼梦建筑图解》所载方案</a>作为构图解释。原著并未给出完整测绘平面，绝对位置、距离和游览路径仍属设计推演。参考书图仅供研究，未复制到本网站。</p><h2>底本与核查</h2><p>采用维基文库《紅樓夢》分回数字文本，记录获取日期、页面修订号、原始与规范化文本哈希。网页存在简繁及用字混合，不宣称为权威校勘本。</p><p>本版依据数字文本逐条核对，尚未经红学专家审定。摘要、直接引文与另拟的演绎分开展示。</p><h2>素材与署名</h2><p>卷名题字选用 Ma Shan Zheng 马善政毛笔楷书，按标题用字裁剪。<a href="./credits/garden/mashanzheng-OFL.txt" target="_blank" rel="noreferrer">字体许可</a> · <a href="./credits/garden/source.json" target="_blank" rel="noreferrer">来源与校验记录</a>。水畔、林间和夜檐的环境声由 OpenAI Sound 生成，经剪辑后在本地播放。</p><p>园中的木石纹理、草丛、蕨类与环境光素材来自 <a href="https://polyhaven.com" target="_blank" rel="noreferrer">Poly Haven</a>，资产许可为 CC0 1.0。环境光与本地灯光共同呈现材质，水面在精细模式下实时反射三维场景。具体作者、哈希与衍生记录见项目资产清单。</p><h2>孙温绘本的色彩与园林</h2><p>建筑配色、彩绘檐带和花木疏密以清代孙温《红楼梦》绘本为美术依据。朱红、石绿、群青、粉白与淡金分层使用，留出庭院、石栏和水面的轮廓。图录展示有出处的绘本原图，可与三维园景对照；院落尺寸、种植位置和同景花期属于设计转译。</p><p>绘本数字图来自 <a href="https://github.com/changren-wcr/sunwen" target="_blank" rel="noreferrer">孙温《红楼梦》绘本资料库</a>，本地保存原图与校验记录。当前八类树形、庭院花卉和古建彩绘构件为本项目建模，草丛、蕨类和部分材质保留已审核的 CC0 来源。运行时全部使用本站资源。字体使用设备系统字体。</p><p>人物人体与皮肤采用 MakeHuman / MPFB 的 CC0 资源；林黛玉、薛宝钗、王熙凤的明式衣裙改编自 <a href="https://sketchfab.com/3d-models/ming-dynasty-group-embroidery-horse-skirt-set-48182a1d5ada4ddeafdb7e97b0930960" target="_blank" rel="noreferrer">Style3D CG 的明代团花祥云马面裙套装</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>），经减面、调色、身形适配、袖片重裁及骨骼绑定。人物服饰采用明式设计，属于文学人物艺术诠释。</p><p>原著为公版；数字整理依据维基文库页面的 CC BY-SA 4.0 / GFDL 声明署名。</p></div><div><h2>本版原文索引</h2><p className="note">{s.spoilerLimit!==null?'已按阅读进度隐藏后续来源。':'章节链接打开所记录修订版本。'}</p>{unique.map((source:Source)=><a className="source-chapter" key={source.chapter} href={source.url+(source.revisionId?`?oldid=${source.revisionId}`:'')} target="_blank" rel="noreferrer"><span><strong>{source.title}</strong><small>获取于 {source.retrievedAt.slice(0,10)} · 修订 {source.revisionId??'未取得'}</small></span><ArrowUpRight size={17}/></a>)}<p className="note">芦雪庵名称与形制已在第49回核对；雪日联诗地点依据第49—50回的连续场景确定。未核实的其他底本异名不进入默认数据。</p></div></div></section>}
+export default function App(){const trip=useRamble(t=>t.trip);const s=useGarden();const clean=useVisit(s=>s.clean);const session=useCourt(c=>c.session);const noView=useCourt(c=>c.canvas.status==='unavailable');const simOpen=useSimulation(state=>state.open);const hidden=useWorldHidden();const simImmersive=useSimulation(state=>state.immersive)&&!hidden;const [error,setError]=useState('');const [retry,setRetry]=useState(0);useEffect(()=>{let live=true;const controller=new AbortController();if(!parseShot(location.hash))void openGarden().catch(()=>{});new LocalCanonProvider().load(controller.signal).then(data=>{if(live){s.setData(data);setError('')}}).catch(e=>live&&setError(e.message));return()=>{live=false;controller.abort()}},[retry]);
+ useEffect(()=>{
+   const key=(e:KeyboardEvent)=>{
+     if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||!(e.target instanceof Element)||
+        e.target.closest('dialog')||document.querySelector('dialog[open]')||useReplay.getState().request)return;
+     const g=useGarden.getState(),sim=useSimulation.getState();
+     if(e.key.toLowerCase()==='h'&&!e.repeat&&(!e.target.closest('input,textarea,select,[contenteditable=true]')||e.target.matches('.walk-path input[type=range]'))&&
+       !sim.open&&!useCourt.getState().session&&!useVisit.getState().opened&&!g.settingsOpen&&!g.sourcesOpen&&!g.galleryOpen){
+       photoMode(!useVisit.getState().clean);return;
+     }
+     if(e.key!=='Escape')return;
+     const menu=document.querySelector<HTMLDetailsElement>('details.action-disclosure[open]');
+     if(menu){menu.open=false;menu.querySelector('summary')?.focus();return;}
+     if(useVisit.getState().opened){closeBook();return;}
+     if(useVisit.getState().clean){photoMode(false);return;}
+     if(useCourt.getState().session){leaveCourt();return;}
+     if(useRamble.getState().trip){finishWalk();return;}
+     if(g.galleryOpen){useGarden.setState({galleryOpen:false});return;}
+     if(g.settingsOpen||g.sourcesOpen){useGarden.setState({settingsOpen:false,sourcesOpen:false});return;}
+     if(sim.open){sim.toggle();return;}
+     if(g.indexOpen){useGarden.setState({indexOpen:false});return;}
+     if(g.panelOpen){useGarden.setState({panelOpen:false});return;}
+     if(g.tourState.status!=='idle')g.exitTour();
+     else if(g.selectedPlaceId||g.architecturalFocusId||g.planView||g.selectedCharacterId||g.selectedChapter)g.home();
+   };
+   window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
+ },[]);
  useEffect(()=>{if(hidden)useGarden.setState({selectedPlaceId:null,hotspotId:null})},[hidden]);
- const visit=!simOpen&&s.daily&&s.closeView&&!s.hotspotId&&s.tourState.status==='idle'&&dailyStop(s.selectedPlaceId,s.timeOfDay);
+ const walking=!!trip&&!simOpen&&!session&&s.selectedPlaceId===trip.id&&s.tourState.status==='idle';
+ useEffect(()=>{
+   if(trip&&noView&&useRamble.getState().trip===trip){finishWalk();return;}
+   if(trip&&(simOpen||s.selectedPlaceId!==trip.id||s.tourState.status!=='idle')&&useRamble.getState().trip===trip)finishWalk(false);
+ },[trip,simOpen,s.selectedPlaceId,s.tourState.status,noView]);
+ const visit=!walking&&!simOpen&&s.daily&&s.closeView&&!s.hotspotId&&s.tourState.status==='idle'&&dailyStop(s.selectedPlaceId,s.timeOfDay);
  const place=s.data?.places.find(p=>p.id===s.selectedPlaceId);const scenery=s.data?.manifest.architecturalScenes?.find(p=>p.id===s.architecturalFocusId);
- if(!s.data)return <main className="boot"><img className="brand-mark" src={gardenMark} width="64" height="64" alt=""/><h1>大观园 · 入梦</h1>{error?<><p role="alert">{error}</p><button onClick={()=>setRetry(retry+1)}><RotateCcw size={16}/>重新加载资料</button></>:<p role="status">正在整理入园书页…</p>}<p><a href="./reading.html">网络较慢？先打开轻量阅读</a></p></main>;
- return <div className={"app-shell"+(session?' on-site':'')+(simOpen?' simulation-open':'')+(simOpen&&simImmersive?' simulation-immersive':'')+(s.panelOpen&&s.selectedPlaceId&&s.tourState.status==='idle'?' reading-place':'')}><a className="skip-link" href="#garden-main">跳转到园林内容</a><WorkspaceHeader/>
+ if(!s.data&&!error)return null;
+ if(!s.data)return <main className="boot"><img className="brand-mark" src={gardenMark} width="64" height="64" alt=""/><h1>大观园 · 入梦</h1><p role="alert">{error}</p><button onClick={()=>setRetry(retry+1)}><RotateCcw size={16}/>重新加载资料</button><p><a href="./reading.html">网络较慢？先打开轻量阅读</a></p></main>;
+ const exploring=!simOpen&&!session&&!clean&&!walking;
+ const idle=s.tourState.status==='idle';
+ const front=exploring&&idle&&!place&&!scenery&&!s.selectedChapter&&!s.selectedCharacterId&&!s.planView&&!s.indexOpen&&!s.panelOpen;
+ return <div className={"app-shell garden-site"+(noView?' paper-site':'')+(walking?' walking':'')+(clean?' picture-mode':'')+(front?' at-entrance':'')+(!idle?' on-tour':'')+(s.indexOpen?' browsing-index':'')+(session?' on-site':'')+(simOpen?' simulation-open':'')+(simOpen&&simImmersive?' simulation-immersive':'')+(s.panelOpen&&s.selectedPlaceId&&s.tourState.status==='idle'?' reading-place':'')}><a className="skip-link" href="#garden-main">跳转到园林内容</a><WorkspaceHeader/>
  <div className="workspace">{!simOpen&&<Index/>}<main id="garden-main" className={'garden-main '+(s.panelOpen?'has-detail':'')} tabIndex={-1}>
+ {front&&!noView&&!s.loaded&&<svg aria-hidden="true" className="arrival-sky" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice"><use href="#dream-gate"/></svg>}
  <SceneBoundary><Suspense fallback={<div className="scene-loading" role="status">园林正在后台展开<small>阅读与推演已可使用</small></div>}><GardenEntry manifest={s.data.manifest}/></Suspense></SceneBoundary>
  {!hidden&&<SimulationStage/>}
  {session&&<CourtEntry session={session}/>}
- <div className="scene-heading">{!s.indexOpen&&<IconButton label="展开索引" onClick={()=>useGarden.setState({indexOpen:true})}><PanelLeftOpen size={18}/></IconButton>}<div><h1>{place?.name??scenery?.name??(s.selectedCharacterId?'因人，寻一方景':s.selectedChapter?'循文，重访园中':'一园山水')}</h1><p>{visit?visit.activity+' · 游园编排':scenery?scenery.character:place?`${place.theme} · 可从详情重游原著`:'沿一湾曲水，走入红楼深处。'}</p></div></div>
- <div className="garden-view-tools"><IconButton label="回到全园" onClick={s.home}><Home size={18}/></IconButton><Disclosure label={<><SlidersHorizontal size={17}/><span>视图</span></>}><AtmosphereControl/><div className="season-control" role="group" aria-label="游园时节">{(['spring','summer','autumn','winter'] as const).map((season,i)=><button key={season} aria-pressed={s.season===season} onClick={()=>useGarden.setState({season})}>{['春','夏','秋','冬'][i]}</button>)}</div><DailyControl/><button aria-label="切换地点名签" aria-pressed={s.labels} onClick={()=>useGarden.setState({labels:!s.labels})}><MapPin size={16}/>地点名签</button><button aria-label="俯瞰全园布局" aria-pressed={s.planView} onClick={()=>{s.home();useGarden.setState({planView:true})}}><Compass size={16}/>俯瞰全园</button></Disclosure></div>
- <div className="scene-bottom"><MiniMap/><div className="scene-caption"><span><span className="live-dot"/>{s.qualityLevel==='high'?'精细园景':'轻量园景'}{s.spoilerLimit!==null&&` · 已读至第${s.spoilerLimit}回`}</span><p><span className="desktop-gesture">拖动旋转 · 滚轮缩放 · 右键平移</span><span className="mobile-gesture">单指旋转 · 双指缩放与平移</span></p><small>依据原著整理的文学空间再现</small></div></div>
- {!simOpen&&<DetailPanel/>}<Settings/><SourcePage/><ReferenceGallery/><StoryExperience/><DreamExperience/>
- </main><SimulationEntry/></div><div className={'bottom-area'+(visit?' daily-active':'')}>{visit?<DailyDock/>:<TourBar/>}</div><OpenRepertory/></div>;
+ {front&&!noView&&<Entrance/>}
+ {walking&&trip&&<WalkPanel key={trip.id} args={{trip}} loading={<WalkStatus/>} fallback={<WalkStatus failed/>}/>}
+ {clean&&<Postcard/>}
+ {exploring&&!s.indexOpen&&<div className="scene-heading">
+   <button className="index-launch" aria-label="展开索引" onClick={()=>useGarden.setState({indexOpen:true,panelOpen:false})}>
+     <PanelLeftOpen size={17}/><span>索引</span>
+   </button>
+   <button className="atlas-launch" aria-label="展开园图" onClick={()=>showBook(undefined,'map')}><MapIcon size={17}/><span>园图</span></button>
+   {idle&&!noView&&(front||place||s.planView)&&<button className="walk-launch" aria-label={place?'步游'+place.name:'入园步游'} title="沿前路步行，拖动环看" onClick={()=>beginWalk(place?.id)}><Footprints size={17}/><span>步游</span></button>}
+   {!front&&!s.panelOpen&&idle&&(place||s.selectedChapter||s.selectedCharacterId)&&
+    <button className="reopen-place" onClick={()=>useGarden.setState({panelOpen:true})}><span>{place?.name??(s.selectedCharacterId?'人物':'回目')}</span><ChevronRight size={15}/></button>}
+ </div>}
+ {exploring&&scenery&&!s.indexOpen&&<div className="scenery-title"><h1>{scenery.name}</h1><p>{scenery.character}</p></div>}
+ <div className="garden-view-tools"><IconButton label="回到全园" onClick={()=>{s.home();useGarden.setState({indexOpen:false});}}><Home size={18}/></IconButton>{idle&&<button className="open-camera" aria-label="取景留影" title="取景留影 (H)" disabled={!s.loaded} onClick={()=>photoMode(true)}><Camera size={18}/></button>}<Disclosure label={<><SlidersHorizontal size={17}/><span>视图</span></>}><AtmosphereControl/><div className="season-control" role="group" aria-label="游园时节">{(['spring','summer','autumn','winter'] as const).map((season,i)=><button key={season} aria-pressed={s.season===season} onClick={()=>useGarden.setState({season})}>{['春','夏','秋','冬'][i]}</button>)}</div><DailyControl/><button aria-label="切换地点名签" aria-pressed={s.labels} onClick={()=>useGarden.setState({labels:!s.labels})}><MapPin size={16}/>地点名签</button><button aria-label="俯瞰全园布局" aria-pressed={s.planView} onClick={()=>{s.home();useGarden.setState({planView:true})}}><Compass size={16}/>俯瞰全园</button></Disclosure></div>
+ {!noView&&<div className="scene-bottom"><MiniMap/><div className="scene-caption"><span><span className="live-dot"/>{s.qualityLevel==='high'?'精细园景':'轻量园景'}{s.spoilerLimit!==null&&` · 已读至第${s.spoilerLimit}回`}</span><p><span className="desktop-gesture">拖动旋转 · 滚轮缩放 · 右键平移</span><span className="mobile-gesture">单指旋转 · 双指缩放与平移</span></p><small>依据原著整理的文学空间再现</small></div></div>}
+ {!simOpen&&!walking&&<DetailPanel/>}<Settings/><SourcePage/><ReferenceGallery/><StoryExperience/><DreamExperience/>
+ </main><SimulationEntry/></div>{!noView&&<div className={'bottom-area'+(visit?' daily-active':'')}>{visit?<DailyDock/>:<TourBar/>}</div>}<ReadingBook/><OpenRepertory/></div>;
 }

@@ -11,6 +11,9 @@ export class RenderGuard extends Component<Props,{failed:boolean}> {
 }
 
 let available:boolean|undefined;
+// Controls rendered inside a book must not allocate a WebGL context to
+// decide on a label. Only an actual visit or performance probes the device.
+export const stageUnavailable=()=>available===false;
 export function supportsStage(){
   if(available!==undefined)return available;
   try{

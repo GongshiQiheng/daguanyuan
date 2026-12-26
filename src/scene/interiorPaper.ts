@@ -10,8 +10,9 @@ const wash:Record<Motif,RGB>={
 
 // One small sRGB atlas per room. Light through the silk stays diffuse even
 // next to the point lights. Each narrow panel is an original ink wash.
-export function paintedPaper(style:Motif,night:boolean,oldGauze=false){
-  const width=atlasWidth(style);
+export function paintedPaper(style:Motif,night:boolean,oldGauze=false,windowsOnly=false){
+  // The side rooms of the reed lodge have windows but no hanging scrolls.
+  const width=windowsOnly?pane:atlasWidth(style);
   let seed=801;
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   const pixels=new Uint8Array(width*height*4);

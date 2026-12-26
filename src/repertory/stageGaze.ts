@@ -8,6 +8,7 @@ import {writingAtDesk} from './blocking';
 import type {RepertoryActor} from './data';
 import {actorMark,type Performance} from './director';
 import type {Response} from './listening';
+import type {ExchangeCue} from './stageExchange';
 import type {BambooPose} from './visitBambooMoves';
 import {brushTip,handover,foldedLegs} from './movement';
 import type {Rig} from './rig';
@@ -175,7 +176,28 @@ function follow(rig:Rig,p:Performance,t:number,breath:number,r:Response,engaged:
   }
 }
 
-export function stageGaze(rig:Rig,p:Performance,a:RepertoryActor,t:number,book:Object3D|null,breath:number,waterY?:number,response?:Response,study?:BambooPose){
+function answer(rig:Rig,p:Performance,t:number,cue:ExchangeCue) {
+  const target=partner(p,cue.to.id,t,speaking)!;
+  target.y-=foldedLegs(p,cue.to)+.01;
+  const v=towards(rig,target);
+  const yaw=Math.atan2(v.x,v.z);
+  // Keep a seated or retreating actor from twisting to see behind them.
+  const visible=1-ease(Math.abs(yaw),1.54,2.08);
+  const pitch=Math.atan2(.041-v.y,Math.hypot(v.x,v.z));
+  const h=rig.head.rotation;
+  h.x=mix(h.x,clamp(.81*pitch,-.263,.258),cue.head*visible)+cue.dip;
+  h.y=mix(h.y,clamp(.81*yaw,-.67,.67),cue.head*visible);
+  h.z+=cue.roll;
+  const focus=rig.eyes.worldToLocal(target);
+  for(const eye of [rig.leftEye,rig.rightEye]){
+    const {x,y,z}=v.copy(focus).sub(eye.position);
+    const look=cue.glance*visible;
+    eye.rotation.x=mix(eye.rotation.x,clamp(Math.atan2(-y,Math.hypot(x,z)),-.133,.208),look)+cue.lower;
+    eye.rotation.y=mix(eye.rotation.y,clamp(Math.atan2(x,Math.hypot(y,z)),-.196,.196),look);
+  }
+}
+
+export function stageGaze(rig:Rig,p:Performance,a:RepertoryActor,t:number,book:Object3D|null,breath:number,waterY?:number,response?:Response,study?:BambooPose,exchange?:ExchangeCue){
   if(!rig.head?.parent||!rig.eyes||!rig.leftEye||!rig.rightEye)return;
   if(book)return read(rig,p,book,t,breath);
   if(study){
@@ -250,6 +272,7 @@ export function stageGaze(rig:Rig,p:Performance,a:RepertoryActor,t:number,book:O
   const jade=p.id==='original80.003.first-meeting/ask-jade'&&a.targetId;
   const listener=p.id==='original80.048.learn-poetry/return'&&a.id==='daiyu';
   if(response)return follow(rig,p,t,breath,response,listener||exchanges.has(p.id));
+  if(exchange)return answer(rig,p,t,exchange);
   const address=isSaved(p.scene)&&p.visible.length===2&&a.targetId&&p.visible.some(v=>v.id===a.targetId&&v.targetId===a.id);
   if(!jade&&!listener&&!address&&!exchanges.has(p.id))return;
   const other=jade||a.targetId||p.visible.find(v=>v.id!==a.id)?.id;

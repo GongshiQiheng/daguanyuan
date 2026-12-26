@@ -1,3 +1,5 @@
+import {showAccess} from './AccessGate';
+import {Moments,TryFiction,Unlock} from '../journey/TurningPoints';
 import SimulationSaves from './SimulationSaves';
 import {canContinue,readable,requiredChapter} from '../simulation/readingLimit';
 import StoryHistory from './StoryHistory';
@@ -60,7 +62,7 @@ export default function SimulationPanel() {
       useSimulation.setState({inspectionTarget: null});
     } else scroll.current.scrollTop = 0;
   }, [s.recordView, s.immersive, s.inspectionRevision, s.ifComposerOpen]);
-  useEffect(() => { if (s.open && s.ifComposerOpen) scroll.current?.querySelector<HTMLTextAreaElement>('#sim-if-input')?.focus(); }, [s.open, s.ifComposerOpen]);
+  useEffect(()=>{if(s.open&&s.ifComposerOpen)scroll.current?.scrollTo(0,0);},[s.open,s.ifComposerOpen]);
   if (!s.open || !s.journal || !data) return null;
   const world = s.preview ?? currentWorld(s.journal), branch = currentBranch(s.journal), snapshot = branch.snapshots[branch.cursor];
   const busy = s.phase !== 'ready', person = s.focused ?? 'baoyu', actor = world.agents[person], view = s.recordView;
@@ -96,11 +98,11 @@ export default function SimulationPanel() {
       {s.storageNotice && <p className="sim-error" role="status">{s.storageNotice}</p>}
       {!s.ifComposerOpen&&isIf&&<SimulationBranch branch={branch} busy={busy}/>}
       {s.ifComposerOpen ? <div className="if-composer">
-        <div className="if-fork-map"><span>当前故事{world.storyNodeId?' · 第'+world.storyChapter+'回画卷':world.continuation?.sequence?` · 第${world.continuation.sequence}段`:' · 第80回结束'}</span><GitBranch size={18}/><strong>你的新分支</strong></div>
-        <form className="sim-if" onSubmit={e => { e.preventDefault(); void s.createIf(prompt); }}>
+        <TryFiction/><div className="if-fork-map"><span>当前故事{world.storyNodeId?' · 第'+world.storyChapter+'回画卷':world.continuation?.sequence?` · 第${world.continuation.sequence}段`:' · 第80回结束'}</span><GitBranch size={18}/><strong>你的新分支</strong></div>
+        <form className="sim-if" onSubmit={e => { e.preventDefault(); if(!s.accessToken)showAccess();else void s.createIf(prompt); }}>
           <label htmlFor="sim-if-input">写下你的「如果」</label><textarea id="sim-if-input" value={prompt} maxLength={400} rows={3} disabled={busy} onChange={e => setPrompt(e.target.value)} aria-describedby="sim-if-help"/>
           <details className="sim-examples-disclosure"><summary>试试一个假设</summary><div className="sim-examples">{topics.map(topic => <button type="button" key={topic.label} disabled={busy} onClick={() => setPrompt(topic.text)}>{topic.label}</button>)}</div></details>
-          <p id="sim-if-help" className="sim-note">改变人物知情、心境或贾府处境；创建后再推演新的选择与后果。已有前情保留，后续独立存档。</p>
+          <Unlock/><p id="sim-if-help" className="sim-note">改变人物知情、心境或贾府处境。分支保留前情，后续独立存档。</p>
           <button type="submit" className="sim-branch-button" disabled={busy || !prompt.trim()}><GitBranch size={15}/>以这个如果创建分支<ArrowRight size={15}/></button>
           {s.journal.if && <p className="sim-note">当前 IF 将自动保留到“世界线”，可随时恢复。</p>}
         </form>
@@ -112,6 +114,7 @@ export default function SimulationPanel() {
       </div>
       {view === 'participate' && <SimulationParticipation world={world} data={data}/>}
       {view === 'events' && <>
+        {!isIf&&!world.continuation?.sequence&&!busy&&<><Moments/><Unlock/></>}
         <SimulationStory key={s.editionId+world.worldId} world={world} busy={busy}/>
         {!isIf&&!world.continuation?.sequence && world.events.length > 0 && <section className="sim-events" aria-label="推演日志"><h3>这一刻，园中发生了什么</h3>{world.events.length ? <ol>{world.events.map(e => <li key={e.id} className={'sim-event ' + e.kind}><time>{e.time.split(' ')[1]}</time><div><span>{kinds[e.kind] ?? '行动'}</span><p>{e.text}</p>{e.reason && <details><summary>为何这样行动</summary><p>{e.reason}</p><small>事件 {e.id}</small></details>}</div></li>)}</ol> : <div className="sim-empty"><p>四人各在一方，故事尚未展开。</p><span>创建一个 IF 世界，或先运行主世界作为对照。</span></div>}{!busy && world.events.length > 0 && <details className="sim-summary"><summary>本步小结</summary><p>{snapshot.summary}</p></details>}</section>}
       </>}

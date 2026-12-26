@@ -1,4 +1,4 @@
-import {lanternWork} from './lanternWork';
+import {lampFinish,lanternWork} from './lanternWork';
 import {useEffect,useLayoutEffect,useMemo,useRef} from 'react';
 import {AdditiveBlending,DoubleSide,InstancedMesh,Matrix4} from 'three';
 import type {Manifest} from '../data/types';
@@ -74,7 +74,7 @@ function Lanterns({places,night}:{places:number[][];night:boolean}){
   },[places]);
   return <>
     <instancedMesh ref={frame} args={[pair.frame,undefined,places.length]} name="八角路灯 · 朱漆木骨" castShadow receiveShadow>
-      <meshStandardMaterial vertexColors roughness={.76}/>
+      <meshStandardMaterial vertexColors roughness={.76} onBeforeCompile={lampFinish}/>
     </instancedMesh>
     <instancedMesh ref={paper} args={[pair.paper,undefined,places.length]} name="八角路灯 · 糊纸" receiveShadow>
       <meshStandardMaterial vertexColors roughness={.85} emissive="#ffad52" emissiveIntensity={night?1.56:0}/>

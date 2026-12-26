@@ -117,11 +117,11 @@ describe('published evidence reports for the public repertory',()=>{
     expect(source).toContain('刘姥姥肯代祷，谢绝了金镯');
   });
 
-  it('reports three original cut points with the next book shot and six separately labelled fictional outcomes',()=>{
+  it('reports eleven original cut points with the next book shot and 22 separately labelled fictional outcomes',()=>{
     expect(source).toContain('如果 · 虚构试演');
     expect(source).toContain('不计入主线或 IF 推演');
-    expect(source.match(/^\| 虚构 · /gm)).toHaveLength(6);
-    expect(fiction.variations).toHaveLength(3);
+    expect(source.match(/^\| 虚构 · /gm)).toHaveLength(22);
+    expect(fiction.variations).toHaveLength(11);
     for(const fork of fiction.variations) {
       const scene=book.scenes.find(s=>s.id===fork.sceneId)!;
       const next=scene.beats[scene.beats.findIndex(b=>b.id===fork.after)+1];

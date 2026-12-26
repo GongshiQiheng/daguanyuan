@@ -1,12 +1,17 @@
-import {BufferGeometry,Color,Float32BufferAttribute,Mesh,MeshStandardMaterial,Vector3,type Object3D} from 'three';
+import {BufferGeometry,Color,Float32BufferAttribute,Matrix4,Mesh,MeshStandardMaterial,Vector3,type Object3D} from 'three';
 import {ease} from './staging';
-import {fitDemoPalm} from './demoPalms';
+import {finishHand,fitDemoPalm} from './demoPalms';
 import {fitBrocade} from './demoBrocade';
 
 type Surface=Mesh<BufferGeometry,MeshStandardMaterial>;
 const dyes:Record<string,string>={
   daiyu:'#F1DFC6',baochai:'#F7CE96',baoyu:'#F4C869',
   qingwen:'#ECC7AD',xiaohong:'#E4AE84',zhuier:'#E6CEC1',
+  wangxifeng:'#F1C876',tanchun:'#F0D079',xiangyun:'#F6D8A0',
+  xiren:'#F2D6B3',zijuan:'#CEBBDE',pinger:'#E9BD93',
+  liwan:'#DAAA77',yingchun:'#E6C99B',xichun:'#CDCEAD',
+  jiamu:'#E9C16E',yuanyang:'#F0C274',baoqin:'#E7C071',
+  xiangling:'#EBBC86',wangfuren:'#D7BF8D',
 };
 const linings:Record<string,[fold:string,edge:string]>={
   qingwen:['#985066','#5F2A3D'],xiaohong:['#B6765D','#713933'],zhuier:['#73999C','#3B6168'],
@@ -262,4 +267,72 @@ export function fitDemoSleeves(model:Object3D,id:string){
   }
   const releaseBrocade=cloth&&fitBrocade(id,cloth,sleeves);
   return ()=>{releaseBrocade?.();trim?.dispose();releaseCollar?.()};
+}
+
+// The gold chain disappeared into Baochai's shoulder cape as it approached
+// the collar. Move just its two upper strands forward along the rounded
+// profile, leaving the central lock and twelve couched pearls in place.
+function liftChain(coat:Surface,gold:Mesh){
+  coat.updateWorldMatrix(true,false);
+  gold.updateWorldMatrix(true,false);
+  const frame=new Matrix4().copy(coat.matrixWorld).invert().multiply(gold.matrixWorld);
+  const inverse=frame.clone().invert(),v=new Vector3();
+  const p=gold.geometry.attributes.position;
+  const points=new Float32BufferAttribute(new Float32Array(p.count*3),3);
+  for(let i=0;i<p.count;i++){
+    v.fromBufferAttribute(p,i).applyMatrix4(frame);
+    if(v.y>1.33&&v.z>0&&Math.abs(v.x)>.038&&Math.abs(v.x)<.054){
+      const top=ease(v.y,1.33,1.363);
+      v.z+=.024*top;
+      v.x*=1-.048*top;
+    }
+    v.applyMatrix4(inverse);
+    points.setXYZ(i,v.x,v.y,v.z);
+  }
+  gold.geometry.setAttribute('position',points);
+  gold.geometry.computeBoundingBox();gold.geometry.computeBoundingSphere();
+}
+
+/** Keep every contact and silhouette in the repertory's authored rig.
+ * Only map the stitch to the old cuff, in bind coordinates. In particular
+ * do not change finger length or lower a cuff over a prop or seated knee. */
+export function finishCostume(model:Object3D,id:string,outfit:string){
+  const named=(name:string)=>model.getObjectByName(id+'_'+name);
+  const body=named('body_Woven_silk');
+  const coat=body instanceof Mesh&&body.material instanceof MeshStandardMaterial?body:undefined;
+  if(coat)dyedSilk(coat.material);
+  if(coat&&id==='baochai'&&outfit===id){
+    const chain=named('body_Brushed_gold_thread');
+    if(chain instanceof Mesh)liftChain(coat,chain);
+  }
+  const sleeves:Surface[]=[];
+  let thread:MeshStandardMaterial|undefined;
+  for(const side of ['left','right']){
+    const hand=named(side+'Hand'),fore=named(side+'Forearm');
+    if(!fore||!Number.isFinite(fore.userData.handAnchorY))continue;
+    if(hand instanceof Mesh&&hand.material instanceof MeshStandardMaterial)finishHand(hand,fore.userData.handAnchorY,side);
+    // A winter mantle, ceremonial coat or childhood outfit has different
+    // bindings. Retain its own colour and embellishment.
+    if(outfit!==id||!Object.hasOwn(dyes,id))continue;
+    const arm=named(side+'Arm');
+    const sleeve=named(side+'_continuousSleeve');
+    if(!arm||!(sleeve instanceof Mesh)||!(sleeve.material instanceof MeshStandardMaterial))continue;
+    const {position,uv}=sleeve.geometry.attributes;
+    if(!position||!uv||position.count!==uv.count)continue;
+    const scale=arm.parent?.parent?.scale.y??1;
+    const x0=arm.position.x*scale,z0=(arm.position.z+.002)*scale;
+    const wrist=arm.position.y+fore.position.y+fore.userData.handAnchorY+.065;
+    const band=new Float32BufferAttribute(new Float32Array(position.count*3),3);
+    for(let i=0;i<position.count;i++){
+      const x=position.getX(i)-x0,z=position.getZ(i)-z0;
+      const r=Math.hypot(x,z)||1;
+      band.setXYZ(i,x/r,z/r,1000*((1-uv.getY(i))/1.6-wrist));
+    }
+    sleeve.geometry.setAttribute('samplerBand',band);
+    thread??=embroider(sleeve.material,id);
+    sleeve.material=thread;
+    sleeves.push(sleeve);
+  }
+  const embroidery=coat&&sleeves.length===2?fitBrocade(id,coat,sleeves,true):undefined;
+  return ()=>{embroidery?.();thread?.dispose()};
 }

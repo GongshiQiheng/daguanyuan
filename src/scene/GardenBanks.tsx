@@ -1,6 +1,7 @@
 import {useEffect,useMemo} from 'react';
 import * as THREE from 'three';
 import {applySeasonSurface} from './seasonMaterials';
+import {weatherRock} from './stonePatina';
 import type {Vec3} from '../data/types';
 
 // Staged beds on the two grass courts, the river edges and below Tubi hill.
@@ -14,7 +15,7 @@ export const bankTrees: {position:Vec3;scale:Vec3;rotation:number;species:number
  [42,.25,7,1.45,4],[42,.19,15,1.08,0],[-43,.09,4,1.51,4],
  [-43,.12,17,1.32,0],[-40,.42,25,1.65,4],
  [13,4.70,-105,1.15,2],[20,3.70,-104,1.07,0],[28,3.77,-104,1.20,2],
- [32,1.99,-102,1.07,4],[39,4.56,-105,1.17,0],[45,3.52,-104,1.23,2],
+ [32,1.8,-102,1.07,4],[39,4.39,-105,1.17,0],[40,1.9,-103,1.23,2],
 ].map(([x,y,z,r,species],i)=>({position:[x,y,z],scale:[r,r*1.11,r],rotation:i*2.39996,species}));
 
 type Form={position:Vec3;scale:Vec3;rotation:number;tone:THREE.Color};
@@ -39,34 +40,85 @@ function scatter(){
   const slope=z< -90,spread=slope?3.1:2.1;
   for(let j=0;j<7;j++){
    const a=j*2.39996+x,d=j===0?0:spread*(.55+.48*random());
-   const h=height*(j===0?1:.26+.49*random()),w=h*(.37+.19*random());
+   const h=height*(j===0?1:.26+.49*random()),w=h*((slope?.46:.39)+.21*random());
    const px=x+Math.cos(a)*d,pz=z+Math.sin(a)*d*.71;
-   stone.push({position:[px,y+h*.32,pz],scale:[w,h*.67,w*(.72+random()*.42)],
-    rotation:a,tone:new THREE.Color('#7c8980').lerp(new THREE.Color('#bebaa3'),random()*.85)});
+   const base=slope?Math.min(y,Math.max(-.18,(-100-pz)*.77)):y;
+   const rise=slope?.53+.115*Math.sin(a*.86):.7;
+   stone.push({position:[px,base+h*rise*.46,pz],scale:[w,h*rise,w*(.68+random()*.48)],
+    rotation:a,tone:new THREE.Color('#d0d8da').lerp(new THREE.Color('#fff4de'),random()*.85)});
    if(slope&&j>2)continue;
    const f=.42+random()*.59;
-   shrubs.push({position:[px+.54,y+.11+(slope?h*.35:0),pz+.3],scale:[f,f*.83,f*.72],
+   shrubs.push({position:[px+Math.min(.54,w*.76),base+.1+(slope?h*.17:0),pz+.23],scale:[f,f*.83,f*.72],
     rotation:a,tone:new THREE.Color('#354f38').lerp(new THREE.Color('#99ae54'),random()*.72)});
   }
  }
  return {stone,shrubs};
 }
 const groups=scatter();
+export const bankFeet=[...bankTrees,...groups.stone.map(({position:[x,y,z],scale})=>({
+ position:[x,y-.48*scale[1],z] as Vec3,scale,
+}))];
+
+// Five unequal courses share their corners. The broad ledge and off-axis
+// crown keep rain and snow continuous on the same 80 triangles per rock.
+export function bankRock(){
+ const xyz=[0,-1,0],tint=[.48,.49,.44],faces:number[]=[];
+ const levels=[[-.68,.76],[-.21,1.06],[.13,.93],[.57,.91],[.84,.56]];
+ for(const [row,[height,width]] of levels.entries()){
+  for(let i=0;i<8;i++){
+   const a=i*Math.PI/4+.14*Math.sin(2.7*height);
+   const swell=.115*Math.cos(3*a+.72*height)+.083*Math.sin(2*a+1.21)+.041*Math.sin(5*a+4.23*height);
+   const r=width*(1+swell),x=r*Math.cos(a),z=r*Math.sin(a);
+   const y=height+.116*x+.044*Math.cos(2*a-height);
+   xyz.push(x+.18*height,y,z-.086*height);
+   const shade=.83+.235*y+swell*.3;
+   tint.push(shade,shade+.013,shade*.97);
+   const l=1+row*8+i,next=1+row*8+(i+1)%8;
+   if(row)faces.push(l-8,l,next-8,next-8,l,next);
+   else faces.push(0,l,next);
+   if(row===4)faces.push(l,41,next);
+  }
+ }
+ xyz.push(.28,.99,-.12);tint.push(1.08,1.09,1.02);
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));
+ g.setAttribute('color',new THREE.Float32BufferAttribute(tint,3));
+ g.setIndex(faces);g.computeVertexNormals();
+ return g;
+}
+
+// Layer low sprays around the rock instead of drawing a solid green polyhedron.
+// All shrubs still use one draw, with darker centres and gently drooping tips.
+export function bankShrub(){
+ const points:number[]=[],colors:number[]=[],faces:number[]=[];
+ for(let j=0;j<16;j++){
+  const turn=j*2.39996,dx=Math.cos(turn),dz=Math.sin(turn),level=j/15;
+  const radius=(.98-.51*level)*(.92+.13*Math.cos(j*3.77));
+  const h=.25+.62*level+.09*Math.sin(j*3.71),w=.34-.15*level;
+  const offset=points.length/3;
+  const point=(r:number,y:number,side:number,tone:number)=>{
+   points.push(r*dx-side*dz,y,r*dz+side*dx);
+   colors.push(tone*.95,tone,tone*.84);
+  };
+  point(0,-.22+.6*level,0,.23);
+  point(radius*.59,h-.09,w,.57+.21*level);
+  point(radius*.63,h,0,.74+.25*level);
+  point(radius*.61,h-.14,-w,.49+.26*level);
+  point(radius,h-.26+.2*level,0,.94+.16*level);
+  for(const i of [0,1,2,0,2,3,1,4,2,2,4,3])faces.push(offset+i);
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
+ geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+ geometry.setIndex(faces);geometry.computeVertexNormals();
+ return geometry;
+}
 
 function cloud(points:Form[],rock:boolean){
- const geometry=new THREE.IcosahedronGeometry(1,rock?1:0),xyz=geometry.attributes.position;
- const tint=[];
- for(let i=0;i<xyz.count;i++){
-  const x=xyz.getX(i),y=xyz.getY(i),z=xyz.getZ(i);
-  const ripple=Math.sin(x*6.3+y*4.9+z*9.3)*.17+Math.sin(z*4.3-y*6.9)*.14;
-  const bulge=1+ripple+(rock?.18*Math.sin(7*y):0);
-  xyz.setXYZ(i,x*bulge+y*.26,y+ripple*.17,z*bulge);
-  const v=.74+.25*y+ripple*.27;
-  tint.push(v,rock?v+.026:v,v*.96);
- }
- geometry.setAttribute('color',new THREE.Float32BufferAttribute(tint,3));
- geometry.computeVertexNormals();
+ const geometry=rock?bankRock():bankShrub();
  const material=new THREE.MeshStandardMaterial({name:rock?'gardenstone':'garden_shrub',vertexColors:true,roughness:.92});
+ if(rock)weatherRock(material);
+ else material.side=THREE.DoubleSide;
  applySeasonSurface(material);
  const mesh=new THREE.InstancedMesh(geometry,material,points.length);
  mesh.name=rock?'岸石与叠石':'石畔灌丛';

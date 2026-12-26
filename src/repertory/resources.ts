@@ -1,5 +1,6 @@
 import {actorLoads} from '../loading/threeDelivery';
-import {reserveStageModel} from '../loading/assetDelivery';
+import {reserveStageModel,savesData} from '../loading/assetDelivery';
+import {prepareDecoder} from '../loading/modelDelivery';
 import {releaseActorImages} from '../loading/actorImages';
 import {useLayoutEffect} from 'react';
 import {useGLTF,useProgress} from '@react-three/drei';
@@ -45,9 +46,12 @@ function capacity(kind:Kind) {
 // outside that boundary. A simulation, a daily encounter and a performance
 // may all have the same decoded rig in use at once.
 export function reserveStage(urls:string[]) {
-  const release=[...new Set(urls)].map(url=>{
+  const release=[...new Set(urls)].map((url,index)=>{
     const done=pool(url).reserve(url),releaseModel=reserveStageModel(url);
     useGLTF.preload(url,base+'draco/');
+    // Direct performances bypass the entire garden bootstrap. Start the
+    // shared decoder with the first requested stage GLB, not after its body.
+    if(index===0&&releaseModel&&!savesData())prepareDecoder();
     return ()=>{done();releaseModel?.()};
   });
   return ()=>{for (const done of release)done()};

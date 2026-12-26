@@ -1,5 +1,6 @@
 """Package only the reviewed static website and its tiny HTTP server."""
 from pathlib import Path
+from previous_visit import retain_visit
 from check_delivery_snapshot import SnapshotError, check_delivery_snapshot
 import shutil,gzip,json,datetime,hashlib,os,subprocess,re
 try:import brotli
@@ -52,6 +53,13 @@ for model in sorted((output/'models').rglob('*.glb')):
  else:seen[digest]=relative
 (output/'asset-aliases.json').write_text(json.dumps(aliases,indent=2),encoding='utf-8')
 (target/'Dockerfile').write_text('FROM node:24-alpine\nWORKDIR /app\nCOPY dist ./dist\nCOPY server.mjs ./server.mjs\nCOPY server ./server\nENV NODE_ENV=production\nENV PORT=3000\nEXPOSE 3000\nCMD ["node", "server/start.mjs"]\n')
+previous=None
+if old:=os.environ.get('GARDEN_PREVIOUS_PACKAGE'):
+ prior=(R/old).resolve(strict=True)
+ if prior.parent!=target.parent or not re.fullmatch(r'reference-\d{8}-\d{6}-\d{6}',prior.name) or prior==target:
+  raise SystemExit('Use the previous published .deploy/reference-... package')
+ previous=retain_visit(prior,output)
+ print('Compatibility:',previous['revision'],previous['assets'],'assets;',len(previous['versions']),'versioned catalogues')
 raw=compressed=0
 for f in list(output.rglob('*')):
  if not f.is_file():continue
@@ -59,11 +67,14 @@ for f in list(output.rglob('*')):
  # GLB storage stays lossless. The server serves Brotli directly or decodes
  # the identical GLB for clients requesting gzip/identity.
  if f.suffix in ['.glb','.js','.wasm'] and brotli:
-  packed=brotli.compress(data,quality=8);Path(str(f)+'.br').write_bytes(packed);f.unlink();compressed+=len(packed);continue
+  # These files are transferred on first arrival. Pay the compression cost
+  # offline once. Retain the fast path for the hundreds of individual rigs.
+  opening=f.suffix!='.glb' or f.name in {'overview-shell-fast.glb','overview-fast.glb','overview-fast-accents.glb'}
+  packed=brotli.compress(data,quality=11 if opening else 8);Path(str(f)+'.br').write_bytes(packed);f.unlink();compressed+=len(packed);continue
  # Text retains its raw fallback; the larger binary assets use one copy.
  if f.suffix in ['.html','.js','.css','.json','.wasm']:
   if brotli:
-   packed=brotli.compress(data,quality=6);Path(str(f)+'.br').write_bytes(packed);compressed+=len(packed)
+   packed=brotli.compress(data,quality=11 if f.suffix in ['.html','.css'] or f.name.startswith('garden-data-') or f.name in ['manifest.json','repertory.json','scene-manifest.json'] else 6);Path(str(f)+'.br').write_bytes(packed);compressed+=len(packed)
   else:
    gz=gzip.compress(data,compresslevel=9,mtime=0);Path(str(f)+'.gz').write_bytes(gz);compressed+=len(gz)
  else:compressed+=len(data)
@@ -83,6 +94,7 @@ if upload_bytes>=budget_mib*1048576:
  assert match, 'Pinned asset hydration requires the public GitHub HTTPS origin'
  repository=match.group(1)
  for f in sorted((f for f in output.rglob('*') if f.suffix in ['.webp','.jpg','.png'] or f.name.endswith('.glb.br')),key=lambda f:f.stat().st_size,reverse=True):
+  if '.previous' in f.parts:continue
   if upload_bytes<max(1,budget_mib-2)*1048576:break
   relative=f.relative_to(output).as_posix();stored=f.read_bytes();data=stored
   if relative.endswith('.glb.br'):relative=relative[:-3];data=brotli.decompress(stored)
@@ -98,6 +110,6 @@ if upload_bytes>=budget_mib*1048576:
  docker.write_text(docker.read_text().replace('COPY dist ./dist\n','COPY dist ./dist\nCOPY deploy-assets.json hydrate-assets.mjs ./\nRUN node hydrate-assets.mjs && rm deploy-assets.json hydrate-assets.mjs\n'))
  upload_bytes=sum(f.stat().st_size for f in target.rglob('*') if f.is_file())
 assert upload_bytes<budget_mib*1048576, f'Deployment package exceeds {budget_mib} MiB budget: {upload_bytes}'
-(R/'reports/acceptance/deployment-package.json').write_text(json.dumps({'directory':target.relative_to(R).as_posix(),'contents':['dist/','server.mjs','server/*.mjs','Dockerfile']+(['server/private-corpus/'] if private_sources else [])+(['deploy-assets.json','hydrate-assets.mjs'] if build_assets else []),'rawBytes':raw,'compressedBytes':compressed,'uploadDirectoryBytes':upload_bytes,'uploadDirectoryBudgetMiB':budget_mib,'buildAssets':build_assets,'precompressedExtensions':['html','js','css','json','wasm'],'precompressedFormat':'br' if brotli else 'gzip','packedOnlyExtensions':['glb','js','wasm'] if brotli else [],'packedBinaryIdentity':'server returns losslessly decoded original bytes; no raw duplicate in upload' if brotli else None,'gzipFallback':'bounded runtime cache' if brotli else 'precompressed','brotli':bool(brotli),'contentAliases':aliases,'privateFilesIncluded':bool(private_sources),'privateLiterarySources':private_sources,'createdAt':datetime.datetime.now(datetime.timezone.utc).isoformat()},indent=2))
+(R/'reports/acceptance/deployment-package.json').write_text(json.dumps({'directory':target.relative_to(R).as_posix(),'contents':['dist/','server.mjs','server/*.mjs','Dockerfile']+(['server/private-corpus/'] if private_sources else [])+(['deploy-assets.json','hydrate-assets.mjs'] if build_assets else []),'rawBytes':raw,'compressedBytes':compressed,'uploadDirectoryBytes':upload_bytes,'uploadDirectoryBudgetMiB':budget_mib,'previousVisit':previous,'buildAssets':build_assets,'precompressedExtensions':['html','js','css','json','wasm'],'precompressedFormat':'br' if brotli else 'gzip','packedOnlyExtensions':['glb','js','wasm'] if brotli else [],'packedBinaryIdentity':'server returns losslessly decoded original bytes; no raw duplicate in upload' if brotli else None,'gzipFallback':'bounded runtime cache' if brotli else 'precompressed','brotli':bool(brotli),'contentAliases':aliases,'privateFilesIncluded':bool(private_sources),'privateLiterarySources':private_sources,'createdAt':datetime.datetime.now(datetime.timezone.utc).isoformat()},indent=2))
 print('Deployment package:',round(raw/1048576,2),'MiB raw;',round(upload_bytes/1048576,2),'MiB upload directory;',round(compressed/1048576,2),'MiB transfer;',len(aliases),'identical model aliases; budget',budget_mib,'MiB')
 if build_assets:print('Pinned build-time assets:',len(build_assets),'; unchanged bytes:',sum(asset['bytes'] for asset in build_assets),'; commit:',commit)

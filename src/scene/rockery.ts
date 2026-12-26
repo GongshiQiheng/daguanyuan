@@ -1,12 +1,13 @@
 import {applySeasonSurface} from './seasonMaterials.ts';
 import {gardenInk,type GardenInk} from './gardenInk.ts';
 import {weatherRock} from './stonePatina.ts';
+import {walk} from './trailFloor.ts';
 import {
   BatchedMesh, BufferGeometry, Float32BufferAttribute, Matrix4, Mesh, Group, MeshStandardMaterial,
   DoubleSide, Vector3, type Object3D,
 } from 'three';
 
-export type RockLayer='overview'|'detail';
+export type RockLayer='overview'|'detail'|'arrival';
 export const screenOrigin=[0,0,111] as const;
 
 // The eleven ridges in spatial_world.py form a screen behind the gate.
@@ -216,7 +217,14 @@ function bankMesh(out:Surface,bank:Bank,low:boolean){
    const x=left+(i+.032+.936*sx/count)*step,y=floor+(j+.032+.936*sy/count)*step,z=back+(k+.032+.936*sz/count)*step;
    const value=1.09+.12*Math.sin(2.9*x+3.2*z)*Math.cos(5*y+x)+.05*Math.sin(15*x+11*y);
    const moss=clamp(.24+.39*Math.sin(x*3.31+z*4.6+.43*y)+.37*Math.cos(6*y-2.01*z)-.3*y);
-   const light=value*(1.16-.18*moss);
+   // Soft ambient occlusion from the actual surrounding cells. Vertical
+   // hollows and overhangs stay cool while the exposed crest catches light.
+   const radius=Math.max(1,Math.round(.36/step)),span=radius*rows;
+   const above=n+radius*nx;
+   const cap=Number(field[above]<0)+Number(field[above+nx]<0);
+   const cover=Number(field[above-radius]<0)+Number(field[above+radius]<0)
+    +Number(field[above+span]<0)+Number(field[above-span]<0);
+   const light=value*(1.07-.16*moss)*(1.-.075*cap-.048*cover);
    const a=cells[n]=vertex(out,x,y,z,light-.27*moss,light+.024,light-.41*moss);
    for(let axis=0;axis<3;axis++){
     if(signs[0]===signs[1<<axis])continue;
@@ -228,10 +236,33 @@ function bankMesh(out:Surface,bank:Bank,low:boolean){
  }
 }
 
-export function rockGeometry(layer:RockLayer,low:boolean){
+function* carving(layer:RockLayer,low:boolean){
  const out=surface();
- for(const bank of layer==='overview'?[mouth,...ridges]:[peak])bankMesh(out,bank,low);
+ const distant=layer==='arrival';
+ for(const bank of layer==='detail'?[peak]:[mouth,...ridges]){
+  // Same carved field, coarser spacing beyond the gate. The original
+  // authored summit stays in the overview until the visitor reaches it.
+  // Both pitches keep a sample in the soil. Coarser cells than .46 m
+  // have no grounded sample and would erase the two flanking ridges.
+  if(distant)bankMesh(out,{...bank,pitch:bank===mouth?(low?.344:.29):(low?.396:.36)},false);
+  else bankMesh(out,bank,low);
+  yield;
+ }
  return geometry(out);
+}
+
+export function rockGeometry(layer:RockLayer,low:boolean){
+ const job=carving(layer,low);
+ let part=job.next();
+ while(!part.done)part=job.next();
+ return part.value;
+}
+
+// Build one ridge at a time while the normal overview remains visible.
+// The handover only changes the live batch when all three are ready.
+export function* arrivalScreen(target:Object3D,low:boolean){
+ const rock=yield*carving('arrival',low);
+ return showRockery(target,'arrival',low,rock);
 }
 
 // Use the same closed surface and pierced recesses for a single stone.
@@ -282,7 +313,7 @@ function maskScreen(batch:BatchedMesh){
  };
 }
 
-export function showRockery(target:Object3D,layer:RockLayer,low:boolean){
+export function showRockery(target:Object3D,layer:RockLayer,low:boolean,prepared?:BufferGeometry){
  const undo:(()=>void)[]=[];
  const group=new Group();
  const release=()=>{
@@ -293,7 +324,7 @@ export function showRockery(target:Object3D,layer:RockLayer,low:boolean){
  };
  try{
   target.traverse(o=>{
-   if(layer==='overview'&&o instanceof BatchedMesh){
+   if(layer!=='detail'&&o instanceof BatchedMesh){
     const restore=maskScreen(o);if(restore)undo.push(restore);
    }
    if(layer==='detail'&&o instanceof Mesh&&/^(Mobile_)?qujingtongyou_(limestone|gardenstone)(\.?\d+)?$/.test(o.name)){
@@ -302,10 +333,10 @@ export function showRockery(target:Object3D,layer:RockLayer,low:boolean){
    }
   });
   if(undo.length){
-   populate(group,layer,low);
-   if(layer==='overview')group.position.set(...screenOrigin);
+   populate(group,layer,low,prepared);
+   if(layer!=='detail')group.position.set(...screenOrigin);
    target.add(group);
-  }
+  }else prepared?.dispose();
   return release;
  }catch(error){
   release();
@@ -313,23 +344,13 @@ export function showRockery(target:Object3D,layer:RockLayer,low:boolean){
  }
 }
 
-function populate(group:Group,layer:RockLayer,low:boolean){
+function populate(group:Group,layer:RockLayer,low:boolean,prepared?:BufferGeometry){
  group.name='Qujing · '+layer;group.userData.placeId='qujingtongyou';
  const add=(geometry:BufferGeometry,name:string,detail:boolean)=>{
   const material=new MeshStandardMaterial({name,vertexColors:true,side:DoubleSide,roughness:.94});
   if(detail){
    material.color.set('#aca99c');
-   weatherRock(material);
-   // Use the smoothed surface for the triplanar blend. A single flat
-   // projection per triangle breaks the grain along the bed of the rock.
-   const compile=material.onBeforeCompile;
-   material.onBeforeCompile=function(shader,renderer){
-    compile.call(this,shader,renderer);
-    shader.vertexShader='varying vec3 vRockNormal;\n'+shader.vertexShader.replace('#include <project_vertex>',
-      'vRockNormal=mat3(modelMatrix)*normal;\n#include <project_vertex>');
-    shader.fragmentShader='varying vec3 vRockNormal;\n'+shader.fragmentShader.replace('cross(dFdx(vBank),dFdy(vBank))','vRockNormal');
-   };
-   material.customProgramCacheKey=()=> 'qujing-karst-r1';
+   weatherRock(material,low);
   }
   if(name==='garden_thicket'){
    material.transparent=true;material.opacity=.86;material.depthWrite=false;material.forceSinglePass=true;
@@ -338,8 +359,34 @@ function populate(group:Group,layer:RockLayer,low:boolean){
   const mesh=new Mesh(geometry,material);
   mesh.name='Qujing · '+name;mesh.receiveShadow=true;mesh.castShadow=!material.transparent&&(detail||!low);group.add(mesh);
  };
- const rock=rockGeometry(layer,low);
+ const rock=prepared??rockGeometry(layer,low);
  add(rock,'gardenstone',true);
+ if(layer==='arrival'){
+  // Thin, overlapping culms behind the gate screen break up the distant
+  // skyline. Keep the bend of the path clear for the closer dialogue.
+  const plants=gardenInk(1818);
+  const {stalk,blade,between}=plants;
+  for(const [x,z,h] of [[-8.3,-4.9,6.3],[-5.87,-7.14,4.03],[-5.31,-7.54,4.29],
+    [-3.86,-7.19,3.97],[-2.23,-5.88,4.45],[6.4,-4.36,5.21],[8.17,-5.37,5.77]]){
+   for(let i=0;i<(low?3:5);i++){
+    const root=new Vector3(x+between(-.73,.73),.035,z+between(-.57,.57));
+    const end=root.clone().add(new Vector3(between(-.96,.96),h*between(.86,1.21),between(-.34,.34)));
+    stalk('#485a32',root,end,.052,.014,4);
+    for(let j=0;j<4;j++){
+     const p=root.clone().lerp(end,.35+j*.201);
+     const q=p.clone().add(new Vector3(between(-1.05,1.05),between(.16,.6),between(-.45,.45)));
+     stalk('#596b3f',p,q,.028,.012,3);
+     for(let k=0;k<(low?3:5);k++){
+      const a=p.clone().lerp(q,.45+k*.136);
+      const b=a.clone().add(new Vector3(between(-.61,.61),between(-.29,.14),between(-.47,.47)));
+      blade(k%2?'#527040':'#729149',a,b,.085,.087,between(-.96,.96),.46,2);
+     }
+    }
+   }
+  }
+  add(plants.bake(),'garden_fern',false);
+  return;
+ }
  const plants=undergrowth(rock,low,layer);
  if(layer==='overview'){
   add(thicket(plants,low),'garden_thicket',false);
@@ -373,21 +420,22 @@ function fern(g:GardenInk,base:Vector3,size:number,low:boolean){
   }
  }
 }
-function vine(g:GardenInk,root:Vector3,len:number,spread:number,low:boolean){
+function vine(g:GardenInk,root:Vector3,len:number,spread:number,low:boolean,overhang=0){
  const {stalk,blade,between}=g;
  const n=Math.max(3,Math.ceil(len/.077));
  let prev=root;
  const phase=root.x*3.31;
  for(let i=1;i<=n;i++){
   const t=i/n,sign=i%2?-1:1,r=.005*(1.24-.83*t);
-  const p=root.clone().add(new Vector3(spread*t+.042*Math.sin(phase+t*6),-len*t,.082+.039*Math.cos(t*8)));
+  const depth=.103+.047*Math.cos(t*8)+overhang*Math.min(1.,t*4.5);
+  const p=root.clone().add(new Vector3(spread*t+.042*Math.sin(phase+t*6),-len*t,depth));
   stalk('#68523b',prev,p,r,r*.91,low?3:4);
   const h=between(.063,.132)*(1.3-.6*t);
-  const q=p.clone().add(new Vector3(sign*h,between(-.119,.016),between(-.051,.068)));
-  blade(i%3===0?'#8a9d59':i%3===1?'#486f42':'#5e894f',p,q,.36*h,.022,-sign*between(.41,1.18),.43,low?2:3);
+  const q=p.clone().add(new Vector3(sign*h*.94,between(-.115,-.031),between(-.022,.089)));
+  blade(i%3===0?'#879953':i%3===1?'#3e6440':'#547d46',p,q,.31*h,.026,-sign*between(.76,1.41),.41,low?3:6);
   if(i%3===1){
    const tip=q.clone().add(new Vector3(sign*h*.74,-.046,.085));
-   blade('#84a568',p,tip,.29*h,.023,sign*.84,.62,2);
+   blade('#71905d',p,tip,.27*h,.028,sign*.93,.57,low?3:5);
   }
   prev=p;
  }
@@ -398,8 +446,8 @@ function grove(g:GardenInk,low:boolean){
  const {between,blade,stalk}=g;
  for(const [x,z,h,bend] of [
   [-6.7,-5.1,3.65,-.47],[-6.55,-5.18,4.37,.2],[-6.36,-5.33,3.53,.92],
-  [-5.87,-7.14,4.03,-.6],[-5.51,-7.65,3.55,.57],[-5.31,-7.54,4.29,.66],
-  [-4.13,-7.04,3.19,-.54],[-3.86,-7.19,3.97,.19],[-3.54,-7.4,3.25,.87],
+  [-7.68,-5.38,4.03,-.6],[-7.41,-5.51,3.55,.57],[-6.79,-5.34,4.29,.29],
+  [-4.49,-9.67,3.19,-.11],[-3.54,-8.51,3.97,.19],[-3.26,-8.59,3.25,.87],
   [-2.64,-5.76,2.97,-.36],[-2.54,-5.98,3.78,.65],[-2.23,-5.88,4.45,-.37],
  ]){
   const at=(t:number)=>new Vector3(x+bend*t*t,.032+h*t,z+.345*t);
@@ -434,15 +482,16 @@ function undergrowth(rock:BufferGeometry,low:boolean,layer:RockLayer){
  const trails=layer==='overview'?[
   [-4.12,2.69,.42,.77,.12],[-4.29,2.66,.42,1.14,.09],[-4.46,2.63,.54,.52,-.04],
   [-3.33,2.81,.26,.46,-.09],[-3.14,2.69,.3,.32,.08],[-2.95,2.68,.2,.56,-.09],
-  [-2.34,2.09,.02,.42,.18],[-1.83,2.75,-.55,.66,.087],
-  [-.13,2.01,.05,.61,-.07],[.06,2.21,.3,.54,.14],[.47,2.14,.76,.89,-.09],
+  [-2.34,2.09,.02,.42,.18,.13],[-1.83,2.75,-.55,.49,-.22,.22],
+  // Measured clearance for the two convex lips on either side of the eye.
+  [-.13,2.01,.05,.46,.08,.29],[.06,2.21,.3,.54,.14,.47],[.47,2.14,.76,.89,-.09,.07],
   [.55,2.24,.74,.58,.14],[1.41,2.44,2.23,.71,.08],[1.72,2.65,2.2,1.21,-.15],
   [-7.02,2.65,2.1,1.39,.17],[-6.87,2.58,2.1,.84,.25],[4.33,4.09,1.68,1.78,-.22],
  ]:[
   [.37,4.81,-2.32,1.23,-.27],[1.15,5.42,-2.28,1.59,.15],[1.29,5.46,-2.1,.74,.18],
   [3.51,4.32,-2.06,1.31,-.25],[3.67,4.2,-2.06,.83,-.15],[4.78,3.1,-2.12,1.5,.19],
  ];
- for(const [x,y,z,len,width] of trails)vine(g,attach(x,y,z),len,width,low);
+ for(const [x,y,z,len,width,overhang] of trails)vine(g,attach(x,y,z),len,width,low,overhang);
  if(layer==='overview'){
   grove(g,low);
 
@@ -450,7 +499,7 @@ function undergrowth(rock:BufferGeometry,low:boolean,layer:RockLayer){
    [-4.29,.92,.55],[-4.35,1.37,.37],[-4.46,-.88,.41],[-2.33,-.17,.38],
    [-1.63,.013,.29],[-.58,.17,.39],[-.23,.54,.58],[.36,1.27,.34],
    [-4.27,-2.55,.45],[-4.77,-2.94,.58],[-4.62,-3.73,.37],[-2.54,-4.52,.72],
-   [-2.67,-4.83,.6],[-4.2,-6.6,.67],[-5.31,-5.59,.58],[-6.42,-4.72,.66],
+   [-2.67,-4.83,.6],[-3.63,-6.86,.55],[-5.31,-5.59,.58],[-6.42,-4.72,.66],
   ])fern(g,new Vector3(x,.065,z),r,low);
   for(const [x,y,z,r] of [[-.53,.58,.09,.36],[.03,1.09,.56,.41],[-4.02,1.42,.55,.33],[-2.64,2.07,.15,.39]]){
    fern(g,attach(x,y,z),r,low);
@@ -463,48 +512,20 @@ function stones(low:boolean){
  // The planted ridge and low outliers break a direct view through the gate.
  for(const [x,z,r,h] of [
   [-6.21,-5.42,1.51,.66],[-5.67,-5.66,.94,.83],[-6.58,-5.35,.76,1.08],
-  [-5.11,-5.38,.73,.42],[-5.75,-6.05,.69,1.23],[-5.04,-6.72,.92,.64],
-  [-4.41,-7.04,1.22,.61],[-3.48,-7.09,1,.47],[-2.43,-5.76,.63,.61],
+  [-5.46,-5.08,.73,.42],[-6.56,-5.86,.69,1.23],[-5.49,-9.65,1.14,.74],
+  [-6.13,-9.91,1.13,1.32],[-4.41,-9.07,1.08,.78],[-3.58,-8.39,.97,.65],[-2.43,-5.76,.63,.61],
   [-2.98,-6.99,.97,.62],[-2.07,-5.42,.53,.41],[-2.64,-4.83,.37,.31],
   [-4.48,1.44,.42,.4],[-2.25,-.32,.24,.18],[-.55,.21,.15,.14],[.26,1.45,.47,.33],
  ])g.stone('#cdd0be',x,.035,z,r,h,r*.72,g.between(-.7,.7),low?7:10);
  return g.bake();
 }
 
-type Pad=[number,number,number];
-const walk:Pad[]=[
- [-2.77,1.31,.32],[-3.04,.88,.37],[-3.36,.43,.4],[-3.44,-.08,.38],
- [-3.29,-.61,.37],[-3.36,-1.19,.44],[-3.46,-1.78,.43],[-3.6,-2.35,.42],
- [-3.64,-2.91,.37],[-3.46,-3.49,.43],[-3.28,-4.02,.38],[-3.24,-4.49,.35],
- [-3.42,-4.98,.32],[-3.75,-5.41,.3],[-4.06,-5.8,.29],[-4.38,-6.2,.26],
-];
-// Below-grade soil lips disappear into the existing .079 m courtyard.
-// Each step has a dark footing, a worn bevel and its own pitched top.
+// The soil is continuous with the original floor in trailFloor.ts. Only the
+// bevels and raised, irregular footstones need a separate physical surface.
 function crossing(low:boolean){
  const out=surface(),{between:b}=gardenInk(1752);
- const rows=low?72:112,cols=low?18:26;
- for(let j=0;j<=rows;j++){
-  const t=j/rows*(walk.length-1),i=Math.min(walk.length-2,Math.floor(t)),mix=t-i;
-  const [x,z]=walk[i],[u,v]=walk[i+1];
-  const a=x+(u-x)*mix+.076*Math.sin(5*t);
-  const y=z+(v-z)*mix+.62*Math.max(0,1-t)-.48*Math.max(0,2-walk.length+t);
-  const width=.97+.12*Math.cos(1.33*t)+.14*Math.sin(2*t);
-  for(let k=0;k<=cols;k++){
-   const across=k/cols*2-1;
-   const edge=Math.max(Math.abs(across),1-t*.66,1-(walk.length-1-t)*.41);
-   const xx=a+across*width+b(-.041,.04),zz=y+b(-.026,.026);
-   const moss=.5+.31*Math.cos(4.3*xx-3.8*zz)+.28*Math.sin(6.1*xx+9.7*zz)+b(-.31,.31);
-   const h=.094+.0026*moss-.063*clamp((edge-.64)*2.2)**2+b(-.003,.0027);
-   // Blend the footing into the pale courtyard where its edges thin out.
-   const grit=b(.93,1.08),rim=clamp((edge-.54)/.33)*(.81+.24*moss);
-   const p=vertex(out,xx,h,zz,(.87+.29*moss+1.97*rim)*grit,(.84+.49*moss+1.39*rim)*grit,(.63+.24*moss+1.96*rim)*grit);
-   if(j&&k)out.index.push(p-cols-2,p-cols-1,p,p-cols-2,p,p-1);
-  }
- }
- for(const [j,[x,z,r]] of walk.entries()){
-  const last=walk[Math.max(0,j-1)],next=walk[Math.min(walk.length-1,j+1)];
-  const depth=.397*Math.min(j?last[1]-z:.44,j+1<walk.length?z-next[1]:.42);
-  const n=low?8:11,turn=b(-.14,.14),slope=b(-.011,.011),tone=b(.81,1.22);
+ for(const [x,z,r,depth] of walk){
+  const n=low?10:16,turn=b(-.14,.14),slope=b(-.011,.011),tone=b(.86,1.12);
   const shape=Array.from({length:n},(_,i)=>{
    const angle=(i+b(-.19,.19))*Math.PI*2/n;
    const u=Math.cos(angle)*r*b(.82,1.07),v=Math.sin(angle)*depth*b(.88,1.02);
@@ -529,9 +550,9 @@ function thicket(g:GardenInk,low:boolean){
  // Branches and small, separately lit leaves give a translucent second
  // layer behind the bamboo. No texture cards and no solid crown shell.
  const {stalk}=g,{between:b}=gardenInk(1703),leaves=surface();
- for(const [x,z,h] of [[-8,-7.24,2.15],[-7.6,-6.46,2.47],[-6.5,-7.8,2.79],
-  [-5.36,-8.22,2.43],[-4.47,-7.54,2.15],[-3.2,-7.85,2.68],[-2.7,-6.78,1.96],
-  [-5.29,-7.59,.86],[-4.54,-7.94,.95],[-3.8,-7.53,.82]]){
+ for(const [x,z,h] of [[-8,-5.04,2.15],[-7.8,-5.46,2.47],[-6.82,-5.03,2.79],
+  [-5.36,-10.11,2.43],[-4.17,-9.54,2.15],[-2.92,-8.73,2.68],[-2.42,-7.61,1.96],
+  [-5.29,-9.79,.86],[-4.54,-9.54,.95],[-3.53,-8.36,.82]]){
   const shrub=h<1;
   const base=new Vector3(x,.032,z),fork=base.clone().add(new Vector3(b(-.26,.26),h*.31,.19));
   stalk('#655340',base,fork,shrub?.026:.046,shrub?.017:.03,5);

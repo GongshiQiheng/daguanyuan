@@ -5,7 +5,7 @@ import {imageLeases,ImageLoads} from './sharedImages';
 // Both tiers reference the same digest-named files two directories up.
 // Packed courts and the landscape sectors use embedded, private images.
 const maps=imageLeases(/^\.\.\/\.\.\/textures\/shared\/[a-f0-9]{64}\.jpg$/);
-export const courtLoads=new ImageLoads(/(^|\/)models\/places(?:-low)?\/[\w-]+\.glb(?:\?.*)?$/,releaseCourtImages);
+export const courtLoads=new ImageLoads(/(^|\/)models\/(?:places(?:-low)?(?:\/fast)?|sunwen-fast)\/[\w-]+\.glb(?:\?.*)?$/,releaseCourtImages);
 
 // Only private ImageBitmap decodes, never global Three cache hits, HTML
 // images, shared wardrobe sources or textures later added by the scene.

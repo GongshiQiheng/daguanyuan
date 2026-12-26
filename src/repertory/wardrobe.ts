@@ -1,5 +1,5 @@
 import type {Repertory,RepertoryScene} from './data';
-import {stagePlan} from './director';
+import {stagePlan} from './stagePlan';
 import {costume} from './staging';
 
 // Only the display names are authored here. The filtered scenes determine

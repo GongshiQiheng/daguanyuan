@@ -5,20 +5,30 @@ import {useGarden} from '../state/store';
 import type {Performance} from './director';
 import type {ReadingPath} from './readingPath';
 import type {ShotAddress} from './address';
-import {placementFor} from '../scene/sitePlacements';
-import {closeReplay} from './navigation';
+import {placementFor,type Placement} from '../scene/sitePlacements';
+import type {ScenePlace,Vec3} from '../data/types';
+import {closeReplay,revisit} from './navigation';
 
-export type SiteShot=typeof entries.shots[number];
-export const siteShots=entries.shots;
+// These ephemeral instructions belong to the live programme only. A public
+// quotation, save and deep link always use the unmodified siteShots list.
+export type SiteShot=typeof entries.shots[number]&{
+  fiction?:{optionId:string;after:string;blocking?:Placement;
+    camera?:(place:ScenePlace,shot:SiteShot,width:number,height:number,phase:number,placement:Placement)=>
+      {position:Vec3;target:Vec3;vertical:number}};
+};
+export const siteShots:SiteShot[]=entries.shots;
 export const siteTitles:Readonly<Record<string,string>>=entries.programs;
 export const shotKey=(shot:ShotAddress)=>shot.sceneId+'/'+shot.beatId;
 export type ReadingStop=ShotAddress & {title:string;placeId:string;chapter:number;offset:number;index:number;side?:'inner'|'outer';path?:ReadingPath};
 type Garden=ReturnType<typeof useGarden.getState>;
 export type SiteSession={
+  serial:number;
   shot:SiteShot;
   origin:Pick<Garden,'timeOfDay'|'season'|'indexOpen'|'panelOpen'|'daily'|'hotspotId'|'cutaway'|'closeView'>;
   offset:number;
   paused:boolean;
+  /** Set only by the garden reading route, never by free play. */
+  volume?:string;
 };
 export type SiteCast={
   shot:SiteShot;score:Performance;phase:RefObject<number>;still:boolean;playing:boolean;
@@ -39,6 +49,7 @@ export function courtSeconds({phase,score}:Pick<SiteCast,'phase'|'score'>){
 type Graphics='ready'|'lost'|'unavailable';
 type State={session?:SiteSession;cast?:SiteCast;stop?:ReadingStop;center:number;canvas:{status:Graphics}};
 export const useCourt=create<State>(()=>({center:0,canvas:{status:'ready'}}));
+let serial=0;
 /** The session remembers its entry frame. Only the clock advances the active shot. */
 export const liveShot=(s:State)=>s.session&&(s.cast?.shot??s.session.shot);
 export function courtGraphics(graphics:Graphics){
@@ -73,11 +84,11 @@ export function nextAtSite(shot:ShotAddress&{placeId:string},limit:number|null){
 // day, cutaway state or the page that brought the reader into the garden.
 export function continueCourt(from:SiteSession){
   const {session,cast}=useCourt.getState(),garden=useGarden.getState();
-  if(!cast||session!==from||garden.selectedPlaceId!==session.shot.placeId||
+  if(!cast||cast.shot.fiction||session!==from||garden.selectedPlaceId!==session.shot.placeId||
      garden.tourState.status!=='idle'||cast.shot.sceneId!==session.shot.sceneId)return;
   const shot=nextAtSite(cast.shot,garden.spoilerLimit);
   if(!shot)return;
-  useCourt.setState({session:{shot,origin:session.origin,offset:0,paused:false},cast:undefined,center:0});
+  useCourt.setState({session:{serial:++serial,shot,origin:session.origin,offset:0,paused:false},cast:undefined,center:0});
   const {season,night}=placementFor(shot);
   useGarden.setState({timeOfDay:night?'night':'day',season});
 }
@@ -95,7 +106,7 @@ export function rememberPage(stop:ReadingStop){
 // behind it. Reuse the cast and the user's orbit for an exact match.
 export function resumeCourt(shot:SiteShot,ms:number) {
   const {session,cast}=useCourt.getState(),g=useGarden.getState();
-  if(!session||!cast||session.shot.sceneId!==shot.sceneId||
+  if(!session||!cast||session.shot.fiction?.optionId!==shot.fiction?.optionId||session.shot.sceneId!==shot.sceneId||
     g.selectedPlaceId!==shot.placeId||
     (g.spoilerLimit!==null&&shot.chapter>g.spoilerLimit))return false;
   cast.seek(ms,shot);
@@ -105,14 +116,21 @@ export function resumeCourt(shot:SiteShot,ms:number) {
 
 // The player borrows the existing garden, never a turn of the simulation.
 // "origin" only holds presentation settings and never goes into a save.
-export function enterCourt(shot:SiteShot,offset?:number) {
+export function enterCourt(shot:SiteShot,offset?:number,volume?:string) {
   const g=useGarden.getState();
   if(g.tourState.status!=='idle'||g.spoilerLimit!==null&&g.spoilerLimit<shot.chapter||
      g.selectedPlaceId!==shot.placeId||useCourt.getState().session)return;
+  if(useCourt.getState().canvas.status==='unavailable'){
+    // Keep the same reviewed passage. A fictional beat is not a public
+    // address, so go back to the choice that introduced it instead.
+    revisit({shot:{sceneId:shot.sceneId,beatId:shot.fiction?.after??shot.beatId},
+      ...(shot.fiction?{choices:true}:{offsetMs:offset})});
+    return;
+  }
   const {season,night}=placementFor(shot);
   const {timeOfDay,season:oldSeason,indexOpen,panelOpen,daily,hotspotId,cutaway,closeView}=g;
   const origin={timeOfDay,season:oldSeason,indexOpen,panelOpen,daily,hotspotId,cutaway,closeView};
-  useCourt.setState({session:{shot,origin,offset:offset??0,paused:offset!==undefined},cast:undefined,center:0});
+  useCourt.setState({session:{serial:++serial,shot,origin,offset:offset??0,paused:offset!==undefined,...(volume?{volume}:{})},cast:undefined,center:0});
   useGarden.setState({timeOfDay:night?'night':'day',season,closeView:true,hotspotId:null,cutaway:false,
     daily:false,indexOpen:false,panelOpen:false,settingsOpen:false,sourcesOpen:false});
   closeReplay();
@@ -121,7 +139,7 @@ export function enterCourt(shot:SiteShot,offset?:number) {
 export function leaveCourt() {
   const {session,cast,stop}=useCourt.getState();
   if(!session)return;
-  if(stop&&cast&&stop.sceneId===cast.shot.sceneId&&!stop.side){
+  if(stop&&cast&&!cast.shot.fiction&&stop.sceneId===cast.shot.sceneId&&!stop.side){
     const offset=cast.phase.current>=1?0:Math.round(cast.phase.current*cast.score.beat.durationMs);
     const index=cast.score.scene.beats.findIndex(b=>b.id===cast.shot.beatId);
     if(index>=0)rememberPage({...stop,beatId:cast.shot.beatId,offset,index});

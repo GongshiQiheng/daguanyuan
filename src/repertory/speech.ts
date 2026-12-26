@@ -19,6 +19,7 @@ const turns:Record<string,readonly Turn[]>={
   'original80.007.forgotten/confirm':[['zhouruijia',.17,.662],['jinchuan',.72,.882]],
   'original80.014.revisit/moment':[['caiming',.03,.36],['wangxifeng',.39,.695]],
   'original80.016.revisit/moment':[['xiashouzhong',.153,.541]],
+  'original80.017.naming-path/moment':[['baoyu',.342,.53],['baoyu',.557,.83]],
   'original80.026.closed-door/call-1':[['daiyu',.152,.448],['qingwen',.481,.953]],
   'original80.026.closed-door/call-2':[['daiyu',.086,.749]],
   'original80.026.closed-door/reply-2':[['qingwen',.04,.75]],
@@ -95,10 +96,12 @@ const turns:Record<string,readonly Turn[]>={
 
 const silent={voice:0,gesture:0,release:0};
 
+export const speechTurns=(p:Performance)=>turns[p.side?p.scene.id+'/'+p.beat.id:p.id];
+
 /** Evaluate directly at the requested instant. No previous speaker state:
  * seeking and switching cameras must never leave the last mouth open. */
 export function speechAt(p:Performance,a:RepertoryActor,t:number){
-  const lines=turns[p.side?p.scene.id+'/'+p.beat.id:p.id];
+  const lines=speechTurns(p);
   if(lines){
     for(const [actor,start,end] of lines){
       if(actor!==a.id||t<=start||t>=end)continue;

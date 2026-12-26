@@ -1,0 +1,579 @@
+{
+  "date": "2026-12-26",
+  "scope": "升级过程中的分项浏览器检查，手机尺寸为 Chromium 视口模拟。含剧透。",
+  "volumesBothSizes": [
+    {
+      "volume": "begonia",
+      "scenes": [
+        "original80.037.poetry-club/judge",
+        "original80.037.plan-chrysanthemum/moment",
+        "original80.038.crab-feast/moment",
+        "original80.038.chrysanthemum/moment"
+      ]
+    },
+    {
+      "volume": "embers",
+      "scenes": [
+        "cheng120.097.revisit/remains",
+        "cheng120.098.revisit/moment",
+        "cheng120.098.last-words/moment",
+        "cheng120.108.revisit/moment",
+        "cheng120.112.revisit/moment"
+      ]
+    },
+    {
+      "volume": "flowers",
+      "scenes": [
+        "original80.059.revisit/moment",
+        "original80.063.flower-lots/return",
+        "original80.064.revisit/moment",
+        "original80.070.peach-club/moment"
+      ]
+    },
+    {
+      "volume": "guest",
+      "scenes": [
+        "original80.040.tower/hand",
+        "original80.040.visit-bamboo/name",
+        "original80.040.window-gauze/gauze",
+        "original80.040.granny-banquet/explain",
+        "original80.040.plain-room/moment",
+        "original80.041.revisit/moment",
+        "original80.041.granny-sleep/moment"
+      ]
+    },
+    {
+      "volume": "inscription",
+      "scenes": [
+        "original80.017.naming-path/moment",
+        "original80.018.guide/lights"
+      ]
+    },
+    {
+      "volume": "linen",
+      "scenes": [
+        "original80.034.railing/moment",
+        "original80.034.revisit/inscribe"
+      ]
+    },
+    {
+      "volume": "moon",
+      "scenes": [
+        "original80.075.round/sprig",
+        "original80.076.flute/tears",
+        "original80.076.moon-poem/verse",
+        "original80.076.miaoyu-arrives/invite",
+        "original80.076.tea/pass"
+      ]
+    },
+    {
+      "volume": "poet",
+      "scenes": [
+        "original80.048.learn-poetry/review",
+        "original80.048.rhyme/mishear",
+        "original80.048.picture/tease"
+      ]
+    },
+    {
+      "volume": "search",
+      "scenes": [
+        "original80.074.search-chest/empty",
+        "original80.074.search-bamboo/search",
+        "original80.077.expulsion/moment"
+      ]
+    },
+    {
+      "volume": "snow",
+      "scenes": [
+        "original80.049.snow-gathering/moment",
+        "original80.049.revisit/moment",
+        "original80.050.snow-poem/continue",
+        "original80.050.quick-verse/moment",
+        "original80.050.plum/moment",
+        "original80.050.brazier/moment",
+        "original80.050.urge/enter"
+      ]
+    },
+    {
+      "volume": "strings",
+      "scenes": [
+        "cheng120.086.revisit/moment",
+        "cheng120.087.revisit/moment",
+        "cheng120.091.revisit/moment",
+        "cheng120.092.school-leave/joy",
+        "cheng120.094.revisit/moment"
+      ]
+    },
+    {
+      "volume": "threshold",
+      "scenes": [
+        "original80.026.closed-door/laughter",
+        "original80.027.farewell/part",
+        "original80.027.butterflies/believe",
+        "original80.027.visitors/moment"
+      ]
+    }
+  ],
+  "bothViewsBothSizes": [
+    {
+      "scene": "original80.018.guide",
+      "resume": "lights",
+      "alternate": [
+        "if-old-lesson",
+        "if-old-quiz",
+        "if-old-return",
+        "if-lamplight",
+        "if-lamp-sister",
+        "if-lamp-side"
+      ]
+    },
+    {
+      "scene": "original80.026.closed-door",
+      "resume": "reply-2",
+      "alternate": [
+        "if-voice",
+        "if-stay",
+        "if-own",
+        "if-listen",
+        "if-unbolt",
+        "if-face"
+      ]
+    },
+    {
+      "scene": "original80.027.butterflies",
+      "resume": "open",
+      "alternate": [
+        "if-hail",
+        "if-peek",
+        "if-leave",
+        "if-back",
+        "if-wonder",
+        "if-pause"
+      ]
+    },
+    {
+      "scene": "original80.034.revisit",
+      "resume": "inscribe",
+      "alternate": [
+        "if-message-ask",
+        "if-message-care",
+        "if-message-last",
+        "if-linen-correct",
+        "if-linen-pick",
+        "if-linen-new"
+      ]
+    },
+    {
+      "scene": "original80.037.poetry-club",
+      "resume": "first-drafts",
+      "alternate": [
+        "if-rhyme-loan",
+        "if-rhyme-end",
+        "if-rhyme-find",
+        "if-quatrain",
+        "if-quatrain-law",
+        "if-quatrain-pay"
+      ]
+    },
+    {
+      "scene": "original80.040.granny-banquet",
+      "resume": "pause",
+      "alternate": [
+        "if-hire-help",
+        "if-hire-who",
+        "if-hire-pair",
+        "if-feast-light",
+        "if-feast-promise",
+        "if-feast-host"
+      ]
+    },
+    {
+      "scene": "original80.048.rhyme",
+      "resume": "mishear",
+      "alternate": [
+        "if-ask",
+        "if-rest",
+        "if-breathe",
+        "if-rhyme",
+        "if-search",
+        "if-verse"
+      ]
+    },
+    {
+      "scene": "original80.050.snow-poem",
+      "resume": "continue",
+      "alternate": [
+        "if-wind-home",
+        "if-wind-open",
+        "if-wind-stay",
+        "if-wind-erase",
+        "if-wind-credit",
+        "if-wind-large"
+      ]
+    },
+    {
+      "scene": "original80.063.flower-lots",
+      "resume": "return",
+      "alternate": [
+        "if-lot-person",
+        "if-lot-puzzle",
+        "if-lot-beholder",
+        "if-lot-omit",
+        "if-lot-blurt",
+        "if-lot-hush"
+      ]
+    },
+    {
+      "scene": "original80.074.search-bamboo",
+      "resume": "search",
+      "alternate": [
+        "if-search-noise",
+        "if-search-answer",
+        "if-search-witness",
+        "if-search-count",
+        "if-search-surety",
+        "if-search-order"
+      ]
+    },
+    {
+      "scene": "original80.076.tea",
+      "resume": "write",
+      "alternate": [
+        "if-moon-ink",
+        "if-moon-round",
+        "if-moon-blank",
+        "if-tea-ask",
+        "if-tea-hear",
+        "if-tea-host"
+      ]
+    }
+  ],
+  "walks": [
+    {
+      "id": "daguanyuan_gate",
+      "pts": 12,
+      "metres": 26.752,
+      "sampledCm": [
+        0,
+        1391,
+        2675
+      ]
+    },
+    {
+      "id": "qujingtongyou",
+      "pts": 12,
+      "metres": 21.825,
+      "sampledCm": [
+        0,
+        1135,
+        2182
+      ]
+    },
+    {
+      "id": "daguanlou",
+      "pts": 9,
+      "metres": 24.677,
+      "sampledCm": [
+        0,
+        1283,
+        2468
+      ]
+    },
+    {
+      "id": "longcuian",
+      "pts": 9,
+      "metres": 19.432,
+      "sampledCm": [
+        0,
+        1010,
+        1943
+      ]
+    },
+    {
+      "id": "xiaoxiangguan",
+      "pts": 10,
+      "metres": 21.819,
+      "sampledCm": [
+        0,
+        1135,
+        2182
+      ]
+    },
+    {
+      "id": "yihongyuan",
+      "pts": 12,
+      "metres": 29.848,
+      "sampledCm": [
+        0,
+        1552,
+        2985
+      ]
+    },
+    {
+      "id": "qiushuangzhai",
+      "pts": 9,
+      "metres": 21.207,
+      "sampledCm": [
+        0,
+        1103,
+        2121
+      ]
+    },
+    {
+      "id": "hengwuyuan",
+      "pts": 10,
+      "metres": 19.152,
+      "sampledCm": [
+        0,
+        996,
+        1915
+      ]
+    },
+    {
+      "id": "daoxiangcun",
+      "pts": 8,
+      "metres": 18.059,
+      "sampledCm": [
+        0,
+        939,
+        1806
+      ]
+    },
+    {
+      "id": "nuanxiangwu",
+      "pts": 8,
+      "metres": 19.048,
+      "sampledCm": [
+        0,
+        991,
+        1905
+      ]
+    },
+    {
+      "id": "aojingxiguan",
+      "pts": 9,
+      "metres": 19.382,
+      "sampledCm": [
+        0,
+        1008,
+        1938
+      ]
+    },
+    {
+      "id": "tubishanzhuang",
+      "pts": 12,
+      "metres": 29.389,
+      "sampledCm": [
+        0,
+        1528,
+        2939
+      ]
+    },
+    {
+      "id": "ouxiangxie",
+      "pts": 12,
+      "metres": 30.735,
+      "sampledCm": [
+        0,
+        1598,
+        3073
+      ]
+    },
+    {
+      "id": "dicuiting",
+      "pts": 8,
+      "metres": 17.245,
+      "sampledCm": [
+        0,
+        896,
+        1724
+      ]
+    },
+    {
+      "id": "luxuean",
+      "pts": 10,
+      "metres": 21.502,
+      "sampledCm": [
+        0,
+        1118,
+        2150
+      ]
+    }
+  ],
+  "layouts": {
+    "home": [
+      "320×568",
+      "360×600",
+      "375×667",
+      "390×844",
+      "430×932",
+      "510×440",
+      "568×320",
+      "600×690",
+      "645×714",
+      "667×375",
+      "768×1024",
+      "812×375",
+      "900×414",
+      "920×568",
+      "974×640",
+      "975×650",
+      "1024×768",
+      "1081×690",
+      "1200×694",
+      "1320×720",
+      "1321×720",
+      "1458×820",
+      "1920×1080"
+    ],
+    "paper": [
+      "320×568",
+      "360×600",
+      "375×667",
+      "390×844",
+      "430×932",
+      "510×440",
+      "568×320",
+      "600×690",
+      "645×714",
+      "667×375",
+      "768×1024",
+      "812×375",
+      "900×414",
+      "920×568",
+      "974×640",
+      "975×650",
+      "1024×768",
+      "1081×690",
+      "1200×694",
+      "1320×720",
+      "1321×720",
+      "1458×820",
+      "1920×1080"
+    ],
+    "walking": [
+      "320×568",
+      "360×600",
+      "375×667",
+      "390×844",
+      "430×932",
+      "510×440",
+      "568×320",
+      "600×690",
+      "645×714",
+      "667×375",
+      "768×1024",
+      "812×375",
+      "900×414",
+      "920×568",
+      "974×640",
+      "975×650",
+      "1024×768",
+      "1081×690",
+      "1200×694",
+      "1320×720",
+      "1321×720",
+      "1458×820",
+      "1920×1080"
+    ],
+    "detail": [
+      "320×568",
+      "360×600",
+      "375×667",
+      "390×844",
+      "430×932",
+      "390×315",
+      "480×320",
+      "510×440",
+      "525×350",
+      "580×360",
+      "568×320",
+      "600×690",
+      "645×714",
+      "667×375",
+      "768×1024",
+      "812×375",
+      "900×414",
+      "920×568",
+      "974×640",
+      "975×650",
+      "1024×768",
+      "1081×690",
+      "1200×694",
+      "1320×720",
+      "1321×720",
+      "1458×820",
+      "1920×1080"
+    ],
+    "reopen": [
+      "320×568",
+      "360×600",
+      "375×667",
+      "390×844",
+      "430×932",
+      "390×315",
+      "480×320",
+      "510×440",
+      "525×350",
+      "580×360",
+      "568×320",
+      "600×690",
+      "645×714",
+      "667×375",
+      "768×1024",
+      "812×375",
+      "900×414",
+      "920×568",
+      "974×640",
+      "975×650",
+      "1024×768",
+      "1081×690",
+      "1200×694",
+      "1320×720",
+      "1321×720",
+      "1458×820",
+      "1920×1080"
+    ],
+    "atlas": [
+      "320×568",
+      "360×600",
+      "375×667",
+      "390×844",
+      "430×932",
+      "430×320",
+      "454×387",
+      "480×320",
+      "500×320",
+      "601×320",
+      "485×400",
+      "500×480",
+      "510×440",
+      "568×320",
+      "600×405",
+      "600×690",
+      "645×514",
+      "667×375",
+      "668×546",
+      "680×600",
+      "680×500",
+      "681×456",
+      "768×1024",
+      "681×320",
+      "812×375",
+      "844×390",
+      "932×430",
+      "1024×420",
+      "1140×506",
+      "920×568",
+      "974×640",
+      "975×650",
+      "1024×768",
+      "1081×690",
+      "1200×694",
+      "1320×720",
+      "1321×720",
+      "1458×820",
+      "1920×1080"
+    ]
+  }
+}

@@ -31,7 +31,7 @@
     {"sceneId":"original80.018.guide","beatId":"lead","chapter":18,"placeId":"daguanyuan_gate","label":"宝玉导引"},
     {"sceneId":"original80.018.guide","beatId":"lights","chapter":18,"placeId":"daguanyuan_gate","label":"灯光火树"},
     {"sceneId":"original80.026.closed-door","beatId":"call-1","chapter":26,"placeId":"yihongyuan","label":"黛玉叩门"},
-    {"sceneId":"original80.026.closed-door","beatId":"call-2","chapter":26,"placeId":"yihongyuan","label":"晴雯隔门应声"},
+    {"sceneId":"original80.026.closed-door","beatId":"call-2","chapter":26,"placeId":"yihongyuan","label":"晴雯隔门听唤"},
     {"sceneId":"original80.026.closed-door","beatId":"reply-2","chapter":26,"placeId":"yihongyuan","label":"黛玉收手"},
     {"sceneId":"original80.026.closed-door","beatId":"laughter","chapter":26,"placeId":"yihongyuan","label":"笑声传到门外"},
     {"sceneId":"original80.027.farewell","beatId":"part","chapter":27,"placeId":"yihongyuan","label":"门开之后"},

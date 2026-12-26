@@ -366,3 +366,10 @@ dialog.replay[open]{display:flex;flex-direction:column}
 .replay .passage-link{scroll-margin-block:74px}
 @media(max-width:760px){.replay .text-mode{top:-9px}.replay .text-mode span{font-size:11px}}
 @media(max-height:620px) and (max-width:760px){.replay .text-mode{position:static}}
+
+.replay .choice-place{display:flex;width:fit-content;border:1px solid #86694564;margin:12px 0 10px;border-radius:3px;overflow:hidden}
+.replay .choice-place>button{display:block;min-height:37px;font-size:14px;padding:4px 17px;background:transparent;color:#36534d;border:0;width:auto;margin:0;white-space:nowrap}
+.replay .choice-place>button[aria-pressed=true]{background:#274d48;color:#fff2d3}
+.replay .choice-place>button:focus-visible{outline-offset:-3px}
+.replay .stage-topline button.fiction-label:hover{background:#9c4530}
+@media(max-width:620px){.replay .choice-place{margin:5px 0 8px}.replay .choice-place>button{min-height:36px;padding:4px 14px}}

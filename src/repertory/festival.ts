@@ -11,6 +11,7 @@ export const feastZ=.438;
 // Keep a whole half of the table vacant. The family changes between
 // chapters, but the spectator can still recognise the same three places.
 export function festivalMark(p:Performance,a:RepertoryActor,t:number){
+  if(p.beat.id.startsWith('if-'))return;
   const id=p.scene.id,b=p.beat.id;
   if(id===lanternGate){
     const lead=a.id==='baoyu';
@@ -80,6 +81,7 @@ export function festivalView(b:string,t:number,phone:number,inside=false){
 }
 
 export function festivalFrame(p:Performance,t:number,lens:Lens,aspect:number){
+  if(p.beat.id.startsWith('if-'))return;
   if(lens==='portrait')return;
   if(p.scene.id!==lanternGate&&!moonFeast(p.scene.id))return;
   const phone=1-ease(aspect,.48,1.28);
