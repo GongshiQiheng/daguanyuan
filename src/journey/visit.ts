@@ -1,7 +1,7 @@
 import {create} from 'zustand';
 import {beginWalk,useRamble} from './ramble';
 import {useGarden} from '../state/store';
-import {enterCourt,leaveCourt,useCourt,type SiteShot} from '../repertory/court';
+import {enterCourt,leaveCourt,siteShots,useCourt,type SiteShot} from '../repertory/court';
 import {useSimulation} from '../simulation/store';
 import {closeReplay,useReplay} from '../repertory/navigation';
 import {parseShot} from '../repertory/address';
@@ -12,7 +12,7 @@ function read():Ledger{
   try {return decodeLedger(localStorage.getItem(ledgerKey));}
   catch{return {solved:[]};}
 }
-type Shelf={ledger:Ledger;guessFirst?:boolean;temporary:boolean;opened?:string;tab:'volumes'|'map'|'album';finished?:string;clean:boolean};
+type Shelf={ledger:Ledger;guessFirst?:boolean;temporary:boolean;opened?:string;mapPlace?:string;tab:'volumes'|'map'|'album';finished?:string;clean:boolean};
 export const useVisit=create<Shelf>(()=>({ledger:read(),temporary:false,tab:'volumes',clean:false}));
 
 export function record(step:Station,solved=false) {
@@ -23,13 +23,13 @@ export function record(step:Station,solved=false) {
   useVisit.setState({ledger,temporary});
 }
 
-export function showBook(volume?:Volume,tab:Shelf['tab']='volumes',after=false) {
+export function showBook(volume?:Volume,tab:Shelf['tab']='volumes',after=false,mapPlace?:string) {
   const {selectedPlaceId,spoilerLimit}=useGarden.getState();
   const allowed=volume&&visible(volume.steps[0],spoilerLimit);
   const choice=allowed?volume:openingVolume(useVisit.getState().ledger,spoilerLimit,selectedPlaceId);
-  useVisit.setState({opened:choice?.id??'map',tab:choice?tab:'map',finished:allowed&&after?volume.id:undefined,clean:false});
+  useVisit.setState({opened:choice?.id??'map',mapPlace,tab:choice?tab:'map',finished:allowed&&after?volume.id:undefined,clean:false});
 }
-export function closeBook(){useVisit.setState({opened:undefined,finished:undefined});}
+export function closeBook(){useVisit.setState({opened:undefined,mapPlace:undefined,finished:undefined});}
 
 function prepare(){
   if(useCourt.getState().session)leaveCourt();
@@ -77,9 +77,11 @@ export function routePosition(id?:string){
   return {volume,step,index:volume.steps.indexOf(step)};
 }
 
-function bookLink(fragment:string,limit:number|null):{volume?:Volume;tab:Shelf['tab']}|undefined{
+function bookLink(fragment:string,limit:number|null):{volume?:Volume;mapPlace?:string;tab:Shelf['tab']}|undefined{
   if(fragment==='#entry-map')return {tab:'map'};
   if(fragment==='#entry-book')return {tab:'volumes'};
+  const mapPlace=fragment.match(/^#atlas=([a-z_]+)$/)?.[1];
+  if(mapPlace&&siteShots.some(s=>s.placeId===mapPlace))return {tab:'map',mapPlace};
   const hit=fragment.match(/^#journey=([a-z-]+)$/);
   const v=hit&&volumes.find(x=>x.id===hit[1]);
   if(v&&visible(v.steps[0],limit))return {volume:v,tab:'volumes'};
@@ -90,7 +92,7 @@ export function openRouteFragment(fragment:string){
   if(!request)return false;
   // The static title screen should never replace a live session.
   if(!request.volume&&(useReplay.getState().request||useCourt.getState().session||useSimulation.getState().open))return false;
-  showBook(request.volume,request.tab);
+  showBook(request.volume,request.tab,false,request.mapPlace);
   return true;
 }
 

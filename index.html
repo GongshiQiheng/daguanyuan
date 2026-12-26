@@ -27,21 +27,77 @@
       font-size:17px;letter-spacing:.08em;text-decoration:none;border-radius:3px;border:1px solid #d9bb7d9c;background:#102728bb}
     .paths svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
     .paths a:hover{background:#153d3d;border-color:#f6da9f}
-    .paths a:target{color:#442813;background:#f4d396;box-shadow:inset 0 0 0 3px #f4d396,inset 0 0 0 4px #8e5e25aa}
+    .paths a:target,.entry:has(.first-book :target) #entry-book,.entry:has(.first-map :target) #entry-map{color:#442813;background:#f4d396;box-shadow:inset 0 0 0 3px #f4d396,inset 0 0 0 4px #8e5e25aa}
     .entry .paths:has(a:target)~p span,.entry .paths a:target svg{display:none}
     .entry .paths a:target::before{content:"✓"}
-    .entry .paths:has(#entry-book:target)~p:has(span)::before{content:"已选卷册，正在翻开书页…"}
-    .entry .paths:has(#entry-map:target)~p:has(span)::before{content:"已选园图，正在铺开画卷…"}
+    .entry .paths:has(#entry-book:target)~p:has(span)::before{content:"可先选一卷，正在翻开书页…"}
+    .entry .paths:has(#entry-map:target)~p:has(span)::before{content:"可先点选一处，正在铺开园图…"}
+    .first-pages:has(:target)~p span{display:none}
+    .first-pages:has(.first-book :target)~p:has(span)::before{content:"已选此卷，正在翻开书页…"}
+    .first-pages:has(.first-map :target)~p:has(span)::before{content:"已选此景，正在铺开园图…"}
+    .first-pages>div{display:none}
+    .entry:has(#entry-book:target,.first-book :target) .first-book{display:grid}
+    .entry:has(#entry-map:target,.first-map :target) .first-map{display:block}
+    .first-pages a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+      color:#352e23;background:#f7e9c9;text-decoration:none;text-shadow:none;line-height:1.2;white-space:nowrap}
+    .first-pages a:hover,.first-pages a:focus-visible{background:#fffae3;box-shadow:0 0 0 2px #dc9d56}
+    .first-pages a:target{background:#943522;color:#fff6d5;box-shadow:0 0 0 2px #fff1c3,0 0 0 4px #90301c;z-index:1}
+    .first-map{position:relative;filter:drop-shadow(0 6px 18px #06181840);width:min(510px,95vw,calc(100dvh - 235px));aspect-ratio:1;margin:auto;min-width:256px}
+    .first-map svg{display:block;width:100%;height:100%;clip-path:circle(49%)}
+    .first-map a{position:absolute;transform:translate(-50%,-50%);font-size:clamp(12px,3.5vw,16px);
+      min-height:min(42px,11%);border:1px solid #957c54;border-radius:3px;padding:0 .46em}
+    .first-book{background-image:linear-gradient(90deg,transparent 46%,#96683518 49%,#76562560 50%,#fff3d6 51%,transparent 54%);grid-template-columns:repeat(2,1fr);gap:6px 12px;padding:12px 15px;width:min(91vw,464px);
+      box-sizing:border-box;margin:auto;background-color:#f7e9c9;box-shadow:0 0 0 3px #e4c993,inset 0 0 0 1px #73532c}
+    .first-book a:where(:not(:target,:hover,:focus-visible)){background:transparent}
+    .first-book a{border-bottom:1px solid #b3915f80;font-size:clamp(14px,3.4vw,17px);padding:0 5px;gap:.48em;
+      justify-content:start;min-height:clamp(44px,7.8vh,65px)}
+    .first-book small{color:#923e2a;font-size:.78em;min-width:3em}
+    .first-book :target small{color:inherit}
     .entry .paths~p{margin-top:8px;color:#f5e7c8}
     .entry .paths~nav a{font-size:13px;letter-spacing:.03em}
     .entry>div>small{font-size:13px;letter-spacing:.38em;color:#edd5a6}
     @media(max-height:735px){.entry>div{padding-top:9vh}}
     @media(max-height:520px){.entry>div{padding-top:4vh}.entry p{margin:.4em 0}.entry>div>small{display:none}.entry h1{font-size:34px}.entry .paths{margin-top:6px}}
-    @media(max-height:670px){.entry a,.entry p{text-shadow:0 1px 5px #071e23,0 0 11px #071e23}.entry .paths a{text-shadow:none}}
+    @media(max-height:670px){.entry a,.entry p{text-shadow:0 1px 5px #071e23,0 0 11px #071e23}.entry .paths a,.entry .first-pages a{text-shadow:none}}
     @media(max-height:520px) and (min-width:490px){
       .entry{overflow-x:hidden;display:grid;align-items:safe center;background:linear-gradient(#132f34,#245151 56%,#132f34)}
       .entry-sky{left:23%;mask-image:linear-gradient(to right,transparent,#000 39%)}
       .entry>div{box-sizing:border-box;padding:16px 0;width:57vw;min-width:294px}
+    }
+    .entry:has(:target)>div{padding:clamp(11px,calc(20dvh - 123px),65px) 0 0;box-sizing:border-box}
+    .entry:has(:target)>div>small{display:none}
+    .entry:has(:target) .paths{margin:4px auto 13px}
+    .entry:has(:target) h1{font-size:34px}
+    .entry:has(:target) p{font-size:14px;margin:10px 0 0;text-shadow:0 1px 4px #05181a}
+    .entry:has(:target)>div>nav:last-of-type{background:#12282799;margin:auto;width:fit-content;padding:0 14px;border-radius:3px}
+    .entry:has(:target) p:after{margin:6px auto 1px}
+    @media(max-width:400px){
+      .first-book{padding:8px;gap:5px 6px;width:95vw}
+      .first-book a{padding:0 2px;gap:.3em;font-size:clamp(13px,3.8vw,15px)}
+    }
+    @media(max-width:340px),(max-height:495px){
+      .first-map a{padding:0 3px;font-size:12px}
+    }
+    @media(min-width:860px),(min-width:490px) and (max-height:616px){
+      .entry:has(:target)>div{width:100%;max-width:1150px;margin:auto;display:grid;align-content:safe center;min-height:100%;
+        grid-template-columns:44% 56%;grid-template-rows:1fr auto auto 1fr;align-items:center;padding:6px 0 7vh}
+      .entry:has(:target)>div>*{grid-column:1}
+      .entry:has(:target) .first-pages{grid-column:2;grid-row:1/5}
+      .entry:has(:target) h1{align-self:end;font-size:clamp(30px,4vw,58px)}
+      .entry:has(:target) .paths{margin:20px auto 0;align-self:end}
+      .entry:has(:target) p,.entry:has(:target)>div>nav:last-of-type{align-self:start;margin:12px auto 0}
+      .first-map{width:min(51vw,85dvh,554px)}
+      .first-book{width:min(51vw,532px)}
+    }
+    @media(min-width:490px) and (max-height:616px){
+      .entry:has(:target)>div{grid-template-columns:46% 54%;padding:7px 0}
+      .entry:has(:target) .paths{gap:5px}
+      .entry:has(:target) .paths a{width:min(116px,21.6vw);font-size:15px;gap:4px}
+      .entry:has(:target)>div>nav:last-of-type{gap:14px;padding:0 5px}
+      .entry:has(:target) p{font-size:13px}
+      .first-book{gap:3px 6px;padding:6px}
+      .first-book a{min-height:clamp(36px,13.5vh,60px);font-size:clamp(12px,2.2vw,16px);gap:.32em;padding:0 2px}
+      .first-map a{padding:0 3px;font-size:clamp(12px,2.1vw,14px)}
     }
     @media(prefers-reduced-motion:no-preference){.entry p[role=status]:after{animation:welcome-glow 2s ease-in-out infinite alternate}@keyframes welcome-glow{from{opacity:.44;transform:scaleX(.63)}to{opacity:1}}}
   </style>
@@ -95,9 +151,10 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5L8 3L16 6L22 4V19L16 21L8 18L2 20ZM8 3V18M16 6V21"/></svg>展开园图
       </a>
     </nav>
+    <section class="first-pages"></section>
     <p role="status"><span>正在展开园林与书页…</span></p>
     <nav aria-label="入园方式"><a href="./reading.html">打开轻量阅读</a><a href="./?refresh=1">重新载入园景</a></nav>
-    <noscript><style>.entry .paths,.entry p[role=status]{display:none}</style><p>当前浏览器未启用脚本，轻量阅读仍可使用。</p></noscript>
+    <noscript><style>.entry .first-pages,.entry .paths,.entry p[role=status]{display:none}</style><p>当前浏览器未启用脚本，轻量阅读仍可使用。</p></noscript>
   </div>
 </main>
 <script type="module" src="/src/main.tsx"></script>

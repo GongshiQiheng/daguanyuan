@@ -38,7 +38,7 @@ function Plate({stops}:{stops:Station[]}){
 
 const tabs=[['volumes','选卷',ScrollText],['map','园图',MapIcon],['album','行笺',Feather]] as const;
 export default function VisitBook(){
-  const {opened,tab,ledger,finished,temporary,guessFirst}=useVisit();
+  const {opened,tab,mapPlace,ledger,finished,temporary,guessFirst}=useVisit();
   const limit=useGarden(s=>s.spoilerLimit),data=useGarden(s=>s.data)!;
   const selected=useGarden(s=>s.selectedPlaceId);
   const paper=useCourt(s=>s.canvas.status==='unavailable');
@@ -48,7 +48,8 @@ export default function VisitBook(){
   const volume=choices.find(v=>v.id===opened)??choices[0];
   const stops=volume?visibleSteps(volume,limit):[],start=volume&&bookmark(volume,ledger,limit);
   const here=useRef<HTMLDialogElement>(null),spot=useRef<HTMLElement>(null);
-  const [site,point]=useState(selected??(start?firstAt(start).placeId:data.places[0].id));
+  const site=mapPlace??selected??(start?firstAt(start).placeId:data.places[0].id);
+  const point=(id:string)=>useVisit.setState({mapPlace:id});
   const [page,choose]=useState<string>();
   const place=data.places.find(p=>p.id===site)??data.places[0];
   const found=useSights(s=>s.found.includes(place.id));
@@ -63,8 +64,8 @@ export default function VisitBook(){
   const title=(s:Station)=>data.places.find(p=>p.id===firstAt(s).placeId)?.name;
   const shift=(v:Volume)=>{showBook(v);spot.current?.scrollTo(0,0);};
   const turn=(next:typeof tab)=>{
-    if(next==='map'&&start)point((tab==='album'&&marked)?firstAt(marked).placeId:(selected??firstAt(start).placeId));
-    showBook(volume,next);
+    const last=next==='map'&&tab==='album'&&marked?firstAt(marked).placeId:undefined;
+    showBook(volume,next,false,last);
   };
   const pending=choices.find(v=>v!==volume&&visibleSteps(v,limit).some(s=>!ledger.solved.includes(s.sceneId)));
   useEffect(()=>{

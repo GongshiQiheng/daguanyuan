@@ -1,13 +1,6 @@
 import type {Manifest} from '../data/types';
 import {waterMapPath} from '../data/waterMapPath';
-
-// The map follows the stage layout. Only the labels move to make room for
-// neighbouring buildings. The lake, paths, bridges and anchors keep their coordinates.
-const labels:Record<string,[number,number]>={
-  longcuian:[-124,-131],luxuean:[-59,-101],tubishanzhuang:[14,-134],
-  aojingxiguan:[95,-109],ouxiangxie:[93,-59],qiushuangzhai:[108,43],
-  qujingtongyou:[-29,99],daguanyuan_gate:[3,143],dicuiting:[-23,53],
-};
+import {atlasLabels} from '../data/atlas';
 
 export default function GardenAtlas({manifest:m,here,trace,point,visited}:{
   manifest:Manifest;here:string;trace:Set<string>;visited?:Set<string>;point:(key:string)=>void;
@@ -38,7 +31,7 @@ export default function GardenAtlas({manifest:m,here,trace,point,visited}:{
         })}
       </g>)}
       {m.places.map(({id,position:[x,,y]})=>{
-        const [a,b]=labels[id]??[x,y];
+        const [a,b]=atlasLabels[id]??[x,y];
         return <g key={id} fill={here===id?'#9d3829':'#544c34'}>
           <line x1={x} y1={y} x2={a} y2={b} stroke="currentColor" strokeWidth=".65"/>
           <circle cx={x} cy={y} r="2.4"/>
@@ -47,7 +40,7 @@ export default function GardenAtlas({manifest:m,here,trace,point,visited}:{
       })}
     </svg>
     {m.places.map(({id,name,position:[x,,z]})=>{
-      const [a,b]=labels[id]??[x,z];
+      const [a,b]=atlasLabels[id]??[x,z];
       return <button key={id} style={{left:(50+a/3.36)+'%',top:(50+b/3.36)+'%'}}
         onClick={()=>point(id)} aria-pressed={here===id} data-route={trace.has(id)} data-visited={visited?.has(id)}
         aria-description={visited?.has(id)?'此行已访':undefined}

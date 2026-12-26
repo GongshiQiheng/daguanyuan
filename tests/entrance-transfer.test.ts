@@ -1,3 +1,7 @@
+import {readFileSync} from 'node:fs';
+import {openingPages} from '../scripts/gardenArrival';
+import places from '../data/canon/places.json';
+import type {Manifest} from '../src/data/types';
 import {afterEach,describe,expect,it,vi} from 'vitest';
 import {afterFirstPanel,closeBook,firstPanel,openRouteFragment,showBook,useVisit} from '../src/journey/visit';
 import {closeReplay,revisit,useReplay} from '../src/repertory/navigation';
@@ -25,6 +29,36 @@ describe('first website transfer follows the chosen destination',()=>{
     expect(firstPanel('#revisit=original80.026.closed-door&beat=call-1',null)).toBe('replay');
     expect(useVisit.getState()).toBe(shelf);
     expect(useReplay.getState().request).toBeNull();
+  });
+  it('offers each volume and mapped place before the runtime, with the same destinations',()=>{
+    const manifest=JSON.parse(readFileSync('public/scene-manifest.json','utf8')) as Manifest;
+    const html=openingPages(manifest);
+    const links=[...html.matchAll(/<a id="([^"]+)" href="#\1"/g)].map(hit=>hit[1]);
+    expect(links).toEqual([...volumes.map(v=>'journey='+v.id),...places.map(p=>'atlas='+p.id)]);
+    expect(html).not.toMatch(/<script|\bundefined\b|NaN|https?:/i);
+    expect(Buffer.byteLength(html)).toBeLessThan(8000);
+    for(const {id,name} of places){
+      expect(html).toContain('>'+name+'</a>');
+      expect(firstPanel('#atlas='+id,0)).toBe('book');
+      expect(openRouteFragment('#atlas='+id)).toBe(true);
+      expect(useVisit.getState()).toMatchObject({mapPlace:id,tab:'map'});
+      expect(useVisit.getState().ledger).toBe(shelf.ledger);
+      expect(useGarden.getState()).toBe(garden);
+    }
+    closeBook();
+    expect(useVisit.getState().mapPlace).toBeUndefined();
+    for(const id of ['','unknown','../reading.html','dicuiting&see=1','__proto__','daguanyuan_gate+']){
+      expect(firstPanel('#atlas='+id,null)).toBeUndefined();
+      expect(openRouteFragment('#atlas='+id)).toBe(false);
+    }
+    expect(useVisit.getState().opened).toBeUndefined();
+  });
+  it('clears a destination when switching from the preview to a volume',()=>{
+    openRouteFragment('#atlas=dicuiting');
+    expect(useVisit.getState().mapPlace).toBe('dicuiting');
+    openRouteFragment('#journey=threshold');
+    expect(useVisit.getState().opened).toBe('threshold');
+    expect(useVisit.getState().mapPlace).toBeUndefined();
   });
   it('waits for initial fragment handling and intervening switches between book and replay',async()=>{
     const enter=vi.fn();
