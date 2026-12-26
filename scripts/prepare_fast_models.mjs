@@ -198,4 +198,5 @@ mkdirSync(dirname(report),{recursive:true});
 writeFileSync(report,JSON.stringify({interpretation:'Runtime LOD and sector delivery only. No new literary or architectural evidence.',manifestSha256:hash(readFileSync('public/scene-manifest.json')),brotliQuality:8,initial,models:reports,textures:textureReports},null,2)+'\n');
 
 await import('./prepare_fast_courts.mjs');
+await import('./prepare_courtyard_door.mjs');
 await import('./prepare_overview.mjs');

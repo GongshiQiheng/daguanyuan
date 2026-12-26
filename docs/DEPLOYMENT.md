@@ -14,9 +14,16 @@
 
 18项旧站配置迁入，平台端口引用 `${WEB_PORT}` 改为容器固定3000。应用以UID1000运行，根文件系统只读，限制内存768MiB、CPU 1核，自动重启并检查 `/healthz`。私有癸酉108回正文保留在镜像的服务器目录，公共请求404；公开模型、贴图、三版本目录均由本站提供。
 
+### 2026 年 12 月 27 日 · 两卷入戏
+
+**线上镜像为 `daguanyuan:f5040a5`，可回退到 `daguanyuan:e18c4a8`。** 03:42 仅更新 `garden`。发布目录为 `/srv/daguanyuan/releases/f5040a5`，切换前的配置和画册备份在 `backups/before-f5040a5/`，本机网站目录为 `.deploy/reference-20261226-193055-159352`。
+
+- 2,046 份文件共 229.95 MiB，逐项核对 SHA-256。隔离容器检查 1,045 项公开资源、192 份构建产物、86 份兼容资源、120 回公开与 108 回私有正文。
+- 服务健康，运行环境和画册文件摘要未变。匿名拒绝、授权访问与新画册隔离通过。回环与网关首页匹配。经系统代理与直连各核对 194 份 HTTPS 文件，私有和旧迁移路径均返回 404。[发布核验](../reports/acceptance/garden-thread/release-f5040a5.json) · [入口测速](../reports/acceptance/garden-thread/arrival-f5040a5.json) · [两卷连玩](../reports/acceptance/garden-thread/playback-f5040a5.json)
+
 ### 2026 年 12 月 27 日 · 先行园景与按需加载
 
-**线上镜像为 `daguanyuan:e18c4a8`，回退镜像为 `daguanyuan:2579829`。** 仅更新 garden。发布目录为 `/srv/daguanyuan/releases/e18c4a8`，备份为 `backups/before-e18c4a8/`。下次打包使用 `.deploy/reference-20261226-160603-652990` 作上一版本，目录名为 UTC 时间。
+**当时线上镜像为 `daguanyuan:e18c4a8`，回退镜像为 `daguanyuan:2579829`。** 仅更新 garden。发布目录为 `/srv/daguanyuan/releases/e18c4a8`，备份为 `backups/before-e18c4a8/`。本机网站目录为 `.deploy/reference-20261226-160603-652990`，目录名为 UTC 时间。
 
 - 1,999 个文件共 228.14 MiB，服务器逐个校验 SHA-256。隔离镜像检查 1,045 项公开资源、158 份构建产物、77 份兼容资源以及 120 回公开和 108 回私有正文。入口许可按脚本摘要生成。新增二进制分包随发布提供 Brotli、gzip 和原始响应。
 - 00:08 切换。仅原容器使用的端口对本机开放。服务健康，环境未变，旧镜像可用，临时标签已移除。画册 5 条记录共 10 个文件切换前后摘要一致，匿名拒绝、授权访问及新画册隔离通过。

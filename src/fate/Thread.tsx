@@ -1,6 +1,7 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {useStore} from 'zustand';
 import {ArrowRight,BookOpen,ChevronLeft,CircleHelp,Eye,Feather,FastForward,LocateFixed,Pause,Play,RotateCcw,ScrollText,Volume2,VolumeX} from 'lucide-react';
+import {slowArrival} from '../loading/arrival';
 import {useGarden} from '../state/store';
 import {useCourtPlayback} from '../panels/CourtPerformance';
 import {allowedRepertory,fetchRepertory,formatTime} from '../repertory/reading';
@@ -105,26 +106,35 @@ function Meter({clock,seek}:{clock:Clock;seek:(n:number)=>void}){
     <small>{time}</small>
   </>;
 }
-function Waiting({page,paper,retry,failed,cut}:{page:Progress;paper:()=>void;retry?:()=>void;failed?:boolean;cut?:boolean}){
+function Waiting({page,open,paper,retry,failed,cut}:PageProps&{paper:()=>void;retry?:()=>void;failed?:boolean;cut?:boolean}){
   const [delayed,show]=useState(!!cut);
   useEffect(()=>{
     if(!cut)return;
     const id=setTimeout(()=>show(false),270);
     return ()=>clearTimeout(id);
   },[cut]);
-  const [slow,warn]=useState(false);
+  // A nominal 4G link may still be slow. Offer the lightweight path early
+  // without starting the paper scene or marking it as visited.
+  const [slow,warn]=useState(()=>page.step==='gate'&&!cut&&slowArrival());
   useEffect(()=>{
+    if(slow)return;
     const id=setTimeout(()=>warn(true),2200);
     return ()=>clearTimeout(id);
-  },[]);
+  },[slow]);
   const part=partOf(page);
   if(delayed&&!failed)return null;
   return <div className="thread-wait" role={failed?'alert':'status'}>
     <small>{part.place} · {part.moment}</small><h2>{part.title}</h2>
     <p>{failed?'三维演出暂时中断，故事进度已保留。':part.tip}</p>
-    {failed||slow?<div className="thread-row">
-      {retry&&failed&&<button onClick={retry}>重试三维演出</button>}
-      <button onClick={paper}>改读图文，继续选择</button>
+    {failed||slow?<div className="thread-wait-options">
+      <div className="thread-row">
+        {retry&&failed&&<button onClick={retry}>重试三维演出</button>}
+        {!failed&&belongs(page.step)&&<button data-heart="" onClick={()=>open('voices')}>
+          <Eye size={16}/>{page.observed.includes(page.step)?'重读心声':page.step==='gate'?'先听门里门外的心声':'先听两面心声'}
+        </button>}
+        <button onClick={paper}>改读图文，继续选择</button>
+      </div>
+      {!failed&&<small>三维演出准备中 · 两种玩法进度相通</small>}
     </div>:<i/>}
   </div>;
 }
@@ -180,7 +190,7 @@ function Stage({page,open,script,sound,session,blocked,paper}:PlayProps&{session
     window.addEventListener('keydown',keyboard);
     return ()=>window.removeEventListener('keydown',keyboard);
   });
-  if(!loaded)return <Waiting page={page} paper={paper} cut={at.index>0} failed={!!failed||graphics==='lost'} retry={failed?retry:undefined}/>;
+  if(!loaded)return <Waiting page={page} open={open} paper={paper} cut={at.index>0} failed={!!failed||graphics==='lost'} retry={failed?retry:undefined}/>;
   const done=at.done&&seen;
   const role=p?.step==='winter'?'怡红院 · 依居所推定':page.step==='gate'?'随黛玉来到门前':p?.step==='spring'&&gone(p)?'宝玉 · 园中借景':'此刻你是'+part.role;
   const pin=p?.step==='spring'&&!gone(p)?'gate':p?.step??page.step;
@@ -214,6 +224,33 @@ function Stage({page,open,script,sound,session,blocked,paper}:PlayProps&{session
   </>;
 }
 
+function PaperRing({label,knock}:{label:string;knock:()=>void}){
+  return <button className="thread-knocker" onClick={knock}>
+    <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" fill="none">
+      <defs>
+        <linearGradient id="ring-copper" x1="0" y1="0" x2=".9" y2="1">
+          <stop stopColor="#8e5522"/><stop offset=".3" stopColor="#ffdf89"/>
+          <stop offset=".65" stopColor="#b67932"/><stop offset=".96" stopColor="#ffd992"/>
+        </linearGradient>
+      </defs>
+      <circle cx="48" cy="48" r="46" fill="#723123" stroke="#dbb884"/>
+      <path d="M23 11v74M38 4v88M59 4v88M76 13v70" stroke="#3f1712" strokeOpacity=".6"/>
+      <g stroke="url(#ring-copper)" fill="#59261a">
+        <path d="M48 9l7 7h10v10l7 7-7 7v10H55l-7 7-7-7H31V40l-7-7 7-7V16h10Z" strokeWidth="2"/>
+        <circle cx="48" cy="33" r="14" strokeWidth="3"/>
+        <circle cx="48" cy="33" r="8" fill="url(#ring-copper)"/>
+        <path d="M44 70h8v10h-8z" strokeWidth="2"/>
+      </g>
+      <g className="thread-brass">
+        <circle cx="48" cy="59" r="20" stroke="#41170c" strokeWidth="9"/>
+        <circle cx="48" cy="57" r="20" stroke="url(#ring-copper)" strokeWidth="5"/>
+      </g>
+      <path d="M48 32v9" stroke="#f2ca75" strokeWidth="6" strokeLinecap="round"/>
+    </svg>
+    {label}
+  </button>;
+}
+
 function Paper({page,script,open,back}:PageProps&{script:Scripted;back?:()=>void}){
   const {shots}=script.run,part=partOf(page);
   const {scores,cue,line}=paperTurn(page,script.run);
@@ -229,7 +266,9 @@ function Paper({page,script,open,back}:PageProps&{script:Scripted;back?:()=>void
       <small>图文游玩 / {script.adapted?'另演':'据原著演绎'}{script.passage.scene.certainty==='residency_inference'?' · 依居所推定':script.passage.scene.certainty==='unmodeled'?' · 园中借景':''}</small>
       <h2>{part.title}</h2><p>{part.tip}</p>
       {scores.map(s=><p key={s.id}>{s.beat.text}</p>)}
-      {cue?<div className="thread-paper-action">
+      {cue&&page.step==='gate'?<div className="thread-paper-knock">
+        <p>{line}</p><PaperRing label={cue.label} knock={act}/>
+      </div>:cue?<div className="thread-paper-action">
         <p role="status">{line}</p>
         <div className="thread-row">
           <button className="thread-ink" onClick={act}>{cue.label}<ArrowRight size={15}/></button>
@@ -257,8 +296,8 @@ function Assemble(props:PlayProps&{onPaper:boolean;toggle:()=>void}){
     return ()=>{if(mine?.shot===first&&mine===useCourt.getState().session)leaveCourt()};
   },[first,paused,unavailable,onPaper]);
   if(unavailable||onPaper)return <Paper page={page} script={script} open={open} back={!unavailable?toggle:undefined}/>;
-  if(!session||session.shot!==first)return <Waiting page={page} paper={paper}/>;
-  return <RenderGuard fallback={<Waiting page={page} failed paper={paper}/>}>
+  if(!session||session.shot!==first)return <Waiting page={page} open={open} paper={paper}/>;
+  return <RenderGuard fallback={<Waiting page={page} open={open} failed paper={paper}/>}>
     <Stage {...props} session={session}/>
   </RenderGuard>;
 }
@@ -301,9 +340,9 @@ function Scene({page,book,sound,onPaper,toggle}:{
     </Leaf>}
   </>;
 }
-export default function Thread(){
+export default function Thread({startOnPaper=false}:{startOnPaper?:boolean}){
   const page=useHistoryPage(s=>s.page),warning=useHistoryPage(s=>s.warning);
-  const [paper,setPaper]=useState(false);
+  const [paper,setPaper]=useState(startOnPaper);
   const [book,setBook]=useState<Repertory>();
   const [failed,fail]=useState(false);
   const [attempt,retry]=useState(0);
@@ -319,7 +358,8 @@ export default function Thread(){
     {limit!==null&&chapter(page)>limit?<BeyondLimit page={page} limit={limit}/>:
       allowed?<Scene key={progressKey(page)+'/'+limit} page={page} book={allowed} sound={sound} onPaper={paper} toggle={()=>setPaper(v=>!v)}/>:
       <div className="thread-wait"><Feather size={22}/><h2>一声叩门</h2>
-        {failed?<p role="alert">未能载入剧目。<button onClick={()=>{fail(false);retry(n=>n+1)}}>重试</button></p>:<p role="status">正在翻开故事…</p>}
+        {failed?<p role="alert">未能载入剧目。<button onClick={()=>{fail(false);retry(n=>n+1)}}>重试</button></p>:<p role="status">{paper?'正在翻开图文…':'正在翻开故事…'}</p>}
+        {!failed&&<button data-paper="" onClick={()=>setPaper(v=>!v)}>{paper?'等三维演出':'先玩图文'}</button>}
         <button onClick={closeThread}>返回园林</button>
       </div>}
     {warning&&<div role="alert" className="thread-warning">{warning}</div>}

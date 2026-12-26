@@ -81,7 +81,7 @@ it('refuses any changed GLB or unreviewed hash-named texture before emission',()
   expect(()=>packCourtTextures(process.cwd(),{...index,[map]:invalid})).toThrow(map);
 });
 
-async function install({saving=false,bitmaps=true,cache}:{saving?:boolean;bitmaps?:boolean;cache?:Map<string,Response>}={}){
+async function install({saving=false,bitmaps=true,cache}:{saving?:boolean;bitmaps?:boolean|null;cache?:Map<string,Response>}={}){
   const raw=vi.fn(async(r:Request)=>new Response(payload(pathOf(r))));
   vi.stubGlobal('location',{href:origin});
   vi.stubGlobal('window',{fetch:raw});
@@ -98,10 +98,39 @@ async function install({saving=false,bitmaps=true,cache}:{saving?:boolean;bitmap
   const {registerCourtTextures,setCourtImageMode}=await import('../src/loading/courtTextures');
   d.installAssetDelivery();
   registerCourtTextures(groups);
-  setCourtImageMode(bitmaps);
+  if(bitmaps!==null)setCourtImageMode(bitmaps);
   vi.stubGlobal('fetch',window.fetch);
-  return {raw,...d};
+  return {raw,setCourtImageMode,...d};
 }
+
+it.each(['bitmap','image','depart','save'] as const)('keeps first-court preloading tied to the parser and the visit (%s)',async mode=>{
+  const {raw,prioritizeAsset,setCourtImageMode}=await install({bitmaps:null,saving:mode==='save'});
+  const held=gate();
+  raw.mockImplementation(async r=>{
+    if(pathOf(r)===suite)await held.pending;
+    return new Response(payload(pathOf(r)));
+  });
+  prioritizeAsset(suite);
+  const response=fetch(origin+suite).catch(e=>e);
+  try{
+    await vi.waitFor(()=>expect(raw).toHaveBeenCalledOnce());
+    if(mode==='depart'){
+      prioritizeAsset();
+      await vi.waitFor(()=>expect(raw.mock.calls[0][0].signal.aborted).toBe(true));
+    }
+    setCourtImageMode(mode!=='image');
+    setCourtImageMode(mode!=='image');
+    if(mode==='bitmap'){
+      const expected=groups.filter(g=>g.courts.includes(suite)).map(g=>g.path).sort();
+      await vi.waitFor(()=>expect(raw.mock.calls.slice(1).map(([r])=>pathOf(r)).sort()).toEqual(expected));
+    }
+  }finally{
+    held.release();
+    await response;
+    prioritizeAsset();
+  }
+  if(mode!=='bitmap')expect(raw).toHaveBeenCalledOnce();
+});
 
 it('delivers the actual Yihong Court material graph via 17 binary and single file transfers instead of 40',async()=>{
   const {raw,versionAsset}=await install();

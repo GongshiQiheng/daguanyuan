@@ -82,6 +82,12 @@ export function guidedAction(page:Progress,run:CourtProgram):{prompt?:Prompt;res
 export function paperTurn(page:Progress,run:CourtProgram){
   const late=page.later?.active?page.later:undefined;
   const done=late?.seen??page.seen;
+  // Keep the two viewpoints apart. Opening the page doesn't ring the bell.
+  // Switching back before the knock must still start at the first 3D shot.
+  if(!done&&page.step==='gate'){
+    const cue={label:story.scenes.gate.gesture,skip:'',advance:()=>page};
+    return {scores:[],cue,line:'门外 · 此刻你是'+story.letters.gate[0]};
+  }
   const cue=done?undefined:guidedAction(page,run).prompt;
   if(!cue)return {scores:run.scores};
   let elapsed=0;

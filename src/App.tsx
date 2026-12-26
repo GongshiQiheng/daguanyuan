@@ -58,8 +58,17 @@ const Thread=retryChunk(()=>import('./fate/Thread'));
 function ThreadEntry(){
  const [attempt,retry]=useState(0);
  useWarmCatalogue(true,attempt);
- return <Thread key={attempt} args={{}}
-   loading={<button className="scene-loading replay-loading" onClick={closeThread}>正在翻开《一声叩门》 · 返回</button>}
+ const [paper,choosePaper]=useState(false);
+ return <Thread key={attempt} args={{startOnPaper:paper}}
+   loading={<section className="thread-invitation" aria-label="翻开故事">
+     <svg aria-hidden="true" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice"><use href="#dream-gate"/></svg>
+     <h2>一声叩门</h2>
+     <p role="status">{paper?'正在翻开图文，随时可切回三维':'正在翻开故事，图文与三维进度相通'}</p>
+     <div>
+       <button data-paper="" onClick={()=>choosePaper(v=>!v)}>{paper?'等三维演出':'先玩图文'}</button>
+       <button onClick={closeThread}>回园</button>
+     </div>
+   </section>}
    fallback={<div role="alert" className="scene-loading replay-loading">
      <p>故事未能打开，请检查网络。</p>
      <button onClick={()=>retry(n=>n+1)}>重试</button>

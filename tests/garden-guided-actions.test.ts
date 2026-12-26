@@ -27,6 +27,19 @@ function inspect(run:CourtProgram){
   return total;
 }
 describe('hand cues follow the physical tools and survive a refresh',()=>{
+  it('waits at the door in either mode and switches from Daiyu to Qingwen only after a knock',()=>{
+    const page=emptyProgress(),run=play(page);
+    const turn=paperTurn(page,run);
+    expect(turn.scores).toEqual([]);
+    expect(turn.line).toContain('林黛玉');
+    expect(turn.cue?.label).toBe('叩响门环');
+    expect(turn.cue?.advance()).toBe(page);
+    expect(load(page).seen).toBe(false);
+    expect(advance(page,'open')).toBe(page);
+    const heard=load({...page,seen:true});
+    expect(paperTurn(heard,run)).toEqual({scores:run.scores});
+    expect(advance(heard,'open').step).toBe('threshold');
+  });
   it('warms the verified return after an alternate and never a different place or choice',()=>{
     const p=sequel('visit');
     p.later!.step='oath';

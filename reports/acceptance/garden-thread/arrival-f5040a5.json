@@ -1,0 +1,614 @@
+{
+  "date": "2026-12-27",
+  "zone": "Asia/Shanghai",
+  "source": "f5040a5",
+  "previous": "e18c4a8",
+  "device": "Mac M5 / Chromium (Ego), Metal",
+  "units": "ms and bytes unless noted",
+  "method": {
+    "cold": "Only this page bypassed HTTP cache and CacheStorage. Existing proxy. Server connection may be reused. No changes to stored player data. Samples in time order, not matched network conditions.",
+    "viewport": [
+      1458,
+      820,
+      1
+    ],
+    "fcp": "browser first-contentful-paint",
+    "nav": "header first observed",
+    "first": "first requestAnimationFrame observing data-first-view after drawing the interactive WebGL guide. Not a measured display presentation; may precede reported FCP.",
+    "frame": "first requestAnimationFrame observing original data-scene-ready, not the final detail layers",
+    "totalAtFrame": "sum of transferSize on completed same-origin resource entries by frame + 1 ms. Includes estimated header overhead. Excludes the main HTML and in-progress transfers.",
+    "warm": "normal visits with caches available, no artificial rate limit",
+    "actor": "First animation frame observing the on-screen action bar after loading the garden and cast. Gate waiting for input. No public story choices or generation requests. Direct URL uses ?refresh=1#story=knock to force document navigation between the two entries.",
+    "prime": "First normal visit after cold samples, excluded from warm statistics.",
+    "capped": "Public HTTPS with extra browser throughput cap 1800 KiB/s and 90 ms latency. These are single samples, separate from local regression settings.",
+    "controlled": "Local loopback, same package static route, HTTP/1.1, 180 KiB/s and 220 ms emulation.",
+    "weak": "Additional public cap 180 KiB/s, latency 220 ms. optPaper records the fallback while the 3D scene is loading. optEarly and optHeart record early reading and character thoughts options when present. The first sample lacks a fallback-specific timer. The second confirms the button text.",
+    "phone": "390×844 CSS viewport in desktop Chromium, not a physical phone."
+  },
+  "public": {
+    "Garden": {
+      "cold": [
+        {
+          "measured": "2026-12-26T19:44:35.075Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 508,
+          "html": 7446,
+          "fcp": 1572,
+          "shell": 576,
+          "nav": 928,
+          "first": 1018,
+          "frame": 1523,
+          "transferAtFirst": 382338,
+          "transferAtFrame": 768896,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T19:44:49.622Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 163,
+          "html": 7446,
+          "fcp": 208,
+          "shell": 178,
+          "nav": 524,
+          "first": 618,
+          "frame": 1084,
+          "transferAtFirst": 382338,
+          "transferAtFrame": 768896,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T19:44:53.924Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 165,
+          "html": 7446,
+          "fcp": 1044,
+          "shell": 187,
+          "nav": 394,
+          "first": 377,
+          "frame": 1009,
+          "transferAtFirst": 382338,
+          "transferAtFrame": 768896,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T19:44:58.102Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 185,
+          "html": 7446,
+          "fcp": 1032,
+          "shell": 250,
+          "nav": 389,
+          "first": 483,
+          "frame": 956,
+          "transferAtFirst": 382338,
+          "transferAtFrame": 768896,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T19:45:02.182Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 180,
+          "html": 7446,
+          "fcp": 216,
+          "shell": 191,
+          "nav": 463,
+          "first": 430,
+          "frame": 1027,
+          "transferAtFirst": 382338,
+          "transferAtFrame": 768896,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "prime": [
+        {
+          "measured": "2026-12-26T19:45:13.813Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 2,
+          "html": 0,
+          "fcp": 0,
+          "shell": 38,
+          "nav": 133,
+          "first": 79,
+          "frame": 689,
+          "transferAtFirst": 0,
+          "transferAtFrame": 319,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "warm": [
+        {
+          "measured": "2026-12-26T19:45:16.230Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 1,
+          "html": 0,
+          "fcp": 752,
+          "shell": 31,
+          "nav": 115,
+          "first": 61,
+          "frame": 709,
+          "transferAtFirst": 0,
+          "transferAtFrame": 319,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T19:45:18.736Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 2,
+          "html": 0,
+          "fcp": 756,
+          "shell": 30,
+          "nav": 125,
+          "first": 62,
+          "frame": 733,
+          "transferAtFirst": 0,
+          "transferAtFrame": 319,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "capped": [
+        {
+          "measured": "2026-12-26T19:45:21.877Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 164,
+          "html": 7446,
+          "fcp": 1320,
+          "shell": 223,
+          "nav": 627,
+          "first": 693,
+          "frame": 1323,
+          "transferAtFirst": 382338,
+          "transferAtFrame": 768896,
+          "failedResources": [],
+          "alerts": []
+        }
+      ]
+    },
+    "Story": {
+      "cold": [
+        {
+          "measured": "2026-12-26T19:44:38.393Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 165,
+          "html": 7446,
+          "fcp": 212,
+          "shell": 690,
+          "nav": 373,
+          "frame": 986,
+          "actor": 2708,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1223436,
+          "transferAtActor": 4137608,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T19:44:52.716Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 164,
+          "html": 7446,
+          "fcp": 196,
+          "shell": 737,
+          "nav": 421,
+          "frame": 977,
+          "actor": 2898,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1090105,
+          "transferAtActor": 4133415,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T19:44:56.950Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 164,
+          "html": 7446,
+          "fcp": 208,
+          "shell": 734,
+          "nav": 420,
+          "frame": 983,
+          "actor": 2812,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1223436,
+          "transferAtActor": 4133415,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T19:45:01.016Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 165,
+          "html": 7446,
+          "fcp": 396,
+          "shell": 690,
+          "nav": 374,
+          "frame": 989,
+          "actor": 2702,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1223436,
+          "transferAtActor": 4137608,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T19:45:05.083Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 164,
+          "html": 7446,
+          "fcp": 208,
+          "shell": 682,
+          "nav": 367,
+          "frame": 954,
+          "actor": 2679,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1223436,
+          "transferAtActor": 4137608,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "prime": [
+        {
+          "measured": "2026-12-26T19:45:15.367Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 165,
+          "html": 300,
+          "fcp": 204,
+          "shell": 581,
+          "nav": 254,
+          "frame": 880,
+          "actor": 1343,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 319,
+          "transferAtActor": 319,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "warm": [
+        {
+          "measured": "2026-12-26T19:45:17.784Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 164,
+          "html": 300,
+          "fcp": 224,
+          "shell": 590,
+          "nav": 268,
+          "frame": 899,
+          "actor": 1330,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 319,
+          "transferAtActor": 319,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T19:45:20.299Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 162,
+          "html": 300,
+          "fcp": 296,
+          "shell": 589,
+          "nav": 269,
+          "frame": 906,
+          "actor": 1354,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 319,
+          "transferAtActor": 319,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "capped": [
+        {
+          "measured": "2026-12-26T19:45:26.772Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 172,
+          "html": 7446,
+          "fcp": 648,
+          "shell": 1345,
+          "nav": 612,
+          "frame": 1690,
+          "actor": 4570,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1108525,
+          "transferAtActor": 4137608,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "weak": [
+        {
+          "measured": "2026-12-26T19:48:18.322Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 489,
+          "html": 7446,
+          "fcp": 2056,
+          "shell": 6642,
+          "nav": 2030,
+          "frame": 7010,
+          "actor": 25606,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 993802,
+          "transferAtActor": 4133415,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T19:55:50.084Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 736,
+          "html": 7446,
+          "fcp": 2268,
+          "shell": 6763,
+          "nav": 2236,
+          "frame": 7094,
+          "actor": 25396,
+          "optPaper": 8994,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 993802,
+          "transferAtActor": 4133415,
+          "failedResources": [],
+          "alerts": []
+        }
+      ]
+    }
+  },
+  "controlled": {
+    "downKiBps": 180,
+    "latency": 220,
+    "cold": [
+      {
+        "measured": "2026-12-26T19:42:55.000Z",
+        "viewport": [
+          1458,
+          820,
+          1
+        ],
+        "protocol": "http/1.1",
+        "network": "4g",
+        "ttfb": 223,
+        "html": 7446,
+        "fcp": 0,
+        "shell": 312,
+        "nav": 2391,
+        "first": 3138,
+        "frame": 5207,
+        "transferAtFirst": 411978,
+        "transferAtFrame": 768577,
+        "failedResources": [],
+        "alerts": []
+      },
+      {
+        "measured": "2026-12-26T19:43:00.176Z",
+        "viewport": [
+          1458,
+          820,
+          1
+        ],
+        "protocol": "http/1.1",
+        "network": "4g",
+        "ttfb": 221,
+        "html": 7446,
+        "fcp": 0,
+        "shell": 278,
+        "nav": 2320,
+        "first": 3106,
+        "frame": 5088,
+        "transferAtFirst": 411978,
+        "transferAtFrame": 768577,
+        "failedResources": [],
+        "alerts": []
+      },
+      {
+        "measured": "2026-12-26T19:43:05.373Z",
+        "viewport": [
+          1458,
+          820,
+          1
+        ],
+        "protocol": "http/1.1",
+        "network": "4g",
+        "ttfb": 221,
+        "html": 7446,
+        "fcp": 0,
+        "shell": 280,
+        "nav": 2327,
+        "first": 3138,
+        "frame": 5077,
+        "transferAtFirst": 411978,
+        "transferAtFrame": 768577,
+        "failedResources": [],
+        "alerts": []
+      }
+    ]
+  },
+  "phone": {
+    "garden": [
+      {
+        "measured": "2026-12-26T19:45:28.385Z",
+        "viewport": [
+          390,
+          844,
+          1
+        ],
+        "protocol": "h2",
+        "network": "4g",
+        "ttfb": 170,
+        "html": 7446,
+        "fcp": 228,
+        "shell": 182,
+        "nav": 373,
+        "first": 429,
+        "frame": 974,
+        "transferAtFirst": 382338,
+        "transferAtFrame": 768896,
+        "failedResources": [],
+        "alerts": []
+      }
+    ],
+    "story": [
+      {
+        "measured": "2026-12-26T19:45:31.717Z",
+        "viewport": [
+          390,
+          844,
+          1
+        ],
+        "protocol": "h2",
+        "network": "4g",
+        "ttfb": 164,
+        "html": 7446,
+        "fcp": 420,
+        "shell": 728,
+        "nav": 387,
+        "frame": 1039,
+        "actor": 2693,
+        "step": "gate",
+        "transferAtFirst": null,
+        "transferAtFrame": 1223436,
+        "transferAtActor": 3894595,
+        "failedResources": [],
+        "alerts": []
+      }
+    ]
+  }
+}

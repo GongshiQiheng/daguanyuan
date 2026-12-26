@@ -25,7 +25,7 @@ import {Flutter} from '../repertory/JadeButterfly';
 import {Pebble} from '../repertory/StageObjects';
 import {waterLevel} from './waterGeometry';
 import {RenderGuard} from '../repertory/RenderGuard';
-import {courtAssets,usesFurniture} from './courtAssets';
+import {courtAssets,courtyardDoorURL,usesFurniture} from './courtAssets';
 import {reserveStage,retryStage,setURL,useStageResource} from '../repertory/resources';
 import {useCourt,type SiteCast,type SiteShot} from '../repertory/court';
 import {placementFor,toGarden} from './sitePlacements';
@@ -86,7 +86,7 @@ function Furnish({cast}:{cast:SiteCast}){
 function MoonGate({cast}:{cast:SiteCast}){
   const {score,phase}=cast;
   const locked=!cast.shot.fiction&&score.beat.id!=='part';
-  const url=setURL('gate'),source=useGLTF(url,import.meta.env.BASE_URL+'draco/').scene;
+  const url=courtyardDoorURL,source=useGLTF(url,import.meta.env.BASE_URL+'draco/').scene;
   useStageResource(url,source,'set');
   const {door,pose,dispose}=useMemo(()=>{
     const door=new THREE.Group(),resources=viewResources();

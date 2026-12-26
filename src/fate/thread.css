@@ -64,6 +64,16 @@
 .thread-reaction>p{margin-bottom:14px}
 .thread-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:9px;z-index:3;padding:var(--roof) 24px 24px;
  background:radial-gradient(ellipse at 58% 46%,#193638df,#0e2126fb)}
+.thread-wait-options .thread-row{justify-content:center;margin:0 auto 12px}
+.thread-wait-options button{min-height:44px;margin-top:0}
+.thread-wait-options button[data-heart]{color:var(--rice);background:#923c2b;border-color:#be8164}
+.thread-wait-options button[data-heart]:hover{background:#a14837}
+@media(max-height:440px){
+ .thread-wait{padding-bottom:10px;overflow:auto;justify-content:safe center;gap:4px}
+ .thread-wait h2{font-size:29px!important}
+ .thread-wait p{font-size:15px}
+ .thread-wait-options .thread-row{margin-bottom:5px}
+}
 .thread-wait h2,.thread-paper h2,.thread-end h2{font:400 clamp(34px,4vw,64px)/1.4 var(--brush);letter-spacing:.13em}
 .thread-wait p,.thread-limit p{font:17px/1.8 var(--serif);text-wrap:balance}
 .thread-wait>i{display:block;width:130px;height:1px;background:linear-gradient(to right,transparent,var(--tea),transparent);margin:15px 0;animation:thread-pulse 1.7s ease-in-out alternate infinite}
@@ -108,6 +118,15 @@
 .thread-paper-action{border-top:1px solid var(--stroke);padding:18px 0 10px;margin-top:16px}
 .thread-paper-action p{font:17px/1.8 var(--serif);color:var(--tea)}
 .thread-paper-action .thread-row{justify-content:flex-start}
+.thread-paper-knock{border-block:1px solid var(--stroke);text-align:center;padding-block:14px;color:var(--tea)}
+.thread-screen .thread-knocker,.thread-screen .thread-knocker:hover{flex-direction:column;margin-top:4px;font:17px var(--serif);letter-spacing:.15em;background:transparent}
+.thread-knocker svg{filter:drop-shadow(0 4px 9px #0006)}
+.thread-screen .thread-paper-knock+.thread-back{display:flex;margin-inline:auto}
+.thread-brass{transform-origin:48px 37px;transition:transform .17s}
+@media(prefers-reduced-motion:no-preference){
+ .thread-knocker:is(:hover,:focus-visible) .thread-brass{transform:scaleY(.76)}
+ .thread-knocker:active .thread-brass{transform:scaleY(.5)}
+}
 .thread-paper .thread-answers{grid-template-columns:1fr;gap:7px}
 .thread-paper .thread-answers button{min-height:70px;padding:11px 15px}
 .thread-back{margin-top:12px}
@@ -120,7 +139,7 @@
  .thread-title{gap:7px;padding-inline:8px}
  .thread-title button,.thread-title nav button{padding:0;gap:0;min-width:36px}
  .thread-title>div{padding-left:9px;line-height:1.42}
- .thread-title>div b{font-size:15px;letter-spacing:.04em;white-space:normal}
+ .thread-title>div b{font-size:15px;letter-spacing:.04em;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
  .thread-title button>span,.thread-title nav button>span{display:none}
  .thread-title nav{gap:0}
  .thread-title small{font-size:11px}

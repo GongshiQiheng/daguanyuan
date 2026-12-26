@@ -10,39 +10,14 @@ import {brotliCompressSync,constants} from 'node:zlib';
 import {NodeIO} from '@gltf-transform/core';
 import {KHRDracoMeshCompression as Draco} from '@gltf-transform/extensions';
 import draco from 'draco3dgltf';
-import {checkTowerRoof,finishRoles,splitCourt} from './split_courts.mjs';
+import {checkTowerRoof,finishRoles,readGlb,splitCourt,writeGlb} from './split_courts.mjs';
 
 const io = new NodeIO().registerExtensions([Draco]).registerDependencies({
  'draco3d.decoder':await draco.createDecoderModule(),'draco3d.encoder':await draco.createEncoderModule(),
 });
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const br=b=>brotliCompressSync(b,{params:{[constants.BROTLI_PARAM_QUALITY]:8}}).byteLength;
-const pad=(size,value=0)=>Buffer.alloc((4-size%4)%4,value);
 const extension='KHR_draco_mesh_compression';
-function readGlb(bytes){
- const size=bytes.readUInt32LE(12), json=JSON.parse(bytes.subarray(20,20+size));
- const binary=bytes.subarray(size+28);
- return {json,views:json.bufferViews.map(v=>binary.subarray(v.byteOffset??0,(v.byteOffset??0)+v.byteLength))};
-}
-function writeGlb({json,views}){
- let offset=0;
- const chunks=[];
- json.bufferViews=views.map((bytes,i)=>{
-  const view={...json.bufferViews[i],buffer:0,byteOffset:offset,byteLength:bytes.length};
-  const tail=pad(bytes.length);
-  chunks.push(bytes,tail);
-  offset+=bytes.length+tail.length;
-  return view;
- });
- json.buffers=[{byteLength:offset}];
- const text=Buffer.from(JSON.stringify(json)),padding=pad(text.length,32);
- const header=Buffer.alloc(20),bin=Buffer.alloc(8);
- header.write('glTF');header.writeUInt32LE(2,4);header.writeUInt32LE(28+text.length+padding.length+offset,8);
- header.writeUInt32LE(text.length+padding.length,12);header.write('JSON',16);
- bin.writeUInt32LE(offset);bin.write('BIN',4);
- return Buffer.concat([header,text,padding,bin,...chunks]);
-}
-
 const attr=(p,key)=>p.getAttribute(key).getArray();
 // Decoded fingerprints include the complete attributes (including colours
 // and normals), the ordered indices, material binding and world transform.

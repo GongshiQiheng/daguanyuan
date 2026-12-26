@@ -1,0 +1,17 @@
+{
+  "method": "Courtyard only. Original root hierarchies, material bindings and Draco bytes. The full set stays available for theatre performances.",
+  "file": "public/models/playhouses/gate.glb",
+  "sourceSha256": "0728ab95028312176df62c7d46596414499617d125e15e6eedb8349930ca4bda",
+  "sourceBytes": 917004,
+  "sourceBytesBr": 777713,
+  "target": "public/models/playhouses/court/gate.glb",
+  "sha256": "e77dd865e9f48492c748a6b830358cd006521d34969f7143f2d8bf2e44f19717",
+  "bytes": 72084,
+  "bytesBr": 48380,
+  "brotliQuality": 8,
+  "roots": [
+    "gate_left",
+    "gate_right",
+    "bolt"
+  ]
+}

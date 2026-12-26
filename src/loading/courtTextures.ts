@@ -7,8 +7,27 @@ declare const __GARDEN_COURT_TEXTURES__:CourtPack[];
 const filename=(hash:string)=>'textures/shared/'+hash+'.jpg';
 declare const __GARDEN_SHARED_MAPS__:SharedMap[];
 if(typeof __GARDEN_SHARED_MAPS__!=='undefined')restoreMaps(entries,__GARDEN_SHARED_MAPS__);
-let useBitmap=false;
-export function setCourtImageMode(enabled:boolean){useBitmap=enabled}
+// A direct story can request its courtyard before any GLB has been parsed.
+// Wait for the loader's actual decision. A door or actor often arrives well
+// before the building. WebKit's <img> path must never request both formats.
+let useBitmap:boolean|undefined;
+const pendingMode=new Set<()=>void>();
+export function setCourtImageMode(enabled:boolean){
+  useBitmap=enabled;
+  for(const ready of pendingMode)ready();
+}
+function awaitParser(signal:AbortSignal){
+  return new Promise<void>(resolve=>{
+    const ready=()=>{
+      pendingMode.delete(ready);
+      signal.removeEventListener('abort',ready);
+      resolve();
+    };
+    if(signal.aborted||useBitmap!==undefined)return resolve();
+    pendingMode.add(ready);
+    signal.addEventListener('abort',ready,{once:true});
+  });
+}
 
 type Transfer={
   controller:AbortController;
@@ -78,8 +97,11 @@ export function registerCourtTextures(packs:CourtPack[]){
 
   installCourtDelivery(packs,{
     async warm(path,cache,signal){
-      if(!useBitmap)return;
-      await Promise.allSettled((byCourt.get(path)??[]).map(pack=>acquire(pack,cache,signal,true)));
+      const batch=byCourt.get(path);
+      if(!batch)return;
+      if(useBitmap===undefined)await awaitParser(signal);
+      if(!useBitmap||signal.aborted)return;
+      await Promise.allSettled(batch.map(pack=>acquire(pack,cache,signal,true)));
     },
     read(path,request,cache,fallback){
       const map=maps.get(path);

@@ -1,0 +1,626 @@
+{
+  "date": "2026-12-27",
+  "source": "f5040a5",
+  "previous": "e18c4a8",
+  "website": "https://daguanyuan.inspiralai.com/#story=knock",
+  "device": "Mac M5, Chromium (Ego), 1440×846, DPR 1",
+  "units": "ms. gt100/gt250 count animation-frame callback gaps above each threshold.",
+  "method": [
+    "Local static server, production distribution, new origin, normal caches, no network throttle. One run at speed 1. All gesture prompts and choices clicked as they appeared. No skipping, manual reading or visits. Navigation and opening load are excluded.",
+    "The player UI marks ready when the scene band appears. readyMs starts at the scene step change. elapsed runs to the first decision panel. Only advancing shots are sampled for gaps. Waiting and choice times are excluded from the intervals, included in wall time. Not a GPU frame-time benchmark.",
+    "The engineering samples are earlier diagnostic builds. The comparison excerpt covers the same ordered five scenes before the optional night visit was added. It cannot be compared directly to a different complete route or hardware."
+  ],
+  "route": {
+    "volume1": [
+      "open",
+      "hail",
+      "message",
+      "borrow"
+    ],
+    "volume2": [
+      "admit",
+      "record",
+      "box",
+      "shoes",
+      "cup",
+      "saw",
+      "plead",
+      "free"
+    ],
+    "ending": "门外春深"
+  },
+  "playback": {
+    "elapsedWall": 516560,
+    "firstVolume": 235791,
+    "viewport": [
+      1440,
+      846,
+      1
+    ],
+    "hiddenSamples": 0,
+    "errors": [],
+    "httpErrors": 0,
+    "overall": {
+      "frames": 29332,
+      "median": 16.7,
+      "p95": 18.2,
+      "p99": 18.6,
+      "worst": 266.7,
+      "gt50": 15,
+      "gt100": 5,
+      "gt250": 1
+    },
+    "steps": [
+      {
+        "step": "gate",
+        "readyMs": 0,
+        "elapsed": 11915,
+        "frames": 632,
+        "median": 16.7,
+        "p95": 18.5,
+        "p99": 35.2,
+        "worst": 266.7,
+        "gt100": 1,
+        "gt250": 1
+      },
+      {
+        "step": "threshold",
+        "readyMs": 67,
+        "elapsed": 18200,
+        "frames": 1062,
+        "median": 16.7,
+        "p95": 18.5,
+        "p99": 18.7,
+        "worst": 66.7,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "farewell",
+        "readyMs": 383,
+        "elapsed": 7017,
+        "frames": 412,
+        "median": 16.7,
+        "p95": 18.5,
+        "p99": 33.3,
+        "worst": 33.7,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "window",
+        "readyMs": 667,
+        "elapsed": 10333,
+        "frames": 599,
+        "median": 16.7,
+        "p95": 18.5,
+        "p99": 18.7,
+        "worst": 48.1,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "ripples",
+        "readyMs": 84,
+        "elapsed": 17384,
+        "frames": 1017,
+        "median": 16.7,
+        "p95": 17.8,
+        "p99": 18.6,
+        "worst": 33.3,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "burial",
+        "readyMs": 650,
+        "elapsed": 31333,
+        "frames": 1851,
+        "median": 16.7,
+        "p95": 18,
+        "p99": 18.6,
+        "worst": 50,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "hillside",
+        "readyMs": 83,
+        "elapsed": 37583,
+        "frames": 2211,
+        "median": 16.7,
+        "p95": 18,
+        "p99": 18.6,
+        "worst": 33.4,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "linen",
+        "readyMs": 800,
+        "elapsed": 15817,
+        "frames": 901,
+        "median": 16.7,
+        "p95": 17.5,
+        "p99": 18.4,
+        "worst": 33.4,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "answer",
+        "readyMs": 83,
+        "elapsed": 18467,
+        "frames": 1105,
+        "median": 16.7,
+        "p95": 18,
+        "p99": 18.5,
+        "worst": 50.1,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "ink",
+        "readyMs": 50,
+        "elapsed": 8867,
+        "frames": 489,
+        "median": 16.7,
+        "p95": 18.2,
+        "p99": 18.6,
+        "worst": 18.8,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "gathering",
+        "readyMs": 750,
+        "elapsed": 35999,
+        "frames": 2065,
+        "median": 16.7,
+        "p95": 18,
+        "p99": 18.6,
+        "worst": 116.5,
+        "gt100": 1,
+        "gt250": 0
+      },
+      {
+        "step": "verse",
+        "readyMs": 67,
+        "elapsed": 17367,
+        "frames": 1034,
+        "median": 16.7,
+        "p95": 18.3,
+        "p99": 18.6,
+        "worst": 35,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "ending",
+        "readyMs": 0,
+        "elapsed": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "winter",
+        "readyMs": 684,
+        "elapsed": 17217,
+        "frames": 891,
+        "median": 16.7,
+        "p95": 18.2,
+        "p99": 18.6,
+        "worst": 31.8,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "needle",
+        "readyMs": 17,
+        "elapsed": 17916,
+        "frames": 1026,
+        "median": 16.7,
+        "p95": 18,
+        "p99": 18.5,
+        "worst": 34.9,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "search",
+        "readyMs": 450,
+        "elapsed": 23000,
+        "frames": 1320,
+        "median": 16.7,
+        "p95": 17.8,
+        "p99": 18.5,
+        "worst": 50,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "oath",
+        "readyMs": 367,
+        "elapsed": 32900,
+        "frames": 1936,
+        "median": 16.7,
+        "p95": 18.1,
+        "p99": 18.6,
+        "worst": 233.4,
+        "gt100": 1,
+        "gt250": 0
+      },
+      {
+        "step": "witness-1",
+        "readyMs": 333,
+        "elapsed": 14833,
+        "frames": 884,
+        "median": 16.7,
+        "p95": 17.6,
+        "p99": 18.6,
+        "worst": 183.3,
+        "gt100": 1,
+        "gt250": 0
+      },
+      {
+        "step": "witness-2",
+        "readyMs": 17,
+        "elapsed": 8317,
+        "frames": 497,
+        "median": 16.7,
+        "p95": 18,
+        "p99": 18.7,
+        "worst": 34.9,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "witness-3",
+        "readyMs": 17,
+        "elapsed": 8333,
+        "frames": 500,
+        "median": 16.7,
+        "p95": 18.3,
+        "p99": 18.6,
+        "worst": 18.6,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "witness-4",
+        "readyMs": 33,
+        "elapsed": 8317,
+        "frames": 499,
+        "median": 16.7,
+        "p95": 18.4,
+        "p99": 18.7,
+        "worst": 18.7,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "testimony",
+        "readyMs": 33,
+        "elapsed": 15282,
+        "frames": 916,
+        "median": 16.7,
+        "p95": 18.1,
+        "p99": 18.6,
+        "worst": 18.7,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "summons",
+        "readyMs": 433,
+        "elapsed": 11382,
+        "frames": 668,
+        "median": 16.7,
+        "p95": 18.1,
+        "p99": 18.5,
+        "worst": 31.6,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "ruling",
+        "readyMs": 433,
+        "elapsed": 47900,
+        "frames": 2739,
+        "median": 16.7,
+        "p95": 18.2,
+        "p99": 18.6,
+        "worst": 33.4,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "visit",
+        "readyMs": 700,
+        "elapsed": 35550,
+        "frames": 2110,
+        "median": 16.7,
+        "p95": 18.4,
+        "p99": 18.7,
+        "worst": 183.4,
+        "gt100": 1,
+        "gt250": 0
+      },
+      {
+        "step": "agency",
+        "readyMs": 348,
+        "elapsed": 11785,
+        "frames": 686,
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 18.7,
+        "worst": 33.3,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "vow",
+        "readyMs": 83,
+        "elapsed": 10983,
+        "frames": 658,
+        "median": 16.7,
+        "p95": 18.6,
+        "p99": 18.7,
+        "worst": 18.8,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "spring",
+        "readyMs": 65,
+        "elapsed": 10652,
+        "frames": 624,
+        "median": 16.7,
+        "p95": 18.6,
+        "p99": 18.7,
+        "worst": 35.3,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "end",
+        "readyMs": 0,
+        "elapsed": 0,
+        "gt100": 0,
+        "gt250": 0
+      }
+    ]
+  },
+  "engineering": {
+    "prior": {
+      "steps": [
+        {
+          "step": "search",
+          "readyMs": 383,
+          "elapsed": 23483,
+          "frames": 1299,
+          "median": 16.7,
+          "p95": 17.8,
+          "p99": 32.6,
+          "worst": 466.7,
+          "gt100": 2,
+          "gt250": 1
+        },
+        {
+          "step": "oath",
+          "readyMs": 767,
+          "elapsed": 33117,
+          "frames": 1882,
+          "median": 16.7,
+          "p95": 18.4,
+          "p99": 33.4,
+          "worst": 283.2,
+          "gt100": 3,
+          "gt250": 1
+        },
+        {
+          "step": "summons",
+          "readyMs": 433,
+          "elapsed": 11417,
+          "frames": 668,
+          "median": 16.7,
+          "p95": 18.2,
+          "p99": 18.6,
+          "worst": 33.3,
+          "gt100": 0,
+          "gt250": 0
+        },
+        {
+          "step": "ruling",
+          "readyMs": 334,
+          "elapsed": 39883,
+          "frames": 2245,
+          "median": 16.7,
+          "p95": 18.3,
+          "p99": 18.8,
+          "worst": 216.6,
+          "gt100": 5,
+          "gt250": 0
+        },
+        {
+          "step": "visit",
+          "readyMs": 733,
+          "elapsed": 35533,
+          "frames": 2107,
+          "median": 16.7,
+          "p95": 18.1,
+          "p99": 18.6,
+          "worst": 266.7,
+          "gt100": 1,
+          "gt250": 1
+        }
+      ],
+      "gt100": 11,
+      "gt250": 3
+    },
+    "after": [
+      {
+        "steps": [
+          {
+            "step": "search",
+            "readyMs": 500,
+            "elapsed": 23233,
+            "frames": 1315,
+            "median": 16.7,
+            "p95": 17.6,
+            "p99": 18.4,
+            "worst": 50.1,
+            "gt100": 0,
+            "gt250": 0
+          },
+          {
+            "step": "oath",
+            "readyMs": 733,
+            "elapsed": 33133,
+            "frames": 1941,
+            "median": 16.7,
+            "p95": 18.2,
+            "p99": 18.7,
+            "worst": 234.2,
+            "gt100": 1,
+            "gt250": 0
+          },
+          {
+            "step": "summons",
+            "readyMs": 349,
+            "elapsed": 11416,
+            "frames": 668,
+            "median": 16.7,
+            "p95": 18.6,
+            "p99": 18.7,
+            "worst": 31.4,
+            "gt100": 0,
+            "gt250": 0
+          },
+          {
+            "step": "ruling",
+            "readyMs": 517,
+            "elapsed": 39900,
+            "frames": 2279,
+            "median": 16.7,
+            "p95": 18.6,
+            "p99": 18.7,
+            "worst": 33.4,
+            "gt100": 0,
+            "gt250": 0
+          },
+          {
+            "step": "visit",
+            "readyMs": 633,
+            "elapsed": 35483,
+            "frames": 2107,
+            "median": 16.7,
+            "p95": 18.5,
+            "p99": 18.6,
+            "worst": 166.6,
+            "gt100": 1,
+            "gt250": 0
+          }
+        ],
+        "gt100": 2,
+        "gt250": 0
+      },
+      {
+        "steps": [
+          {
+            "step": "search",
+            "readyMs": 433,
+            "elapsed": 23167,
+            "frames": 1303,
+            "median": 16.7,
+            "p95": 18.6,
+            "p99": 18.7,
+            "worst": 248,
+            "gt100": 1,
+            "gt250": 0
+          },
+          {
+            "step": "oath",
+            "readyMs": 667,
+            "elapsed": 33000,
+            "frames": 1940,
+            "median": 16.7,
+            "p95": 18.6,
+            "p99": 18.7,
+            "worst": 166.6,
+            "gt100": 1,
+            "gt250": 0
+          },
+          {
+            "step": "summons",
+            "readyMs": 350,
+            "elapsed": 11450,
+            "frames": 666,
+            "median": 16.7,
+            "p95": 18.6,
+            "p99": 18.7,
+            "worst": 35.2,
+            "gt100": 0,
+            "gt250": 0
+          },
+          {
+            "step": "ruling",
+            "readyMs": 433,
+            "elapsed": 39550,
+            "frames": 2274,
+            "median": 16.7,
+            "p95": 18.5,
+            "p99": 18.7,
+            "worst": 81.4,
+            "gt100": 0,
+            "gt250": 0
+          },
+          {
+            "step": "visit",
+            "readyMs": 683,
+            "elapsed": 35517,
+            "frames": 2108,
+            "median": 16.7,
+            "p95": 18.1,
+            "p99": 18.6,
+            "worst": 217.1,
+            "gt100": 1,
+            "gt250": 0
+          }
+        ],
+        "gt100": 3,
+        "gt250": 0
+      }
+    ],
+    "nightVisitWithoutSlip": {
+      "elapsedWall": 482462,
+      "overall": {
+        "frames": 27321,
+        "median": 16.7,
+        "p95": 18.2,
+        "p99": 18.7,
+        "worst": 250.1,
+        "gt50": 16,
+        "gt100": 6,
+        "gt250": 1
+      }
+    }
+  },
+  "tests": {
+    "source": "tests/garden-runtime.test.ts",
+    "decisionPaths": 4590,
+    "firstChoices": 81,
+    "firstTitles": 9,
+    "lateFates": 5,
+    "combinedShots": [
+      49,
+      71
+    ],
+    "combinedRunningTime": [
+      339768,
+      492949
+    ],
+    "independentEncoreTurns": 4,
+    "independentEncoreOutcomes": 8
+  }
+}

@@ -378,3 +378,11 @@
 }
 .garden-site.walking .garden-main:has(.fallback) :is(.walk-look,.walk-wait){display:none}
 .garden-site .garden-main:has(.no-webgl) .open-camera{display:none}
+/* The first choice is available while the story chunk is still crossing the network. */
+.thread-invitation{position:fixed;inset:0;z-index:145;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;isolation:isolate;background:#0c2026;text-align:center;color:#ffeac6;padding:18px;pointer-events:auto}
+.thread-invitation svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.4}
+.thread-invitation h2{font:400 clamp(36px,5vw,68px)/1.35 var(--brush);margin:0;letter-spacing:.14em;text-shadow:0 3px 20px #051618}
+.thread-invitation p{margin:0;font:16px/1.75 var(--serif);text-wrap:balance}
+.thread-invitation button{color:inherit;border:1px solid var(--edge);border-radius:3px;padding:9px 18px;min-height:44px;margin:6px;background:#112929eb}
+.thread-invitation button[data-paper]{background:#913b2b;border-color:var(--bronze)}
+.thread-invitation button:hover{border-color:#ffeac6}

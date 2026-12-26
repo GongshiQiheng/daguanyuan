@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-27",
+  "zone": "Asia/Shanghai",
+  "website": "https://daguanyuan.inspiralai.com/",
+  "entry": "https://daguanyuan.inspiralai.com/#story=knock",
+  "source": "f5040a5",
+  "previous": "e18c4a8",
+  "checks": {
+    "vitest": {
+      "files": 229,
+      "tests": 2230
+    },
+    "python": {
+      "firstVisit": 4,
+      "delivery": 7
+    },
+    "integrity": 15284,
+    "typescript": true,
+    "lint": true,
+    "build": true,
+    "deliverySnapshot": true
+  },
+  "release": {
+    "revision": "82a5c28d7f21196c2957",
+    "assets": 1045,
+    "bundles": 192,
+    "retained": 86,
+    "chapters": 120,
+    "privateChapters": 108,
+    "uploadDirectoryBytes": 241124111,
+    "files": 2046,
+    "manifestSha256": "9749200a8d8d0f8bc10e686797c585a2c5199d9064dcfb229f9630e64f452688",
+    "homepageSha256": "c8e6c756155ec68f256037b1dd5c831cdaa0c7ffed7995eae68935b5a14651e4",
+    "homeBrotliBytes": 7146,
+    "localAndIsolatedServerAgree": true,
+    "publicChecks": [
+      {
+        "route": "local proxy",
+        "files": 194,
+        "hashesMatched": true,
+        "blockedPaths404": true
+      },
+      {
+        "route": "direct",
+        "files": 194,
+        "hashesMatched": true,
+        "blockedPaths404": true
+      }
+    ],
+    "publicAndLoopbackHomeMatched": true,
+    "container": "healthy",
+    "environmentPreserved": true,
+    "anonymousDenied": true,
+    "authenticatedAllowed": true,
+    "albums": {
+      "entries": 5,
+      "files": 10,
+      "pending": 0,
+      "sha256Unchanged": true,
+      "isolated": true
+    }
+  },
+  "scope": {
+    "websiteOnly": true,
+    "desktopBuild": false,
+    "paidGeneration": false,
+    "fullVoice": false,
+    "physicalPhoneTest": false,
+    "firstTimePlayerStudy": false
+  }
+}

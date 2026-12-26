@@ -16,6 +16,7 @@ import {RecoveryContext,ReportFailure,GardenRecovery,recoveryQueue} from './Gard
 import {liveShot,courtGraphics,useCourt,type SiteShot} from '../repertory/court';
 import {retryChunk} from '../loading/retryChunk';
 import {lens} from '../fate/lens';
+import {useThread} from '../fate/entry';
 import {tracksShot,siteFrame,sitePoint} from './sitePlacements';
 import {useReplay} from '../repertory/navigation';
 import {endLife,useLifeDetail,useLifeVisit} from '../journey/life/visit';
@@ -728,10 +729,13 @@ export default function GardenScene({manifest,insets}:{manifest:Manifest;insets:
  const board=useMemo(signBoard,[]);
  const replay=useReplay(s=>s.request!==null);
  const book=useVisit(s=>!!s.opened);
+ const thread=useThread(s=>s.open);
  const gallery=useGarden(s=>s.galleryOpen);
  const acting=useCourt(s=>!!s.session);
  const simBusy=useSimulation(s=>s.open&&(s.phase!=='ready'||!!s.playback));
- const covered=!simBusy&&(replay||!playing&&!acting&&(book||gallery));
+ // The paper story, end cards and the initial invitation cover the canvas.
+ // Resume before the first court frame, not after its actors report ready.
+ const covered=!simBusy&&(replay||!playing&&!acting&&(book||gallery||thread));
  const finding=useRamble(s=>!!s.sightId&&!!s.ready);
  const photographing=useVisit(s=>s.clean),walking=useRamble(s=>!!s.trip);
  if(!webgl)return <div className="fallback no-webgl" role="status"><h2>当前设备无法显示三维园景</h2><p>仍可通过地点、人物与回目索引阅读全部资料。</p><a href="./reading.html">打开轻量阅读</a></div>;

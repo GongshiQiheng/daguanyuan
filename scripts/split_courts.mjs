@@ -6,8 +6,51 @@ export const finishRoles = {
 };
 const draco='KHR_draco_mesh_compression';
 
-export function splitCourt({json,views},id,layer){
- const roles=finishRoles[id],finish=layer==='finish';
+const pad=(size,value=0)=>Buffer.alloc((4-size%4)%4,value);
+export function readGlb(bytes){
+ const size=bytes.readUInt32LE(12), json=JSON.parse(bytes.subarray(20,20+size));
+ const binary=bytes.subarray(size+28);
+ return {json,views:json.bufferViews.map(v=>binary.subarray(v.byteOffset??0,(v.byteOffset??0)+v.byteLength))};
+}
+export function writeGlb({json,views}){
+ let offset=0;
+ const chunks=[];
+ json.bufferViews=views.map((bytes,i)=>{
+  const view={...json.bufferViews[i],buffer:0,byteOffset:offset,byteLength:bytes.length};
+  const tail=pad(bytes.length);
+  chunks.push(bytes,tail);
+  offset+=bytes.length+tail.length;
+  return view;
+ });
+ json.buffers=[{byteLength:offset}];
+ const text=Buffer.from(JSON.stringify(json)),padding=pad(text.length,32);
+ const header=Buffer.alloc(20),bin=Buffer.alloc(8);
+ header.write('glTF');header.writeUInt32LE(2,4);header.writeUInt32LE(28+text.length+padding.length+offset,8);
+ header.writeUInt32LE(text.length+padding.length,12);header.write('JSON',16);
+ bin.writeUInt32LE(offset);bin.write('BIN',4);
+ return Buffer.concat([header,text,padding,bin,...chunks]);
+}
+
+export function splitCourt(packed,id,layer){
+ return selectMeshes(packed,id,layer,finishRoles[id]);
+}
+
+// Only these three root hierarchies are used in the physical courtyard.
+// Keep transforms, metadata, door pivots and the exact compressed buffers.
+export function courtyardDoor({json,views}){
+ const expected=['gate_left','gate_right','bolt'];
+ if(json.scenes.length!==1)throw Error('Expected one gate scene');
+ const scene=json.scenes[0],roots=scene.nodes.filter(i=>expected.includes(json.nodes[i].name));
+ if(roots.length!==expected.length||expected.some(name=>!roots.some(i=>json.nodes[i].name===name)))
+  throw Error('Check the gate hierarchy before publishing');
+ const filtered={...json,scenes:[{...scene,nodes:roots}]};
+ const part=selectMeshes({json:filtered,views},'gate','base',[]);
+ for(const table of ['textures','samplers','images'])if(!part.json[table].length)delete part.json[table];
+ return part;
+}
+
+function selectMeshes({json,views},id,layer,roles){
+ const finish=layer==='finish';
  if(!roles||json.extensionsUsed?.join()!==draco||json.skins||json.animations||json.cameras||
     json.buffers.length!==1||json.buffers[0].uri||json.accessors.some(a=>a.bufferView!==undefined||a.sparse))
   throw Error('Expected static Draco courtyard: '+id);

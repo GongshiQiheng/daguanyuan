@@ -9,7 +9,7 @@ export const fullIndexPath='asset-index.json';
 // Keep portrait thumbnails and any new, unclassified file in the first tier.
 export function deliveryScope(path:string){
   if(/^(?:models|textures)\/characters\//.test(path)||/^textures\/.+\.json$/.test(path))return 'archive';
-  if(/^models\/(?:characters-stream|playhouses)\/[\w-]+\.glb$/.test(path)||
+  if(/^models\/(?:characters-stream|playhouses(?:\/court)?)\/[\w-]+\.glb$/.test(path)||
       path.startsWith('textures/characters-shared/'))return 'cast';
   if(/^textures\/shared\/[0-9a-f]{64}\.(?:jpg|png)$/.test(path))return 'maps';
   return 'entry';

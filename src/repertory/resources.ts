@@ -14,7 +14,7 @@ import {useReplay} from './navigation';
 const base = import.meta.env.BASE_URL;
 // Drei appends every FileLoader cancellation (also reported by GLTFLoader).
 // Bound only the history of our GLBs, leaving other items and callbacks intact.
-const stageError=(url:string)=>/^(?:.*\/)?(?:models\/(characters-stream|playhouses)\/[\w-]+\.glb|assets\/actor-head-[a-z]+-[a-f0-9]{20}\.bin)(?:\?|$)/.test(url);
+const stageError=(url:string)=>/^(?:.*\/)?(?:models\/(characters-stream|playhouses(?:\/court)?)\/[\w-]+\.glb|assets\/actor-head-[a-z]+-[a-f0-9]{20}\.bin)(?:\?|$)/.test(url);
 useProgress.subscribe(({errors},previous)=>{
   if(errors===previous.errors||errors.length<=32)return;
   let excess=errors.filter(stageError).length-32;
@@ -68,7 +68,7 @@ export function prepareNextStage(current:readonly string[],next:readonly string[
     const path=url.slice(base.length);
     if(actors<2&&/^models\/characters-stream\/[\w-]+-low\.glb\?v=[\w.-]+$/.test(path)){
       urls.push(url);actors++;
-    }else if(sets<1&&/^models\/playhouses\/[\w-]+\.glb$/.test(path)){
+    }else if(sets<1&&/^models\/playhouses\/(?:court\/)?[\w-]+\.glb$/.test(path)){
       urls.push(url);sets++;
     }
   }
