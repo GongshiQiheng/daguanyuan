@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T20:06:37.029Z",
+  "timestamp": "2026-12-26T20:36:22.721Z",
   "passed": 15284,
   "checks": [
     "object trails and original text offsets",
@@ -15287,7 +15287,7 @@
     "reference thumbnail hash sunwen-055",
     "private raw and pending excluded"
   ],
-  "modelBytes": 224560416,
+  "modelBytes": 227602280,
   "overviewBytes": 4787896,
   "counts": {
     "places": 15,

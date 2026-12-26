@@ -122,7 +122,7 @@ it.each([high,low])('bounds all external maps on repeated visits to %s',async fo
   const loader=parser(),cache=new DetailResources(()=>{}),retained=new Map<string,GLTF>();
   const limit=folder===high?3:2;
   const paths=manifest.places.map(p=>folder+p.id).filter(n=>!detailModel(n.slice(1)+'.glb').includes('/fast/'));
-  expect(paths).toHaveLength(13);
+  expect(paths).toHaveLength(12);
   for(const name of [...paths,...paths]){
     const room=await loader.parseAsync(court(name),folder);
     finishMaterials(room.scene);

@@ -146,13 +146,22 @@ it('preserves the decoded terrain and water texels, including values under trans
  }
 });
 
-it('partitions both dense courts without orphan buffers, lost finishes or changed transforms',async()=>{
+it('partitions all three dense courts without orphan buffers, lost finishes or changed transforms',async()=>{
  const {join,dirname}=await import('node:path');
  const rows=JSON.parse(readFileSync('reports/acceptance/garden-streaming/close-courts.json','utf8')).courts;
- expect(rows).toHaveLength(4);
+ expect(rows).toHaveLength(6);
  for(const row of rows){
   const original=glb(row.file),[base,finish]=row.parts,tower=row.file.endsWith('/daguanlou.glb');
+  const door=row.file.endsWith('/yihongyuan.glb');
   const deferred=['botanical_bamboo','botanical_stem',...(tower?['goldtile','goldtiledark','goldtilelight']:[])];
+  if(door){
+    deferred.push('botanical_banana','botanical_litter','botanical_petal');
+    if(row.file.includes('/places/'))deferred.push('bark','leaf','leafdark','moss');
+    expect(base.materials).toContain('floorwood');
+    expect(base.materials).toContain('silk');
+    expect(base.materials).toContain('roof');
+    expect(finish.maps.some((m:any)=>base.maps.some((n:any)=>n.sha256===m.sha256))).toBe(false);
+  }
   expect(row.parts.map((p:any)=>p.layer)).toEqual(['base','finish']);
   expect(base.target).toBe(row.file.replace(/\/([^/]+)$/, '/fast/$1'));
   expect(finish.target).toBe(base.target.replace('.glb','-finish.glb'));
@@ -236,7 +245,8 @@ it('partitions both dense courts without orphan buffers, lost finishes or change
   }
   expect([...records(base.target,base),...records(finish.target,finish)].sort()).toEqual(records(row.file).sort());
   expect(row.bytesBr).toBeLessThan(row.sourceBytes);
-  expect(row.adjusted.length).toBeGreaterThan(0);
+  if(door)expect(row.adjusted).toEqual([]);
+  else expect(row.adjusted.length).toBeGreaterThan(0);
   for(const item of row.adjusted){
    expect(item.maxPosition).toBe(0);
    expect(item.maxUV).toBe(0);

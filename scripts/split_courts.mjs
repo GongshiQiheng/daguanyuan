@@ -3,7 +3,11 @@
 export const finishRoles = {
  xiaoxiangguan:['botanical_bamboo','botanical_stem'],
  daguanlou:['botanical_bamboo','botanical_stem','goldtile','goldtiledark','goldtilelight'],
+ yihongyuan:['botanical_bamboo','botanical_stem','botanical_banana','botanical_litter','botanical_petal'],
 };
+// The smaller model bakes these four surfaces into a mixed mesh with
+// architectural details. Never move that mesh out of the first layer.
+export const highFoliage=['bark','leaf','leafdark','moss'];
 const draco='KHR_draco_mesh_compression';
 
 const pad=(size,value=0)=>Buffer.alloc((4-size%4)%4,value);
@@ -31,8 +35,9 @@ export function writeGlb({json,views}){
  return Buffer.concat([header,text,padding,bin,...chunks]);
 }
 
-export function splitCourt(packed,id,layer){
- return selectMeshes(packed,id,layer,finishRoles[id]);
+export function splitCourt(packed,id,layer,tier){
+ const materials=id==='yihongyuan'&&tier==='places'?[...finishRoles[id],...highFoliage]:finishRoles[id];
+ return selectMeshes(packed,id,layer,materials);
 }
 
 // Only these three root hierarchies are used in the physical courtyard.

@@ -1,5 +1,5 @@
 {
-  "directory": ".deploy/reference-20261226-200541-179486",
+  "directory": ".deploy/reference-20261226-203512-934849",
   "contents": [
     "dist/",
     "server.mjs",
@@ -7,15 +7,15 @@
     "Dockerfile",
     "server/private-corpus/"
   ],
-  "rawBytes": 319843156,
-  "compressedBytes": 231923909,
-  "uploadDirectoryBytes": 241031748,
+  "rawBytes": 322757342,
+  "compressedBytes": 234524948,
+  "uploadDirectoryBytes": 243503062,
   "uploadDirectoryBudgetMiB": 256,
   "previousVisit": {
-    "revision": "82a5c28d7f21196c2957",
+    "revision": "80bb2bd1e4d1f1d90230",
     "assets": 79,
     "versions": {
-      "asset-index.json": "0b138589ae0ce5758750d0abd940f0a29f7633dc79f1cc87bc9b2f903d2ce213"
+      "asset-index.json": "11ed6adea388fcb60048f9b8b7b818e39037caf479b63c0845d11167e25ded8b"
     }
   },
   "buildAssets": [],
@@ -47,5 +47,5 @@
       "distribution": "private_server_only"
     }
   ],
-  "createdAt": "2026-12-26T20:06:34.478484+00:00"
+  "createdAt": "2026-12-26T20:36:17.610096+00:00"
 }

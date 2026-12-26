@@ -65,7 +65,9 @@ it('places every sight on its walking line within a short look of the initial he
 // The overview's near architecture is replaced when entering the courtyard.
 async function model(path:string,overview=false){
   const root=new T.Group();
-  for(const node of (await io.read('public/'+path)).getRoot().listNodes()){
+  const modelRoot=(await io.read('public/'+path)).getRoot();
+  root.userData=modelRoot.listScenes()[0].getExtras();
+  for(const node of modelRoot.listNodes()){
     const data=node.getExtras();
     if(overview&&(data.placeId||data.architecturalId||node.getParentNode()?.getExtras().placeId))continue;
     for(const p of node.getMesh()?.listPrimitives()??[]){
@@ -95,7 +97,11 @@ async function stage(id:string,low:boolean){
   const core=detailModel(low?place.mobileModel!:place.model),finish=finishModel(core);
   const shell=await model(core);
   court.position.set(...place.position);court.add(shell);world.add(court);
-  if(finish)court.add(await model(finish));
+  if(finish){
+    const canopy=await model(finish);
+    trimGarden(canopy,id);
+    court.add(canopy);
+  }
   trimGarden(shell,id);
   const cleanup=[arrangeSilks(shell,id,low)];
   const study=id==='qiushuangzhai'&&fitStudy(shell)?studyObjects():

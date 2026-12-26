@@ -58,6 +58,7 @@ export function batchOverview(source:THREE.Object3D){
 export function distantSurfaceVisible(id:string|null,core:string|null,complete:boolean,material:string){
  if(!id||id!==core)return true;
  return !complete&&(/^(?:botanical_bamboo|botanical_stem)$/.test(material)
+  ||id==='yihongyuan'&&/^(?:botanical_(?:banana|litter|petal)|bark|leaf|leafdark|moss)$/.test(material)
   ||id==='daguanlou'&&/^goldtile(?:dark|light)?$/.test(material));
 }
 

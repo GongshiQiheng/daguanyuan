@@ -1,0 +1,712 @@
+{
+  "date": "2026-12-27",
+  "zone": "Asia/Shanghai",
+  "source": "2e87209",
+  "previous": "f5040a5",
+  "device": "Mac M5 / Chromium (Ego), Metal",
+  "units": "ms and bytes unless noted",
+  "method": {
+    "cold": "Only this page bypassed HTTP cache and CacheStorage. Existing proxy. Server connection may be reused. No changes to stored player data. Samples in time order, not matched network conditions.",
+    "viewport": [
+      1458,
+      820,
+      1
+    ],
+    "fcp": "Browser first-contentful-paint. Zero means not yet reported at collection time. Do not interpret as an instant paint.",
+    "nav": "header first observed",
+    "first": "first requestAnimationFrame observing data-first-view after drawing the interactive WebGL guide. Not a measured display presentation; may precede reported FCP.",
+    "frame": "first requestAnimationFrame observing original data-scene-ready, not the final detail layers",
+    "totalAtFrame": "sum of transferSize on completed same-origin resource entries by frame + 1 ms. Includes estimated header overhead. Excludes the main HTML and in-progress transfers.",
+    "warm": "normal visits with caches available, no artificial rate limit",
+    "actor": "First animation frame observing the on-screen action bar after loading the garden and cast. Gate waiting for input. No public story choices or generation requests. Direct URL uses ?refresh=1#story=knock (refresh values 7, 8, 9 for the three weak samples) to force document navigation between the two entries.",
+    "prime": "First normal visit after cold samples, excluded from warm statistics.",
+    "capped": "Public HTTPS with extra browser throughput cap 1800 KiB/s and 90 ms latency. These are single samples, separate from local regression settings.",
+    "controlled": "Local loopback, same package static route, HTTP/1.1, 180 KiB/s and 220 ms emulation. The homepage origin has a completed story save.",
+    "weak": "Additional public cap 180 KiB/s, latency 220 ms. optPaper records the fallback while the 3D scene is loading. optEarly and optHeart record early reading and character thoughts options when present.",
+    "phone": "390×844 CSS viewport in desktop Chromium, not a physical phone."
+  },
+  "public": {
+    "Garden": {
+      "cold": [
+        {
+          "measured": "2026-12-26T20:19:49.225Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 542,
+          "html": 7437,
+          "fcp": 1724,
+          "shell": 609,
+          "nav": 1071,
+          "first": 1147,
+          "frame": 1658,
+          "transferAtFirst": 382538,
+          "transferAtFrame": 769267,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:20:03.913Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 196,
+          "html": 7437,
+          "fcp": 252,
+          "shell": 208,
+          "nav": 580,
+          "first": 659,
+          "frame": 1162,
+          "transferAtFirst": 382538,
+          "transferAtFrame": 769267,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:20:08.484Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 196,
+          "html": 7437,
+          "fcp": 0,
+          "shell": 216,
+          "nav": 429,
+          "first": 455,
+          "frame": 977,
+          "transferAtFirst": 382538,
+          "transferAtFrame": 769267,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:20:13.009Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 200,
+          "html": 7437,
+          "fcp": 0,
+          "shell": 240,
+          "nav": 438,
+          "first": 473,
+          "frame": 1021,
+          "transferAtFirst": 382538,
+          "transferAtFrame": 769267,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:20:17.580Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 198,
+          "html": 7437,
+          "fcp": 1112,
+          "shell": 256,
+          "nav": 466,
+          "first": 458,
+          "frame": 1066,
+          "transferAtFirst": 382538,
+          "transferAtFrame": 769267,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "prime": [
+        {
+          "measured": "2026-12-26T20:20:33.528Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 2,
+          "html": 0,
+          "fcp": 52,
+          "shell": 27,
+          "nav": 123,
+          "first": 63,
+          "frame": 734,
+          "transferAtFirst": 0,
+          "transferAtFrame": 319,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "warm": [
+        {
+          "measured": "2026-12-26T20:20:35.988Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 1,
+          "html": 0,
+          "fcp": 0,
+          "shell": 30,
+          "nav": 114,
+          "first": 58,
+          "frame": 714,
+          "transferAtFirst": 0,
+          "transferAtFrame": 319,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:20:38.464Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 1,
+          "html": 0,
+          "fcp": 64,
+          "shell": 29,
+          "nav": 105,
+          "first": 61,
+          "frame": 721,
+          "transferAtFirst": 0,
+          "transferAtFrame": 319,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "capped": [
+        {
+          "measured": "2026-12-26T20:20:41.670Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 196,
+          "html": 7437,
+          "fcp": 1332,
+          "shell": 243,
+          "nav": 673,
+          "first": 740,
+          "frame": 1380,
+          "transferAtFirst": 382538,
+          "transferAtFrame": 769267,
+          "failedResources": [],
+          "alerts": []
+        }
+      ]
+    },
+    "Story": {
+      "cold": [
+        {
+          "measured": "2026-12-26T20:19:52.982Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 196,
+          "html": 7437,
+          "fcp": 248,
+          "shell": 784,
+          "nav": 460,
+          "frame": 1025,
+          "actor": 3152,
+          "optEarly": 460,
+          "optPaper": 3006,
+          "optHeart": 3006,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1026256,
+          "transferAtActor": 3405463,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:20:07.418Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 199,
+          "html": 7437,
+          "fcp": 240,
+          "shell": 832,
+          "nav": 498,
+          "frame": 1136,
+          "actor": 3301,
+          "optEarly": 498,
+          "optPaper": 3015,
+          "optHeart": 3015,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1058308,
+          "transferAtActor": 3405463,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:20:11.903Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 197,
+          "html": 7437,
+          "fcp": 248,
+          "shell": 772,
+          "nav": 446,
+          "frame": 1022,
+          "actor": 3186,
+          "optEarly": 446,
+          "optPaper": 2988,
+          "optHeart": 2988,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1026256,
+          "transferAtActor": 3409656,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:20:16.353Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 198,
+          "html": 7437,
+          "fcp": 248,
+          "shell": 859,
+          "nav": 546,
+          "frame": 1108,
+          "actor": 3221,
+          "optEarly": 546,
+          "optPaper": 3074,
+          "optHeart": 3074,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1026256,
+          "transferAtActor": 3405463,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:20:21.020Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 197,
+          "html": 7437,
+          "fcp": 256,
+          "shell": 766,
+          "nav": 438,
+          "frame": 1008,
+          "actor": 3233,
+          "optEarly": 438,
+          "optPaper": 3012,
+          "optHeart": 3012,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1026256,
+          "transferAtActor": 3405463,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "prime": [
+        {
+          "measured": "2026-12-26T20:20:35.120Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 197,
+          "html": 300,
+          "fcp": 256,
+          "shell": 613,
+          "nav": 283,
+          "frame": 913,
+          "actor": 1378,
+          "optEarly": 283,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 319,
+          "transferAtActor": 319,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "warm": [
+        {
+          "measured": "2026-12-26T20:20:37.586Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 199,
+          "html": 300,
+          "fcp": 340,
+          "shell": 616,
+          "nav": 294,
+          "frame": 917,
+          "actor": 1381,
+          "optEarly": 294,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 319,
+          "transferAtActor": 319,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:20:40.087Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 196,
+          "html": 300,
+          "fcp": 244,
+          "shell": 622,
+          "nav": 296,
+          "frame": 962,
+          "actor": 1420,
+          "optEarly": 296,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 319,
+          "transferAtActor": 319,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "capped": [
+        {
+          "measured": "2026-12-26T20:20:46.036Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 195,
+          "html": 7437,
+          "fcp": 244,
+          "shell": 1196,
+          "nav": 576,
+          "frame": 1438,
+          "actor": 4162,
+          "optEarly": 576,
+          "optPaper": 3421,
+          "optHeart": 3421,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 1026256,
+          "transferAtActor": 3405463,
+          "failedResources": [],
+          "alerts": []
+        }
+      ],
+      "weak": [
+        {
+          "measured": "2026-12-26T20:22:11.753Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 223,
+          "html": 7437,
+          "fcp": 308,
+          "shell": 6167,
+          "nav": 1641,
+          "frame": 6468,
+          "actor": 20433,
+          "optEarly": 1641,
+          "optPaper": 6183,
+          "optHeart": 6183,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 995114,
+          "transferAtActor": 3405463,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:22:32.753Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 221,
+          "html": 7437,
+          "fcp": 1676,
+          "shell": 6302,
+          "nav": 1626,
+          "frame": 6568,
+          "actor": 20785,
+          "optEarly": 1626,
+          "optPaper": 6318,
+          "optHeart": 6318,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 995114,
+          "transferAtActor": 3405463,
+          "failedResources": [],
+          "alerts": []
+        },
+        {
+          "measured": "2026-12-26T20:22:53.820Z",
+          "viewport": [
+            1458,
+            820,
+            1
+          ],
+          "protocol": "h2",
+          "network": "4g",
+          "ttfb": 252,
+          "html": 7437,
+          "fcp": 1904,
+          "shell": 6563,
+          "nav": 1879,
+          "frame": 6829,
+          "actor": 20849,
+          "optEarly": 1879,
+          "optPaper": 6562,
+          "optHeart": 6562,
+          "step": "gate",
+          "transferAtFirst": null,
+          "transferAtFrame": 995114,
+          "transferAtActor": 3405463,
+          "failedResources": [],
+          "alerts": []
+        }
+      ]
+    }
+  },
+  "controlled": {
+    "downKiBps": 180,
+    "latency": 220,
+    "cold": [
+      {
+        "measured": "2026-12-26T20:17:14.712Z",
+        "viewport": [
+          1458,
+          820,
+          1
+        ],
+        "protocol": "http/1.1",
+        "network": "4g",
+        "ttfb": 223,
+        "html": 7437,
+        "fcp": 0,
+        "shell": 273,
+        "nav": 2375,
+        "first": 3087,
+        "frame": 5157,
+        "transferAtFirst": 413896,
+        "transferAtFrame": 768948,
+        "failedResources": [],
+        "alerts": []
+      },
+      {
+        "measured": "2026-12-26T20:17:19.899Z",
+        "viewport": [
+          1458,
+          820,
+          1
+        ],
+        "protocol": "http/1.1",
+        "network": "4g",
+        "ttfb": 222,
+        "html": 7437,
+        "fcp": 0,
+        "shell": 280,
+        "nav": 2303,
+        "first": 3160,
+        "frame": 5100,
+        "transferAtFirst": 412178,
+        "transferAtFrame": 768948,
+        "failedResources": [],
+        "alerts": []
+      },
+      {
+        "measured": "2026-12-26T20:17:25.096Z",
+        "viewport": [
+          1458,
+          820,
+          1
+        ],
+        "protocol": "http/1.1",
+        "network": "4g",
+        "ttfb": 221,
+        "html": 7437,
+        "fcp": 0,
+        "shell": 279,
+        "nav": 2298,
+        "first": 3158,
+        "frame": 5097,
+        "transferAtFirst": 412178,
+        "transferAtFrame": 768948,
+        "failedResources": [],
+        "alerts": []
+      }
+    ],
+    "firstPaper": {
+      "description": "Local website package in 390×844 desktop emulation, a separate origin, HTTP/1.1 at 180 KiB/s with 220 ms latency. Chose the offered paper mode. The first response panel appeared only after the knocker was clicked, with three replies. Requests counted to that panel, not the entire visit.",
+      "measured": "2026-12-26T20:16:42.890Z",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "offer": 1745,
+      "knocker": 6661,
+      "transferAtPaper": 1027453,
+      "modelRequests": 0,
+      "choices": 3
+    }
+  },
+  "phone": {
+    "garden": [
+      {
+        "measured": "2026-12-26T20:20:47.539Z",
+        "viewport": [
+          390,
+          844,
+          1
+        ],
+        "protocol": "h2",
+        "network": "4g",
+        "ttfb": 198,
+        "html": 7437,
+        "fcp": 784,
+        "shell": 239,
+        "nav": 442,
+        "first": 515,
+        "frame": 995,
+        "transferAtFirst": 382538,
+        "transferAtFrame": 769267,
+        "failedResources": [],
+        "alerts": []
+      }
+    ],
+    "story": [
+      {
+        "measured": "2026-12-26T20:20:50.983Z",
+        "viewport": [
+          390,
+          844,
+          1
+        ],
+        "protocol": "h2",
+        "network": "4g",
+        "ttfb": 256,
+        "html": 7437,
+        "fcp": 332,
+        "shell": 823,
+        "nav": 514,
+        "frame": 1075,
+        "actor": 2829,
+        "optEarly": 514,
+        "step": "gate",
+        "transferAtFirst": null,
+        "transferAtFrame": 1026256,
+        "transferAtActor": 3162450,
+        "failedResources": [],
+        "alerts": []
+      }
+    ]
+  },
+  "modelComparison": {
+    "notes": "Resource Timing includes header allowance. Both examples capped at 180 KiB/s with 220 ms latency. One cold navigation per example. The regular public cold sample is separate.",
+    "before": {
+      "source": "f5040a5",
+      "gate": [
+        {
+          "path": "models/playhouses/gate.glb",
+          "start": 9636,
+          "finish": 21383,
+          "transfer": 778013,
+          "decoded": 917004,
+          "status": 200
+        }
+      ],
+      "ms": 25396
+    },
+    "after": {
+      "source": "2e87209",
+      "gate": [
+        {
+          "path": "models/playhouses/court/gate.glb",
+          "start": 9069,
+          "finish": 10283,
+          "transfer": 48680,
+          "decoded": 72084,
+          "status": 200
+        }
+      ],
+      "ms": 20433
+    }
+  }
+}

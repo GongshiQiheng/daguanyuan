@@ -1,4 +1,4 @@
-import {BufferGeometry,Mesh,Vector3,type Box3,type Object3D} from 'three';
+import {Box3,BufferGeometry,Mesh,Vector3,type Object3D} from 'three';
 
 // Several planted borders predate the final positions of the study walls.
 // Discard only ground-level triangles inside the measured floor rectangle,
@@ -20,6 +20,12 @@ export function trimGarden(root:Object3D,placeId:string){
     }
     if(/_focal_(?:leaf(?:dark)?|moss|bark)(?:_?\d+)?$|_plants$/.test(object.name))beds.push(object);
   });
+  // Yihongyuan's detailed border may mount separately from the building.
+  // Its GLB carries the bounds of the same floor in courtyard coordinates.
+  const floor=root.userData.trimFloor;
+  if(!room&&floor&&placeId==='yihongyuan'){
+    room=new Box3(new Vector3().fromArray(floor.min),new Vector3().fromArray(floor.max)).applyMatrix4(root.matrixWorld);
+  }
   if(!room)return;
   for(const bed of beds){
     const g=bed.geometry,index=g.index,p=g.getAttribute('position');

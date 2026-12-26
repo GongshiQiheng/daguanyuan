@@ -52,6 +52,13 @@ def main():
         files.add(item['file'])
         files.update(item.get('css', []))
         files.update(item.get('assets', []))
+    # The two layers and the moving door are loaded by URL outside Vite.
+    # Check the same revisioned requests as the courtyard visitor.
+    catalog = json.loads((R / 'dist/asset-index.json').read_text())['entries']
+    story = {'models/playhouses/court/gate.glb'}
+    story.update(f'models/{tier}/fast/yihongyuan{part}.glb'
+                 for tier in ('places', 'places-low') for part in ('', '-finish'))
+    files.update(story)
     # Keep TLS connections across the Vite chunks and limit simultaneous
     # transfers. Use numbered temporary files, never a server-supplied name.
     with TemporaryDirectory() as folder:
@@ -59,7 +66,8 @@ def main():
         snapshots = []
         for pos, path in enumerate(sorted(files)):
             temp = Path(folder, str(pos))
-            command += ['--output', str(temp), TARGET['url'] + '/' + path]
+            suffix = '?v=' + catalog[path]['sha256'][:20] if path in story else ''
+            command += ['--output', str(temp), TARGET['url'] + '/' + path + suffix]
             snapshots.append((temp, path))
         subprocess.run(command, check=True)
         for temp, path in snapshots:

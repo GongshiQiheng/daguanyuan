@@ -11,14 +11,14 @@ export const assetRevision=delivery.revision;
 export const deliveryEntries:AssetIndex={...delivery.entries};
 const entries=deliveryEntries;
 if(canonBundle)entries[canonBundle.path]=canonBundle;
-/** Only route to a packed court when this delivery revision contains it. */
+/** A shell without its matching finish must fall back to the original room. */
 export function detailModel(path:string) {
- const packed=path.replace(/^(models\/places(?:-low)?\/)(xiaoxiangguan|daguanlou)\.glb$/, '$1fast/$2.glb');
- return entries[packed]?packed:path;
+ const packed=path.replace(/^(models\/places(?:-low)?\/)(\w+\.glb)$/, '$1fast/$2');
+ return packed!==path&&entries[packed]&&finishModel(packed)?packed:path;
 }
 /** The second GLB is disjoint. It is never another copy of the building. */
 export function finishModel(core:string){
- const path=core.replace(/^(models\/places(?:-low)?\/fast\/(?:xiaoxiangguan|daguanlou))\.glb$/, '$1-finish.glb');
+ const path=core.replace(/^(models\/places(?:-low)?\/fast\/\w+)\.glb$/, '$1-finish.glb');
  return path!==core&&entries[path]?path:null;
 }
 const priorities=new Set<string>();

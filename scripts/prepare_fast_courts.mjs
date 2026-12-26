@@ -7,10 +7,10 @@ import {createHash} from 'node:crypto';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {dirname,join} from 'node:path';
 import {brotliCompressSync,constants} from 'node:zlib';
-import {NodeIO} from '@gltf-transform/core';
+import {getBounds,NodeIO} from '@gltf-transform/core';
 import {KHRDracoMeshCompression as Draco} from '@gltf-transform/extensions';
 import draco from 'draco3dgltf';
-import {checkTowerRoof,finishRoles,readGlb,splitCourt,writeGlb} from './split_courts.mjs';
+import {checkTowerRoof,finishRoles,highFoliage,readGlb,splitCourt,writeGlb} from './split_courts.mjs';
 
 const io = new NodeIO().registerExtensions([Draco]).registerDependencies({
  'draco3d.decoder':await draco.createDecoderModule(),'draco3d.encoder':await draco.createEncoderModule(),
@@ -76,10 +76,8 @@ function verify(before,after){
  return {maxPosition,maxUV,maxNormalDegrees:2*Math.asin(maxNormal/2)*180/Math.PI};
 }
 
-async function prepare(tier,id){
- const file='public/models/'+tier+'/'+id+'.glb',target='public/models/'+tier+'/fast/'+id+'.glb';
- const source=readFileSync(file),packed=readGlb(source),{json}=packed;
- const doc=await io.read(file),models=doc.getRoot().listMeshes();
+async function tightenFoliageAndTiles(tier,id,doc,packed){
+ const models=doc.getRoot().listMeshes(),{json}=packed;
  // Keep the original 16-bit position and 12-bit UV grids. Recode only the
  // dense bamboo and roof tile primitives, accepting at most half a degree
  // of normal deviation. All other Draco buffers are copied byte-for-byte.
@@ -108,6 +106,17 @@ async function prepare(tier,id){
   for(const [key,a] of Object.entries(primitive.attributes))json.accessors[a].count=after.getAttribute(key).getCount();
   adjusted.push({role,src,dst,dracoSha256:sha(packed.views[view]),...precision});
  }
+ return adjusted;
+}
+
+async function prepare(tier,id){
+ const file='public/models/'+tier+'/'+id+'.glb',target='public/models/'+tier+'/fast/'+id+'.glb';
+ const source=readFileSync(file),packed=readGlb(source),{json}=packed;
+ const doc=await io.read(file),models=doc.getRoot().listMeshes();
+ // At the door the camera looks along the wall. Keep every original Draco
+ // stream unchanged for the close shot, including normals on the plants.
+ const exact=id==='yihongyuan';
+ const adjusted=exact?[]:await tightenFoliageAndTiles(tier,id,doc,packed);
  const maps=new Map();
  for(const image of json.images){
   const path=join(dirname(file),image.uri);
@@ -130,7 +139,17 @@ async function prepare(tier,id){
  const sourceBytes=br(source)+[...maps.values()].reduce((v,p)=>v+p.bytes,0);
  const outputs=[],parts=[],decoded=[],images=[];
  for(const layer of ['base','finish']){
-  const part=splitCourt(packed,id,layer),bytes=writeGlb(part);
+  const part=splitCourt(packed,id,layer,tier);
+  if(id==='yihongyuan'&&tier==='places'&&layer==='finish'){
+   // The plant-only scene still needs the measured floor for trimGarden.
+   // Store bounds in court space without repeating a floor mesh or texture.
+   const floors=before.listNodes().filter(n=>n.getName().endsWith('_floorwood'));
+   if(floors.length!==1||part.json.scenes.length!==1)throw Error('Review Yihongyuan study bounds');
+   const trimFloor=getBounds(floors[0]),scene=part.json.scenes[0];
+   if(!trimFloor.min.every((v,i)=>Number.isFinite(v)&&v<trimFloor.max[i]))throw Error('Empty floor bounds');
+   scene.extras={...scene.extras,trimFloor};
+  }
+  const bytes=writeGlb(part);
   const root=(await io.readBinary(bytes)).getRoot();
   decoded.push(...fingerprints(root));
   images.push(...textures(root));
@@ -150,7 +169,8 @@ async function prepare(tier,id){
  const bytesBr=parts[0].bytesBr+parts[1].bytesBr;
  if(decodedSha256!==unsplit.decodedSha256||count!==triangles(before)||
     digest([...new Set(images)])!==digest([...new Set(originalTextures)]))throw Error('Split precision mismatch '+target);
- if(bytesBr>=sourceBytes||!adjusted.length)throw Error('No compression gain: '+target);
+ if(exact&&decodedSha256!==digest(fingerprints(before)))throw Error('Original mesh data changed '+target);
+ if(bytesBr>=sourceBytes||(!exact&&!adjusted.length))throw Error('No compression gain: '+target);
  mkdirSync(dirname(target),{recursive:true});
  parts.forEach((p,i)=>writeFileSync(p.target,outputs[i]));
  console.log(target,unsplit.bytesBr,'->',parts[0].bytesBr,'+',parts[1].bytesBr,'br',count,'triangles');
@@ -158,12 +178,12 @@ async function prepare(tier,id){
   bytesBr,splitOverheadBr:bytesBr-unsplit.bytesBr,triangles:count,decodedSha256,adjusted};
 }
 const courts=[];
-for(const tier of ['places','places-low'])for(const id of ['xiaoxiangguan','daguanlou'])courts.push(await prepare(tier,id));
+for(const tier of ['places','places-low'])for(const id of Object.keys(finishRoles))courts.push(await prepare(tier,id));
 const report='reports/acceptance/garden-streaming/close-courts.json';
 mkdirSync(dirname(report),{recursive:true});
 writeFileSync(report,JSON.stringify({
  method:'Cold Brotli 8 body bytes. Source includes original unique external images. Row bytesBr and triangles sum both parts. Each GLB embeds only its own required image bytes.',
- selection:{...finishRoles,reason:'Hand-selected material boundaries. Keep walls, roof shells, structure, ground and hotspots in the base. Defer the dense bamboo and stems in both courts and only the applied tile detail on Daguanlou. Check the upper goldroof shell independently at 0.25 m intervals.'},
- precision:'Before split: selective Draco 16/9/12 with exact positions, UVs and oriented faces, normal error <0.5 degrees. Other streams unchanged. Split: byte copies only. Both decodedSha256 values cover the same mesh nodes, world matrices, material bindings, all attribute arrays and ordered indices.',
+ selection:{...finishRoles,additionalHighYihongyuan:highFoliage,reason:'Hand-selected material boundaries. Keep walls, roof shells, structure, ground and hotspots in the base. Defer the dense bamboo and stems, applied gold tiles on Daguanlou, and garden planting inside Yihongyuan. Never defer its mixed mobile mesh. Check the upper goldroof shell independently at 0.25 m intervals.'},
+ precision:'Yihongyuan copies original compressed mesh streams in both tiers. Other courts before split: selective Draco 16/9/12 with exact positions, UVs and oriented faces, normal error <0.5 degrees. Other streams unchanged. Split: byte copies only. Both decodedSha256 values cover the same mesh nodes, world matrices, material bindings, all attribute arrays and ordered indices.',
  courts,
 },null,2)+'\n');

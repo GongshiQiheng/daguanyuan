@@ -74,7 +74,14 @@ async function garden(id:string,compact:boolean){
     id==='nuanxiangwu'&&fitStudio(shell)?scrollHolder():null;
   if(study){court.add(study.root);cleanup.push(study.dispose)}
   court.add(shell);
-  if(finish)for(const node of await load(finish))attach(court,node);
+  if(finish){
+    const canopy=new T.Group();
+    const scene=(await io.read('public/'+finish)).getRoot().listScenes()[0];
+    canopy.userData=scene.getExtras();
+    for(const node of scene.listChildren())attach(canopy,node);
+    trimGarden(canopy,id);
+    court.add(canopy);
+  }
   if(id==='xiaoxiangguan'||id==='hengwuyuan')add(court,'garden-border',courtGarden(id,compact));
   if(id==='xiaoxiangguan'){
     const g=new T.BufferGeometry();

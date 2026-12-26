@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import report from '../reports/acceptance/garden-streaming/close-courts.json';
-import {detailModel,finishModel} from '../src/loading/assetDelivery';
+import {deliveryEntries,detailModel,finishModel} from '../src/loading/assetDelivery';
 import {distantSurfaceVisible} from '../src/scene/batchOverview';
 import {skyLight,skyPalette} from '../src/scene/GardenHorizon';
 import {lanternWork} from '../src/scene/lanternWork';
@@ -26,12 +26,26 @@ describe('the delivered court and its fallbacks',()=>{
       expect(distantSurfaceVisible(id,null,false,m)).toBe(true);
       expect(distantSurfaceVisible(id,id,false,m)).toBe(part===finish);
       expect(distantSurfaceVisible(id,id,true,m)).toBe(false);
-      expect(distantSurfaceVisible('yihongyuan',id,true,m)).toBe(true);
+      expect(distantSurfaceVisible('hengwuyuan',id,true,m)).toBe(true);
     }
   }
  });
+ it.each(['places','places-low'])('does not offer a partial room when either %s layer is unavailable',folder=>{
+   const original='models/'+folder+'/yihongyuan.glb';
+   const core=detailModel(original),plants=finishModel(core)!;
+   expect(core).toBe('models/'+folder+'/fast/yihongyuan.glb');
+   for(const missing of [core,plants]){
+     const asset=deliveryEntries[missing];
+     expect(asset?.bytes).toBeGreaterThan(0);
+     try{
+       delete deliveryEntries[missing];
+       expect(detailModel(original)).toBe(original);
+       expect(finishModel(original)).toBeNull();
+     }finally{deliveryEntries[missing]=asset}
+   }
+ });
  it('keeps unrelated assets on a single request and the public ground visible',()=>{
-   const file='models/places/yihongyuan.glb';
+   const file='models/places/hengwuyuan.glb';
    expect(detailModel(file)).toBe(file);
    expect(finishModel(file)).toBeNull();
    expect(distantSurfaceVisible(null,'daguanlou',true,'earth')).toBe(true);

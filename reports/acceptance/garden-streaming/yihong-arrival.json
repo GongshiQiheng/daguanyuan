@@ -1,0 +1,315 @@
+{
+  "date": "2026-12-27",
+  "zone": "Asia/Shanghai",
+  "units": "ms and bytes. Times measured from navigation.",
+  "baseline": "2e87209",
+  "candidateRevision": "5b84ecacc1a204a97bee",
+  "method": [
+    "Mac M5, Chromium, 1440 × 846, DPR 1. Two local HTTP/1.1 static origins, identical browser caps. Page-level HTTP cache and CacheStorage bypass. No public traffic. Opening 3D action bar only. No choices.",
+    "Original is the deployed web directory for 2e87209. Split is a trial production-mode Vite build using the same approved artwork, new models and asset index. This experiment preceded the final distribution. Gate animation and other scenery can continue changing. Full or a file can still be pending when a sample ends.",
+    "Desk pairs run A/B, B/A, A/B. Weak pair A/B. The last B-only measurement isolates two screenshots around the deferred layer. Resource timing includes the browser header allowance."
+  ],
+  "desktop": {
+    "rateKiB": 35000,
+    "latency": 160,
+    "pairs": [
+      {
+        "original": {
+          "measured": "2026-12-26T20:29:59.183Z",
+          "gate": 4296,
+          "building": 4217,
+          "full": 4217,
+          "transferAtGate": 3313496,
+          "files": [
+            {
+              "name": "models/places/yihongyuan.glb",
+              "start": 1888,
+              "end": 2697,
+              "bytes": 1158112
+            },
+            {
+              "name": "models/playhouses/court/gate.glb",
+              "start": 2439,
+              "end": 2610,
+              "bytes": 48680
+            }
+          ]
+        },
+        "split": {
+          "measured": "2026-12-26T20:30:03.199Z",
+          "gate": 3412,
+          "building": 2940,
+          "full": 3625,
+          "transferAtGate": 3306188,
+          "files": [
+            {
+              "name": "models/places/fast/yihongyuan.glb",
+              "start": 1895,
+              "end": 2678,
+              "bytes": 759661
+            },
+            {
+              "name": "models/playhouses/court/gate.glb",
+              "start": 2445,
+              "end": 2616,
+              "bytes": 48680
+            },
+            {
+              "name": "models/places/fast/yihongyuan-finish.glb",
+              "start": 3167,
+              "end": 3381,
+              "bytes": 672201
+            }
+          ]
+        }
+      },
+      {
+        "original": {
+          "measured": "2026-12-26T20:30:11.321Z",
+          "gate": 4253,
+          "building": 4173,
+          "full": 4173,
+          "transferAtGate": 3313496,
+          "files": [
+            {
+              "name": "models/places/yihongyuan.glb",
+              "start": 1864,
+              "end": 2670,
+              "bytes": 1158112
+            },
+            {
+              "name": "models/playhouses/court/gate.glb",
+              "start": 2418,
+              "end": 2592,
+              "bytes": 48680
+            }
+          ]
+        },
+        "split": {
+          "measured": "2026-12-26T20:30:06.821Z",
+          "gate": 3375,
+          "building": 2888,
+          "full": null,
+          "transferAtGate": 3306188,
+          "files": [
+            {
+              "name": "models/places/fast/yihongyuan.glb",
+              "start": 1861,
+              "end": 2644,
+              "bytes": 759661
+            },
+            {
+              "name": "models/playhouses/court/gate.glb",
+              "start": 2408,
+              "end": 2583,
+              "bytes": 48680
+            },
+            {
+              "name": "models/places/fast/yihongyuan-finish.glb",
+              "start": 3128,
+              "end": 3341,
+              "bytes": 672201
+            }
+          ]
+        }
+      },
+      {
+        "original": {
+          "measured": "2026-12-26T20:30:15.804Z",
+          "gate": 4253,
+          "building": 4177,
+          "full": 4177,
+          "transferAtGate": 3309303,
+          "files": [
+            {
+              "name": "models/places/yihongyuan.glb",
+              "start": 1870,
+              "end": 2678,
+              "bytes": 1158112
+            },
+            {
+              "name": "models/playhouses/court/gate.glb",
+              "start": 2426,
+              "end": 2596,
+              "bytes": 48680
+            }
+          ]
+        },
+        "split": {
+          "measured": "2026-12-26T20:30:19.371Z",
+          "gate": 3349,
+          "building": 2916,
+          "full": null,
+          "transferAtGate": 3306188,
+          "files": [
+            {
+              "name": "models/places/fast/yihongyuan.glb",
+              "start": 1878,
+              "end": 2645,
+              "bytes": 759661
+            },
+            {
+              "name": "models/playhouses/court/gate.glb",
+              "start": 2414,
+              "end": 2585,
+              "bytes": 48680
+            },
+            {
+              "name": "models/places/fast/yihongyuan-finish.glb",
+              "start": 3136,
+              "end": 3344,
+              "bytes": 672201
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "weak": {
+    "rateKiB": 180,
+    "latency": 220,
+    "pairs": [
+      {
+        "original": {
+          "measured": "2026-12-26T20:31:09.631Z",
+          "gate": 20597,
+          "building": 20519,
+          "full": 20519,
+          "transferAtGate": 3309303,
+          "files": [
+            {
+              "name": "models/places/yihongyuan.glb",
+              "start": 6893,
+              "end": 19459,
+              "bytes": 1158112
+            },
+            {
+              "name": "models/playhouses/court/gate.glb",
+              "start": 8990,
+              "end": 10014,
+              "bytes": 48680
+            }
+          ]
+        },
+        "split": {
+          "measured": "2026-12-26T20:31:33.166Z",
+          "gate": 17687,
+          "building": 17615,
+          "full": 23060,
+          "transferAtGate": 2629794,
+          "files": [
+            {
+              "name": "models/places/fast/yihongyuan.glb",
+              "start": 6799,
+              "end": 15883,
+              "bytes": 759661
+            },
+            {
+              "name": "models/playhouses/court/gate.glb",
+              "start": 8877,
+              "end": 9900,
+              "bytes": 48680
+            },
+            {
+              "name": "models/places/fast/yihongyuan-finish.glb",
+              "start": 17615,
+              "end": 22686,
+              "bytes": 672201
+            }
+          ]
+        }
+      }
+    ],
+    "layer": {
+      "measured": "2026-12-26T20:33:53.696Z",
+      "gate": 17591,
+      "building": 17525,
+      "full": 22965,
+      "transferAtGate": 2629794,
+      "files": [
+        {
+          "name": "models/places/fast/yihongyuan.glb",
+          "start": 6867,
+          "end": 15921,
+          "bytes": 759661
+        },
+        {
+          "name": "models/playhouses/court/gate.glb",
+          "start": 8894,
+          "end": 9918,
+          "bytes": 48680
+        },
+        {
+          "name": "models/places/fast/yihongyuan-finish.glb",
+          "start": 17524,
+          "end": 22596,
+          "bytes": 672201
+        }
+      ]
+    }
+  },
+  "pixels": {
+    "method": "Compare unscaled full RGB screenshots, 1,218,240 pixels. Rectangles include both endpoints. Counts use the largest difference among RGB channels. A single frame is not a guarantee for other angles or times.",
+    "normal": "First desk pair, same opening shot. One pixel outside the knocker area.",
+    "weak": "First weak pair, same opening shot. Before additional foliage.",
+    "beforeAndAfter": "The split weak sample at the action bar versus five seconds later. Ground, lighting and canopy textures also arrived in this interval.",
+    "merge": "New split weak run only. Just before and after the 3D court marks the late foliage as ready. The earlier screenshot ended at 22874 ms with no detail marker. Next one started at 22999 ms with the detail marker. Only knocker highlight region changed.",
+    "differences": {
+      "merge": {
+        "sha256": [
+          "1eae629db57c5eff9617ab987a56d7a8bf7819b196bd93a433f680ae708cfe24",
+          "64a75acba8711eaec5498a02b3361d4c04ac13f9de504c30e4c8cd0a0bd51363"
+        ],
+        "changed": 2211,
+        "overFour": 243,
+        "peak": 102,
+        "changedBoundsXYXY": [
+          850,
+          314,
+          929,
+          393
+        ]
+      },
+      "normal": {
+        "sha256": [
+          "9198d885f3423113470962c4654f178895bfa6029788596c99262e48a868237d",
+          "a11d0408fe65ec4e798e08481a38b95d2f81f7f8ff4f002fa7561ea835175f80"
+        ],
+        "changed": 1189,
+        "overFour": 310,
+        "peak": 102,
+        "changedBoundsXYXY": [
+          94,
+          324,
+          920,
+          385
+        ]
+      },
+      "weak": {
+        "sha256": [
+          "bbbdda03beb7e419a4afda49d64d04e90415c3607b4338d75c9aa0d6e7a346cf",
+          "bbbdda03beb7e419a4afda49d64d04e90415c3607b4338d75c9aa0d6e7a346cf"
+        ],
+        "changed": 0,
+        "overFour": 0,
+        "peak": 0,
+        "changedBoundsXYXY": null
+      },
+      "beforeAndAfter": {
+        "sha256": [
+          "bbbdda03beb7e419a4afda49d64d04e90415c3607b4338d75c9aa0d6e7a346cf",
+          "19a3957263fcf84f63651a63dff955703afc72e729cac3b6c98c0ec61182c5c5"
+        ],
+        "changed": 16226,
+        "overFour": 9345,
+        "peak": 49,
+        "changedBoundsXYXY": [
+          0,
+          131,
+          919,
+          482
+        ]
+      }
+    }
+  }
+}

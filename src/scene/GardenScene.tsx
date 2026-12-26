@@ -247,7 +247,7 @@ function Detail({place,onReady,requestedURL,finish}:DetailProps){
   {place.id==='longcuian'&&!finish&&<ModelBoundary><Suspense fallback={null}>
     <CloisterPlum scene={scene} low={low}/>
   </Suspense></ModelBoundary>}
-  {['yihongyuan','nuanxiangwu','xiaoxiangguan'].includes(place.id)&&<ModelBoundary><Suspense fallback={null}>
+  {!finish&&['yihongyuan','nuanxiangwu','xiaoxiangguan'].includes(place.id)&&<ModelBoundary><Suspense fallback={null}>
     <ChamberFabric scene={scene} placeId={place.id} low={low}/>
   </Suspense></ModelBoundary>}
   {(place.id==='qiushuangzhai'||place.id==='nuanxiangwu')&&!finish&&<ModelBoundary><Suspense fallback={null}>

@@ -9,27 +9,33 @@ const draco=createRequire(import.meta.url)('draco3dgltf');
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS)
   .registerDependencies({'draco3d.decoder':await draco.createDecoderModule()});
 
+async function loadBeds(file:string){
+  const doc=await io.read('public/models/'+file+'.glb');
+  const room=new Group(),beds:Mesh[]=[];
+  room.userData=doc.getRoot().listScenes()[0].getExtras();
+  let floor:Mesh|undefined;
+  for(const node of doc.getRoot().listNodes()){
+    const name=node.getName();
+    if(!/_floorwood$|_plants$|_focal_(leaf|leafdark|bark|moss)$/.test(name))continue;
+    for(const p of node.getMesh()!.listPrimitives()){
+      const geom=new BufferGeometry();
+      geom.setAttribute('position',new BufferAttribute(p.getAttribute('POSITION')!.getArray()!,3));
+      geom.setIndex(new BufferAttribute(p.getIndices()!.getArray()!,1));
+      const obj=new Mesh(geom);
+      new Matrix4().fromArray(node.getWorldMatrix()).decompose(obj.position,obj.quaternion,obj.scale);
+      obj.name=name;
+      if(name.endsWith('_floorwood'))floor=obj;
+      else beds.push(obj);
+      room.add(obj);
+    }
+  }
+  return {room,beds,floor};
+}
+
 describe('ground cover at the threshold',()=>{
   for(const id of ['yihongyuan','qiushuangzhai','hengwuyuan']){
     it.each(['places','places-low'])('keeps plants outside the '+id+' floor in %s',async folder=>{
-      const doc=await io.read('public/models/'+folder+'/'+id+'.glb');
-      const room=new Group(),beds:Mesh[]=[];
-      let floor:Mesh|undefined;
-      for(const node of doc.getRoot().listNodes()){
-        const name=node.getName();
-        if(!/_floorwood$|_plants$|_focal_(leaf|leafdark|bark|moss)$/.test(name))continue;
-        for(const p of node.getMesh()!.listPrimitives()){
-          const geom=new BufferGeometry();
-          geom.setAttribute('position',new BufferAttribute(p.getAttribute('POSITION')!.getArray()!,3));
-          geom.setIndex(new BufferAttribute(p.getIndices()!.getArray()!,1));
-          const obj=new Mesh(geom);
-          new Matrix4().fromArray(node.getWorldMatrix()).decompose(obj.position,obj.quaternion,obj.scale);
-          obj.name=name;
-          if(name.endsWith('_floorwood'))floor=obj;
-          else beds.push(obj);
-          room.add(obj);
-        }
-      }
+      const {room,beds,floor}=await loadBeds(folder+'/'+id);
       expect(floor).toBeDefined();
       expect(beds.length).toBeGreaterThan(0);
       room.updateMatrixWorld(true);
@@ -58,6 +64,23 @@ describe('ground cover at the threshold',()=>{
       const indices=beds.map(b=>b.geometry.index);
       trimGarden(room.clone(),id);
       beds.forEach((b,i)=>expect(b.geometry.index).toBe(indices[i]));
+      if(id==='yihongyuan'){
+        const high=folder==='places';
+        const core=await loadBeds(folder+'/fast/'+id),plants=await loadBeds(folder+'/fast/'+id+'-finish');
+        expect(core.floor).toBeDefined();
+        expect(plants.floor).toBeUndefined();
+        expect(core.beds.length).toBe(high?0:beds.length);
+        expect(plants.beds.length).toBe(high?beds.length:0);
+        expect(before.inside).toBe(high?7063:2250);
+        for(const part of [core,plants]){
+          trimGarden(part.room,id);
+          for(const mesh of part.beds){
+            const reference=beds.find(o=>o.name===mesh.name)!;
+            expect(mesh.geometry.index!.array).toEqual(reference.geometry.index!.array);
+          }
+        }
+        beds.push(...plants.beds,...core.beds,core.floor!);
+      }
       for(const o of [...beds,floor!]){
         o.geometry.dispose();
         if(!Array.isArray(o.material))o.material.dispose();

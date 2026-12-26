@@ -14,9 +14,16 @@
 
 18项旧站配置迁入，平台端口引用 `${WEB_PORT}` 改为容器固定3000。应用以UID1000运行，根文件系统只读，限制内存768MiB、CPU 1核，自动重启并检查 `/healthz`。私有癸酉108回正文保留在镜像的服务器目录，公共请求404；公开模型、贴图、三版本目录均由本站提供。
 
+### 2026 年 12 月 27 日 · 怡红院门前与图文入口
+
+**当前网站镜像为 `daguanyuan:2e87209`，可回退到 `daguanyuan:f5040a5`。** 北京时间 04:16 仅切换 `garden`。发布目录为 `/srv/daguanyuan/releases/2e87209`，切换前的备份在 `backups/before-2e87209/`。本机网站目录为 `.deploy/reference-20261226-200541-179486`。下次发布请以这份目录核对兼容资源。
+
+- 版本标记 `80bb2bd1e4d1f1d90230`。2,042 份文件共 241,031,748 字节，逐项核对 SHA-256。隔离检查包含 1,046 项公开资源、192 份构建产物、80 份兼容文件、120 回公开与 108 回私有正文。
+- 服务健康，原运行环境未变。画册 5 条记录、10 个文件摘要一致。匿名拒绝、授权访问、新画册隔离均通过。本机回环与公网首页一致。经系统代理、直连各核对 194 份 HTTPS 文件，私有和废弃路径返回 404。保留当前与前一版镜像，已清理本次临时标签。[发布核验](../reports/acceptance/garden-thread/release-2e87209.json) · [入口测速](../reports/acceptance/garden-thread/arrival-2e87209.json) · [两卷连玩](../reports/acceptance/garden-thread/playback-2e87209.json)
+
 ### 2026 年 12 月 27 日 · 两卷入戏
 
-**线上镜像为 `daguanyuan:f5040a5`，可回退到 `daguanyuan:e18c4a8`。** 03:42 仅更新 `garden`。发布目录为 `/srv/daguanyuan/releases/f5040a5`，切换前的配置和画册备份在 `backups/before-f5040a5/`，本机网站目录为 `.deploy/reference-20261226-193055-159352`。
+**当时线上镜像为 `daguanyuan:f5040a5`，回退镜像为 `daguanyuan:e18c4a8`。** 03:42 仅更新 `garden`。发布目录为 `/srv/daguanyuan/releases/f5040a5`，切换前的配置和画册备份在 `backups/before-f5040a5/`，本机网站目录为 `.deploy/reference-20261226-193055-159352`。
 
 - 2,046 份文件共 229.95 MiB，逐项核对 SHA-256。隔离容器检查 1,045 项公开资源、192 份构建产物、86 份兼容资源、120 回公开与 108 回私有正文。
 - 服务健康，运行环境和画册文件摘要未变。匿名拒绝、授权访问与新画册隔离通过。回环与网关首页匹配。经系统代理与直连各核对 194 份 HTTPS 文件，私有和旧迁移路径均返回 404。[发布核验](../reports/acceptance/garden-thread/release-f5040a5.json) · [入口测速](../reports/acceptance/garden-thread/arrival-f5040a5.json) · [两卷连玩](../reports/acceptance/garden-thread/playback-f5040a5.json)

@@ -14,7 +14,7 @@ const source=(path:string)=>readFileSync('public/'+path);
 const jpg=(hash:string)=>'textures/shared/'+hash+'.jpg';
 const files=packCourtTextures(process.cwd(),delivery.entries);
 const groups=files.map(f=>f.pack);
-const suite='models/places/yihongyuan.glb';
+const suite='models/places/hengwuyuan.glb';
 const group=groups.find(p=>p.courts.includes(suite)&&p.members.length>5)!;
 const payload=(name:string)=>new Uint8Array(files.find(f=>f.pack.path===name)?.source??source(name));
 const pathOf=(request:Request)=>new URL(request.url).pathname.slice(1);
@@ -55,7 +55,10 @@ it('packs only byte-identical original JPGs with the same full set of consumers 
   }
   expect(total).toBeLessThan(750000);
   const courtNames=new Set(groups.flatMap(p=>p.courts));
-  expect(courtNames.size).toBe(26);
+  expect(courtNames.size).toBe(24);
+  for(const folder of ['places','places-low']){
+    expect(courtNames.has('models/'+folder+'/yihongyuan.glb')).toBe(false);
+  }
   let before=0,after=0;
   for(const name of courtNames){
     const maps=new Set(court(name).images.map(t=>t.uri.slice(6)));
@@ -132,7 +135,7 @@ it.each(['bitmap','image','depart','save'] as const)('keeps first-court preloadi
   if(mode!=='bitmap')expect(raw).toHaveBeenCalledOnce();
 });
 
-it('delivers the actual Yihong Court material graph via 17 binary and single file transfers instead of 40',async()=>{
+it('delivers the actual Hengwu Court material graph via 16 binary and single file transfers instead of 36',async()=>{
   const {raw,versionAsset}=await install();
   const actual:string[]=[];
   class Bitmap{close(){}}
@@ -152,7 +155,8 @@ it('delivers the actual Yihong Court material graph via 17 binary and single fil
   });
   await loader.parseAsync(scene,origin+'models/places/');
   expect(actual.sort()).toEqual(images.map(i=>i.uri.slice(-68,-4)).sort());
-  expect(raw).toHaveBeenCalledTimes(17);
+  expect(images).toHaveLength(36);
+  expect(raw).toHaveBeenCalledTimes(16);
 });
 
 it('starts only relevant packs while the selected building is downloading, and cancels queued and active extras on exit',async()=>{
