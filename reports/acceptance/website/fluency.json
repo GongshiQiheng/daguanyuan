@@ -1,0 +1,753 @@
+{
+  "date": "2026-12-26",
+  "site": "https://daguanyuan.inspiralai.com/",
+  "source": "2579829",
+  "previous": "8106867",
+  "browser": "Mac / Chromium / ANGLE Metal Apple M5",
+  "localViewport": [
+    1470,
+    753,
+    2
+  ],
+  "method": [
+    "本地两版均由网站正式发布目录运行。4g 与 3g 只固定浏览器报告的网络档位以分别触发高画质和轻量画质。未模拟公网延迟，浏览器缓存和图形驱动缓存可复用。",
+    "到场后沿导航移动指针 420 步，开场统计从页面开始至移动结束。展开园图后选择院落，沿导航移动 152 步，toDetailMs 从前往此景至首次观测到对应 data-detail-ready。",
+    "全园和院落按住鼠标往复拖动 180 步，步游持续按 W 并移动 232 步，栏上晾帕入镜后移动 280 步。act-all 含进场，act 仅指演出就绪后。",
+    "按 requestAnimationFrame 回调的实际间隔记录，单位为毫秒。输入延迟为可信事件时间戳至捕获回调，不包括屏幕呈现。帧率为采样时段内观测到 WebGL 绘制调用的帧数除以秒数，并非显示器实测呈现帧率。",
+    "园图遮挡时只统计有 WebGL 提交的帧数。静态画面使用按需绘制，未把空闲帧率与操作中帧率相比较。"
+  ],
+  "local": {
+    "previous": {
+      "high": [
+        {
+          "arrival": {
+            "durationMs": 9159,
+            "intervalMsP95": 33.3,
+            "intervalMsMax": 700.4,
+            "over50Ms": 7,
+            "over100Ms": 4,
+            "dispatchMsP95": 31,
+            "dispatchMsMax": 700
+          }
+        },
+        {
+          "arrival": {
+            "durationMs": 9551,
+            "intervalMsP95": 33.3,
+            "intervalMsMax": 823.9,
+            "over50Ms": 6,
+            "over100Ms": 4,
+            "dispatchMsP95": 32,
+            "dispatchMsMax": 824
+          },
+          "orbit": {
+            "durationMs": 3196,
+            "webglFramesPerSec": 58.8,
+            "intervalMsP95": 20,
+            "intervalMsMax": 42.7,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 20,
+            "dispatchMsMax": 42
+          },
+          "covered": {
+            "durationMs": 1902,
+            "webglFrames": 11
+          },
+          "towerLoad": {
+            "durationMs": 3720,
+            "toDetailMs": 1990,
+            "intervalMsP95": 49.1,
+            "intervalMsMax": 254.7,
+            "over50Ms": 7,
+            "over100Ms": 4,
+            "dispatchMsP95": 49,
+            "dispatchMsMax": 254
+          },
+          "tower": {
+            "durationMs": 3874,
+            "webglFramesPerSec": 48.5,
+            "intervalMsP95": 29.3,
+            "intervalMsMax": 331,
+            "over50Ms": 1,
+            "over100Ms": 1,
+            "dispatchMsP95": 29,
+            "dispatchMsMax": 256
+          },
+          "bambooLoad": {
+            "durationMs": 3208,
+            "toDetailMs": 1210,
+            "intervalMsP95": 33.3,
+            "intervalMsMax": 172.8,
+            "over50Ms": 4,
+            "over100Ms": 3,
+            "dispatchMsP95": 33,
+            "dispatchMsMax": 173
+          },
+          "bamboo": {
+            "durationMs": 3291,
+            "webglFramesPerSec": 56.8,
+            "intervalMsP95": 19.4,
+            "intervalMsMax": 36.8,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 18,
+            "dispatchMsMax": 36
+          },
+          "walk": {
+            "durationMs": 4156,
+            "webglFramesPerSec": 55.6,
+            "intervalMsP95": 29.4,
+            "intervalMsMax": 75.8,
+            "over50Ms": 2,
+            "over100Ms": 0,
+            "dispatchMsP95": 28,
+            "dispatchMsMax": 75
+          },
+          "act-all": {
+            "durationMs": 5701,
+            "intervalMsP95": 17.1,
+            "intervalMsMax": 155.2,
+            "over50Ms": 1,
+            "over100Ms": 1,
+            "dispatchMsP95": 16,
+            "dispatchMsMax": 16
+          },
+          "act": {
+            "durationMs": 4692,
+            "webglFramesPerSec": 59.7,
+            "intervalMsP95": 17,
+            "intervalMsMax": 17.5,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 16,
+            "dispatchMsMax": 16
+          }
+        }
+      ],
+      "light": [
+        {
+          "arrival": {
+            "durationMs": 9087,
+            "intervalMsP95": 33.2,
+            "intervalMsMax": 759.4,
+            "over50Ms": 6,
+            "over100Ms": 3,
+            "dispatchMsP95": 30,
+            "dispatchMsMax": 757
+          },
+          "orbit": {
+            "durationMs": 3138,
+            "webglFramesPerSec": 59.3,
+            "intervalMsP95": 17,
+            "intervalMsMax": 37.6,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 16,
+            "dispatchMsMax": 37
+          },
+          "covered": {
+            "durationMs": 1902,
+            "webglFrames": 11
+          },
+          "towerLoad": {
+            "durationMs": 4058,
+            "toDetailMs": 1778,
+            "intervalMsP95": 34.1,
+            "intervalMsMax": 707.1,
+            "over50Ms": 5,
+            "over100Ms": 4,
+            "dispatchMsP95": 33,
+            "dispatchMsMax": 706
+          },
+          "tower": {
+            "durationMs": 3302,
+            "webglFramesPerSec": 56.9,
+            "intervalMsP95": 17.7,
+            "intervalMsMax": 114.3,
+            "over50Ms": 1,
+            "over100Ms": 1,
+            "dispatchMsP95": 16,
+            "dispatchMsMax": 83
+          },
+          "bambooLoad": {
+            "durationMs": 3744,
+            "toDetailMs": 1564,
+            "intervalMsP95": 33.4,
+            "intervalMsMax": 774.3,
+            "over50Ms": 3,
+            "over100Ms": 3,
+            "dispatchMsP95": 33,
+            "dispatchMsMax": 773
+          },
+          "bamboo": {
+            "durationMs": 3274,
+            "webglFramesPerSec": 57.1,
+            "intervalMsP95": 24.1,
+            "intervalMsMax": 43.3,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 23,
+            "dispatchMsMax": 42
+          },
+          "walk": {
+            "durationMs": 3923,
+            "webglFramesPerSec": 59.1,
+            "intervalMsP95": 25.5,
+            "intervalMsMax": 37,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 24,
+            "dispatchMsMax": 37
+          }
+        }
+      ]
+    },
+    "current": {
+      "high": [
+        {
+          "arrival": {
+            "durationMs": 8726,
+            "intervalMsP95": 33.5,
+            "intervalMsMax": 106.4,
+            "over50Ms": 9,
+            "over100Ms": 1,
+            "dispatchMsP95": 32,
+            "dispatchMsMax": 106
+          },
+          "orbit": {
+            "durationMs": 3116,
+            "webglFramesPerSec": 59.7,
+            "intervalMsP95": 17.6,
+            "intervalMsMax": 33,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 16,
+            "dispatchMsMax": 32
+          },
+          "covered": {
+            "durationMs": 2000,
+            "webglFrames": 0
+          },
+          "towerLoad": {
+            "durationMs": 3244,
+            "toDetailMs": 1762,
+            "intervalMsP95": 50,
+            "intervalMsMax": 167.8,
+            "over50Ms": 7,
+            "over100Ms": 2,
+            "dispatchMsP95": 49,
+            "dispatchMsMax": 165
+          },
+          "tower": {
+            "durationMs": 3119,
+            "webglFramesPerSec": 59.6,
+            "intervalMsP95": 23.5,
+            "intervalMsMax": 28.2,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 23,
+            "dispatchMsMax": 27
+          },
+          "bambooLoad": {
+            "durationMs": 2918,
+            "toDetailMs": 917,
+            "intervalMsP95": 33.2,
+            "intervalMsMax": 87.3,
+            "over50Ms": 4,
+            "over100Ms": 0,
+            "dispatchMsP95": 32,
+            "dispatchMsMax": 87
+          },
+          "bamboo": {
+            "durationMs": 3122,
+            "webglFramesPerSec": 59.6,
+            "intervalMsP95": 23.9,
+            "intervalMsMax": 30.5,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 23,
+            "dispatchMsMax": 30
+          },
+          "walk": {
+            "durationMs": 4260,
+            "webglFramesPerSec": 54.5,
+            "intervalMsP95": 27.7,
+            "intervalMsMax": 170.5,
+            "over50Ms": 3,
+            "over100Ms": 2,
+            "dispatchMsP95": 27,
+            "dispatchMsMax": 153
+          },
+          "act-all": {
+            "durationMs": 5524,
+            "intervalMsP95": 17.2,
+            "intervalMsMax": 129,
+            "over50Ms": 1,
+            "over100Ms": 1,
+            "dispatchMsP95": 16,
+            "dispatchMsMax": 17
+          },
+          "act": {
+            "durationMs": 4689,
+            "webglFramesPerSec": 59.7,
+            "intervalMsP95": 17.1,
+            "intervalMsMax": 17.7,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 16,
+            "dispatchMsMax": 17
+          }
+        },
+        {
+          "arrival": {
+            "durationMs": 8804,
+            "intervalMsP95": 33.4,
+            "intervalMsMax": 176.7,
+            "over50Ms": 8,
+            "over100Ms": 4,
+            "dispatchMsP95": 32,
+            "dispatchMsMax": 163
+          },
+          "orbit": {
+            "durationMs": 3110,
+            "webglFramesPerSec": 59.5,
+            "intervalMsP95": 17.7,
+            "intervalMsMax": 30.5,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 17,
+            "dispatchMsMax": 30
+          },
+          "covered": {
+            "durationMs": 1900,
+            "webglFrames": 0
+          },
+          "towerLoad": {
+            "durationMs": 3101,
+            "toDetailMs": 1521,
+            "intervalMsP95": 33.7,
+            "intervalMsMax": 111.3,
+            "over50Ms": 6,
+            "over100Ms": 1,
+            "dispatchMsP95": 33,
+            "dispatchMsMax": 111
+          },
+          "tower": {
+            "durationMs": 3155,
+            "webglFramesPerSec": 59.3,
+            "intervalMsP95": 24.6,
+            "intervalMsMax": 39.3,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 24,
+            "dispatchMsMax": 39
+          },
+          "bambooLoad": {
+            "durationMs": 3071,
+            "toDetailMs": 1208,
+            "intervalMsP95": 35.3,
+            "intervalMsMax": 159,
+            "over50Ms": 5,
+            "over100Ms": 1,
+            "dispatchMsP95": 35,
+            "dispatchMsMax": 158
+          },
+          "bamboo": {
+            "durationMs": 3109,
+            "webglFramesPerSec": 59.5,
+            "intervalMsP95": 22.8,
+            "intervalMsMax": 31.2,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 22,
+            "dispatchMsMax": 30
+          },
+          "walk": {
+            "durationMs": 3890,
+            "webglFramesPerSec": 59.4,
+            "intervalMsP95": 25.7,
+            "intervalMsMax": 28.5,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 25,
+            "dispatchMsMax": 28
+          },
+          "act-all": {
+            "durationMs": 5474,
+            "intervalMsP95": 19.1,
+            "intervalMsMax": 116.6,
+            "over50Ms": 2,
+            "over100Ms": 1,
+            "dispatchMsP95": 16,
+            "dispatchMsMax": 113
+          },
+          "act": {
+            "durationMs": 4769,
+            "webglFramesPerSec": 58.7,
+            "intervalMsP95": 17.2,
+            "intervalMsMax": 116.6,
+            "over50Ms": 1,
+            "over100Ms": 1,
+            "dispatchMsP95": 16,
+            "dispatchMsMax": 113
+          }
+        },
+        {
+          "arrival": {
+            "durationMs": 8731,
+            "intervalMsP95": 33.6,
+            "intervalMsMax": 111.2,
+            "over50Ms": 12,
+            "over100Ms": 2,
+            "dispatchMsP95": 32,
+            "dispatchMsMax": 111
+          },
+          "orbit": {
+            "durationMs": 3149,
+            "webglFramesPerSec": 59.4,
+            "intervalMsP95": 17.5,
+            "intervalMsMax": 35.3,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 17,
+            "dispatchMsMax": 34
+          },
+          "covered": {
+            "durationMs": 1900,
+            "webglFrames": 0
+          },
+          "towerLoad": {
+            "durationMs": 3027,
+            "toDetailMs": 1233,
+            "intervalMsP95": 33.8,
+            "intervalMsMax": 109.8,
+            "over50Ms": 5,
+            "over100Ms": 1,
+            "dispatchMsP95": 33,
+            "dispatchMsMax": 106
+          },
+          "tower": {
+            "durationMs": 3125,
+            "webglFramesPerSec": 59.5,
+            "intervalMsP95": 25.8,
+            "intervalMsMax": 28.2,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 25,
+            "dispatchMsMax": 28
+          },
+          "bambooLoad": {
+            "durationMs": 3106,
+            "toDetailMs": 953,
+            "intervalMsP95": 35.8,
+            "intervalMsMax": 160,
+            "over50Ms": 5,
+            "over100Ms": 1,
+            "dispatchMsP95": 35,
+            "dispatchMsMax": 160
+          },
+          "bamboo": {
+            "durationMs": 3134,
+            "webglFramesPerSec": 59.7,
+            "intervalMsP95": 24.8,
+            "intervalMsMax": 27.9,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 23,
+            "dispatchMsMax": 27
+          },
+          "walk": {
+            "durationMs": 3889,
+            "webglFramesPerSec": 59.4,
+            "intervalMsP95": 27.4,
+            "intervalMsMax": 35,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 27,
+            "dispatchMsMax": 34
+          },
+          "act-all": {
+            "durationMs": 5495,
+            "intervalMsP95": 17.1,
+            "intervalMsMax": 130.4,
+            "over50Ms": 2,
+            "over100Ms": 1,
+            "dispatchMsP95": 16,
+            "dispatchMsMax": 17
+          },
+          "act": {
+            "durationMs": 4683,
+            "webglFramesPerSec": 59.8,
+            "intervalMsP95": 16.9,
+            "intervalMsMax": 17.9,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 16,
+            "dispatchMsMax": 17
+          }
+        }
+      ],
+      "light": [
+        {
+          "arrival": {
+            "durationMs": 8584,
+            "intervalMsP95": 33.4,
+            "intervalMsMax": 113.3,
+            "over50Ms": 6,
+            "over100Ms": 1,
+            "dispatchMsP95": 32,
+            "dispatchMsMax": 91
+          },
+          "orbit": {
+            "durationMs": 3119,
+            "webglFramesPerSec": 59.6,
+            "intervalMsP95": 17.2,
+            "intervalMsMax": 18.5,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 17,
+            "dispatchMsMax": 18
+          },
+          "covered": {
+            "durationMs": 1900,
+            "webglFrames": 0
+          },
+          "towerLoad": {
+            "durationMs": 2886,
+            "toDetailMs": 1005,
+            "intervalMsP95": 33.3,
+            "intervalMsMax": 76.5,
+            "over50Ms": 3,
+            "over100Ms": 0,
+            "dispatchMsP95": 32,
+            "dispatchMsMax": 76
+          },
+          "tower": {
+            "durationMs": 3130,
+            "webglFramesPerSec": 60.1,
+            "intervalMsP95": 22.9,
+            "intervalMsMax": 28.3,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 22,
+            "dispatchMsMax": 27
+          },
+          "bambooLoad": {
+            "durationMs": 2851,
+            "toDetailMs": 918,
+            "intervalMsP95": 23.4,
+            "intervalMsMax": 69.4,
+            "over50Ms": 3,
+            "over100Ms": 0,
+            "dispatchMsP95": 22,
+            "dispatchMsMax": 69
+          },
+          "bamboo": {
+            "durationMs": 3151,
+            "webglFramesPerSec": 59,
+            "intervalMsP95": 18.1,
+            "intervalMsMax": 43.6,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 17,
+            "dispatchMsMax": 42
+          },
+          "walk": {
+            "durationMs": 3903,
+            "webglFramesPerSec": 59.2,
+            "intervalMsP95": 20.2,
+            "intervalMsMax": 46,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "dispatchMsP95": 20,
+            "dispatchMsMax": 43
+          }
+        }
+      ]
+    }
+  },
+  "public": {
+    "policy": "保留 Mac 系统代理与自动画质，未限速。第一次访问允许既有缓存，直连文件核验尚在进行。冷测只为该测试页临时禁用 HTTP 缓存及 Cache Storage，可能复用网络连接。页面 ready 时间不含所有装饰资产。",
+    "ordinary": {
+      "at": "2026-12-26T14:20:27.392Z",
+      "script": "index-B1YDKRjI.js",
+      "macViewport": [
+        1470,
+        753,
+        2
+      ],
+      "protocol": "h2",
+      "network": "3g",
+      "ttfb": 1810,
+      "fcp": 3220,
+      "homeBytes": 6027,
+      "sceneMs": 8615,
+      "resources": 17,
+      "transferred": 471125
+    },
+    "streaming": {
+      "durationMs": 7665,
+      "intervalMsP95": 33.4,
+      "intervalMsMax": 48,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "dispatchMsP95": 32,
+      "dispatchMsMax": 50
+    },
+    "orbit": {
+      "durationMs": 3135,
+      "webglFramesPerSec": 59.7,
+      "intervalMsP95": 17.1,
+      "intervalMsMax": 17.7,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "dispatchMsP95": 17,
+      "dispatchMsMax": 19
+    },
+    "covered": {
+      "durationMs": 1900,
+      "webglFrames": 0
+    },
+    "resume": {
+      "durationMs": 3126,
+      "webglFramesPerSec": 59.5,
+      "intervalMsP95": 16.9,
+      "intervalMsMax": 17.8,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "dispatchMsP95": 17,
+      "dispatchMsMax": 24
+    },
+    "repeat": [
+      {
+        "at": "2026-12-26T14:23:31.715Z",
+        "script": "index-B1YDKRjI.js",
+        "macViewport": [
+          1458,
+          820,
+          1
+        ],
+        "protocol": "h2",
+        "network": "3g",
+        "ttfb": 162,
+        "fcp": 948,
+        "homeBytes": 300,
+        "sceneMs": 968,
+        "resources": 18,
+        "transferred": 319
+      },
+      {
+        "at": "2026-12-26T14:26:05.919Z",
+        "script": "index-B1YDKRjI.js",
+        "macViewport": [
+          1458,
+          820,
+          1
+        ],
+        "protocol": "h2",
+        "network": "3g",
+        "ttfb": 2,
+        "fcp": 60,
+        "homeBytes": 0,
+        "sceneMs": 711,
+        "resources": 17,
+        "transferred": 0
+      }
+    ],
+    "coldWithFileVerification": {
+      "at": "2026-12-26T14:24:03.181Z",
+      "script": "index-B1YDKRjI.js",
+      "macViewport": [
+        1458,
+        820,
+        1
+      ],
+      "protocol": "h2",
+      "network": "3g",
+      "ttfb": 155,
+      "fcp": 260,
+      "homeBytes": 6027,
+      "sceneMs": 21386,
+      "resources": 22,
+      "transferred": 1052444
+    },
+    "cold": [
+      {
+        "at": "2026-12-26T14:25:17.313Z",
+        "script": "index-B1YDKRjI.js",
+        "macViewport": [
+          1458,
+          820,
+          1
+        ],
+        "protocol": "h2",
+        "network": "3g",
+        "ttfb": 162,
+        "fcp": 216,
+        "homeBytes": 6027,
+        "sceneMs": 34676,
+        "resources": 22,
+        "transferred": 1052444
+      },
+      {
+        "at": "2026-12-26T14:25:30.651Z",
+        "script": "index-B1YDKRjI.js",
+        "macViewport": [
+          1458,
+          820,
+          1
+        ],
+        "protocol": "h2",
+        "network": "3g",
+        "ttfb": 160,
+        "fcp": 2564,
+        "homeBytes": 6027,
+        "sceneMs": 3809,
+        "resources": 20,
+        "transferred": 1035491
+      },
+      {
+        "at": "2026-12-26T14:25:55.268Z",
+        "script": "index-B1YDKRjI.js",
+        "macViewport": [
+          1458,
+          820,
+          1
+        ],
+        "protocol": "h2",
+        "network": "3g",
+        "ttfb": 869,
+        "fcp": 1768,
+        "homeBytes": 6027,
+        "sceneMs": 16660,
+        "resources": 20,
+        "transferred": 1035491
+      }
+    ],
+    "slowestBreakdownMs": {
+      "note": "取最慢一轮的浏览器 Resource Timing。数组为开始、收到首字节、响应结束的毫秒数，均以导航起点计。",
+      "framework": [
+        170,
+        2208,
+        3772
+      ],
+      "three": [
+        3799,
+        6259,
+        18117
+      ],
+      "overviewShell": [
+        3800,
+        20491,
+        34325
+      ]
+    }
+  },
+  "flows": [
+    "晚到的模型替换预览后，同一屋顶分别用鼠标和触摸模拟选中大观楼，往返拖动未选中建筑。",
+    "世界推演切换贾宝玉到林黛玉，打开落花成冢画卷。原著重游暂停后进度不变，从 18299 毫秒退到 17799 毫秒，恢复播放后前进。未请求在线推演或作画。",
+    "390 × 844 模拟视口，从一石摇月引路至临水 19.4 米，投石入水、留景、湘云投石、白鹤惊起、返回临水 19.4 米。",
+    "虚构串演选择替她开门，在怡红院进入第二、三镜。"
+  ]
+}

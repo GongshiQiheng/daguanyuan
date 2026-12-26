@@ -2,7 +2,7 @@
 
 [打开网站](https://daguanyuan.inspiralai.com/) · [隔门听声](https://daguanyuan.inspiralai.com/#journey=threshold) · [分项记录](checks.json) · [加载实测](../../../docs/PERFORMANCE.md)
 
-2026 年 12 月 26 日。以下是 Mac 上 Chromium 兼容浏览器的网页截图。竖排和横排小屏来自视口模拟。截图分阶段采集，含第二十六、二十七、三十四、七十六回情节及虚构分支结语。网站运行版本为 `8106867`，各阶段测量值见[线上记录](online-load.json)。
+2026 年 12 月 26 日。以下是 Mac 上 Chromium 兼容浏览器的网页截图。竖排和横排小屏来自视口模拟。截图分阶段采集，含第二十六、二十七、三十四、七十六回情节及虚构分支结语。之前版本 `8106867` 的加载测量见[线上记录](online-load.json)。当前网站运行 `2579829`，见[游玩流畅度和公网实测](fluency.json)与[部署核验](release.json)。
 
 ![园林首页，初入此园](overview.png)
 
