@@ -17,3 +17,6 @@ __pycache__/
 # Per-run duplicate reports; canonical playwright.json and release evidence stay tracked.
 /reports/acceptance/playwright-*.json
 /reports/acceptance/playwright-*-html/
+
+# Standalone, allowlisted Steam demo build
+.demo-dist/

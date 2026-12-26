@@ -1,0 +1,37 @@
+[
+  {
+    "font": "mashanzheng",
+    "original": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/mashanzheng/MaShanZheng-Regular.ttf",
+    "sha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+    "license": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/mashanzheng/OFL.txt",
+    "licenseSHA256": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08",
+    "subset": "brush.woff2",
+    "weight": null,
+    "subsetSHA256": "674b13e5672f24e4fd4d23674a82dc9cadd0e1fe3bc84c5c38c4949dc1584ed8"
+  },
+  {
+    "font": "notoserifsc",
+    "original": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+    "sha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+    "license": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notoserifsc/OFL.txt",
+    "licenseSHA256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6",
+    "subset": "song.woff2",
+    "weight": 500,
+    "subsetSHA256": "938ffd9c060c61edce5c2f02cc598f7c9f8e847190f65181f6ed82b4a25bff61"
+  },
+  {
+    "font": "hanaminb",
+    "original": "https://raw.githubusercontent.com/googlefonts/chinese/358a6fc9d17e8920f71f2b300f89e50cd90c9b22/fonts/HanaMin/HanaMinB.ttf",
+    "sha256": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+    "license": "https://raw.githubusercontent.com/googlefonts/chinese/358a6fc9d17e8920f71f2b300f89e50cd90c9b22/fonts/HanaMin/LICENSE.txt",
+    "licenseSHA256": "3983a1b74d18bc5e9fe733224838af1045df28a68d677432462a5a85da1b689e",
+    "subset": "extra.woff2",
+    "weight": 400,
+    "renamed": "Rumeng Ext B",
+    "codePoints": [
+      146208,
+      146230
+    ],
+    "subsetSHA256": "6c07c6ab90ba877c22f2563110043201f68c65d77564b889332ba4bab84d9456"
+  }
+]

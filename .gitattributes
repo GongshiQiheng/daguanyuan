@@ -70,3 +70,6 @@ output/** -text
 # Pinned historical scans and reproducible Sun Wen model sources.
 /references/sunwen/originals/*.jpg filter=lfs diff=lfs merge=lfs -text
 /assets/processed/architecture-r17/*.glb filter=lfs diff=lfs merge=lfs -text
+# Preserve verbatim upstream text and its verified digest.
+/assets/demo/fonts/mashanzheng-OFL.txt whitespace=-blank-at-eol
+/assets/demo/fonts/hanaminb-OFL.txt whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

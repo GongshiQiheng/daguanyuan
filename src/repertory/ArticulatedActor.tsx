@@ -8,6 +8,11 @@ import {useGLTF} from '@react-three/drei';
 import {useFrame} from '@react-three/fiber';
 import * as THREE from 'three';
 import {cloneActorRig,disposeActorRig} from './actorRig';
+import {demoActorDetail,demoAvailable} from './demoCast';
+import {idleClock} from './demoActing';
+import {fallFold,inFall,prepareFallFolds} from './demoFall';
+import {fitDemoPortrait} from './demoPortrait';
+import {fitDemoSleeves} from './demoTailoring';
 import type {RepertoryActor} from './data';
 import {propState,type Performance} from './director';
 import {useStageResource, actorURL} from './resources';
@@ -34,10 +39,12 @@ export const actorStool={
   scale:(id:string)=>id==='jialan'?.655:1,
 };
 
-export function ArticulatedActor({score,actor,phase,still,anchor}: {
-  score: Performance;actor: RepertoryActor;phase: RefObject<number>;still: boolean;anchor?:THREE.Matrix4;
+export function ArticulatedActor({score,actor,phase,still,anchor,demo=false,ambient}: {
+  score: Performance;actor: RepertoryActor;phase: RefObject<number>;still: boolean;anchor?:THREE.Matrix4;demo?:boolean;ambient?:RefObject<number>;
 }) {
-  const url = actorURL(costume(score.scene,score.beat.id,actor.id),score.detail);
+  const role=costume(score.scene,score.beat.id,actor.id);
+  const featured=demoAvailable&&demo&&demoActorDetail(role);
+  const url = actorURL(role,demoAvailable&&demo?featured:score.detail);
   const src = useGLTF(url, import.meta.env.BASE_URL+'draco/').scene;
   useStageResource(url,src,'actor');
   const handles=useMemo(viewResources,[src]);
@@ -45,16 +52,29 @@ export function ArticulatedActor({score,actor,phase,still,anchor}: {
   const seated=sits(score,actor);
   const stoolScale=actorStool.scale(actor.id);
   const drop=foldedLegs(score,actor);
-  const mode=floorPose(score,actor.id);
+  const fallen=featured&&inFall(score,actor.id);
+  const mode=fallen?'salute':floorPose(score,actor.id);
   const rider=score.set==='crossing'&&actor.id==='xuepan';
-  const {model,dispose,folds} = useMemo(()=>{
+  const {model,dispose,folds,portrait} = useMemo(()=>{
     const model=cloneActorRig(src);
-    handles.prepare(model);
-    const folds=mode?prepareFolds(model,actor.id,mode):undefined;
-    const dispose=rider?prepareRider(model):folds?.dispose??(drop?drapeSeated(model,actor.id,drop):undefined);
-    return {model,dispose,folds};
-  },[src,drop,actor.id,mode,rider,handles,anchor]);
-  useLayoutEffect(()=>()=>{dispose?.();disposeActorRig(model)},[model,dispose]);
+    // Only this instance owns fitted cuff positions, pigment and dynamic
+    // uniforms. Neither another player nor the cached GLB sees those edits.
+    const view=featured?viewResources():handles;
+    view.prepare(model);
+    const portrait=featured?fitDemoPortrait(model,actor.id):undefined;
+    const trim=featured?fitDemoSleeves(model,actor.id):undefined;
+    const folds=fallen?prepareFallFolds(model):mode?prepareFolds(model,actor.id,mode):undefined;
+    const release=rider?prepareRider(model):folds?.dispose??(drop?drapeSeated(model,actor.id,drop):undefined);
+    const dispose=()=>{
+      release?.();
+      trim?.();
+      portrait?.dispose();
+      if(featured)view.dispose();
+      disposeActorRig(model);
+    };
+    return {model,dispose,folds,portrait};
+  },[src,drop,actor.id,mode,rider,handles,anchor,featured,fallen]);
+  useLayoutEffect(()=>dispose,[dispose]);
   // A courtyard keeps a static shadow atlas for the architecture. Never
   // bake a moving actor's first pose into a later frame.
   const rig = useMemo(()=>rigOf(model,actor.id,!anchor),[model,actor.id,anchor]);
@@ -65,12 +85,16 @@ export function ArticulatedActor({score,actor,phase,still,anchor}: {
   const variation = actorPhase(actor.id);
   const shadow=useRef<THREE.Mesh>(null);
   const local=useMemo(()=>anchor?actorShadow(anchor,score.night,score.set==='gate'):null,[anchor,score]);
+  const rest=useMemo(()=>demoAvailable?idleClock():undefined,[score]);
   const update = () => {
     const t=phase.current;
-    folds?.update(score.beat.id,t);
-    if(shadow.current&&mode&&!local)shadow.current.position.y=kneeFrame(mode,score.beat.id,t).drop+.013;
+    const idle=featured&&rest?rest(t,ambient?.current,still):0;
+    const foldTime=fallen?fallFold(t):t;
+    folds?.update(score.beat.id,foldTime);
+    if(shadow.current&&mode&&!local)shadow.current.position.y=kneeFrame(mode,score.beat.id,foldTime).drop+.013;
     if (holder.current) poseActor(rig,holder.current,score,actor,t,still,variation,book.current,fan.current,
-      anchor?waterLevel-anchor.elements[13]:undefined);
+      anchor?waterLevel-anchor.elements[13]:undefined,featured,idle);
+    portrait?.update(score,t,still,idle);
     // poseActor resets the complete root transform on every seek. Solve
     // hands, gaze, cloth and feet locally before translating the whole rig.
     if(anchor&&holder.current&&local){

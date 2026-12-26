@@ -1,0 +1,3543 @@
+{
+  "version": 1,
+  "reviewStatus": "staging_checked",
+  "license": "CC BY-SA 4.0",
+  "sections": {
+    "gate": {
+      "name": "一声扣门",
+      "location": "怡红院 · 门内",
+      "time": "春夜",
+      "number": "壹",
+      "objective": "听清第二次叫门，替晴雯应门"
+    },
+    "shadow": {
+      "name": "花阴谁立",
+      "location": "怡红院 · 门外",
+      "time": "同夜",
+      "number": "贰",
+      "objective": "换到门外，分辨亲耳所闻与心中猜想"
+    },
+    "pool": {
+      "name": "蝶过红桥",
+      "location": "滴翠亭",
+      "time": "次日 · 芒种",
+      "number": "叁",
+      "objective": "循双蝶到纸窗下，替宝钗决定去留"
+    },
+    "path": {
+      "name": "纸窗两面",
+      "location": "滴翠亭 · 亭内",
+      "time": "芒种",
+      "number": "肆",
+      "objective": "站在小红一侧，辨清窗外来人"
+    },
+    "slope": {
+      "name": "隔山听花",
+      "location": "花冢 · 坡前",
+      "time": "同日",
+      "number": "伍",
+      "objective": "替宝玉收起落花，循声绕坡"
+    },
+    "dawn": {
+      "name": "一语春归",
+      "location": "花冢 · 坡后",
+      "time": "同日",
+      "number": "陆",
+      "objective": "对过昨夜的话，回看一门一窗留下的事"
+    },
+    "visit": {
+      "name": "昨日余声",
+      "location": "次日回访",
+      "time": "另拟",
+      "number": "外",
+      "objective": "回到院门和纸窗旁，看看昨日的话留下了什么"
+    }
+  },
+  "actors": {
+    "qingwen": {
+      "name": "晴雯",
+      "bio": "怡红院的丫鬟。心直，手巧，最受不得委屈。"
+    },
+    "daiyu": {
+      "name": "林黛玉",
+      "bio": "客居贾府的林姑娘，住潇湘馆。与宝玉自幼一起长大。"
+    },
+    "baochai": {
+      "name": "薛宝钗",
+      "bio": "蘅芜苑的宝姑娘，宝玉的姨表姐。待人周到，行事有分寸。"
+    },
+    "xiaohong": {
+      "name": "小红",
+      "bio": "本名林红玉，怡红院里做杂事的丫鬟。旁人也叫她红儿。"
+    },
+    "zhuier": {
+      "name": "坠儿",
+      "bio": "怡红院的小丫鬟。替小红传过话，也曾替人递过东西。"
+    },
+    "baoyu": {
+      "name": "贾宝玉",
+      "bio": "住怡红院，人称宝二爷。曾和黛玉一起收拾桃花。"
+    }
+  },
+  "beats": [
+    {
+      "id": "door",
+      "section": "gate",
+      "role": "qingwen",
+      "source": [
+        26,
+        21,
+        "晴雯和碧痕正拌了嘴，沒好氣，忽見寶釵來了"
+      ],
+      "shot": "door.call-1.inner",
+      "line": "笃，笃。刚和碧痕拌了两句嘴，宝姑娘又在屋里坐着。这会子，还有谁来？",
+      "speaker": "晴雯 · 心里",
+      "cue": "knock",
+      "action": "走近院门",
+      "duration": 5500
+    },
+    {
+      "id": "hush",
+      "section": "gate",
+      "role": "qingwen",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "latch",
+      "line": "门闩早插上了。院子里灯还亮着，门外的人却看不见我。",
+      "speaker": "晴雯 · 心里",
+      "inspect": [
+        {
+          "key": "latch",
+          "name": "门闩",
+          "pin": [
+            50,
+            53
+          ],
+          "detail": "闩木横在两扇门上。要迎人进来，得先走到门边，双手挪开它。",
+          "focus": "bolt",
+          "record": {
+            "owner": "qingwen",
+            "kind": "眼见",
+            "text": "门闩还在。隔着两扇木门，我看不见来人。"
+          }
+        },
+        {
+          "key": "lamp",
+          "name": "灯影",
+          "pin": [
+            25,
+            32
+          ],
+          "detail": "门旁一灯未灭，屋里也还在说笑。要图清静，一句“都睡下了”就能打发人么？",
+          "focus": "lamp",
+          "record": {
+            "owner": "qingwen",
+            "kind": "耳闻",
+            "text": "屋里还传来说话声。"
+          }
+        }
+      ],
+      "action": "隔门回话"
+    },
+    {
+      "id": "sleep",
+      "section": "gate",
+      "role": "qingwen",
+      "source": [
+        26,
+        21,
+        "都睡下了，明兒再來罷！"
+      ],
+      "shot": "door.call-1.inner",
+      "line": "都睡下了，明儿再来罢！",
+      "speaker": "晴雯",
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "行动",
+          "text": "我没问是谁，便回说都睡下了。"
+        }
+      ],
+      "action": "侧耳再听",
+      "close": "face"
+    },
+    {
+      "id": "again",
+      "section": "gate",
+      "role": "qingwen",
+      "source": [
+        26,
+        21,
+        "是我，還不開么？"
+      ],
+      "shot": "door.call-2.inner",
+      "line": "“是我，还不开么？” 这回声音高了些。那个“我”字，贴着门板落下来。",
+      "speaker": "门外的人",
+      "cue": "again",
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "未辨",
+          "text": "听见一句“是我”，还没听出是谁。"
+        }
+      ],
+      "action": "把手停在门边"
+    },
+    {
+      "id": "identity",
+      "section": "gate",
+      "role": "qingwen",
+      "source": [
+        26,
+        21,
+        "“是我，還不開么？”晴雯偏生還沒聽出來"
+      ],
+      "shot": "door.call-2.inner",
+      "line": "门板轻轻一震，方才那两个字还在耳边。",
+      "question": "隔着这扇门，你听准了什么？",
+      "deduce": [
+        {
+          "key": "maid",
+          "name": "是来找人的小丫头",
+          "detail": "这是从平常玩笑里猜来的。对方还没有说自己的身份。",
+          "right": false
+        },
+        {
+          "key": "word",
+          "name": "她说“是我”，没报姓名",
+          "detail": "像是熟人的口气。至于是谁，还没听真。",
+          "right": true
+        },
+        {
+          "key": "order",
+          "name": "二爷交代过不能开门",
+          "detail": "从头到尾，你还没听到二爷吩咐。",
+          "right": false
+        }
+      ],
+      "close": "listen"
+    },
+    {
+      "id": "answer",
+      "section": "gate",
+      "role": "qingwen",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "door.call-2.inner",
+      "line": "要再问一声么？这会子只要把门开一道缝，怕是连屋里也要惊动了。",
+      "speaker": "晴雯 · 心里",
+      "question": "替晴雯应这第二声",
+      "choice": [
+        {
+          "key": "shut",
+          "name": "仍旧回绝",
+          "detail": "搬出二爷的话，叫来人明天再来。",
+          "canon": true
+        },
+        {
+          "key": "ask",
+          "name": "隔门问个明白",
+          "detail": "再听一听，先把刚才的气话圆回来。",
+          "canon": false
+        },
+        {
+          "key": "open",
+          "name": "亲自挪开门闩",
+          "detail": "让开半步，迎她到门前。",
+          "canon": false
+        }
+      ],
+      "close": "face"
+    },
+    {
+      "id": "refuse",
+      "section": "gate",
+      "role": "qingwen",
+      "source": [
+        26,
+        21,
+        "憑你是誰，二爺吩咐的，一概不許放人進來呢！"
+      ],
+      "shot": "door.reply-2.inner",
+      "line": "凭你是谁，二爷吩咐的，一概不许放人进来呢！",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "speaker": "晴雯",
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "行动",
+          "text": "没听出来人。我借二爷的名义回了她。"
+        }
+      ],
+      "action": "换到门外"
+    },
+    {
+      "id": "ask-name",
+      "section": "gate",
+      "role": "qingwen",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "door.if-voice",
+      "line": "等一等。林姑娘？方才我没听真。您还在门外么？",
+      "when": {
+        "answer": [
+          "ask"
+        ]
+      },
+      "speaker": "晴雯",
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "推想",
+          "text": "第二声像是林姑娘。我试着叫她一声。"
+        }
+      ],
+      "action": "听她怎样答"
+    },
+    {
+      "id": "lift",
+      "section": "gate",
+      "role": "qingwen",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "door.if-listen",
+      "line": "林姑娘么？且等一等，我来开门。",
+      "when": {
+        "answer": [
+          "open"
+        ]
+      },
+      "speaker": "晴雯"
+    },
+    {
+      "id": "slide",
+      "section": "gate",
+      "role": "qingwen",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "door.if-unbolt",
+      "line": "木头擦着铁环一响。晴雯退开一步，门缝里漏进一线月光。",
+      "when": {
+        "answer": [
+          "open"
+        ]
+      },
+      "action": "看清门外的人",
+      "cue": "bolt",
+      "duration": 5400,
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "行动",
+          "text": "我取下门闩，亲手打开了门。"
+        }
+      ],
+      "act": "bolt"
+    },
+    {
+      "id": "outside",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        26,
+        21,
+        "他們彼此頑耍慣了，恐怕院內的丫頭沒聽真是他的聲音，只當是別的丫頭們來了"
+      ],
+      "shot": "door.call-2.outer",
+      "line": "方才我还当她没听真。丫头们彼此玩笑惯了，许是把我也当成了她们。",
+      "speaker": "林黛玉 · 心里",
+      "action": "回听门里那句话",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      }
+    },
+    {
+      "id": "outside-answer",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        26,
+        21,
+        "“憑你是誰，二爺吩咐的，一概不許放人進來呢！”林黛玉聽了，不覺氣怔在門外"
+      ],
+      "shot": "door.reply-2.outer",
+      "line": "门里说的是“二爷吩咐的”。我这脚刚迈出去半步，又收了回来。",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "speaker": "林黛玉 · 心里",
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "耳闻",
+          "text": "门里的人说，二爷不许放人进去。"
+        }
+      ],
+      "close": "face"
+    },
+    {
+      "id": "outside-ask",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "door.if-stay",
+      "line": "我还在。你只告诉我，是谁叫我回去的？",
+      "when": {
+        "answer": [
+          "ask"
+        ]
+      },
+      "speaker": "林黛玉",
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "核实",
+          "text": "林姑娘应了。方才回绝的是她。"
+        }
+      ]
+    },
+    {
+      "id": "own",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "door.if-own",
+      "line": "哪里有人叫您回去？是我正同人拌嘴，白白地冲着您来。",
+      "when": {
+        "answer": [
+          "ask"
+        ]
+      },
+      "speaker": "晴雯",
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "核实",
+          "text": "门里的人认了，是她自己带着气。"
+        },
+        {
+          "owner": "qingwen",
+          "kind": "行动",
+          "text": "我把缘故说给林姑娘听了。"
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "door.if-face",
+      "line": "我只道你们不肯见我呢。",
+      "speaker": "林黛玉",
+      "when": {
+        "answer": [
+          "open"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "眼见",
+          "text": "开门一看，果然是林姑娘。"
+        },
+        {
+          "owner": "daiyu",
+          "kind": "眼见",
+          "text": "门开了，灯下有人侧过身来。"
+        }
+      ]
+    },
+    {
+      "id": "threshold",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "threshold",
+      "line": "门一开，她却不往里走。晴雯也没有催，只把身子让了让。",
+      "when": {
+        "answer": [
+          "open"
+        ]
+      },
+      "inspect": [
+        {
+          "key": "west",
+          "name": "门框",
+          "pin": [
+            15,
+            39
+          ],
+          "detail": "门已敞开。我的脚尖到了门槛边，偏在这里停住了。",
+          "focus": "threshold"
+        },
+        {
+          "key": "person",
+          "name": "应门人",
+          "pin": [
+            36,
+            44
+          ],
+          "detail": "方才只听见话音，如今灯下这张脸，才认得确是晴雯。",
+          "focus": "qing",
+          "record": {
+            "owner": "daiyu",
+            "kind": "核实",
+            "text": "看清了应门的晴雯。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "at-wall",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        26,
+        21,
+        "雖說是舅母家如同自己家一樣，到底是客邊。"
+      ],
+      "shot": "outside",
+      "line": "舅母家纵同自己家里一样，到底是客边。叫我当着人追问，我又该怎么开口？",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "speaker": "林黛玉 · 心里",
+      "inspect": [
+        {
+          "key": "ring",
+          "name": "铜环",
+          "pin": [
+            46,
+            40
+          ],
+          "detail": "敲门时那一点凉，指上还留着。隔门回话的究竟是谁？方才并没有看见。",
+          "focus": "ring",
+          "record": {
+            "owner": "daiyu",
+            "kind": "未辨",
+            "text": "我没看见是谁在门里回话。"
+          },
+          "sound": "knock"
+        },
+        {
+          "key": "laugh",
+          "name": "笑语",
+          "pin": [
+            72,
+            23
+          ],
+          "detail": "一阵笑语从墙里漾出来。这回倒听出来了，是宝玉和宝钗。",
+          "focus": "eave",
+          "record": {
+            "owner": "daiyu",
+            "kind": "耳闻",
+            "text": "院里有宝玉和宝钗的笑声。"
+          },
+          "sound": "room"
+        }
+      ],
+      "action": "往墙角避一避"
+    },
+    {
+      "id": "shade",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        26,
+        21,
+        "但只我何嘗告你了"
+      ],
+      "shot": "door.laughter",
+      "line": "白日里拿书上的话取笑我，倒怕我去告诉人。他也不打听打听，我何曾告过他？",
+      "speaker": "林黛玉 · 心里",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "推想",
+          "text": "我疑心宝玉还在恼我。"
+        }
+      ]
+    },
+    {
+      "id": "weigh",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        26,
+        21,
+        "正沒主意，只聽里面一陣笑語之聲"
+      ],
+      "shot": "door.laughter",
+      "line": "一句隔门的话，一阵笑声。哪一件能证明是他不肯见我？",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "question": "替黛玉把疑心和听闻分开",
+      "deduce": [
+        {
+          "key": "laughed",
+          "name": "宝玉在笑，一定在笑我",
+          "detail": "隔墙听得清是谁在笑，听不清他们为什么笑。",
+          "right": false
+        },
+        {
+          "key": "told",
+          "name": "亲耳听见宝玉下了吩咐",
+          "detail": "你亲耳听见的是旁人转述。",
+          "right": false
+        },
+        {
+          "key": "unclear",
+          "name": "还没有听见宝玉自己说",
+          "detail": "能听出他的笑声，没听到他亲口拒你。",
+          "right": true
+        }
+      ],
+      "close": "face"
+    },
+    {
+      "id": "send",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        27,
+        1,
+        "只見寶釵出來了"
+      ],
+      "shot": "send",
+      "line": "忽听院门响。宝钗走在前头，宝玉等人送出来。想上去问一句，又怕当着众人叫他难堪。",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "眼见",
+          "text": "亲眼看见宝玉送宝钗出院。"
+        }
+      ],
+      "action": "等院门再合上"
+    },
+    {
+      "id": "closed",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        27,
+        1,
+        "寶玉等進去關了門，方轉過來，猶望著門灑了幾點淚。"
+      ],
+      "shot": "quiet",
+      "line": "门合上了。她从花阴里转出来，对着两扇门，又掉了几滴泪。",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "action": "往潇湘馆去"
+    },
+    {
+      "id": "nod",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "door.if-stay",
+      "line": "你同人拌嘴，倒把我也算了进去。罢了，我原为他回来得晚，来瞧瞧的。",
+      "when": {
+        "answer": [
+          "ask"
+        ]
+      },
+      "speaker": "林黛玉",
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "行动",
+          "text": "我没有再叫开门，隔着门说完便回去了。"
+        }
+      ]
+    },
+    {
+      "id": "message",
+      "section": "shadow",
+      "role": "daiyu",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "threshold",
+      "line": "屋里还坐着人，我不进去。你见了他，只说我来过，别的一个字也不许添。",
+      "when": {
+        "answer": [
+          "open"
+        ]
+      },
+      "speaker": "林黛玉",
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "耳闻",
+          "text": "林姑娘托我转告二爷，她来过。"
+        },
+        {
+          "owner": "daiyu",
+          "kind": "行动",
+          "text": "我请晴雯代传一句话，自己没有进门。"
+        }
+      ],
+      "action": "回身传话"
+    },
+    {
+      "id": "delivered",
+      "section": "shadow",
+      "role": "qingwen",
+      "source": [
+        26,
+        21
+      ],
+      "shot": "report",
+      "line": "二爷，林姑娘来过。",
+      "when": {
+        "answer": [
+          "open"
+        ]
+      },
+      "speaker": "晴雯",
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "耳闻",
+          "text": "晴雯只说了一句，林妹妹来过。"
+        },
+        {
+          "owner": "qingwen",
+          "kind": "行动",
+          "text": "我把林姑娘的话亲口带给二爷。"
+        }
+      ],
+      "location": "怡红院 · 门内"
+    },
+    {
+      "id": "farewell",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        3,
+        "說著便逶迤往瀟湘館來。忽然抬頭見寶玉進去了，寶釵便站住低頭想了想"
+      ],
+      "shot": "bridge",
+      "line": "芒种，众人都在园里饯花。宝钗原要去叫黛玉，见宝玉走进潇湘馆，便抽身折了回来。",
+      "action": "沿水寻众姐妹",
+      "notes": [
+        {
+          "owner": "baochai",
+          "kind": "眼见",
+          "text": "看见宝玉进了潇湘馆，我便折回。"
+        }
+      ]
+    },
+    {
+      "id": "flutter",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        4,
+        "一雙玉色蝴蝶，大如團扇"
+      ],
+      "shot": "pool.chase",
+      "line": "一双玉色蝴蝶，大如团扇。忽高忽低，扑空两回，倒叫它们把我引到桥上来了。",
+      "speaker": "薛宝钗 · 心里",
+      "action": "追到亭边"
+    },
+    {
+      "id": "silk",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        4,
+        "一直跟到池中滴翠亭上，香汗淋漓，嬌喘細細。寶釵也無心扑了"
+      ],
+      "shot": "flight",
+      "line": "追得气都喘不匀了。且收住脚，看这双蝴蝶往哪里去。",
+      "ordered": true,
+      "inspect": [
+        {
+          "key": "left",
+          "name": "低飞的蝶",
+          "pin": [
+            29,
+            54
+          ],
+          "detail": "团扇落下去，近水的一只偏从扇底钻过，贴着朱栏向上飞。",
+          "focus": "wingA"
+        },
+        {
+          "key": "right",
+          "name": "柳阴的蝶",
+          "pin": [
+            64,
+            34
+          ],
+          "detail": "另一只绕过栏杆，在纸窗前一停。隔着水声，隐约有两个人在说话。",
+          "focus": "wingB",
+          "record": {
+            "owner": "baochai",
+            "kind": "耳闻",
+            "text": "亭里有两个人在说私话。"
+          }
+        }
+      ],
+      "action": "把扇子收回来"
+    },
+    {
+      "id": "paper",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        4,
+        "四面雕鏤隔子糊著紙"
+      ],
+      "shot": "paper",
+      "line": "四面是曲桥游廊，窗格都糊了纸。这一步踏上木板，亭里就该听见了。",
+      "speaker": "薛宝钗 · 心里",
+      "inspect": [
+        {
+          "key": "pane",
+          "name": "窗纸",
+          "pin": [
+            48,
+            35
+          ],
+          "detail": "纸隔子挡了人影，耳朵却听得分明。她们还不知道窗外有人。",
+          "focus": "paper",
+          "record": {
+            "owner": "baochai",
+            "kind": "眼见",
+            "text": "纸窗合着，从亭外看不清里面的人。"
+          }
+        },
+        {
+          "key": "wood",
+          "name": "桥板",
+          "pin": [
+            71,
+            66
+          ],
+          "detail": "桥板挨着窗根。退回来的时候若踩重一脚，里面就得留神。",
+          "focus": "bridge",
+          "sound": "wood"
+        }
+      ],
+      "action": "停在窗外"
+    },
+    {
+      "id": "found",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        5,
+        "要不是，就還芸二爺去。"
+      ],
+      "shot": "pool.hear.outer",
+      "line": "你瞧瞧这手帕子，果然是你丢的那块，你就拿着，要不是，就还芸二爷去。",
+      "speaker": "窗里 · 一个声音",
+      "notes": [
+        {
+          "owner": "baochai",
+          "kind": "耳闻",
+          "text": "有人提到手帕和芸二爷。未看见帕子。"
+        }
+      ]
+    },
+    {
+      "id": "heard",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        5,
+        "可不是我那塊！"
+      ],
+      "shot": "pool.hear.outer",
+      "line": "“可不是我那块！拿来给我罢。” 一句紧跟着一句，问起了谢礼。",
+      "speaker": "窗里 · 另一个声音",
+      "close": "face",
+      "action": "辨一辨声音"
+    },
+    {
+      "id": "warn",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        5,
+        "不如把這隔子都推開了"
+      ],
+      "shot": "pool.hear.outer",
+      "line": "咱们只顾说话，看有人来悄悄在外头听见。不如把这隔子都推开了。",
+      "speaker": "窗内",
+      "notes": [
+        {
+          "owner": "baochai",
+          "kind": "耳闻",
+          "text": "里面的人正商量推窗。"
+        }
+      ],
+      "action": "在她们推窗前决定"
+    },
+    {
+      "id": "voice-test",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        6,
+        "大似寶玉房里的紅兒的言語"
+      ],
+      "shot": "pool.hear.outer",
+      "line": "这口气，倒像宝玉屋里的红儿。她若推开窗来，见我站在这里……",
+      "speaker": "薛宝钗 · 心里",
+      "question": "宝钗的这个念头有几分把握？",
+      "deduce": [
+        {
+          "key": "sure",
+          "name": "隔着窗看清了小红",
+          "detail": "雕镂隔子还糊着纸，宝钗没能透过它看清人脸。",
+          "right": false
+        },
+        {
+          "key": "guess",
+          "name": "听着像，还没见到人",
+          "detail": "此刻只认得说话的语气。即便猜对了，也要等窗扇打开才看得见人。",
+          "right": true
+        },
+        {
+          "key": "zero",
+          "name": "连是谁的丫头也没想过",
+          "detail": "她已经在心里比过一遍，想到了宝玉屋里一个人。",
+          "right": false
+        }
+      ],
+      "notes": [
+        {
+          "owner": "baochai",
+          "kind": "推想",
+          "text": "其中一人说话像宝玉房里的小红。"
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        6,
+        "這一開了，見我在這里，他們豈不臊了。"
+      ],
+      "shot": "pool.hear.outer",
+      "line": "这隔子一开，她们脸上挂不住，我又怎脱得了身？偏脚底下这块板也会说话。",
+      "speaker": "薛宝钗 · 心里",
+      "question": "窗子快开了，替宝钗选一步",
+      "choice": [
+        {
+          "key": "name",
+          "name": "佯作寻人",
+          "detail": "扬声叫一句“颦儿”，装作一路追来。",
+          "canon": true
+        },
+        {
+          "key": "hail",
+          "name": "先报自己的名字",
+          "detail": "叫她们别怕，也让她们认出来人。",
+          "canon": false
+        },
+        {
+          "key": "back",
+          "name": "轻轻退回桥上",
+          "detail": "趁窗子还没推开，静悄悄走开。",
+          "canon": false
+        }
+      ]
+    },
+    {
+      "id": "lift-window",
+      "section": "pool",
+      "role": "xiaohong",
+      "source": [
+        27,
+        6,
+        "只聽”咯吱”一聲，寶釵便故意放重了腳步"
+      ],
+      "shot": "pool.open",
+      "line": "隔子“咯吱”一声，先露出两双眼睛。",
+      "when": {
+        "window": [
+          "name"
+        ]
+      },
+      "cue": "shutter",
+      "action": "听窗外的脚步",
+      "act": "shutter"
+    },
+    {
+      "id": "feint",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        6,
+        "顰兒，我看你往那里藏！"
+      ],
+      "shot": "pool.pretend",
+      "line": "颦儿，我看你往那里藏！",
+      "when": {
+        "window": [
+          "name"
+        ]
+      },
+      "speaker": "薛宝钗",
+      "notes": [
+        {
+          "owner": "baochai",
+          "kind": "行动",
+          "text": "我故意放重脚步，叫起了颦儿。"
+        }
+      ],
+      "action": "往亭里问一声"
+    },
+    {
+      "id": "ask-girls",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        6,
+        "你們把林姑娘藏在那里了？"
+      ],
+      "shot": "pool.pretend.inner",
+      "line": "你们把林姑娘藏在那里了？",
+      "when": {
+        "window": [
+          "name"
+        ]
+      },
+      "speaker": "薛宝钗",
+      "action": "听窗里怎样答",
+      "location": "滴翠亭 · 亭内"
+    },
+    {
+      "id": "give-name",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        6
+      ],
+      "shot": "pool.if-hail",
+      "line": "别惊着，我是宝钗。追了半日蝴蝶，竟赶到你们窗下来了。",
+      "speaker": "薛宝钗",
+      "when": {
+        "window": [
+          "hail"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "baochai",
+          "kind": "行动",
+          "text": "没有提旁人的名字。我隔窗报了自己的名。"
+        },
+        {
+          "owner": "xiaohong",
+          "kind": "耳闻",
+          "text": "窗外有人先说自己是宝钗。"
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "section": "pool",
+      "role": "xiaohong",
+      "source": [
+        27,
+        6
+      ],
+      "shot": "pool.if-peek",
+      "line": "小红把窗推开半扇。坠儿在身后，手里倒握出一把汗来。",
+      "when": {
+        "window": [
+          "hail"
+        ]
+      },
+      "cue": "shutter",
+      "notes": [
+        {
+          "owner": "xiaohong",
+          "kind": "眼见",
+          "text": "我推开窗，确是宝姑娘。"
+        },
+        {
+          "owner": "zhuier",
+          "kind": "眼见",
+          "text": "窗前有一把扇子，拿扇的是宝姑娘。"
+        }
+      ],
+      "act": "peek"
+    },
+    {
+      "id": "fan",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        6
+      ],
+      "shot": "pool.if-leave",
+      "line": "宝钗把团扇垂下来，隔着半扇窗点点头。她一句也没有问，沿着曲桥走了。",
+      "when": {
+        "window": [
+          "hail"
+        ]
+      },
+      "action": "留在纸窗这一边"
+    },
+    {
+      "id": "flee",
+      "section": "pool",
+      "role": "baochai",
+      "source": [
+        27,
+        6
+      ],
+      "shot": "pool.if-back",
+      "line": "往后退的这一步，偏偏踩响了一块木板。窗子还合着。",
+      "when": {
+        "window": [
+          "back"
+        ]
+      },
+      "cue": "wood",
+      "notes": [
+        {
+          "owner": "baochai",
+          "kind": "行动",
+          "text": "退回桥上时，脚下响了一声。"
+        }
+      ],
+      "action": "看看窗内",
+      "act": "back"
+    },
+    {
+      "id": "other-side",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        5,
+        "“你瞧瞧這手帕子，果然是你丟的那塊，你就拿著，要不是，就還芸二爺去。”"
+      ],
+      "shot": "pool.hear.inner",
+      "line": "把时辰拨回方才。站在亭里看，窗外只有一点明暗动着。坠儿把帕子递到小红手边。",
+      "action": "看清递来的东西",
+      "notes": [
+        {
+          "owner": "xiaohong",
+          "kind": "眼见",
+          "text": "坠儿拿来一方手帕。"
+        }
+      ]
+    },
+    {
+      "id": "gift",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        5,
+        "你拿什麼謝我呢？"
+      ],
+      "shot": "pool.hear.inner",
+      "line": "你拿什么谢我呢？难道白寻了来不成。",
+      "speaker": "坠儿",
+      "action": "细看这方手帕"
+    },
+    {
+      "id": "exchange",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        5,
+        "我尋了來給你，自然謝我，但只是揀的人，你就不拿什麼謝他？"
+      ],
+      "shot": "kerchief",
+      "line": "一方手帕，怎么问起两份谢礼？",
+      "inspect": [
+        {
+          "key": "hanky",
+          "name": "递来的帕子",
+          "pin": [
+            42,
+            47
+          ],
+          "detail": "坠儿说，若不是丢的那一方，便还给芸二爷。小红伸手接下了。",
+          "focus": "kerchief",
+          "record": {
+            "owner": "zhuier",
+            "kind": "行动",
+            "text": "我把芸二爷交给我的帕子递了出去。"
+          }
+        },
+        {
+          "key": "sleeve",
+          "name": "掩住的手",
+          "pin": [
+            64,
+            36
+          ],
+          "detail": "坠儿问完自己的谢礼，又提到拾得帕子的人。小红让她拿一件东西去，没说给旁人听。",
+          "focus": "sleeve",
+          "record": {
+            "owner": "xiaohong",
+            "kind": "行动",
+            "text": "央坠儿送去一份谢礼，嘱她保密。"
+          }
+        }
+      ],
+      "action": "叮嘱坠儿"
+    },
+    {
+      "id": "vow",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        5,
+        "須說個誓來。"
+      ],
+      "shot": "inside",
+      "line": "也罢，拿我这个给他，算谢他的罢。你要告诉别人呢？须说个誓来。",
+      "speaker": "小红"
+    },
+    {
+      "id": "window-sound",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        5,
+        "若走到跟前，咱們也看的見，就別說了。"
+      ],
+      "shot": "inside",
+      "line": "只顾低声说话，谁知窗外有没有耳朵？把隔子推开，见人过来，咱们就住嘴。",
+      "speaker": "小红",
+      "action": "回到推窗的那一刻"
+    },
+    {
+      "id": "see",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        6,
+        "何曾見林姑娘了。"
+      ],
+      "shot": "pool.pretend.inner",
+      "line": "何曾见林姑娘了。",
+      "when": {
+        "window": [
+          "name"
+        ]
+      },
+      "speaker": "坠儿",
+      "notes": [
+        {
+          "owner": "xiaohong",
+          "kind": "眼见",
+          "text": "开窗见到的是宝姑娘。"
+        },
+        {
+          "owner": "zhuier",
+          "kind": "眼见",
+          "text": "开窗时，我并没有见到林姑娘。"
+        }
+      ]
+    },
+    {
+      "id": "excuse",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        6,
+        "我才在河那邊看著林姑娘在這里蹲著弄水兒的。"
+      ],
+      "shot": "pool.pretend",
+      "line": "宝钗说，她隔河望见林姑娘蹲在亭边弄水。等走过来，人倒不见了。她在亭里寻了一回，便抽身走了。",
+      "when": {
+        "window": [
+          "name"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "xiaohong",
+          "kind": "耳闻",
+          "text": "宝姑娘说，才见林姑娘在亭边弄水。"
+        }
+      ],
+      "action": "等她走远",
+      "location": "滴翠亭 · 窗外"
+    },
+    {
+      "id": "fear",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        7,
+        "一定聽了話去了！"
+      ],
+      "shot": "pool.believe",
+      "line": "了不得了！林姑娘蹲在这里，一定听了话去了！",
+      "when": {
+        "window": [
+          "name"
+        ]
+      },
+      "speaker": "小红",
+      "notes": [
+        {
+          "owner": "xiaohong",
+          "kind": "误信",
+          "text": "听了宝姑娘的话，我认定林姑娘听去了私话。"
+        }
+      ],
+      "action": "拉住坠儿"
+    },
+    {
+      "id": "turned",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        7,
+        "各人幹各人的就完了。"
+      ],
+      "shot": "pool.believe.inner",
+      "line": "便是听了，管谁筋疼，各人干各人的就完了。",
+      "when": {
+        "window": [
+          "name"
+        ]
+      },
+      "speaker": "坠儿"
+    },
+    {
+      "id": "inside-test",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        7,
+        "若是寶姑娘聽見，還倒罷了。林姑娘嘴里又愛刻薄人，心里又細，他一聽見了，倘或走露了風聲，怎麼樣呢？"
+      ],
+      "shot": "pool.believe",
+      "line": "若是宝姑娘听见，还倒罢了。林姑娘嘴里又爱刻薄人，倘或走露了风声……",
+      "when": {
+        "window": [
+          "name"
+        ]
+      },
+      "question": "哪一条是小红亲眼所见？",
+      "deduce": [
+        {
+          "key": "hand",
+          "name": "林姑娘正在水边蹲着",
+          "detail": "这是宝钗告诉她的。把这句话当真，正是小红不安的缘故。",
+          "right": false
+        },
+        {
+          "key": "woman",
+          "name": "窗外的是宝姑娘",
+          "detail": "隔子推开，她们确实见到了宝钗。黛玉的去向，只是宝钗口中的说法。",
+          "right": true
+        },
+        {
+          "key": "both",
+          "name": "两位姑娘一前一后赶来",
+          "detail": "一个名字与一个身影，不能合成两位亲眼见过的人。",
+          "right": false
+        }
+      ],
+      "speaker": "小红"
+    },
+    {
+      "id": "knows",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        6
+      ],
+      "shot": "half",
+      "line": "她说扑蝴蝶来的。偏我才说的“拿我这个给他”，也不知叫她听去没有。",
+      "speaker": "小红",
+      "when": {
+        "window": [
+          "hail"
+        ]
+      }
+    },
+    {
+      "id": "truth",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        6
+      ],
+      "shot": "half",
+      "line": "半扇窗能叫人看清一张脸，却不能告诉你，她听了多久。",
+      "when": {
+        "window": [
+          "hail"
+        ]
+      },
+      "question": "眼下小红仍不能确定哪件事？",
+      "deduce": [
+        {
+          "key": "amount",
+          "name": "宝钗听到哪一句",
+          "detail": "她报了名字，却没有复述亭里的话。小红只知道来人是谁。",
+          "right": true
+        },
+        {
+          "key": "who",
+          "name": "窗前是不是宝姑娘",
+          "detail": "话音和人都对上了，不必再猜。",
+          "right": false
+        },
+        {
+          "key": "open",
+          "name": "自己有没有开窗",
+          "detail": "窗还开着半扇，这是自己亲手做的。",
+          "right": false
+        }
+      ],
+      "notes": [
+        {
+          "owner": "xiaohong",
+          "kind": "未辨",
+          "text": "宝姑娘听了多少，我并不知道。"
+        }
+      ]
+    },
+    {
+      "id": "step",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        5
+      ],
+      "shot": "pool.if-wonder",
+      "line": "这时候，谁还往亭子上来？",
+      "when": {
+        "window": [
+          "back"
+        ]
+      },
+      "speaker": "坠儿",
+      "cue": "wood",
+      "notes": [
+        {
+          "owner": "zhuier",
+          "kind": "耳闻",
+          "text": "听见窗外一响，没见到人。"
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        5
+      ],
+      "shot": "pool.if-pause",
+      "line": "小红摆了摆手。她们都不肯再说下去，等那脚步声一点点远去。",
+      "when": {
+        "window": [
+          "back"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "xiaohong",
+          "kind": "未辨",
+          "text": "听见桥板响了一声，不知是哪一个。"
+        }
+      ]
+    },
+    {
+      "id": "guess-step",
+      "section": "path",
+      "role": "xiaohong",
+      "source": [
+        27,
+        5
+      ],
+      "shot": "inside",
+      "line": "隔子没有开。方才响的那一声，能不能把来人写进手记？",
+      "when": {
+        "window": [
+          "back"
+        ]
+      },
+      "question": "站在窗里，你能写到哪一步？",
+      "deduce": [
+        {
+          "key": "baochai",
+          "name": "宝姑娘刚走",
+          "detail": "你在亭外见过她，窗里的小红却没有。",
+          "right": false
+        },
+        {
+          "key": "none",
+          "name": "这里谁也没有来过",
+          "detail": "没见到人，仍听见过动静。",
+          "right": false
+        },
+        {
+          "key": "sound",
+          "name": "木板响了，没辨出来人",
+          "detail": "不添姓名，不替谁认下听人私话的事。",
+          "right": true
+        }
+      ]
+    },
+    {
+      "id": "lost",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        14,
+        "林黛玉正眼也不看"
+      ],
+      "shot": "walking",
+      "line": "早起在潇湘馆遇见她，我作了好几个揖。她倒只吩咐丫头放帘子，一眼也不瞧我。",
+      "speaker": "贾宝玉 · 心里",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "推想",
+          "text": "她只吩咐丫头放帘子。我猜还为昨日那句玩笑恼我。"
+        }
+      ]
+    },
+    {
+      "id": "passed",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        14
+      ],
+      "shot": "walking",
+      "line": "晴雯昨儿把话带到，我想着今早来问她，谁知放下帘子，人早往园里去了。",
+      "when": {
+        "answer": [
+          "open"
+        ]
+      },
+      "speaker": "贾宝玉 · 心里",
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "耳闻",
+          "text": "昨晚只知林妹妹来过，尚不知她为什么没进来。"
+        }
+      ]
+    },
+    {
+      "id": "peace",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        14
+      ],
+      "shot": "walking",
+      "line": "林妹妹说，白日里拿书上的话取笑她的事，她不曾告诉人。方才倒也肯理我，怎么过了一棵树，又寻不见她了？",
+      "when": {
+        "answer": [
+          "ask"
+        ]
+      },
+      "speaker": "贾宝玉 · 心里"
+    },
+    {
+      "id": "late",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        2,
+        "眾花皆卸，花神退位"
+      ],
+      "shot": "gather",
+      "line": "芒种一过，百花要卸了。满园子绫罗飘动，偏偏树底下这些，又有谁来送它们？",
+      "action": "收起地上的花"
+    },
+    {
+      "id": "petals",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        17,
+        "鳳仙石榴等各色落花"
+      ],
+      "shot": "gather",
+      "line": "把衣襟轻轻兜起来，挑那还干净的落花。",
+      "inspect": [
+        {
+          "key": "balsam",
+          "name": "凤仙",
+          "pin": [
+            32,
+            45
+          ],
+          "detail": "指尖拢住一簇凤仙。薄薄的一层，连花萼也还在。",
+          "focus": "balsam",
+          "record": {
+            "owner": "baoyu",
+            "kind": "行动",
+            "text": "兜起一捧凤仙。"
+          },
+          "sound": "cloth"
+        },
+        {
+          "key": "red",
+          "name": "石榴",
+          "pin": [
+            66,
+            59
+          ],
+          "detail": "一抹红从袖边滚出来。捏着衣角再折一道，把它留在当中。",
+          "focus": "pomegranate",
+          "record": {
+            "owner": "baoyu",
+            "kind": "行动",
+            "text": "石榴花也收进衣襟里。"
+          },
+          "sound": "cloth"
+        }
+      ],
+      "action": "兜紧衣襟"
+    },
+    {
+      "id": "carry",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        17,
+        "待我送了去，明兒再問著他。"
+      ],
+      "shot": "bank.carry",
+      "line": "待我送了去，明儿再问着她。",
+      "speaker": "贾宝玉",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "action": "向旧日埋花处去"
+    },
+    {
+      "id": "carry-other",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        17
+      ],
+      "shot": "bank.carry",
+      "line": "埋桃花的地方，好些日子没去了。路上只怕还要掉，倒要把衣襟拢紧了。",
+      "when": {
+        "answer": [
+          "ask",
+          "open"
+        ]
+      },
+      "speaker": "贾宝玉 · 心里",
+      "action": "向旧日埋花处去"
+    },
+    {
+      "id": "listen",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        17,
+        "猶未轉過山坡"
+      ],
+      "shot": "bank.stop",
+      "line": "转过这道坡便是花冢。宝玉忽然停住了。坡那一面，有人一边哭，一边低低地说着什么。",
+      "action": "寻一寻声音",
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "耳闻",
+          "text": "还没转过坡，先听见了哭声。"
+        }
+      ]
+    },
+    {
+      "id": "hollow",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        17
+      ],
+      "shot": "hollow",
+      "line": "花枝垂到路上。往右是山石，往左有条小径。风从哪边带过来的声音？",
+      "ordered": true,
+      "inspect": [
+        {
+          "key": "high",
+          "name": "山石",
+          "pin": [
+            66,
+            34
+          ],
+          "detail": "山石挡得密。只听见一阵呜咽，见不到是谁。",
+          "focus": "rock",
+          "record": {
+            "owner": "baoyu",
+            "kind": "未辨",
+            "text": "隔着山坡，看不清是谁在哭。"
+          }
+        },
+        {
+          "key": "air",
+          "name": "花径",
+          "pin": [
+            32,
+            59
+          ],
+          "detail": "绕到石旁，断断续续听清几个字。说的是花，也是自己的身世。",
+          "focus": "turn",
+          "record": {
+            "owner": "baoyu",
+            "kind": "耳闻",
+            "text": "那人念的句子里有落花。"
+          }
+        }
+      ],
+      "action": "停下脚步",
+      "act": "walk",
+      "cue": "cloth"
+    },
+    {
+      "id": "who",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        17,
+        "這不知是那房里的丫頭"
+      ],
+      "shot": "bank.stop",
+      "line": "哪一房的丫头受了委屈，也到这个地方来哭了？",
+      "speaker": "贾宝玉 · 心里",
+      "question": "此时，哪一件事还不能下定论？",
+      "deduce": [
+        {
+          "key": "when",
+          "name": "园里正过芒种",
+          "detail": "枝上还系着饯花的彩带。这是园中人都过的节。",
+          "right": false
+        },
+        {
+          "key": "voice",
+          "name": "哭的人是哪一房的",
+          "detail": "有哭声，有吟句。至于哪一房的丫头，那还是宝玉心里的猜想。",
+          "right": true
+        },
+        {
+          "key": "place",
+          "name": "这里离花冢很近",
+          "detail": "这是他曾和林妹妹一起来过的地方。山坡那边就是花冢。",
+          "right": false
+        }
+      ],
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "推想",
+          "text": "起初猜是哪一房受了委屈的丫头。"
+        }
+      ]
+    },
+    {
+      "id": "verse-first",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        18,
+        "花謝花飛花滿天"
+      ],
+      "shot": "bank.verse",
+      "line": "花谢花飞花满天，红消香断有谁怜？",
+      "speaker": "坡那边",
+      "duration": 6100,
+      "action": "再听一段"
+    },
+    {
+      "id": "spring",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        18,
+        "明年閨中知有誰？"
+      ],
+      "shot": "hollow",
+      "line": "桃李明年能再发，明年闺中知有谁？",
+      "speaker": "坡那边",
+      "action": "再近一步"
+    },
+    {
+      "id": "bundle",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        18,
+        "未若錦囊收艷骨"
+      ],
+      "shot": "bank.verse",
+      "line": "未若锦囊收艳骨，一抔净土掩风流。",
+      "speaker": "坡那边",
+      "action": "回想那一回埋花",
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "耳闻",
+          "text": "听见“锦囊”“净土”，想到从前一同葬过的桃花。"
+        }
+      ]
+    },
+    {
+      "id": "hillside",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        18
+      ],
+      "shot": "bank.stop",
+      "line": "再往前走，她便听见我了。怀里这些花，一路都护住了，到了这里倒不知该往哪里放。",
+      "speaker": "贾宝玉 · 心里",
+      "question": "替宝玉决定怎样过坡",
+      "choice": [
+        {
+          "key": "wait",
+          "name": "且听她念完",
+          "detail": "不惊动吟诗的人，听到最后一句。",
+          "canon": true
+        },
+        {
+          "key": "speak",
+          "name": "趁早应一声",
+          "detail": "隔着山石回话，告诉她这里有人。",
+          "canon": false
+        },
+        {
+          "key": "flowers",
+          "name": "把花放在坡脚",
+          "detail": "放下衣襟里的花，退开一步。",
+          "canon": false
+        }
+      ]
+    },
+    {
+      "id": "past",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        18,
+        "他年葬儂知是誰？"
+      ],
+      "shot": "hollow",
+      "line": "侬今葬花人笑痴，他年葬侬知是谁？",
+      "speaker": "坡那边",
+      "when": {
+        "hillside": [
+          "wait"
+        ]
+      }
+    },
+    {
+      "id": "last",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        18,
+        "花落人亡兩不知！"
+      ],
+      "shot": "bank.verse",
+      "line": "一朝春尽红颜老，花落人亡两不知！",
+      "speaker": "坡那边",
+      "when": {
+        "hillside": [
+          "wait"
+        ]
+      },
+      "action": "听到这里"
+    },
+    {
+      "id": "fall",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        28,
+        1,
+        "怀裡兜的落花撒了一地"
+      ],
+      "shot": "bend",
+      "line": "她若也有无处可寻的一日，这园、这花、这柳，又该姓谁？宝玉恸倒在坡上，怀里的花撒了一地。",
+      "when": {
+        "hillside": [
+          "wait"
+        ]
+      },
+      "action": "听坡上这一声",
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "行动",
+          "text": "听到末句，我一时悲恸，怀里的花全撒了。"
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        18
+      ],
+      "shot": "bank.stop",
+      "line": "这边有人。你别怕，我兜了些花来，原要送去的。",
+      "when": {
+        "hillside": [
+          "speak"
+        ]
+      },
+      "speaker": "贾宝玉",
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "行动",
+          "text": "我先应了一声，没等诗念完。"
+        }
+      ]
+    },
+    {
+      "id": "still",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        18
+      ],
+      "shot": "bend",
+      "line": "那边静了半晌，忽然问了一句。",
+      "when": {
+        "hillside": [
+          "speak"
+        ]
+      }
+    },
+    {
+      "id": "which",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        18
+      ],
+      "shot": "bend",
+      "line": "既来了，为什么不早说一声？",
+      "speaker": "坡那边",
+      "when": {
+        "hillside": [
+          "speak"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "核实",
+          "text": "这一答，听出来是林妹妹。"
+        }
+      ],
+      "action": "抱着花过去"
+    },
+    {
+      "id": "scatter",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        18
+      ],
+      "shot": "place",
+      "line": "宝玉屈身把花拢作一小堆，特意留下铺在下面的几片新叶，才往后退开。",
+      "when": {
+        "hillside": [
+          "flowers"
+        ]
+      },
+      "cue": "cloth",
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "行动",
+          "text": "把凤仙、石榴花留在石旁，退了一步。"
+        }
+      ],
+      "action": "看花落稳了没有",
+      "act": "place"
+    },
+    {
+      "id": "rest",
+      "section": "slope",
+      "role": "baoyu",
+      "source": [
+        27,
+        18
+      ],
+      "shot": "bundle",
+      "line": "一阵风卷起两瓣石榴花。那只握着花锄的手停了下来。",
+      "when": {
+        "hillside": [
+          "flowers"
+        ]
+      },
+      "action": "随她的目光望过去"
+    },
+    {
+      "id": "who-else",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        2,
+        "難道還有一個痴子不成？"
+      ],
+      "shot": "recognise.moment",
+      "line": "人人都笑我有些痴病，难道还有一个痴子不成？",
+      "speaker": "林黛玉 · 心里",
+      "when": {
+        "hillside": [
+          "wait"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "眼见",
+          "text": "坡上也有悲声。我抬头看见了宝玉。"
+        }
+      ]
+    },
+    {
+      "id": "answer-hill",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        2
+      ],
+      "shot": "arrival",
+      "line": "黛玉住了吟。只见宝玉绕过山石来，方才那一句“你别怕”，倒像是说给自己听的。",
+      "when": {
+        "hillside": [
+          "speak"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "眼见",
+          "text": "听他先应我一声，抬头果然见他绕过山石来。"
+        }
+      ]
+    },
+    {
+      "id": "found-hill",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        2
+      ],
+      "shot": "alone",
+      "line": "谁替我捡了这些？花儿底下还垫着叶子，倒像怕它们也沾了泥。",
+      "when": {
+        "hillside": [
+          "flowers"
+        ]
+      },
+      "speaker": "林黛玉",
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "眼见",
+          "text": "我看见坡脚新添了落花，底下还垫了叶子。"
+        }
+      ]
+    },
+    {
+      "id": "gift-hill",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        2
+      ],
+      "shot": "pair",
+      "line": "你不肯叫我送，我也不敢叫你收。只把它们搁在这里，风又偏来捣乱。",
+      "when": {
+        "hillside": [
+          "flowers"
+        ]
+      },
+      "speaker": "贾宝玉",
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "核实",
+          "text": "宝玉说，石旁的花是他留下的。"
+        }
+      ]
+    },
+    {
+      "id": "grave",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        27,
+        18,
+        "手把花鋤出繡閨，忍踏落花來复去。"
+      ],
+      "shot": "grave",
+      "line": "一座小小的花冢，一把花锄。风把两个方向的落花送到了一处。",
+      "inspect": [
+        {
+          "key": "hoe",
+          "name": "花锄",
+          "pin": [
+            68,
+            34
+          ],
+          "detail": "花锄斜倚在土边。诗里说手把花锄出绣闺，拿在手上，是为落花找个干净的去处。",
+          "focus": "hoe"
+        },
+        {
+          "key": "earth",
+          "name": "净土",
+          "pin": [
+            43,
+            57
+          ],
+          "detail": "花瓣落进净土里。若让水冲了去，出了园子，谁知道又要落在哪一处？",
+          "focus": "earth"
+        }
+      ],
+      "action": "回到两人身边"
+    },
+    {
+      "id": "away",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        2,
+        "我道是誰"
+      ],
+      "shot": "leaving",
+      "line": "我道是谁，原来是这个狠心短命的……",
+      "when": {
+        "answer": [
+          "shut"
+        ],
+        "hillside": [
+          "wait"
+        ]
+      },
+      "speaker": "林黛玉",
+      "action": "掩口下山，往回走"
+    },
+    {
+      "id": "pledge",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        3,
+        "只說一句話，從此撂開手"
+      ],
+      "shot": "pursue",
+      "line": "好妹妹，且留步。只说一句话，从此撂开手。",
+      "speaker": "贾宝玉",
+      "when": {
+        "answer": [
+          "shut"
+        ],
+        "hillside": [
+          "wait"
+        ]
+      },
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "one",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        3,
+        "有一句話，請說來。"
+      ],
+      "shot": "duet",
+      "line": "有一句话，请说来。",
+      "speaker": "林黛玉",
+      "when": {
+        "answer": [
+          "shut"
+        ],
+        "hillside": [
+          "wait"
+        ]
+      },
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "two",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        3,
+        "兩句話，說了你聽不聽？"
+      ],
+      "shot": "pair",
+      "line": "两句话，说了你听不听？",
+      "speaker": "贾宝玉",
+      "when": {
+        "answer": [
+          "shut"
+        ],
+        "hillside": [
+          "wait"
+        ]
+      },
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "hurt",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        3,
+        "一桌子吃飯，一床上睡覺。"
+      ],
+      "shot": "leaving",
+      "line": "黛玉听说，回头就走。宝玉在后头长叹一声，提起当初一桌吃饭、一床睡觉的时候。",
+      "when": {
+        "answer": [
+          "shut"
+        ],
+        "hillside": [
+          "wait"
+        ]
+      },
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "explain",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        4,
+        "誰知你總不理我"
+      ],
+      "shot": "pair",
+      "line": "我若有错，你教我也罢，骂我也罢。只是不理我，叫我摸不着头脑，才不知怎么好。",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "speaker": "贾宝玉",
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "yesterday",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        5,
+        "昨兒為什麼我去了，你不叫丫頭開門？"
+      ],
+      "shot": "duet",
+      "line": "你既这么说，昨儿为什么我去了，你不叫丫头开门？",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "speaker": "林黛玉",
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "耳闻",
+          "text": "林妹妹说，昨晚到怡红院，丫头没开门。"
+        }
+      ],
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "vex",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        5,
+        "實在沒有見你去。"
+      ],
+      "shot": "pair",
+      "line": "这话从哪里说起？我何曾叫她们拦你！昨晚只见宝姐姐坐了一坐，实在没见你来。",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "speaker": "贾宝玉",
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "核实",
+          "text": "宝玉亲口说，昨晚并没见我去。"
+        }
+      ],
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "smile",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        5,
+        "想必是你的丫頭們懶待動"
+      ],
+      "shot": "duet",
+      "line": "是了。想必是你的丫头们懒待动，丧声歪气的也是有的。",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "speaker": "林黛玉",
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "推想",
+          "text": "也许是丫头懒得开门，错怪了他。"
+        }
+      ],
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "tease",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        5,
+        "寶玉聽了，又是咬牙，又是笑。"
+      ],
+      "shot": "pair",
+      "line": "宝玉说要回去问。黛玉偏拿“宝姑娘”“贝姑娘”打趣他，说着抿嘴一笑。他听了，又是咬牙，又是笑。",
+      "when": {
+        "answer": [
+          "shut"
+        ]
+      },
+      "action": "合起这一页",
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "retell",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "duet",
+      "line": "昨夜去瞧你，你屋里的人倒先给我赔了一回不是。她自己说，正同人拌嘴呢。",
+      "when": {
+        "answer": [
+          "ask"
+        ]
+      },
+      "speaker": "林黛玉",
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "耳闻",
+          "text": "林妹妹说，昨晚有人隔门向她赔了不是。"
+        }
+      ],
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "not-name",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "pair",
+      "line": "是谁？我回去问她，怎么敢拿你的事撒气？",
+      "when": {
+        "answer": [
+          "ask"
+        ]
+      },
+      "speaker": "贾宝玉",
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "forgive",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "duet",
+      "line": "你若问她，她往后说了气话，连这句实话也不肯讲了。我只同你说一声。",
+      "when": {
+        "answer": [
+          "ask"
+        ]
+      },
+      "speaker": "林黛玉",
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "核实",
+          "text": "她没说是谁，只叫我不必再问。"
+        }
+      ],
+      "action": "就此作罢",
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "tell",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "pair",
+      "line": "昨儿晴雯同我说你来过。那一句话倒会折磨人，怎么连个缘故也不告诉我？",
+      "speaker": "贾宝玉",
+      "when": {
+        "answer": [
+          "open"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "核实",
+          "text": "晴雯果然只给他带了一句话。"
+        }
+      ],
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "short",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "duet",
+      "line": "我只许她带这一句。多的那些话，难道你也要她替我说么？",
+      "speaker": "林黛玉",
+      "when": {
+        "answer": [
+          "open"
+        ]
+      },
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "both",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "pair",
+      "line": "那就等你亲自告诉我。我也有话问你，这一回，你可别又撂下我走。",
+      "when": {
+        "answer": [
+          "open"
+        ]
+      },
+      "speaker": "贾宝玉",
+      "action": "并肩回去",
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "later",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        6,
+        "只見丫頭來請吃飯"
+      ],
+      "shot": "parting",
+      "line": "丫头远远地来请吃饭。二人应了一声，这一回，谁也没走在前头。",
+      "action": "看看留下的事",
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "return",
+      "section": "dawn",
+      "role": "daiyu",
+      "source": [
+        28,
+        6
+      ],
+      "shot": "parting",
+      "line": "这一段到此暂歇。若再给园里人一日，他们会把没说完的话带到哪里？",
+      "question": "要不要走一段另拟的次日回访？",
+      "choice": [
+        {
+          "key": "finish",
+          "name": "在这里合卷",
+          "detail": "留下本局手记，查看不同选择。",
+          "canon": true
+        },
+        {
+          "key": "visit",
+          "name": "次日再访",
+          "detail": "重走院门、纸窗和花冢，看几桩事的后续。",
+          "canon": false
+        }
+      ],
+      "location": "回怡红院的路上",
+      "road": true
+    },
+    {
+      "id": "again-shut",
+      "section": "visit",
+      "role": "qingwen",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "morning-door",
+      "line": "前儿那晚，我连是谁都没问，就把人打发了。今儿可得先问一声。",
+      "speaker": "晴雯 · 心里",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "answer": [
+          "shut"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "未辨",
+          "text": "前儿夜里叫门的是谁，我到如今也没问明白。"
+        }
+      ],
+      "action": "听院门再响",
+      "fiction": true,
+      "place": "gate",
+      "location": "怡红院 · 次日回访"
+    },
+    {
+      "id": "again-ask",
+      "section": "visit",
+      "role": "qingwen",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "morning-door",
+      "line": "前儿那句赔不是，说出口时热得我脸发烫。今儿倒好，见了人也不用绕道走。",
+      "speaker": "晴雯 · 心里",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "answer": [
+          "ask"
+        ]
+      },
+      "action": "看看门外",
+      "fiction": true,
+      "place": "gate",
+      "location": "怡红院 · 次日回访"
+    },
+    {
+      "id": "again-open",
+      "section": "visit",
+      "role": "qingwen",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "visitor",
+      "line": "晴雯一挪开门闩，黛玉已在门外。她没有递来东西，只冲晴雯点了点头。",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "answer": [
+          "open"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "眼见",
+          "text": "林姑娘今日又来，见了我便点了点头。"
+        }
+      ],
+      "fiction": true,
+      "place": "gate",
+      "location": "怡红院 · 次日回访"
+    },
+    {
+      "id": "reply-shut",
+      "section": "visit",
+      "role": "qingwen",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "morning-close",
+      "line": "哪一位？且慢，我这就来。",
+      "speaker": "晴雯",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "answer": [
+          "shut"
+        ]
+      },
+      "cue": "knock",
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "行动",
+          "text": "再有人叫门，我先问了一声。"
+        }
+      ],
+      "fiction": true,
+      "place": "gate",
+      "location": "怡红院 · 次日回访"
+    },
+    {
+      "id": "reply-ask",
+      "section": "visit",
+      "role": "qingwen",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "visitor",
+      "line": "林姑娘，这回我可听清楚了。这道门，断不能再拦着您。",
+      "speaker": "晴雯",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "answer": [
+          "ask"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "行动",
+          "text": "再听到林姑娘的声音，我开门迎她。"
+        }
+      ],
+      "fiction": true,
+      "place": "gate",
+      "location": "怡红院 · 次日回访"
+    },
+    {
+      "id": "reply-open",
+      "section": "visit",
+      "role": "qingwen",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "visitor",
+      "line": "答应你的话，一个字也没多。林姑娘，你倒是说说，那一句话，可够了？",
+      "speaker": "晴雯",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "answer": [
+          "open"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "qingwen",
+          "kind": "行动",
+          "text": "今日当面问她，前儿那一句可够。"
+        }
+      ],
+      "fiction": true,
+      "place": "gate",
+      "location": "怡红院 · 次日回访"
+    },
+    {
+      "id": "reply-daiyu",
+      "section": "visit",
+      "role": "daiyu",
+      "source": [
+        28,
+        5
+      ],
+      "shot": "visit-reverse",
+      "line": "够了。多说一个字，也轮不着我自己同他说了。",
+      "speaker": "林黛玉",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "answer": [
+          "open"
+        ]
+      },
+      "fiction": true,
+      "place": "gate",
+      "location": "怡红院 · 次日回访"
+    },
+    {
+      "id": "return-name",
+      "section": "visit",
+      "role": "xiaohong",
+      "source": [
+        27,
+        7
+      ],
+      "shot": "half",
+      "line": "小红又到亭边来。走至窗前，忍不住先往柳树背后看了一回，才敢把帕子从袖子里取出。",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "window": [
+          "name"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "xiaohong",
+          "kind": "误信",
+          "text": "我仍防着林姑娘听去了话，一进亭先看柳阴。"
+        }
+      ],
+      "action": "看小红把窗推到头",
+      "fiction": true,
+      "place": "pavilion",
+      "location": "滴翠亭 · 次日回访"
+    },
+    {
+      "id": "return-hail",
+      "section": "visit",
+      "role": "xiaohong",
+      "source": [
+        27,
+        7
+      ],
+      "shot": "meeting",
+      "line": "这回宝钗从桥上走来，老远便举了举扇子。小红迎上一步，不再拿窗纸遮脸。",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "window": [
+          "hail"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "xiaohong",
+          "kind": "眼见",
+          "text": "宝姑娘远远招呼我。她没有提起帕子。"
+        }
+      ],
+      "fiction": true,
+      "place": "pavilion",
+      "location": "滴翠亭 · 次日回访"
+    },
+    {
+      "id": "return-back",
+      "section": "visit",
+      "role": "xiaohong",
+      "source": [
+        27,
+        7
+      ],
+      "shot": "inside",
+      "line": "坠儿说趁无人再商量两句。小红偏把她往桥边一让，自己站在明处，等那脚步声近了再说。",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "window": [
+          "back"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "xiaohong",
+          "kind": "行动",
+          "text": "仍不知道昨日来人是谁。今天我选个看得见桥面的地方。"
+        }
+      ],
+      "fiction": true,
+      "place": "pavilion",
+      "location": "滴翠亭 · 次日回访"
+    },
+    {
+      "id": "reply-name",
+      "section": "visit",
+      "role": "xiaohong",
+      "source": [
+        27,
+        7
+      ],
+      "shot": "watch",
+      "line": "昨天她若真在这里，隔着这道弯，我站在窗边也瞧不见她。",
+      "speaker": "小红 · 心里",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "window": [
+          "name"
+        ]
+      },
+      "action": "从窗口望出去",
+      "fiction": true,
+      "place": "pavilion",
+      "location": "滴翠亭 · 次日回访"
+    },
+    {
+      "id": "reply-hail",
+      "section": "visit",
+      "role": "xiaohong",
+      "source": [
+        27,
+        7
+      ],
+      "shot": "meeting",
+      "line": "宝姑娘，昨儿那双蝴蝶，今日倒还在这边呢。",
+      "speaker": "小红",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "window": [
+          "hail"
+        ]
+      },
+      "action": "看团扇一抬",
+      "fiction": true,
+      "place": "pavilion",
+      "location": "滴翠亭 · 次日回访"
+    },
+    {
+      "id": "reply-back",
+      "section": "visit",
+      "role": "xiaohong",
+      "source": [
+        27,
+        7
+      ],
+      "shot": "watch",
+      "line": "那块木板响了两次，一次是脚步。这一次，却只是风吹着栏边的柳条。",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "window": [
+          "back"
+        ]
+      },
+      "action": "回到旧日花冢",
+      "fiction": true,
+      "place": "pavilion",
+      "location": "滴翠亭 · 次日回访"
+    },
+    {
+      "id": "return-wait",
+      "section": "visit",
+      "role": "daiyu",
+      "source": [
+        27,
+        18
+      ],
+      "shot": "dust",
+      "line": "昨儿扑落的花还剩几瓣。黛玉把它们扫到一处，一回身，看见宝玉已经等在坡前。",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "hillside": [
+          "wait"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "行动",
+          "text": "坡上撒下的花，今儿我来收齐了。"
+        }
+      ],
+      "action": "合卷",
+      "fiction": true,
+      "place": "peach",
+      "location": "花冢 · 次日回访"
+    },
+    {
+      "id": "return-speak",
+      "section": "visit",
+      "role": "daiyu",
+      "source": [
+        27,
+        18
+      ],
+      "shot": "pair",
+      "line": "昨日隔着山石，你倒有话说。今儿走到跟前，怎么又不言语了？",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "hillside": [
+          "speak"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "baoyu",
+          "kind": "耳闻",
+          "text": "她还记得昨日我隔着山石说的话。"
+        }
+      ],
+      "action": "合卷",
+      "fiction": true,
+      "speaker": "林黛玉",
+      "place": "peach",
+      "location": "花冢 · 次日回访"
+    },
+    {
+      "id": "return-flowers",
+      "section": "visit",
+      "role": "daiyu",
+      "source": [
+        27,
+        18
+      ],
+      "shot": "bundle",
+      "line": "石旁那一小堆已经不见了，净土上多了两片新叶。隔着一座山坡，谁都认得这个记号。",
+      "when": {
+        "return": [
+          "visit"
+        ],
+        "hillside": [
+          "flowers"
+        ]
+      },
+      "notes": [
+        {
+          "owner": "daiyu",
+          "kind": "眼见",
+          "text": "石旁不见那堆花了，净土上多了两片新叶。"
+        }
+      ],
+      "action": "合卷",
+      "fiction": true,
+      "place": "peach",
+      "location": "花冢 · 次日回访"
+    }
+  ],
+  "proofs": [
+    {
+      "key": "voice",
+      "title": "哪一声没听清",
+      "available": "farewell",
+      "place": "怡红院",
+      "question": "哪两句放在一起，最能说明门内门外对“是我”二字的误会？",
+      "pair": [
+        1,
+        3
+      ],
+      "fragments": [
+        [
+          26,
+          21,
+          "有事沒事跑了來坐著，叫我們三更半夜的不得睡覺！",
+          "晴雯在抱怨宝钗来坐得太晚。她还没听见敲门声。"
+        ],
+        [
+          26,
+          21,
+          "是我，還不開么？",
+          "黛玉以为这两字就够叫人听出她来。"
+        ],
+        [
+          26,
+          20,
+          "只見院門關著，黛玉便以手扣門。",
+          "关着门，仍不能推断门里认出了谁。"
+        ],
+        [
+          26,
+          21,
+          "晴雯偏生還沒聽出來",
+          "晴雯听见字句，却没有辨出说话的人。"
+        ]
+      ],
+      "resolved": "黛玉以为晴雯听得出她的声音。晴雯连人都没认出，却拿“二爷吩咐的”挡她。黛玉带着这层疑心回了潇湘馆。",
+      "duet": {
+        "title": "门隔两心",
+        "beats": [
+          "outside",
+          "again"
+        ],
+        "names": [
+          "门外 · 林黛玉",
+          "门内 · 晴雯"
+        ],
+        "chapter": 26,
+        "voice": "daiyu",
+        "duration": 258,
+        "lines": [
+          [
+            0,
+            "又当我是小丫头来玩笑了。",
+            "今日偏有这许多人来。"
+          ],
+          [
+            69,
+            "“是我，还不开么？”",
+            "比方才高了些，只是这声音……"
+          ],
+          [
+            165,
+            "她听见了。这回总该开门罢。",
+            "愈催，我愈不肯理了。"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "silk",
+      "title": "是谁的帕子",
+      "available": "exchange",
+      "place": "滴翠亭",
+      "question": "找出两句互相抵牾的话。一句说帕子从哪儿来，一句说小红怎样认它。",
+      "pair": [
+        0,
+        2
+      ],
+      "fragments": [
+        [
+          26,
+          9,
+          "便向袖內將自己的一塊取了出來",
+          "“自己的一块”，这个人是贾芸。"
+        ],
+        [
+          27,
+          5,
+          "我既許了謝你，自然不哄你。",
+          "这句话许的是谢礼，没说帕子的来历。"
+        ],
+        [
+          27,
+          5,
+          "可不是我那塊",
+          "这里的“可不是”是肯定的口气。"
+        ],
+        [
+          26,
+          9,
+          "我看他拿什麼謝我。",
+          "坠儿等着看谢礼，还没有接到手帕。"
+        ]
+      ],
+      "resolved": "贾芸从袖里取出自己的一方。到了亭中，小红却一口认作自己丢的那方。她是认错了，还是借此回赠？宝钗只听见后半段，不能替她答。",
+      "duet": {
+        "title": "窗下递帕",
+        "beats": [
+          "found",
+          "other-side"
+        ],
+        "names": [
+          "窗外 · 薛宝钗",
+          "亭里 · 小红与坠儿"
+        ],
+        "chapter": 27,
+        "voice": "zhuier",
+        "duration": 300,
+        "lines": [
+          [
+            0,
+            "隔着窗纸，只听得两个声音。",
+            "坠儿从袖中取出一方帕子。"
+          ],
+          [
+            83,
+            "“芸二爷”三个字倒听得清楚。",
+            "“果然是你丢的那块，你就拿着。”"
+          ],
+          [
+            191,
+            "这问谢礼的，又是谁呢？",
+            "小红伸过手来，坠儿偏要讨一句谢。"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "hill",
+      "title": "山那边还有谁",
+      "available": "grave",
+      "place": "花冢",
+      "question": "找出两句心里话。两个人都还没瞧见对方，先给那声哭泣想了一个来历。",
+      "pair": [
+        1,
+        2
+      ],
+      "fragments": [
+        [
+          27,
+          17,
+          "索性遲兩日，等他的氣消一消再去也罷了。",
+          "这时候宝玉还没走到花冢。"
+        ],
+        [
+          27,
+          17,
+          "這不知是那房里的丫頭，受了委曲，跑到這個地方來哭。",
+          "宝玉想得出委屈，却猜不着是谁。"
+        ],
+        [
+          28,
+          2,
+          "難道還有一個痴子不成？",
+          "黛玉听见坡上也有悲声，先把那人想作另一个自己。"
+        ],
+        [
+          28,
+          2,
+          "抬頭一看，見是寶玉。",
+          "一抬头，猜想已经有了着落。"
+        ]
+      ],
+      "resolved": "宝玉先猜是哪房的丫头，黛玉却猜也有一个痴人。两声哭分在两回书里，听的人轮番变成了被听见的人。",
+      "duet": {
+        "title": "隔山闻吟",
+        "beats": [
+          "verse-first",
+          "who-else"
+        ],
+        "names": [
+          "坡前 · 贾宝玉",
+          "坡后 · 林黛玉"
+        ],
+        "chapter": 27,
+        "voice": "daiyu",
+        "duration": 315,
+        "lines": [
+          [
+            0,
+            "有哭声。是哪一房的丫头受了委屈？",
+            "一春的花都在这里了。"
+          ],
+          [
+            83,
+            "听不真。再近些，又怕她瞧见。",
+            "“花谢花飞花满天……”"
+          ],
+          [
+            191,
+            "他收住了脚，衣襟里还兜着落花。",
+            "“红消香断有谁怜？”"
+          ]
+        ]
+      }
+    }
+  ],
+  "endings": {
+    "titles": {
+      "shut": {
+        "wait": "隔山同悲",
+        "speak": "声越花阴",
+        "flowers": "落花为信"
+      },
+      "ask": {
+        "wait": "余音未尽",
+        "speak": "两处应声",
+        "flowers": "花落无言"
+      },
+      "open": {
+        "wait": "门开花落",
+        "speak": "一声相应",
+        "flowers": "花与一诺"
+      }
+    },
+    "lines": {
+      "shut": "门里只说是二爷的吩咐。到了次日，黛玉才当面问他。",
+      "ask": "晴雯隔门认了错。黛玉肯说昨晚的事，却没把她的名字交出去。",
+      "open": "门开了，黛玉没进去。晴雯带到的只有一句“林姑娘来过”。",
+      "name": "宝钗借黛玉的名字脱身。小红真正见到的，只有宝钗。",
+      "hail": "宝钗先报了名字。小红认得来人，却不知道她听去了多少。",
+      "back": "宝钗退回桥上。留在小红耳朵里的，是一声没有名字的脚步。",
+      "wait": "宝玉终于听到末句。怀里的花散了，坡上的哭声也传了过去。",
+      "speak": "诗还没有念完，坡那边已有人答应。黛玉这才抬起头来。",
+      "flowers": "宝玉把花留下，退开一步。黛玉先看见的，是一堆新拾的落花。"
+    },
+    "visits": {
+      "shut": "再听见敲门，晴雯这回先问了一声。",
+      "ask": "晴雯记着那句赔礼。再见黛玉，已肯迎上前去。",
+      "open": "黛玉说，带那一句便够了。还有的话，留给自己说。",
+      "name": "小红又站在窗边。想起昨日的柳阴，她也不敢断定黛玉真来过。",
+      "hail": "今日隔着曲桥，小红已敢迎着宝钗的团扇走上一步。",
+      "back": "柳条敲在桥栏上。这一回，小红站到了明处。",
+      "wait": "零落的花还在。黛玉一回身，看见宝玉已经等在坡前。",
+      "speak": "隔山应的那一声，黛玉记着。今日两人对面，倒是她先开口。",
+      "flowers": "一小堆花已经不见，土上却留了两片新叶。"
+    }
+  },
+  "rambles": {
+    "gate": {
+      "name": "怡红院",
+      "beat": "threshold",
+      "source": [
+        26,
+        21,
+        "晴雯偏生還沒聽出來"
+      ],
+      "basis": "书里隔门的两句话，分在一扇门两边。门扇、夜灯、花枝和这段穿院游线取自本作布景。",
+      "targets": [
+        [
+          "lantern",
+          "檐灯",
+          0.224,
+          [
+            1.347,
+            2.007,
+            0.789
+          ],
+          "抬头看朱门右边的一盏灯。",
+          "灯还亮着，门里的人倒先说睡了。"
+        ],
+        [
+          "knocker",
+          "铜环",
+          0.391,
+          [
+            -0.688,
+            1.234,
+            -0.768
+          ],
+          "站在门槛外，望一望推开的左扇门。",
+          "方才敲门的人，如今从这里可以望见院子了。"
+        ],
+        [
+          "crab",
+          "海棠",
+          0.909,
+          [
+            -2.79,
+            1.517,
+            -1.058
+          ],
+          "进院向左，石畔有花。",
+          "墙外不知花底事，风来只送一枝香。"
+        ]
+      ]
+    },
+    "pavilion": {
+      "name": "滴翠亭",
+      "beat": "paper",
+      "source": [
+        27,
+        4,
+        "游廊曲橋"
+      ],
+      "basis": "书里说亭子四面有游廊曲桥，隔子糊了纸。桥的弯向、窗扣与水中花叶是为这一场戏所设。",
+      "targets": [
+        [
+          "rail",
+          "曲桥",
+          0.233,
+          [
+            -2.044,
+            0.869,
+            -6.38
+          ],
+          "沿游廊转过桥头，望向拐弯处的朱栏。",
+          "一弯栏杆，一绺柳丝，就把远处的人遮住了。"
+        ],
+        [
+          "lattice",
+          "窗环",
+          0.779,
+          [
+            -0.138,
+            1.629,
+            0.974
+          ],
+          "进亭向窗边走，找支起的隔子上那枚小铜环。",
+          "隔子未开，话已从纸缝里传了出去。"
+        ],
+        [
+          "lotus",
+          "新荷",
+          0.994,
+          [
+            3.763,
+            -0.182,
+            -2.906
+          ],
+          "临水一头，低头看栏外。",
+          "风里有水声。低飞的一只玉蝶，方才几乎沾了水。"
+        ]
+      ]
+    },
+    "peach": {
+      "name": "花冢",
+      "beat": "grave",
+      "source": [
+        27,
+        17,
+        "將已到了花冢，猶未轉過山坡"
+      ],
+      "basis": "书中有山坡、花冢与花锄。地势、门洞、花木和冢旁器物的摆放，是据人物先听后见的次序推想的。",
+      "targets": [
+        [
+          "stone",
+          "湖石",
+          0.465,
+          [
+            -2.121,
+            1.245,
+            -1.764
+          ],
+          "行至花径转弯处，向石边望一望。",
+          "山石最会遮人，偏偏遮不住一句诗。"
+        ],
+        [
+          "moon",
+          "月洞门",
+          0.69,
+          [
+            1.289,
+            2.718,
+            -7.403
+          ],
+          "树后有一轮白墙上的月。",
+          "隔着一弯空门望去，花还在，方才的人已结伴走远。"
+        ],
+        [
+          "hoe",
+          "花锄",
+          0.85,
+          [
+            1.321,
+            1.187,
+            -1.577
+          ],
+          "花冢不远了，找一找斜倚在石上的锄头。",
+          "她留给花一抔净土，自己仍携了一身花香回去。"
+        ]
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "key": "voice",
+      "decision": "answer",
+      "options": {
+        "shut": [
+          "refuse",
+          "reply-shut"
+        ],
+        "ask": [
+          "ask-name",
+          "reply-ask"
+        ],
+        "open": [
+          "slide",
+          "reply-daiyu"
+        ]
+      }
+    },
+    {
+      "key": "silk",
+      "decision": "window",
+      "options": {
+        "name": [
+          "feint",
+          "return-name"
+        ],
+        "hail": [
+          "show",
+          "return-hail"
+        ],
+        "back": [
+          "flee",
+          "return-back"
+        ]
+      }
+    },
+    {
+      "key": "hill",
+      "decision": "hillside",
+      "options": {
+        "wait": [
+          "fall",
+          "return-wait"
+        ],
+        "speak": [
+          "reply",
+          "return-speak"
+        ],
+        "flowers": [
+          "scatter",
+          "return-flowers"
+        ]
+      }
+    }
+  ]
+}

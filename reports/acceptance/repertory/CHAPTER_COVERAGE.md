@@ -520,5 +520,5 @@
 |---|---|
 | data/canon/corpus/manifest.json | 8ce1dd7beb4c4bc18329c0bdb6e4054a6496fd48db69f6ddb6285cb22d4f7a20 |
 | data/canon/repertory.json | 4f0cc8287de9b40f5ee538f14646e00f0244f3dc327b0d7ca157525cd2957cbe |
-| src/repertory/director.ts | 77195c5d853649e59b92e6d9bce599f110d0b9a588cecd1ac6678c7bce8cb78f |
+| src/repertory/director.ts | 074b5d059f5a6de7e593fec13c363457601ab4f56e5555f8cf79e53fb8b12e87 |
 | config/playhouses.json | 7ef361329fae5ee759f227d08503bfdd8fcfd713f6a2ddecfdfbccd6114563e5 |

@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "track": "gate",
+      "source": "OpenAI Sound · Theme",
+      "sourceSHA256": "a53e064f807b821c5649993fa5128b91b4286a0064de4edc69de133b36c44b21",
+      "offset": 0,
+      "seconds": 60,
+      "db": 8,
+      "crossfade": 0,
+      "sha256": "eadead92a0e9e369d6f94b8a9798ebe4475b1730a7348946d6cd342876f990b6"
+    },
+    {
+      "track": "stream",
+      "source": "OpenAI Sound · Moths",
+      "sourceSHA256": "5f206c54c5ce62f20c49cdae813cac1f853683abbc3050da143ade27c4c22d26",
+      "offset": 0,
+      "seconds": 59,
+      "db": 2,
+      "crossfade": 0,
+      "sha256": "f0808d599b4e35cc692aa5002ce4c2ed9b4661a107a19a889040304f3c2f8c02"
+    },
+    {
+      "track": "blossom",
+      "source": "OpenAI Sound · Farewell",
+      "sourceSHA256": "bab0592e9d8858d093676af667548b6f6559700ce684054ce43bb3d19066cc8d",
+      "offset": 0,
+      "seconds": 83,
+      "db": -3,
+      "crossfade": 0,
+      "sha256": "5e6b69d99b8cb882084e03990febbd6052921cdac4c30961f32aed6f5a4ba773"
+    },
+    {
+      "track": "eaves",
+      "source": "OpenAI Sound · Night",
+      "sourceSHA256": "433194c4805101ca6e0ac0ec76e045552d5ec9f415454ab58e4411680e85a65c",
+      "offset": 15.3,
+      "seconds": 9.1,
+      "db": 29,
+      "crossfade": 1,
+      "sha256": "07c6fee73b6752c2ad023de9244c1560efac2ed94f7de5894e1d8b922e9f990b"
+    },
+    {
+      "track": "pond",
+      "source": "OpenAI Sound · Water",
+      "sourceSHA256": "25ec05cc5236d40b53981ed5cc36ebe4b9a17e32a6c3de600ae5091e4eb48b72",
+      "offset": 0.47,
+      "seconds": 24,
+      "db": 12,
+      "crossfade": 1,
+      "sha256": "958e482ca371c46142c4b413813990ecbb009a497a2119dc8033214d8b521759"
+    },
+    {
+      "track": "trees",
+      "source": "OpenAI Sound · Hill",
+      "sourceSHA256": "3b8b3d3d223163aa1a41d217ab13da8580964283e18a682bce957fb24edf5405",
+      "offset": 23,
+      "seconds": 16,
+      "db": 16,
+      "crossfade": 1,
+      "sha256": "93f1ffdd2cb6893ea55de648b7add4b0124708b8b236bd7f46ed90d32b516b3a"
+    },
+    {
+      "track": "knock",
+      "source": "OpenAI Sound · Knock",
+      "sourceSHA256": "e19472efe005269df9eec700d8db88718a8a67c5456abb36a51ad877c74e9e25",
+      "offset": 0,
+      "seconds": 1.13,
+      "db": 16,
+      "crossfade": 0,
+      "sha256": "8e225d1a7a6d98aad2ab868331b7b5d7e9a7116405339d9d5dbf04fad3b66052"
+    },
+    {
+      "track": "bolt",
+      "source": "OpenAI Sound · Latch",
+      "sourceSHA256": "f6729c167d4eee4db7e76fa222eaa958bdaa1a39e5cdab73f931eb45e6280917",
+      "offset": 0.3,
+      "seconds": 3.7,
+      "db": 1,
+      "crossfade": 0,
+      "sha256": "afb65341653fa459221de0421c1fd6cc85f1eef67dc439d45ac1263710025441"
+    },
+    {
+      "track": "wood",
+      "source": "OpenAI Sound · Wood",
+      "sourceSHA256": "6204cccc65d093c426c8635e9609300a481750421acd7ceedd709df5e8393d71",
+      "offset": 0.035,
+      "seconds": 1.62,
+      "db": 8,
+      "crossfade": 0,
+      "sha256": "40a0e0756be4bf74afd4ec8bd8e8fe8a53d6e61f23bf469e37a3cbe9bc665bb4"
+    },
+    {
+      "track": "cloth",
+      "source": "OpenAI Sound · Cloth",
+      "sourceSHA256": "b035a6302c1f6b4b0c79e77b9f546620cacb2c2e87046c7983619ab13c56607f",
+      "offset": 0.11,
+      "seconds": 2.56,
+      "db": 12,
+      "crossfade": 0,
+      "sha256": "2c051def84a488b33c61815683e23aeb7162ac4166defe0655ddb2d906b83e57"
+    },
+    {
+      "track": "shutter",
+      "source": "OpenAI Sound · Shutter",
+      "sourceSHA256": "37c7b902167fd4dc0e3b57bf3ce9023636e17a8f711646ec90ea66dfdf40e3d2",
+      "offset": 0.41,
+      "seconds": 2.99,
+      "db": 12,
+      "crossfade": 0,
+      "sha256": "8f1248e981ee348a83d98f1a73630588fa718cfb32ad1341f23b26e0f1453e03"
+    },
+    {
+      "track": "room",
+      "source": "OpenAI Sound · Room",
+      "sourceSHA256": "2b2295c2158a064014b13dff9ccc96f659071ea5c677cf5be3620d23fe10100d",
+      "offset": 0.1,
+      "seconds": 2.98,
+      "db": 9,
+      "crossfade": 0,
+      "sha256": "2a98012e774e8a0fbe84473840c4b862fe6b599e3fcaadd2978234829787b5c0"
+    },
+    {
+      "track": "steps-deck",
+      "source": "OpenAI Sound · Plank",
+      "sourceSHA256": "c24de3acb6e8c6018a6e2ff65193120e5bab9b1d69afbbf43e4a7ff33eb09da0",
+      "offset": 0,
+      "seconds": 5.43,
+      "db": 13,
+      "crossfade": 0,
+      "sha256": "727f1f1b3449ab9b9f3d490f78c7325325b961cb8952bb730a383a650c746708"
+    },
+    {
+      "track": "steps-path",
+      "source": "OpenAI Sound · Garden",
+      "sourceSHA256": "1c60e5dcf21e7e43f605e6c15d54d1c0f69212b3bf5e391b45ce211b41b9a114",
+      "offset": 0,
+      "seconds": 5.43,
+      "db": 12,
+      "crossfade": 0,
+      "sha256": "40945b7827bb03de04aa5eac3ae7ab618443f859c7841a45d7a893f4a02f8aca"
+    }
+  ]
+}

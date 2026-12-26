@@ -1,0 +1,34 @@
+.ending .keepsake-link{position:absolute;bottom:4.2%;right:4.2%;background:#0e2326d6;border:1px solid #e3c58a85;color:#ffe7b9;padding:.6em .98em;font-size:.94em;letter-spacing:.12em}
+.ending .keepsake-link:hover{background:#284444}
+.ending .keepsake-link small,.keepsake-actions small{font:smaller Georgia,serif;color:var(--gold)}
+.dialog.keepsake{position:absolute;inset:0;width:100%;max-width:none;max-height:none;overflow:hidden;outline:0;border:0;padding:0;animation:none;background:#0b2222;color:var(--paper);display:flex;align-items:center;z-index:13;font-size:min(1.47vw,2.68vh)}
+.keepsake .painting{position:absolute;inset:0;background:linear-gradient(90deg,#061d20a8,#0824267a 34%,transparent 63%),url(/art/homeward.png) 74% center/cover no-repeat}
+.keepsake.night .painting{background-image:linear-gradient(90deg,#061d20b3,#091c1e6e 30%,transparent 63%),url(/art/threshold.png)}
+.keepsake .margin-line{position:absolute;pointer-events:none;inset:4.5vh 2.6vw;border:1px solid #f5dba598;outline:1px solid #fed08533;outline-offset:.22em}
+.keepsake .colophon{position:relative;display:flex;align-items:flex-start;flex-direction:column;margin-left:9.4vw;letter-spacing:.16em;text-shadow:0 2px 9px #040f12ab}
+.keepsake .imprint{display:flex;align-items:center;gap:.28em;font:1.44em var(--ink);letter-spacing:.05em;margin-bottom:1.75em}
+.keepsake .imprint span{font:.46em/1.1 var(--ink);writing-mode:vertical-rl;background:#983f30;color:#ffdfab;padding:.18em .11em;border:1px solid #f6d993aa;text-shadow:none;transform:rotate(3deg)}
+.keepsake .leaf-title,.keepsake .leaf-foot{display:flex;gap:1em;align-items:center;color:#eac994;font-size:.82em;letter-spacing:.21em}
+.keepsake .leaf-title i,.keepsake .leaf-foot i{display:inline-block;width:2em;height:1px;background:#f8cf8ebf}
+.keepsake strong{font:4.2em/1.5 var(--ink);letter-spacing:.075em;margin:.045em 0 .22em -.05em}
+.keepsake .inscribed{display:grid;gap:.65em;font-size:.97em}
+.keepsake .inscribed span{display:flex;gap:.98em;align-items:center}
+.keepsake .inscribed b{font:1.36em/1.4 var(--ink);color:var(--gold);width:1.43em;text-align:center;outline:1px solid #e8c08563}
+.keepsake .poem{font-size:1.08em;letter-spacing:.11em;line-height:2.04}
+.keepsake .leaf-foot{margin-top:3.2em;font-size:.69em;letter-spacing:.22em;color:#efddbe}
+.keepsake-actions{position:absolute;right:4.7vw;bottom:7.4vh;font-size:clamp(14px,1.06vw,22px);display:flex;align-items:center;gap:.3em;background:#0c2124eb;padding:.36em;border:1px solid var(--fine);box-shadow:0 1em 3em #08151654}
+.keepsake-actions button{padding:.65em .8em;white-space:nowrap;letter-spacing:.06em}
+.keepsake-actions button:hover{background:#314344}
+.keepsake-actions .print{border:1px solid #eacf97bd;background:#70382ac7;color:#ffe3aa}
+.keepsake .wake{position:absolute;inset:0;display:block}
+.shoot .keepsake-actions,.shoot .wake{visibility:hidden!important}
+@media(min-aspect-ratio:2/1){
+  .keepsake .painting{left:auto;width:192vh;background-position:70% 49%;mask-image:linear-gradient(90deg,transparent,#000 44%)}
+  .keepsake .colophon{margin-left:13vw}
+}
+@media(max-aspect-ratio:3/2){
+  .keepsake .painting{background-position:70% center}
+  .keepsake .colophon{margin-left:7.4vw}
+  .keepsake strong{font-size:3.8em}
+}
+@media(max-width:1100px){.keepsake-actions{bottom:6.4vh;font-size:13px;gap:.05em}.keepsake-actions button{padding:.57em .63em}}

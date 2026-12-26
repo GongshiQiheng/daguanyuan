@@ -1,0 +1,77 @@
+.dialog.ledger{width:min(64em,91%);padding:0;overflow:hidden;background:linear-gradient(120deg,#203b3a,#102729 69%,#14292b)}
+.booklet{display:flex;flex-direction:column;max-height:83vh;min-height:min(32em,76vh)}
+.booklet nav{display:flex;flex-wrap:wrap;gap:1.4em;margin:0 2.4em;padding:1.15em 2em 0 0;border-bottom:1px solid var(--fine)}
+.booklet nav button{font-size:1.17em;letter-spacing:.1em;padding:.4em .42em .74em;color:var(--dim);border-bottom:2px solid transparent}
+.booklet nav small{font-size:.63em;letter-spacing:.09em}
+.booklet nav button[aria-pressed=true]{color:var(--gold);border-bottom-color:var(--gold)}
+.booklet .paper{overflow-y:auto;padding:1.65em 2.4em 2em;scrollbar-width:thin;scrollbar-color:#998768 #152728;min-height:0}
+.paper:focus-visible{outline:1px solid var(--fine);outline-offset:-4px}
+.booklet .tabs,.booklet .sections{display:flex;gap:.77em;flex-wrap:wrap;align-items:center;margin-bottom:1em}
+.booklet .tabs button{letter-spacing:.12em;background:#0d2124a6;color:var(--dim);padding:.48em 1em;border:1px solid #d6bc881c}
+.booklet .tabs button[aria-pressed=true]{background:#d9b66b17;color:var(--gold);border-color:var(--fine)}
+.booklet .records>div{letter-spacing:.05em;padding:.8em 0;gap:.8em;display:grid;grid-template-columns:4em 3.2em auto 5em;align-items:baseline}
+.booklet .records b{min-width:0;color:var(--paper)}
+.booklet .records em{text-align:right;color:var(--dim);font-size:.81em}
+.booklet .records small{color:var(--jade);border:1px solid #a2ccc168;padding:.01em .4em;text-align:center}
+.booklet .records small:is([data-kind=推想],[data-kind=误信],[data-kind=未辨]){color:#ffc697;border-color:#ffc69778}
+.proof .task{font-size:1.08em;margin:1em 0;letter-spacing:.045em}
+.fragments{display:grid;grid-template-columns:1fr 1fr;gap:.88em;margin-bottom:1.2em}
+.fragments button{display:flex;flex-direction:column;gap:.5em;align-items:flex-start;justify-content:flex-start;text-align:left;min-height:6.66em;letter-spacing:.06em;background:#eedaae0c;border:1px solid var(--fine);padding:.8em 1.1em;line-height:1.7}
+.fragments button:disabled{opacity:.65}
+.fragments button:is([aria-pressed=true],:hover:enabled){opacity:1;border-color:var(--gold);background:#dfc1871a}
+.fragments button small{font-size:.75em;color:var(--gold);display:flex;width:100%;justify-content:space-between}
+.proof [aria-live]{min-height:3.8em;color:#c6dfd3;line-height:1.88;letter-spacing:.052em}
+.proof .misread{color:#f3d7b4}
+.proof [aria-live] b{padding:.18em .4em;margin-right:.7em;border:1px solid currentColor;font-size:.88em;font-weight:400}
+.booklet .fine{margin-top:1.26em;font-size:.74em;color:var(--dim);letter-spacing:.055em}
+.dialog .rethink{margin:.63em 0;background:#ffffff0d;padding:.64em 1em;letter-spacing:.09em;color:var(--gold)}
+.booklet .sections{margin-top:1em}
+.booklet .sections button{border:1px solid var(--fine);padding:.53em .86em;letter-spacing:.09em}
+.booklet .sections button small{font:1.12em var(--ink);color:var(--gold)}
+.forks button{display:grid;grid-template-columns:1fr .68fr 3em 1.18em;width:100%;padding:.82em 0;text-align:left;letter-spacing:.07em;border-bottom:1px solid var(--fine)}
+.forks b{font-weight:400;color:var(--jade)}
+.forks small{color:var(--gold)}
+.forks button:hover,.booklet .sections button:hover{background:#e6d0aa0c}
+.front.ending::before{background:linear-gradient(90deg,#071b20eb 10%,#071b20cf 42%,transparent 86%),linear-gradient(0deg,#07181995,transparent 40%)}
+.ending .brand{width:min(38em,60vw)}
+.ending .brand h1{font-size:clamp(64px,min(6.5vw,12.2vh),170px);letter-spacing:.02em;line-height:1.53}
+.echoes{display:grid;margin:1.7vh 0 6vh}
+.echoes button{display:grid;grid-template-columns:2.14em auto 1.4em;padding:.96em .18em;letter-spacing:.07em;color:#f4e9d0;text-align:left;line-height:1.86;justify-content:stretch;border-bottom:1px solid var(--fine)}
+.echoes button b{font:1.6em var(--ink);color:var(--gold)}
+.echoes button svg{opacity:0}
+.echoes button:is(:hover,:focus-visible) svg{opacity:1}
+.final-actions{display:flex;flex-wrap:wrap;gap:.75em;margin:0 0 1.2em}
+.final-actions button{border:1px solid var(--fine);background:#081e20bd;letter-spacing:.1em;padding:.65em .85em}
+.final-actions .lit{color:var(--gold);background:#93483463;border-color:var(--gold)}
+.ending .brand>small{font-size:.78em;letter-spacing:.14em;color:var(--dim)}
+@media (min-aspect-ratio:2/1){.ending .brand{width:min(46em,60vw)}.ending .echoes{margin:1vh 0 3vh}}
+@media (max-width:1040px),(max-height:700px){.booklet nav{padding-top:.64em}.booklet .paper{padding:1.1em 1.6em}.echoes button{padding:.6em .17em}.echoes{margin-bottom:3vh}.final-actions{gap:.55em}.final-actions button{padding:.58em}.ending .brand{width:66vw}}
+@media (max-width:740px){.ending .brand{width:86vw;max-width:86vw}.fragments{grid-template-columns:1fr}.booklet nav{margin:0 1em;gap:.28em}.booklet nav button{font-size:.88em}.booklet .records>div{grid-template-columns:3.6em 3em auto}.booklet .records em{display:none}.booklet .tabs{font-size:.9em}.booklet .tabs button{padding:.37em .73em}.forks button{grid-template-columns:1fr 1fr 1.18em}.forks small{display:none}}
+
+.front.cleared .brand nav{margin-top:3.7vh}
+.front.cleared .brand nav button{min-height:2.12em;padding-block:.28em}
+.front.cleared .brand h1{font-size:clamp(68px,min(7.9vw,13vh),168px)}
+.ending .final-actions{font-size:.91em;gap:.66em}
+@media (max-height:780px){.front.cleared .brand nav button{min-height:1.9em;padding-block:.24em}.front.cleared .brand nav{margin-top:2.6vh}}
+
+.front.ending{background-image:url(/art/homeward.png);background-position:64% 53%}
+.ending .brand{width:min(44em,61vw)}
+.ending .final-actions button{padding-inline:.72em}
+.ending .echoes{max-width:36em}
+@media(max-height:660px){
+  .ending .brand h1{font-size:min(10vh,6.3vw)}
+  .ending .echoes{margin:1.6vh 0 3.8vh}
+  .ending .echoes button{padding:.64em 0}
+  .ending .final-actions{gap:.54em;font-size:.87em}
+}
+
+.recital h3{font-weight:400;color:var(--gold);letter-spacing:.12em;border-bottom:1px solid var(--fine);padding:.35em 0 .6em;margin:1.35em 0 .6em}
+.recital section:first-child h3{margin-top:0}
+.recital section p{display:grid;grid-template-columns:minmax(6em,20%) 1fr;gap:1.5em;margin:.8em 0}
+.recital b{color:#dfc298;font-weight:400;font-size:.94em}
+.recital small{display:block;margin:1em 0;color:#e9ad9e}
+@media (max-width:980px){.booklet nav{gap:.65em}.booklet nav button{font-size:1em}}
+
+.ending .final-actions{gap:.5em}
+.ending .final-actions button{padding-inline:.65em}
+@media(max-width:1120px){.ending .final-actions button{padding-inline:.55em;letter-spacing:.03em}.ending .brand{width:70vw}}

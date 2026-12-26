@@ -1,0 +1,13 @@
+"DepotBuild"
+{
+  "DepotID" "{{WINDOWS_DEPOT_ID}}"
+  "FileMapping"
+  {
+    "LocalPath" "*"
+    "DepotPath" "."
+    "Recursive" "1"
+  }
+  "FileExclusion" ".DS_Store"
+  "FileExclusion" "Thumbs.db"
+  "FileExclusion" "steam_appid.txt"
+}

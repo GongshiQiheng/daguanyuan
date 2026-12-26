@@ -1,0 +1,27 @@
+大观园 · 入梦　　门里没听清
+独立试玩版　　0.1.0
+
+原著与校勘本
+曹雪芹《红楼梦》第二十六至二十八回。原著已进入公版。数字校勘及整理来自中文维基文库贡献者，按知识共享署名－相同方式共享 4.0 国际许可使用。
+https://creativecommons.org/licenses/by-sa/4.0/
+https://zh.wikisource.org/wiki/紅樓夢/第026回
+https://zh.wikisource.org/wiki/紅樓夢/第027回
+https://zh.wikisource.org/wiki/紅樓夢/第028回
+本版收录三回校勘本文字，保留底本异体字，分段对读。各回固定修订号、原文散列与随包素材校验值见 content.json。以该校勘本文字为基础改写的故事文本同样按上述许可提供。玩法、演出、人物位置与空间设计为本项目的艺术解释。另拟线索和后日回访属虚构。
+
+制作
+由大观园项目制作。六人造型、戏台、机位、动作与粒子特效使用本项目制作的模型、材质和程序。人物衣饰为艺术取舍，不对应影视剧版本。
+制作中使用了生成式人工智能辅助剧本编排、代码与制作。题页与合卷插画使用 OpenAI 图像生成。配乐、风声、水声、鸟声、脚步、门窗与衣料声使用 OpenAI Sound 生成后剪辑、调平。游戏运行中不调用生成式服务。
+本作含对落花、孤独、丧亲与死亡的文学描写。第二十八回原文中有粗俗酒令和性暗示。
+
+字体
+Ma Shan Zheng，The Ma Shan Zheng Project Authors。Noto Serif SC，Google。第二十八回两处扩展字取自 GlyphWiki Project 的 HanaMinB，子集改名为 Rumeng Ext B。
+随包字库只收录所需字形并采用固定字重，按 SIL Open Font License 1.1 提供，见三份随附许可。
+前端与解码器开源组件声明见 THIRD-PARTY.txt，桌面运行时另附 Electron 和 Chromium 许可。
+
+底模和服饰
+黛玉与宝钗的部分衣裙改编自 Style3D CG (@Style3DMeta) 的 Ming Dynasty group embroidery horse skirt set，原作采用 CC BY 4.0。项目提取服装，减面、调整色彩与贴图尺寸、适配体形、重做袖片并增加变形骨架。
+https://sketchfab.com/3d-models/ming-dynasty-group-embroidery-horse-skirt-set-48182a1d5ada4ddeafdb7e97b0930960
+https://creativecommons.org/licenses/by/4.0/
+六位人物的底模、形变、眼部等基于 MakeHuman Community 的 HM08、MPFB 和系统资源，使用 CC0 1.0。
+https://creativecommons.org/publicdomain/zero/1.0/

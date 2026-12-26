@@ -1,0 +1,21 @@
+{
+  "version": "45.8.2",
+  "checksums": "https://github.com/electron/electron/releases/download/v45.8.2/SHASUMS256.txt",
+  "checksumsSha256": "237eecd4ebdd6734364b87ee292e359ecd78e05182f68e957df123ba54b20a0d",
+  "npmMirror": "https://registry.npmjs.org/electron/-/electron-45.8.2.tgz#package/checksums.json",
+  "licenseSha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+  "targets": {
+    "win32": {
+      "tag": "win32-x64",
+      "chromiumLicenseSha256": "438eec3367c72097014af514ec0b7ddb3c8cc0830f7f699ab396931ed96ee888",
+      "size": 158598101,
+      "sha256": "995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3"
+    },
+    "darwin": {
+      "tag": "darwin-arm64",
+      "chromiumLicenseSha256": "c53638bf45845d195cc3db2c21163eb4b515e7c8e4dd2d3637881d4be235f1b8",
+      "size": 121176633,
+      "sha256": "4b70082b29acbb746d1a0d4f20290ca7f988f2c07a29a2082b2b3b88bac79b1e"
+    }
+  }
+}

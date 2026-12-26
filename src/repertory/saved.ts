@@ -1,3 +1,5 @@
+import {isSaved,placeForBeat} from './sceneSource';
+export {isSaved,placeForBeat};
 import {cardFor,recordedCue} from '../../server/ensemble.mjs';
 import {validSnapshotEnsemble} from '../simulation/ensemble';
 import type {Continuation} from '../simulation/continuationTypes';
@@ -16,16 +18,12 @@ export interface SavedStage extends Omit<RepertoryScene,'editionId'|'chapterSha2
   bookSource?: Episode['sourceChapter'];
 }
 export type StageScene = RepertoryScene | SavedStage;
-export function isSaved(scene:StageScene|{origin:'garden'}):scene is SavedStage {return 'origin' in scene&&scene.origin==='saved'}
 export type SavedReading = {
   scene: SavedStage;
   paragraphs:Record<string,string>;
   title:string;
   cast:RepertoryCharacter[];
 };
-export function placeForBeat(scene:StageScene, beat:RepertoryBeat) {
-  return isSaved(scene) ? {...scene, ...scene.shots[beat.id]} : scene;
-}
 
 export {approvedForReplay};
 

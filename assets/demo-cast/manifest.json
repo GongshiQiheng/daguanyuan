@@ -1,0 +1,162 @@
+{
+  "purpose": "第二十六至二十八回试玩样章。相貌、身量、服饰与动作均为舞台设计。",
+  "sources": [
+    {
+      "path": "assets/characters/makehuman/provenance.json",
+      "bytes": 6417,
+      "sha256": "a7e4c974d4ce968b1954254a1f8a484d1c8f28522f1ffe49ad845f267642e0b6",
+      "assetId": "makehuman-hm08-anatomy",
+      "author": "MakeHuman Community",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "assets/characters/mpfb/provenance.json",
+      "bytes": 6888,
+      "sha256": "f7e2113f7414c9a3a9bf7aa3788f07ac9eb4c7e741421c4c4a8773c33f382d3c",
+      "assetId": "mpfb-asian-character-bases",
+      "author": "MakeHuman Community",
+      "license": "CC0-1.0"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "scripts/demo-cast/build.mjs",
+      "bytes": 7961,
+      "sha256": "080d1af58ce35404904e41309fb4b813c08ec69ea2b168ca515f876689944e2c"
+    },
+    {
+      "path": "blender/build_simulation_characters.py",
+      "bytes": 204193,
+      "sha256": "3a0bf018d72e654010ac4539e1104a8b40e8378797a20f56cda93b35cce94314"
+    },
+    {
+      "path": "blender/character_anatomy.py",
+      "bytes": 28947,
+      "sha256": "d44606104e9f4d77ef8d0ae483bd00e3cadb70dbb1e807deba06ae270c72ce12"
+    },
+    {
+      "path": "blender/style3d_clothing.py",
+      "bytes": 8909,
+      "sha256": "624d7578c833b055810c7b256baa9e2deb523f487e2857c9bd5100f397626eed"
+    },
+    {
+      "path": "config/simulation.characters.json",
+      "bytes": 7722,
+      "sha256": "68932016632d68f8eac67f693cae4eb6a9cd57c2c30c46e1adf479f4c26e5012"
+    },
+    {
+      "path": "config/character-extras.json",
+      "bytes": 98404,
+      "sha256": "35f8670ed125151ed99e7fde0712c2cdf33c603ce140a0c1113ad731c0033e23"
+    }
+  ],
+  "fittings": {
+    "qingwen": {
+      "brow": "#512F30",
+      "tilt": 0.075,
+      "lip": "#B34F54",
+      "smile": 0.0014,
+      "shape": {
+        "aperture": 1.075,
+        "lipWidth": 0.98,
+        "cheek": 0.0037,
+        "arch": 0.12,
+        "nose": 0.0004
+      }
+    },
+    "xiaohong": {
+      "fringe": "sweep",
+      "width": 0.006,
+      "tilt": 0.025,
+      "brow": "#4E322D",
+      "hair": "#35211E",
+      "shape": {
+        "aperture": 1.145,
+        "arch": -0.28,
+        "cheek": 0.0035,
+        "lipWidth": 0.99,
+        "jawLength": 0.965
+      }
+    },
+    "zhuier": {
+      "fringe": "calm",
+      "width": -0.034,
+      "taper": 0.143,
+      "tilt": -0.006,
+      "skin": "#E5B896",
+      "brow": "#5D4036",
+      "shape": {
+        "aperture": 1.195,
+        "jawLength": 1.064,
+        "nose": -0.0024,
+        "arch": -0.28,
+        "cheek": 0.0027
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "qingwen",
+      "path": "assets/demo-cast/qingwen.glb",
+      "bytes": 1089984,
+      "sha256": "24970a319910ab22a87b3454b7bb734a359c7d6a7a5323e00161a87a8657e7b6",
+      "triangles": 85942,
+      "faceVertices": 18211,
+      "handVertices": 1649,
+      "maps": [
+        {
+          "path": "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+          "bytes": 852,
+          "sha256": "b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313"
+        },
+        {
+          "path": "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png",
+          "bytes": 64155,
+          "sha256": "a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625"
+        }
+      ]
+    },
+    {
+      "id": "xiaohong",
+      "path": "assets/demo-cast/xiaohong.glb",
+      "bytes": 1085552,
+      "sha256": "ff5a73943a291a3cea8ebb0862f23f538d3fc0db2abb82cb3aa68d2c7c0d53c6",
+      "triangles": 83060,
+      "faceVertices": 18211,
+      "handVertices": 1649,
+      "maps": [
+        {
+          "path": "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+          "bytes": 852,
+          "sha256": "b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313"
+        },
+        {
+          "path": "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png",
+          "bytes": 64155,
+          "sha256": "a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625"
+        }
+      ]
+    },
+    {
+      "id": "zhuier",
+      "path": "assets/demo-cast/zhuier.glb",
+      "bytes": 1090524,
+      "sha256": "d421e42e1340ce92aafb2bc71fcb65dd3cb73b3d176be8ea04f2196bb70d05f5",
+      "triangles": 85076,
+      "faceVertices": 18179,
+      "handVertices": 1649,
+      "maps": [
+        {
+          "path": "public/textures/characters-shared/b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313.png",
+          "bytes": 852,
+          "sha256": "b7427ce920563e5a0fe6ade599bb8172b45e14156de37ae910b8f783e9f2c313"
+        },
+        {
+          "path": "public/textures/characters-shared/a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625.png",
+          "bytes": 64155,
+          "sha256": "a6347507eca7e3af6d055bfd2f218c316b2c5834b9905a261d53a2d1ef9a6625"
+        }
+      ]
+    }
+  ]
+}

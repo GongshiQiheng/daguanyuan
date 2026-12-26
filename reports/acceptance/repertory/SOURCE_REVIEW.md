@@ -442,7 +442,7 @@
 | data/canon/repertory.json | 4f0cc8287de9b40f5ee538f14646e00f0244f3dc327b0d7ca157525cd2957cbe |
 | data/canon/repertory-motifs.json | 31806366c0ac48be9b4250fc2a350cbd4f9eb986c5b3f2d6733f1bd0539435d8 |
 | data/canon/repertory-variations.json | 8cae3186a731de06dabaa9f7a036febae8e37423baf916089599c7ee3c9bc964 |
-| src/repertory/director.ts | 77195c5d853649e59b92e6d9bce599f110d0b9a588cecd1ac6678c7bce8cb78f |
+| src/repertory/director.ts | 074b5d059f5a6de7e593fec13c363457601ab4f56e5555f8cf79e53fb8b12e87 |
 | src/repertory/staging.ts | 9ef78834463bdc3c9e98c119df15b6502e3fdbb1261140185cbf6f77c416e2f3 |
 | config/playhouses.json | 7ef361329fae5ee759f227d08503bfdd8fcfd713f6a2ddecfdfbccd6114563e5 |
 | config/simulation.characters.json | 68932016632d68f8eac67f693cae4eb6a9cd57c2c30c46e1adf479f4c26e5012 |
@@ -485,5 +485,5 @@
 | src/repertory/BranchBird.tsx | 88b24077a4914385c7cce4a844ac937d6c94516b4719f587e8b4aad3d9ed99b0 |
 | src/repertory/bambooFolio.ts | 8ce5a6939c85c2ffad94a0fe71a8a6ed0d1ac3bdb636cd7b72bca386af2ea556 |
 | src/repertory/pageTurn.ts | 475b8fb8df9e5177d9f20eadcc7fec8cbabd1f465cb8c96e54e8569ecef0e4ab |
-| src/repertory/stageGaze.ts | f66c4349174e2e59aa039eec86204ec46bfabc41efbd47407d428715fab52e1e |
+| src/repertory/stageGaze.ts | 2a5c2cd838b4fb5d487f50692cdac42b086cdb5b3d820271aa0c109cbccedcce |
 | src/repertory/sound.ts | 3ec124c45d41a744a8f6dc2ae04725f28fd07874d23128212b1f4b3b046d47c4 |

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>大观园 · 入梦 ｜ 门里没听清 试玩版</title>
+<style>
+*{box-sizing:border-box}
+:root{--tone:#e2c792;--ivory:#f6ebd2;--dim:#bbcac3;--rule:#ceb48248;--ground:#0e2022;--serif:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif}
+html{background:var(--ground);color:var(--ivory);scroll-behavior:smooth}
+body,figure,h1,h2,h3,p{margin:0}
+body{font:16px/1.8 var(--serif);background:radial-gradient(ellipse at 57% 21%,#243b39,transparent 50%)}
+button,a{color:inherit;font:inherit;cursor:pointer;outline-offset:4px}
+button{border:none;background:none;padding:0}
+a{text-decoration:none}
+:focus-visible{outline:2px solid var(--tone)}
+header{position:relative;max-height:610px;overflow:hidden;background:#112121}
+header .art{width:100%;display:block;max-height:610px;object-fit:cover;object-position:50% 50%}
+header:after{position:absolute;content:'';inset:0;background:linear-gradient(90deg,#061e20aa,transparent 38%),linear-gradient(0deg,#091b1de6,transparent 20%)}
+header .sign{position:absolute;width:25%;left:5.4%;top:50%;transform:translateY(-50%);z-index:1}
+main,footer{width:min(1230px,88%);margin:auto}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1.6rem;font-size:.93em;letter-spacing:.12em;color:var(--tone)}
+nav{border-bottom:1px solid var(--rule);padding:.86rem 0}
+nav strong{margin-right:auto;font-size:.93em;font-weight:400}
+nav a:hover,footer a:hover{color:white;text-decoration:underline;text-underline-offset:.4em}
+.spread{display:grid;grid-template-columns:1.8fr 1fr;align-items:center;gap:4.3%;padding:3.25rem 0 3.95rem}
+video{display:block;width:100%;aspect-ratio:16/9;background:#08181a;box-shadow:0 .7em 3em #07161680;border:1px solid var(--rule)}
+.eyebrow,h2,.scene,summary{color:var(--tone);letter-spacing:.2em}
+.eyebrow,.tags{font-size:.85em}
+h1{font-size:clamp(2.3rem,3.4vw,3.35rem);font-weight:500;letter-spacing:.12em;line-height:1.56;margin:.12em 0 .28em}
+.blurb{font-size:clamp(16px,1.25vw,19px);line-height:1.97;color:#f0e6d2}
+.tags{display:flex;gap:.45em 1em;flex-wrap:wrap;color:var(--dim);margin-top:1.25em}
+h2{margin-bottom:1.65rem;font-size:1.45em;font-weight:400;display:flex;align-items:center;gap:1.4em}
+h2:after{content:'';height:1px;flex:1;background:var(--rule)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.7rem 1.2rem}
+.grid button{text-align:left;display:block}
+.grid img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;outline:1px solid var(--rule);transition:outline-color .2s}
+.grid button:hover img{outline-color:#d8b681}
+.grid span{display:flex;align-items:baseline;margin-top:.48em;letter-spacing:.06em}
+.grid b{font:400 .8em/1 Georgia,serif;letter-spacing:.18em;color:var(--tone);margin-right:1em}
+article{margin:4em 0 2.75em;display:grid;grid-template-columns:1fr 1fr;gap:4.5em}
+h3{font-size:1.3em;font-weight:400;letter-spacing:.16em;margin:0 0 .6em}
+article p,details p{color:var(--dim);line-height:2.04}
+details{border-top:1px solid var(--rule);padding:1rem 0}
+summary{cursor:pointer}
+details p{margin-top:1em;max-width:64em}
+footer{border-top:1px solid var(--rule);padding:1.65rem 0 3rem;font-size:.85rem}
+footer span{margin-right:auto;color:var(--dim)}
+html:has(dialog[open]){overflow:hidden}
+dialog{height:fit-content;margin:auto;overflow:auto;border:1px solid var(--rule);border-radius:0;background:#0b1a1c;color:var(--ivory);padding:0;max-height:96dvh;max-width:97vw;width:min(96vw,146dvh)}
+dialog::backdrop{background:#031013ed}
+dialog img{display:block;width:100%;max-height:83dvh;aspect-ratio:16/9;object-fit:contain;touch-action:pan-y pinch-zoom}
+figcaption{display:flex;align-items:center;padding:.7rem 1.15rem;gap:1.15em;font-size:.96em}
+figcaption p{margin-right:auto;color:var(--dim)}
+figcaption button{color:var(--tone);min-height:2.1em;white-space:nowrap}
+figcaption button:hover{color:white}
+@media (max-width:920px){
+  .spread{grid-template-columns:1fr;gap:1.5em;padding:2.2em 0}.intro{grid-row:1}h1{font-size:2.4em}
+  .grid{grid-template-columns:1fr 1fr}.grid span{font-size:.91rem}article{gap:2em}
+  figcaption .scene{margin-right:auto}figcaption p,nav strong{display:none}nav{justify-content:center}
+}
+@media (max-width:580px){
+  header .art{width:158%;margin-left:-18%}
+  header .sign{width:36%;left:3.5%;top:53%}
+  nav{font-size:.85rem;gap:1.65em}.grid,article{grid-template-columns:1fr}.grid{gap:1.3rem}article{margin:3em 0 2em}
+  main,footer{width:90%}footer{flex-wrap:wrap;gap:1em}footer span{width:100%}
+  figcaption{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.18em .7em;font-size:.94em;padding:.92em 1.1em .55em}
+  figcaption .scene,figcaption p{display:block;grid-column:1/-1;letter-spacing:.06em}
+  figcaption p{font-size:.93em;line-height:1.75;margin:0 0 .6em}
+  figcaption button{min-height:2.95em;border-top:1px solid var(--rule)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="top"><img class="art" src="library/hero.png" alt=""><img class="sign" src="library/logo.png" alt="大观园 · 入梦 试玩版"></header>
+<main>
+<nav aria-label="本页内容"><strong>红楼梦　第二十六至二十八回</strong><a href="#film">实机预告</a><a href="#stills">十五帧</a><a href="#reading">如何入梦</a></nav>
+<section class="spread" id="film">
+  <video aria-label="门里没听清 实机预告片" controls playsinline preload="metadata" poster="video/frame.png" src="__MOVIE__">请在本机打开<a href="__MOVIE__">预告片</a>。</video>
+  <div class="intro"><div class="eyebrow">一门　·　一窗　·　一山</div><h1>门里没听清</h1>
+  <p class="blurb">__DESCRIPTION__</p>
+  <div class="tags"><span>单人叙事</span><span>离线游玩</span><span>键盘鼠标</span><span>简体中文字幕</span></div></div>
+</section>
+<section id="stills"><h2>园中十五帧</h2><div class="grid">__GALLERY__</div></section>
+<article id="reading"><section><h3>一刻两面</h3><p>隔着一扇门，黛玉在等人开门，晴雯还在猜来的是谁。换到另一边，再听一遍。拖动两幅画面中间的分界线，看看她们在同一瞬间各自做了什么。</p></section>
+<section><h3>回到当时</h3><p>按人翻阅手记，把眼见的、听来的、猜到的分开。门边问一句，窗前退一步，山坡上晚一些出声。合卷后推演另一路，左右对照今天和明天。也可以跟着新选择，从那一刻再走一回。</p></section></article>
+<details><summary>关于这次试玩</summary>
+<p>六位人物，一段可重走的故事。演出取材于《红楼梦》第二十六至二十八回，人物对白有白话改写，另拟与随书分开标注。游园沿三条短路线进行。全程配有字幕和音乐，没有角色配音。含孤独、丧亲和死亡意象。第二十八回原文含粗俗酒令和性暗示。</p>
+<p>预告片由玩家可用的双视角、交互、原著对读、推演对照与园景镜头剪辑，配乐与音效另行混音。上方题画是宣传美术。十五张截图全部来自实际游玩。</p>
+<p>__DISCLOSURE__ 详见<a href="CREDITS.txt">制作与署名说明</a>。</p></details>
+</main>
+<footer><span>大观园 · 入梦　｜　试玩版</span><a href="__MOVIE__" download>保存短片</a><a href="PLAY.txt">操作说明</a><a href="#top">回到题画 ↑</a></footer>
+<dialog aria-label="实机画面"><figure><img id="still" alt=""><figcaption><span class="scene"></span><p></p><button id="prev" type="button">上一帧</button><button id="next" type="button">下一帧</button><button id="close" type="button">收起</button></figcaption></figure></dialog>
+<script>
+const thumbnails=Array.from(document.querySelectorAll('.grid button'));
+const modal=document.querySelector('dialog');
+let at=0;
+function show(n){
+  at=(n+thumbnails.length)%thumbnails.length;
+  const thumb=thumbnails[at],shot=modal.querySelector('img');
+  shot.src=thumb.querySelector('img').src;shot.alt=thumb.dataset.name;
+  modal.querySelector('.scene').textContent=thumb.dataset.name;
+  modal.querySelector('p').textContent=thumb.dataset.word;
+  if(!modal.open){document.querySelector('video').pause();modal.showModal();}
+}
+thumbnails.forEach((b,i)=>b.onclick=()=>show(i));
+modal.querySelector('#prev').onclick=()=>show(at-1);
+modal.querySelector('#next').onclick=()=>show(at+1);
+modal.querySelector('#close').onclick=()=>modal.close();
+modal.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();show(at+(e.key==='ArrowLeft'?-1:1));
+  }
+};
+let swipe;
+const still=modal.querySelector('#still');
+still.onpointerdown=e=>{swipe=e.isPrimary&&e.pointerType==='touch'?[e.clientX,e.clientY]:null;};
+still.onpointercancel=()=>{swipe=null;};
+still.onpointerup=e=>{
+  if(!swipe||!e.isPrimary)return;
+  const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];swipe=null;
+  if(Math.abs(dx)>Math.max(42,Math.abs(dy)*1.6))show(at+(dx>0?-1:1));
+};
+modal.onclick=e=>{if(e.target===modal)modal.close();};
+</script>
+</body>
+</html>

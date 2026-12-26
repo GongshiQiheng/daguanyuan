@@ -12,7 +12,7 @@ import {answerAngle,answerMark,doorPosition} from './alternateDoor';
 import {departureFrame,departureMark} from './departures';
 import {altFan,altFrame,altMark,altWindow} from './alternateMoves';
 import type {RepertoryActor, RepertoryBeat, Onlooker} from './data';
-import {isSaved,placeForBeat,type StageScene} from './saved';
+import {isSaved,placeForBeat,type StageScene} from './sceneSource';
 import playhouses from '../../config/playhouses.json';
 
 import {mix,ease,between,forward,sceneCode,type XYZ,type Lens,type Frame,type PoseMark} from './staging';
@@ -24,6 +24,10 @@ export type SetId = keyof typeof playhouses.sets;
 export type Performance = {
   scene: StageScene | typeof morning; detail?:boolean; beat: RepertoryBeat; set: SetId; night: boolean; id: string;
   visible: RepertoryActor[]; away: string[]; second: boolean; side?:Onlooker;
+  demoLine?:string;
+  demoVoice?:string|null;
+  demoBlocking?:(actor:RepertoryActor,t:number)=>PoseMark|undefined;
+  demoProps?:(t:number)=>{gate?:number;window?:number;fan?:boolean};
 };
 const byPlace: Partial<Record<string, SetId>> = {
   xiaoxiangguan: 'study', yihongyuan: 'chamber', hengwuyuan: 'plain', qiushuangzhai: 'hall',
@@ -157,6 +161,7 @@ export function propState(p: Performance, t: number) {
     fan: p.set==='pavilion'&&(altFan(p,t)!==undefined||['chase','hear','pretend'].includes(name)||p.side==='outer'&&name==='open'),
     blossoms: p.set === 'peach' || p.set === 'gate',
     snow: p.set === 'snow'||p.set==='boat'||p.set==='shore',
+    ...p.demoProps?.(t),
   };
 }
 
@@ -174,6 +179,8 @@ function ordinaryPosition(p: Performance, a: RepertoryActor): [number, number] {
 }
 /** Pure blocking: reconstruct any frame without reversing a world command. */
 export function actorMark(p: Performance, a: RepertoryActor, t: number): PoseMark {
+  const mark=p.demoBlocking?.(a,t);
+  if(mark)return mark;
   const b = p.beat.id;
   if(p.scene.id===morning.id)return morningMark(b,t);
   const specialMark=creekMark(p,a,t)??studyMark(p,a,t)??festivalMark(p,a,t)??towerMark(p,a,t)??pictureMark(p,a,t)??bambooMark(p.id,a.id)??answerMark(p,a,t)??altMark(p,a,t)??(p.side?viewpointMark(p,a,t):undefined)??departureMark(p,a,t)??blocking(p,a,t);

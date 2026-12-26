@@ -223,6 +223,7 @@ const rocks=()=>craft(add=>{
       [0,.8*i,.61*Math.cos(7*i)]);
   }
 });
+export function Hem(){return <Painted make={silk}/>;}
 function FlowerLoad({score,phase}:Props){
   const hem=useRef<THREE.Group>(null);
   useFrame(()=>{
@@ -266,15 +267,15 @@ function FallenPetals({score,phase}:Props){
   </instancedMesh>;
 }
 
-export function GardenPoetry(props:Props) {
+export function GardenPoetry(props:Props&{landscape?:boolean}) {
   const kind=poetryScene(props.score);
   if(!kind)return null;
   if(kind==='kite')return <Kite {...props}/>;
   if(kind==='tools')return <FlowerTools {...props}/>;
   return <>
     {kind!=='scatter'&&<FlowerLoad {...props}/>}
-    {kind==='carry'&&<group position={[1.368,-.084,-.277]} rotation-y={-.314} name="near-slope"><Painted make={rocks}/></group>}
-    {kind==='scatter'&&<group position={[-1.255,-.066,-.351]} rotation-y={-.573} name="far-slope"><Painted make={rocks}/></group>}
+    {!props.landscape&&kind==='carry'&&<group position={[1.368,-.084,-.277]} rotation-y={-.314} name="near-slope"><Painted make={rocks}/></group>}
+    {!props.landscape&&kind==='scatter'&&<group position={[-1.255,-.066,-.351]} rotation-y={-.573} name="far-slope"><Painted make={rocks}/></group>}
     <FallenPetals key={kind} {...props}/>
   </>;
 }
