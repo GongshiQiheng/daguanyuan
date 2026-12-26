@@ -32,7 +32,8 @@ npm run demo:steam
 | `darwin-arm64/` | Apple Silicon 本地验收 |
 | `DaguanyuanDemo-win32-x64.zip` 与 `DaguanyuanDemo-darwin-arm64.zip` | 完整压缩包，可在其他机器解压复核 |
 | `win32-x64.manifest.json` 与 `darwin-arm64.manifest.json` | 发布清单、来源、大小、SHA-256 |
-| `DaguanyuanDemo-qa-win32-x64.zip` | 测试交接专用，包含正式测试 ZIP、两个工具、测试说明与文件摘要。Steam depot 不包含这些工具 |
+| `DaguanyuanDemo-qa-win32-x64.zip` | 测试交接专用，包含游戏 ZIP、两种自检、离线报告查看器、测试说明与文件摘要。Steam depot 不包含这些工具 |
+| `DaguanyuanReport.html` | 在浏览器本机打开 Windows 快速自检或一小时报告。仅适用与其匹配的游戏包 |
 | `DaguanyuanCheck.cmd` 与 `DaguanyuanCheckHour.cmd` | 可选的 [Windows 本机自检工具](TESTING.md)，每次 Windows ZIP 改动后重新生成，放在对应 ZIP 旁 |
 | `DaguanyuanDemo-store-zh-Hans.zip` | 单独准备的商店媒体与本机预览，见[制作与送审说明](../docs/world/demo/README.md) |
 | `steampipe/` | 由 steam.mjs 生成的 SteamPipe 预览脚本，与游戏目录分开 |
