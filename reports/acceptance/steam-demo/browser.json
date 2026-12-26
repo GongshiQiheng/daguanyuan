@@ -1,0 +1,2062 @@
+{
+  "surface": "Chromium · ego-browser",
+  "deviceScaleFactor": 1,
+  "methodology": [
+    "同一份离线静态资源逐项匹配桌面包网页载荷，独立浏览器预览。",
+    "三条不同选择的路线。每个节点记录操作区越界和遮挡检查，按 R 打开原文，比较回、段与标记文字，查验对读控件边界，关闭后继续。",
+    "合卷按 X，三处分别以本局对其余两种做法，检查当时和另拟次日。每组取第 30、105、180 帧，各查两侧取样区的亮度差和亮部。低于阈值须复核。无法据此判断人物表演好坏。",
+    "另按原著走到合卷，仅用鼠标与拖动，等各镜演完。记录的是浏览器动画回调间隔和就绪之后的片段，未测量硬件呈现。自动操作耗时不能代表玩家阅读时长。"
+  ],
+  "webSha256": "7581347d4bf7793d86ea7f55e9513fe42f672fb0d37c2ddda66a02a17c2f8c4d",
+  "journey": "94134cac328e7d5fcb4bb92d8cae245ba28131f007b758574eafb4d7ee3efaba",
+  "coverage": [
+    {
+      "size": "1920×1080",
+      "large": false,
+      "quality": "full",
+      "answers": [
+        "shut",
+        "name",
+        "wait",
+        "visit"
+      ],
+      "nodes": [
+        "door",
+        "hush",
+        "sleep",
+        "again",
+        "identity",
+        "answer",
+        "refuse",
+        "outside",
+        "outside-answer",
+        "at-wall",
+        "shade",
+        "weigh",
+        "send",
+        "closed",
+        "farewell",
+        "flutter",
+        "silk",
+        "paper",
+        "found",
+        "heard",
+        "warn",
+        "voice-test",
+        "window",
+        "lift-window",
+        "feint",
+        "ask-girls",
+        "other-side",
+        "gift",
+        "exchange",
+        "vow",
+        "window-sound",
+        "see",
+        "excuse",
+        "fear",
+        "turned",
+        "inside-test",
+        "lost",
+        "late",
+        "petals",
+        "carry",
+        "listen",
+        "hollow",
+        "who",
+        "verse-first",
+        "spring",
+        "bundle",
+        "hillside",
+        "past",
+        "last",
+        "fall",
+        "who-else",
+        "grave",
+        "away",
+        "pledge",
+        "one",
+        "two",
+        "hurt",
+        "explain",
+        "yesterday",
+        "vex",
+        "smile",
+        "tease",
+        "later",
+        "return",
+        "again-shut",
+        "reply-shut",
+        "return-name",
+        "reply-name",
+        "return-wait"
+      ],
+      "views": [
+        "voice/shut/open/0",
+        "voice/shut/open/1",
+        "voice/shut/ask/1",
+        "voice/shut/ask/0",
+        "silk/name/back/0",
+        "silk/name/back/1",
+        "silk/name/hail/1",
+        "silk/name/hail/0",
+        "hill/wait/flowers/0",
+        "hill/wait/flowers/1",
+        "hill/wait/speak/1",
+        "hill/wait/speak/0"
+      ],
+      "screenshots": 36,
+      "lowestHalfContrast": 64,
+      "lowestHalfBright": 77
+    },
+    {
+      "size": "1280×720",
+      "large": true,
+      "quality": "full",
+      "answers": [
+        "open",
+        "hail",
+        "speak",
+        "visit"
+      ],
+      "nodes": [
+        "door",
+        "hush",
+        "sleep",
+        "again",
+        "identity",
+        "answer",
+        "lift",
+        "slide",
+        "light",
+        "threshold",
+        "message",
+        "delivered",
+        "farewell",
+        "flutter",
+        "silk",
+        "paper",
+        "found",
+        "heard",
+        "warn",
+        "voice-test",
+        "window",
+        "give-name",
+        "show",
+        "fan",
+        "other-side",
+        "gift",
+        "exchange",
+        "vow",
+        "window-sound",
+        "knows",
+        "truth",
+        "passed",
+        "late",
+        "petals",
+        "carry-other",
+        "listen",
+        "hollow",
+        "who",
+        "verse-first",
+        "spring",
+        "bundle",
+        "hillside",
+        "reply",
+        "still",
+        "which",
+        "answer-hill",
+        "grave",
+        "tell",
+        "short",
+        "both",
+        "later",
+        "return",
+        "again-open",
+        "reply-open",
+        "reply-daiyu",
+        "return-hail",
+        "reply-hail",
+        "return-speak"
+      ],
+      "views": [
+        "voice/open/shut/0",
+        "voice/open/shut/1",
+        "voice/open/ask/1",
+        "voice/open/ask/0",
+        "silk/hail/name/0",
+        "silk/hail/name/1",
+        "silk/hail/back/1",
+        "silk/hail/back/0",
+        "hill/speak/wait/0",
+        "hill/speak/wait/1",
+        "hill/speak/flowers/1",
+        "hill/speak/flowers/0"
+      ],
+      "screenshots": 36,
+      "lowestHalfContrast": 60,
+      "lowestHalfBright": 73
+    },
+    {
+      "size": "900×520",
+      "large": true,
+      "quality": "soft",
+      "answers": [
+        "ask",
+        "back",
+        "flowers",
+        "visit"
+      ],
+      "nodes": [
+        "door",
+        "hush",
+        "sleep",
+        "again",
+        "identity",
+        "answer",
+        "ask-name",
+        "outside-ask",
+        "own",
+        "nod",
+        "farewell",
+        "flutter",
+        "silk",
+        "paper",
+        "found",
+        "heard",
+        "warn",
+        "voice-test",
+        "window",
+        "flee",
+        "other-side",
+        "gift",
+        "exchange",
+        "vow",
+        "window-sound",
+        "step",
+        "sign",
+        "guess-step",
+        "peace",
+        "late",
+        "petals",
+        "carry-other",
+        "listen",
+        "hollow",
+        "who",
+        "verse-first",
+        "spring",
+        "bundle",
+        "hillside",
+        "scatter",
+        "rest",
+        "found-hill",
+        "gift-hill",
+        "grave",
+        "retell",
+        "not-name",
+        "forgive",
+        "later",
+        "return",
+        "again-ask",
+        "reply-ask",
+        "return-back",
+        "reply-back",
+        "return-flowers"
+      ],
+      "views": [
+        "voice/ask/shut/0",
+        "voice/ask/shut/1",
+        "voice/ask/open/1",
+        "voice/ask/open/0",
+        "silk/back/name/0",
+        "silk/back/name/1",
+        "silk/back/hail/1",
+        "silk/back/hail/0",
+        "hill/flowers/wait/0",
+        "hill/flowers/wait/1",
+        "hill/flowers/speak/1",
+        "hill/flowers/speak/0"
+      ],
+      "screenshots": 36,
+      "lowestHalfContrast": 53,
+      "lowestHalfBright": 80
+    }
+  ],
+  "mouse": {
+    "size": [
+      1600,
+      900
+    ],
+    "mode": "mouse-only",
+    "timeline": [
+      {
+        "id": "door",
+        "transition": 474,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 113,
+        "ms": 6383,
+        "p95": 100.7,
+        "max": 102,
+        "over33": 54,
+        "over100": 11
+      },
+      {
+        "id": "hush",
+        "transition": 171,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 100.6,
+        "max": 101.5,
+        "over33": 53,
+        "over100": 10
+      },
+      {
+        "id": "sleep",
+        "transition": 169,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 100.9,
+        "max": 102,
+        "over33": 49,
+        "over100": 13
+      },
+      {
+        "id": "again",
+        "transition": 168,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 120,
+        "ms": 7083,
+        "p95": 101.2,
+        "max": 102,
+        "over33": 61,
+        "over100": 17
+      },
+      {
+        "id": "identity",
+        "transition": 172,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 120,
+        "ms": 7083,
+        "p95": 101.3,
+        "max": 102,
+        "over33": 61,
+        "over100": 14
+      },
+      {
+        "id": "answer",
+        "transition": 163,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 120,
+        "ms": 7081,
+        "p95": 101.2,
+        "max": 102,
+        "over33": 61,
+        "over100": 12
+      },
+      {
+        "id": "refuse",
+        "transition": 174,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 120,
+        "ms": 7084,
+        "p95": 100.8,
+        "max": 102,
+        "over33": 61,
+        "over100": 15
+      },
+      {
+        "id": "outside",
+        "transition": 325,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 119,
+        "ms": 6982,
+        "p95": 101,
+        "max": 101.7,
+        "over33": 60,
+        "over100": 14
+      },
+      {
+        "id": "outside-answer",
+        "transition": 157,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 121,
+        "ms": 7100,
+        "p95": 101,
+        "max": 102,
+        "over33": 61,
+        "over100": 15
+      },
+      {
+        "id": "at-wall",
+        "transition": 176,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 101,
+        "max": 101.8,
+        "over33": 53,
+        "over100": 14
+      },
+      {
+        "id": "shade",
+        "transition": 332,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 157,
+        "ms": 10700,
+        "p95": 101.8,
+        "max": 102.1,
+        "over33": 97,
+        "over100": 38
+      },
+      {
+        "id": "weigh",
+        "transition": 166,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 157,
+        "ms": 10785,
+        "p95": 101.3,
+        "max": 102,
+        "over33": 98,
+        "over100": 31
+      },
+      {
+        "id": "send",
+        "transition": 159,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 133,
+        "ms": 8382,
+        "p95": 101.2,
+        "max": 101.9,
+        "over33": 74,
+        "over100": 16
+      },
+      {
+        "id": "closed",
+        "transition": 169,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 100.5,
+        "max": 101.7,
+        "over33": 53,
+        "over100": 9
+      },
+      {
+        "id": "farewell",
+        "transition": 415,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 111,
+        "ms": 6184,
+        "p95": 101.7,
+        "max": 101.9,
+        "over33": 52,
+        "over100": 18
+      },
+      {
+        "id": "flutter",
+        "transition": 173,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 100.9,
+        "max": 101.9,
+        "over33": 49,
+        "over100": 14
+      },
+      {
+        "id": "silk",
+        "transition": 173,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 101.3,
+        "max": 102,
+        "over33": 53,
+        "over100": 15
+      },
+      {
+        "id": "paper",
+        "transition": 162,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6284,
+        "p95": 101.4,
+        "max": 101.8,
+        "over33": 53,
+        "over100": 11
+      },
+      {
+        "id": "found",
+        "transition": 331,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 107,
+        "ms": 5783,
+        "p95": 101,
+        "max": 101.7,
+        "over33": 48,
+        "over100": 14
+      },
+      {
+        "id": "heard",
+        "transition": 166,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 100.9,
+        "max": 101.5,
+        "over33": 49,
+        "over100": 11
+      },
+      {
+        "id": "warn",
+        "transition": 178,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 101.1,
+        "max": 101.5,
+        "over33": 49,
+        "over100": 8
+      },
+      {
+        "id": "voice-test",
+        "transition": 161,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 100.9,
+        "max": 101.9,
+        "over33": 49,
+        "over100": 13
+      },
+      {
+        "id": "window",
+        "transition": 176,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 100.9,
+        "max": 101.3,
+        "over33": 49,
+        "over100": 8
+      },
+      {
+        "id": "lift-window",
+        "transition": 165,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 56,
+        "ms": 933,
+        "p95": 17.9,
+        "max": 18.3,
+        "over33": 0,
+        "over100": 0
+      },
+      {
+        "id": "feint",
+        "transition": 157,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 133,
+        "ms": 8384,
+        "p95": 101.4,
+        "max": 101.9,
+        "over33": 74,
+        "over100": 18
+      },
+      {
+        "id": "ask-girls",
+        "transition": 170,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 133,
+        "ms": 8383,
+        "p95": 101.3,
+        "max": 101.8,
+        "over33": 74,
+        "over100": 13
+      },
+      {
+        "id": "other-side",
+        "transition": 171,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 100.5,
+        "max": 101.8,
+        "over33": 49,
+        "over100": 8
+      },
+      {
+        "id": "gift",
+        "transition": 171,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 101.1,
+        "max": 101.9,
+        "over33": 49,
+        "over100": 13
+      },
+      {
+        "id": "exchange",
+        "transition": 168,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 101.4,
+        "max": 101.9,
+        "over33": 49,
+        "over100": 15
+      },
+      {
+        "id": "vow",
+        "transition": 165,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 101.1,
+        "max": 101.4,
+        "over33": 53,
+        "over100": 15
+      },
+      {
+        "id": "window-sound",
+        "transition": 174,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6282,
+        "p95": 101.2,
+        "max": 102,
+        "over33": 53,
+        "over100": 18
+      },
+      {
+        "id": "see",
+        "transition": 172,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 133,
+        "ms": 8383,
+        "p95": 101.2,
+        "max": 102,
+        "over33": 74,
+        "over100": 17
+      },
+      {
+        "id": "excuse",
+        "transition": 175,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 133,
+        "ms": 8383,
+        "p95": 101.4,
+        "max": 102,
+        "over33": 74,
+        "over100": 22
+      },
+      {
+        "id": "fear",
+        "transition": 167,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 101.4,
+        "max": 102,
+        "over33": 49,
+        "over100": 15
+      },
+      {
+        "id": "turned",
+        "transition": 169,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 101,
+        "max": 101.9,
+        "over33": 49,
+        "over100": 10
+      },
+      {
+        "id": "inside-test",
+        "transition": 164,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 101.3,
+        "max": 101.6,
+        "over33": 49,
+        "over100": 18
+      },
+      {
+        "id": "lost",
+        "transition": 343,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 111,
+        "ms": 6183,
+        "p95": 100.5,
+        "max": 101.8,
+        "over33": 52,
+        "over100": 9
+      },
+      {
+        "id": "late",
+        "transition": 176,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 100.7,
+        "max": 101.8,
+        "over33": 53,
+        "over100": 10
+      },
+      {
+        "id": "petals",
+        "transition": 178,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 101.2,
+        "max": 101.7,
+        "over33": 53,
+        "over100": 14
+      },
+      {
+        "id": "carry",
+        "transition": 171,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 145,
+        "ms": 9581,
+        "p95": 101.2,
+        "max": 102,
+        "over33": 86,
+        "over100": 21
+      },
+      {
+        "id": "listen",
+        "transition": 167,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 100.6,
+        "max": 102,
+        "over33": 49,
+        "over100": 16
+      },
+      {
+        "id": "hollow",
+        "transition": 173,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 64,
+        "ms": 1483,
+        "p95": 99.9,
+        "max": 101.3,
+        "over33": 5,
+        "over100": 1
+      },
+      {
+        "id": "who",
+        "transition": 288,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 107,
+        "ms": 5783,
+        "p95": 100.6,
+        "max": 101.5,
+        "over33": 48,
+        "over100": 11
+      },
+      {
+        "id": "verse-first",
+        "transition": 175,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 122,
+        "ms": 7282,
+        "p95": 101.1,
+        "max": 101.9,
+        "over33": 63,
+        "over100": 11
+      },
+      {
+        "id": "spring",
+        "transition": 174,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 100.8,
+        "max": 101.4,
+        "over33": 53,
+        "over100": 10
+      },
+      {
+        "id": "bundle",
+        "transition": 165,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 157,
+        "ms": 10783,
+        "p95": 101.4,
+        "max": 101.8,
+        "over33": 98,
+        "over100": 25
+      },
+      {
+        "id": "hillside",
+        "transition": 174,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 108,
+        "ms": 5883,
+        "p95": 100.7,
+        "max": 101.5,
+        "over33": 49,
+        "over100": 7
+      },
+      {
+        "id": "past",
+        "transition": 172,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6282,
+        "p95": 100.7,
+        "max": 102.1,
+        "over33": 53,
+        "over100": 8
+      },
+      {
+        "id": "last",
+        "transition": 169,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 157,
+        "ms": 10783,
+        "p95": 101.1,
+        "max": 102,
+        "over33": 98,
+        "over100": 23
+      },
+      {
+        "id": "fall",
+        "transition": 324,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6200,
+        "p95": 101.3,
+        "max": 102,
+        "over33": 52,
+        "over100": 13
+      },
+      {
+        "id": "who-else",
+        "transition": 345,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 144,
+        "ms": 9483,
+        "p95": 101.2,
+        "max": 102.1,
+        "over33": 85,
+        "over100": 18
+      },
+      {
+        "id": "grave",
+        "transition": 174,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6282,
+        "p95": 100.6,
+        "max": 101.8,
+        "over33": 53,
+        "over100": 9
+      },
+      {
+        "id": "away",
+        "transition": 344,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 111,
+        "ms": 6183,
+        "p95": 101.1,
+        "max": 101.9,
+        "over33": 52,
+        "over100": 21
+      },
+      {
+        "id": "pledge",
+        "transition": 171,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6284,
+        "p95": 101.2,
+        "max": 101.9,
+        "over33": 53,
+        "over100": 20
+      },
+      {
+        "id": "one",
+        "transition": 176,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 101.4,
+        "max": 101.9,
+        "over33": 53,
+        "over100": 18
+      },
+      {
+        "id": "two",
+        "transition": 172,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 113,
+        "ms": 6300,
+        "p95": 101.4,
+        "max": 102,
+        "over33": 53,
+        "over100": 13
+      },
+      {
+        "id": "hurt",
+        "transition": 160,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 100.6,
+        "max": 101.8,
+        "over33": 53,
+        "over100": 11
+      },
+      {
+        "id": "explain",
+        "transition": 157,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6282,
+        "p95": 100.9,
+        "max": 101.3,
+        "over33": 53,
+        "over100": 15
+      },
+      {
+        "id": "yesterday",
+        "transition": 171,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 101.6,
+        "max": 102,
+        "over33": 53,
+        "over100": 14
+      },
+      {
+        "id": "vex",
+        "transition": 152,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 113,
+        "ms": 6300,
+        "p95": 101.4,
+        "max": 101.9,
+        "over33": 53,
+        "over100": 10
+      },
+      {
+        "id": "smile",
+        "transition": 177,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 101.4,
+        "max": 101.9,
+        "over33": 53,
+        "over100": 15
+      },
+      {
+        "id": "tease",
+        "transition": 172,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 101.1,
+        "max": 101.7,
+        "over33": 53,
+        "over100": 12
+      },
+      {
+        "id": "later",
+        "transition": 165,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6284,
+        "p95": 100.7,
+        "max": 101.8,
+        "over33": 53,
+        "over100": 12
+      },
+      {
+        "id": "return",
+        "transition": 165,
+        "visible": true,
+        "ended": true,
+        "canvas": true,
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 112,
+        "ms": 6283,
+        "p95": 101.4,
+        "max": 102,
+        "over33": 53,
+        "over100": 19
+      }
+    ],
+    "clicks": 101,
+    "drags": 2,
+    "inspections": 16,
+    "title": "隔山同悲",
+    "elapsedMs": 493228
+  },
+  "inputCountNote": "101 次点击包括合卷前的 64 次推进或选择、16 处查验及各自的回看全景、5 次推断。启动和两次拖动另计。桌面自检中的 91 步按存档记录计数，口径不同。",
+  "frameNote": "在这次自动化浏览器测试中，停止操作约一秒后，首场、无画布的空白页与单纯 CSS 动画均降至每秒约 10 次回调。拖动同一首场时，连续五秒各有 60 次。鼠标路线只用于验证操作和流程，不能从它推算玩家设备的帧率。",
+  "frameCheck": {
+    "focusMatched": [
+      {
+        "name": "gate-passive",
+        "size": [
+          1600,
+          900
+        ],
+        "game": "door",
+        "canvas": [
+          1600,
+          900
+        ],
+        "focus": true,
+        "visible": true,
+        "seconds": 5.2,
+        "frames": 101,
+        "rate": 19.5,
+        "p95": 100.2,
+        "max": 100.7,
+        "buckets": [
+          59,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "name": "gate-pan",
+        "size": [
+          1600,
+          900
+        ],
+        "game": "door",
+        "canvas": [
+          1600,
+          900
+        ],
+        "focus": true,
+        "visible": true,
+        "seconds": 5.1,
+        "frames": 306,
+        "rate": 60,
+        "p95": 17.4,
+        "max": 17.7,
+        "buckets": [
+          60,
+          60,
+          60,
+          60,
+          60
+        ]
+      },
+      {
+        "name": "empty-focused",
+        "size": [
+          1600,
+          900
+        ],
+        "game": null,
+        "canvas": null,
+        "focus": true,
+        "visible": true,
+        "seconds": 5.2,
+        "frames": 94,
+        "rate": 18.1,
+        "p95": 100.5,
+        "max": 199.8,
+        "buckets": [
+          53,
+          10,
+          10,
+          10,
+          9
+        ]
+      },
+      {
+        "name": "css-focused",
+        "size": [
+          1600,
+          900
+        ],
+        "game": null,
+        "canvas": null,
+        "focus": true,
+        "visible": true,
+        "seconds": 5.2,
+        "frames": 96,
+        "rate": 18.5,
+        "p95": 100.2,
+        "max": 100.4,
+        "buckets": [
+          54,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    ],
+    "baseline": [
+      {
+        "name": "game-title",
+        "size": [
+          1600,
+          900,
+          1
+        ],
+        "renderer": null,
+        "pixels": null,
+        "visible": "visible",
+        "focus": true,
+        "raf": {
+          "frames": 94,
+          "elapsedMs": 4482,
+          "rate": 21,
+          "p50": 16.8,
+          "p95": 100.6,
+          "max": 101.9,
+          "under22": 59,
+          "over90": 35,
+          "first": [
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            15.7,
+            17.5,
+            16.8,
+            16.7,
+            15.5
+          ]
+        },
+        "observed": {
+          "frames": 94,
+          "elapsedMs": 4482,
+          "rate": 21,
+          "p50": 16.9,
+          "p95": 101.2,
+          "max": 102,
+          "under22": 59,
+          "over90": 35,
+          "first": [
+            16.5,
+            16.7,
+            16.8,
+            16.8,
+            16.4,
+            16.8,
+            16.7,
+            15.6,
+            17.5,
+            16.9,
+            16.6,
+            15.5
+          ]
+        }
+      },
+      {
+        "name": "gate-full",
+        "size": [
+          1600,
+          900,
+          1
+        ],
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "pixels": [
+          1600,
+          900
+        ],
+        "visible": "visible",
+        "focus": true,
+        "raf": {
+          "frames": 94,
+          "elapsedMs": 4484,
+          "rate": 21,
+          "p50": 16.8,
+          "p95": 100.6,
+          "max": 101.8,
+          "under22": 59,
+          "over90": 35,
+          "first": [
+            16.1,
+            18.1,
+            16.4,
+            16.9,
+            16.6,
+            16.7,
+            16.7,
+            16.7,
+            16.1,
+            15.5,
+            18.4,
+            16.7
+          ]
+        },
+        "observed": {
+          "frames": 94,
+          "elapsedMs": 4485,
+          "rate": 21,
+          "p50": 17.2,
+          "p95": 100.6,
+          "max": 102,
+          "under22": 59,
+          "over90": 35,
+          "first": [
+            16.3,
+            18.3,
+            16.2,
+            17.4,
+            16.3,
+            16.7,
+            17,
+            16.1,
+            16.8,
+            14.5,
+            18.7,
+            17.6
+          ]
+        }
+      },
+      {
+        "name": "gate-full-repeat",
+        "size": [
+          1600,
+          900,
+          1
+        ],
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "pixels": [
+          1600,
+          900
+        ],
+        "visible": "visible",
+        "focus": true,
+        "raf": {
+          "frames": 94,
+          "elapsedMs": 4485,
+          "rate": 21,
+          "p50": 17.4,
+          "p95": 101,
+          "max": 102,
+          "under22": 59,
+          "over90": 35,
+          "first": [
+            17.6,
+            17.3,
+            16.7,
+            14.8,
+            18.5,
+            16.7,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            15.6
+          ]
+        },
+        "observed": {
+          "frames": 94,
+          "elapsedMs": 4484,
+          "rate": 21,
+          "p50": 17.2,
+          "p95": 101,
+          "max": 101.8,
+          "under22": 59,
+          "over90": 35,
+          "first": [
+            17,
+            17.6,
+            16.2,
+            15.3,
+            17.9,
+            16.8,
+            16.4,
+            16.8,
+            16.4,
+            16.9,
+            16.7,
+            15.9
+          ]
+        }
+      },
+      {
+        "name": "empty",
+        "size": [
+          1600,
+          900,
+          1
+        ],
+        "renderer": null,
+        "pixels": null,
+        "visible": "visible",
+        "focus": false,
+        "raf": {
+          "frames": 76,
+          "elapsedMs": 4500,
+          "rate": 16.9,
+          "p50": 32.4,
+          "p95": 200,
+          "max": 200.2,
+          "under22": 36,
+          "over90": 28,
+          "first": [
+            16.6,
+            16.8,
+            16.6,
+            33.3,
+            16.7,
+            16.7,
+            16.6,
+            33.3,
+            16.7,
+            32.7,
+            34,
+            16.7
+          ]
+        },
+        "observed": {
+          "frames": 76,
+          "elapsedMs": 4486,
+          "rate": 16.9,
+          "p50": 32.2,
+          "p95": 200.1,
+          "max": 200.2,
+          "under22": 36,
+          "over90": 28,
+          "first": [
+            3,
+            16.5,
+            16.7,
+            33,
+            16.7,
+            16.8,
+            16.5,
+            33.6,
+            16.6,
+            32.6,
+            34.1,
+            16.5
+          ]
+        }
+      },
+      {
+        "name": "css-motion",
+        "size": [
+          1600,
+          900,
+          1
+        ],
+        "renderer": null,
+        "pixels": null,
+        "visible": "visible",
+        "focus": false,
+        "raf": {
+          "frames": 89,
+          "elapsedMs": 4399,
+          "rate": 20.2,
+          "p50": 16.9,
+          "p95": 100.1,
+          "max": 101.1,
+          "under22": 54,
+          "over90": 35,
+          "first": [
+            15.7,
+            17.4,
+            16.9,
+            16.1,
+            17.2,
+            16.6,
+            16.4,
+            17,
+            16.6,
+            15.5,
+            16.4,
+            18.2
+          ]
+        },
+        "observed": {
+          "frames": 89,
+          "elapsedMs": 4399,
+          "rate": 20.2,
+          "p50": 17.2,
+          "p95": 100.3,
+          "max": 101.1,
+          "under22": 54,
+          "over90": 35,
+          "first": [
+            15.4,
+            17.5,
+            16.7,
+            16.2,
+            17.3,
+            16.6,
+            16.3,
+            17.1,
+            16.5,
+            15.5,
+            16.6,
+            18
+          ]
+        }
+      }
+    ],
+    "controlHTML": "<!doctype html>\n<html lang=\"zh-Hans\">\n<meta charset=\"utf-8\">\n<title>本机帧间隔对照</title>\n<style>body{margin:0;background:#182e2a;color:#efe5cb;font-family:serif;padding:3em}i{display:block;width:32px;height:32px;background:#e9bd75;transform:translateX(0)}.motion i{animation:loop 4s linear alternate infinite}@keyframes loop{to{transform:translateX(66vw)}}</style>\n<h1>帧间隔对照</h1><p>本页面只含文字和一个色块。没有三维画布、媒体或联网请求。</p><i></i>\n</html>\n"
+  },
+  "audio": {
+    "method": "以 48 kHz Web Audio 离线解码同一份清单的 Ogg。declared 为选取时长，duration 扣除循环淡化重合。edge 为边界相邻采样差的绝对值，maxStep 为片段内最大值。另在怡红院用旁路分析节点抽查配乐和环境音，未采集系统音频。电平与峰值按原始幅度，单文件峰值和均方根按 dBFS。",
+    "files": [
+      {
+        "track": "gate",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 60,
+        "duration": 60,
+        "peakDb": -3.8,
+        "rmsDb": -26.4,
+        "crossfade": 0,
+        "edge": 0,
+        "maxStep": 0.07001
+      },
+      {
+        "track": "stream",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 59,
+        "duration": 59,
+        "peakDb": -5.9,
+        "rmsDb": -22.6,
+        "crossfade": 0,
+        "edge": 0,
+        "maxStep": 0.07986
+      },
+      {
+        "track": "blossom",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 83,
+        "duration": 83,
+        "peakDb": -8.8,
+        "rmsDb": -21.7,
+        "crossfade": 0,
+        "edge": 0,
+        "maxStep": 0.13658
+      },
+      {
+        "track": "eaves",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 9.1,
+        "duration": 8.1,
+        "peakDb": -16.7,
+        "rmsDb": -38.2,
+        "crossfade": 1,
+        "edge": 0.00525,
+        "maxStep": 0.03941
+      },
+      {
+        "track": "pond",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 24,
+        "duration": 23,
+        "peakDb": -4.9,
+        "rmsDb": -41,
+        "crossfade": 1,
+        "edge": 0.00199,
+        "maxStep": 0.67055
+      },
+      {
+        "track": "trees",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 16,
+        "duration": 15,
+        "peakDb": -27.6,
+        "rmsDb": -41.4,
+        "crossfade": 1,
+        "edge": 0.00117,
+        "maxStep": 0.01996
+      },
+      {
+        "track": "knock",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 1.13,
+        "duration": 1.13,
+        "peakDb": -5.3,
+        "rmsDb": -30.9,
+        "crossfade": 0,
+        "edge": 0.00001,
+        "maxStep": 0.05719
+      },
+      {
+        "track": "bolt",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 3.7,
+        "duration": 3.7,
+        "peakDb": -6.6,
+        "rmsDb": -36.9,
+        "crossfade": 0,
+        "edge": 0.00002,
+        "maxStep": 0.18866
+      },
+      {
+        "track": "wood",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 1.62,
+        "duration": 1.62,
+        "peakDb": -3.8,
+        "rmsDb": -38.1,
+        "crossfade": 0,
+        "edge": 0.00001,
+        "maxStep": 0.0833
+      },
+      {
+        "track": "cloth",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 2.56,
+        "duration": 2.56,
+        "peakDb": -6,
+        "rmsDb": -36.1,
+        "crossfade": 0,
+        "edge": 0.00001,
+        "maxStep": 0.61303
+      },
+      {
+        "track": "shutter",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 2.99,
+        "duration": 2.99,
+        "peakDb": -5.3,
+        "rmsDb": -35,
+        "crossfade": 0,
+        "edge": 0.00023,
+        "maxStep": 0.19273
+      },
+      {
+        "track": "room",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 2.98,
+        "duration": 2.98,
+        "peakDb": -5.7,
+        "rmsDb": -37.1,
+        "crossfade": 0,
+        "edge": 0.00007,
+        "maxStep": 0.16864
+      },
+      {
+        "track": "steps-deck",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 5.43,
+        "duration": 5.43,
+        "peakDb": -7.1,
+        "rmsDb": -35.7,
+        "crossfade": 0,
+        "edge": 0,
+        "maxStep": 0.07294,
+        "windows": [
+          -7.1,
+          -10.5,
+          -10.2,
+          -15.5
+        ]
+      },
+      {
+        "track": "steps-path",
+        "rate": 48000,
+        "ch": 2,
+        "declared": 5.43,
+        "duration": 5.43,
+        "peakDb": -6.5,
+        "rmsDb": -45.8,
+        "crossfade": 0,
+        "edge": 0,
+        "maxStep": 0.13232,
+        "windows": [
+          -15.8,
+          -6.5,
+          -24.7,
+          -22.3,
+          -22.3
+        ]
+      }
+    ],
+    "order": [
+      "music",
+      "effects"
+    ],
+    "mix": {
+      "play": [
+        {
+          "state": "running",
+          "level": 0.363,
+          "rms": 0.00471,
+          "peak": 0.01533
+        },
+        {
+          "state": "running",
+          "level": 0.658,
+          "rms": 0.00263,
+          "peak": 0.00845
+        }
+      ],
+      "muted": [
+        {
+          "state": "running",
+          "level": 0,
+          "rms": 0,
+          "peak": 0
+        },
+        {
+          "state": "running",
+          "level": 0,
+          "rms": 0,
+          "peak": 0
+        }
+      ],
+      "restored": [
+        {
+          "state": "running",
+          "level": 0.36236,
+          "rms": 0.00679,
+          "peak": 0.03129
+        },
+        {
+          "state": "running",
+          "level": 0.65684,
+          "rms": 0.00306,
+          "peak": 0.00998
+        }
+      ],
+      "paused": [
+        {
+          "state": "running",
+          "level": 0.14338,
+          "rms": 0.00737,
+          "peak": 0.01993
+        },
+        {
+          "state": "running",
+          "level": 0.19681,
+          "rms": 0.00077,
+          "peak": 0.00279
+        }
+      ],
+      "resume": [
+        {
+          "state": "running",
+          "level": 0.36259,
+          "rms": 0.02253,
+          "peak": 0.03936
+        },
+        {
+          "state": "running",
+          "level": 0.65714,
+          "rms": 0.00299,
+          "peak": 0.00893
+        }
+      ]
+    }
+  }
+}

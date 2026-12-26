@@ -2,8 +2,6 @@
 
 在三维大观园中循景读《红楼梦》。可从一回、一处院落或一位人物进入演出，回到原文看选段，也能沿故事线追看一件物品或一段关系。
 
-[Steam 产品评估与样章建议](docs/world/STEAM-REVIEW.md) · [五组实机对照](reports/acceptance/steam-review/index.html)　2026 年 12 月 26 日复核。样章是制作提案。
-
 [在线游园](https://daguanyuan.inspiralai.com/) 使用现有火山引擎服务器，部署与回退见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。以下三维演出与加载升级已在本地实现，线上版本另行记录。
 
 ![中秋夜，凸碧山庄击鼓传桂的三维实景](reports/acceptance/world/gallery/lead.webp)
@@ -26,6 +24,10 @@
 视觉层现以孙温《红楼梦》绘本为标准：灰青瓦、朱红与石绿彩绘、粉墙、淡金，以及青绿为底、百花映衬的层叠花木。青石院坪、卵石小径、苔地和湿润水岸取代大面积裸土。八类树形的近景三维网格与远景烘焙来自同一可编辑模型。图录展示 15 幅绘本原图，可跳转到对应三维景点；详见 [孙温美术依据](docs/SUNWEN_STYLE.md)。
 
 实时模型尚未达到参考图的照片级效果。布局、背面结构、尺度及色彩是美术解释；书中明确的景物与陈设另列原文证据。当前不是参考图逐像素复刻，也不是历史建筑测绘复原。
+
+## 独立样章归档
+
+[《门里没听清》](docs/world/demo/README.md)是另存的离线样章，取材第二十六至二十八回。当前主线为网站，不发布桌面游戏。[实机预告](reports/acceptance/steam-demo/teaser.mp4) · [验收记录](reports/acceptance/steam-demo/index.html) · [前期评估](docs/world/STEAM-REVIEW.md)
 
 ## 启动与构建
 

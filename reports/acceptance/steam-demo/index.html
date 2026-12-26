@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>大观园 · 入梦　｜　《门里没听清》实机与验收</title>
+<style>
+*{box-sizing:border-box}
+:root{--main:#213e38;--ink:#182e2a;--leaf:#35635b;--burn:#964131;--light:#eee4cb;--sand:#d9c9aa;--wood:#a46845;--paper:#f8f3e8;--edge:#d7cbbb;--brush:"STKaiti","Kaiti SC",KaiTi,"Songti SC",STSong,SimSun,serif;--song:"Songti SC","Noto Serif CJK SC",SimSun,serif}
+html{background:var(--ink);scroll-padding-top:1em}
+body{margin:0;font:16px/1.8 -apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;color:var(--main);background:var(--paper);text-wrap:pretty}
+a{color:#22574e;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover,button:hover{color:var(--burn)}
+a:focus-visible,button:focus-visible,video:focus-visible,summary:focus-visible{outline:3px solid #c77535;outline-offset:4px}
+.dark{color:#f0e7d0;background:radial-gradient(ellipse at 20% 0%,#214941,transparent 62%),#122523}
+.dark a{color:#edddc1}
+.dark a:hover{color:#ffbd7f}
+.wrap{max-width:1320px;width:91vw;margin:auto}
+nav,.controls,.links,.top,.footer,.opening,.spreads,.key{display:flex;align-items:center;gap:1.2em}
+nav{min-height:5em;border-bottom:1px solid #d8bf8138;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.78em;white-space:nowrap;font:600 1.27rem var(--song);letter-spacing:.125em}
+.stamp{display:inline-block;padding:.27em .25em .29em .35em;background:#a84331;color:#ffefd8;font:500 .7em/1.1 var(--song);letter-spacing:.08em;border:1px solid #d5866c;border-radius:3px}
+.links{gap:2em;font-size:.92rem}
+.links a{text-decoration:none}
+.opening{gap:5%;justify-content:space-between;padding:clamp(2rem,5vw,5rem) 0 4.7vw}
+.intro{flex-basis:37%}
+.overline{color:#d5b477;letter-spacing:.15em;font-size:.84em}
+h1,h2,h3,h4,p,figure{margin:0}
+h1{font:500 clamp(2.7rem,5.5vw,5.35rem)/1.45 var(--brush);letter-spacing:.05em;margin:.23em 0 .22em;white-space:nowrap}
+.intro p{font:1.18rem/1.95 var(--song);color:#f3ecd9;max-width:21em}
+.intro small{display:block;margin:1.7em 0 0;color:#cfbf9f;font-size:.87rem}
+.spool{width:58%;flex-shrink:0}
+video,figure img{display:block;background:#102220;width:100%;height:auto;aspect-ratio:16/9;border:0;box-shadow:0 .6em 2.6em #0a170f2e;outline:1px solid #e5d5b32b}
+figcaption{font-size:.88rem;display:flex;gap:.6em;align-items:baseline;justify-content:space-between;margin-top:.85rem;color:#687269}
+.dark figcaption{color:#b5c4b9}
+figcaption a{white-space:nowrap}
+.launch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d8bf8138;padding:1.75em 0 2.2em;gap:3em}
+.launch h3{font:500 1.22rem/1.5 var(--song);letter-spacing:.06em}
+.launch p{font-size:.9rem;color:#bfd0c6;margin:.5em 0 0}
+section.content{padding:clamp(2.7rem,5.5vw,4.8rem) 0}
+section.content+section.content{border-top:1px solid var(--edge)}
+.top{align-items:baseline;margin-bottom:1.6em}
+.num{font:italic 1.54rem Georgia,serif;color:var(--burn)}
+h2{font:600 clamp(1.72rem,2.9vw,2.5rem)/1.36 var(--song);letter-spacing:.07em}
+.top small{margin-left:auto;color:#6b7469;font-size:.95rem}
+.spreads{gap:4%;align-items:flex-start}
+.stills{width:69%}
+.stills a{display:block}
+.controls{flex-direction:column;gap:0;width:27%;align-items:stretch}
+button{font:inherit;color:inherit;cursor:pointer}
+.controls button{display:block;text-align:left;border:0;border-top:1px solid #ddd1bc;padding:1em .8em;background:none}
+.controls button:last-child{border-bottom:1px solid #ddd1bc}
+.controls b{display:block;font:600 1.3rem var(--song);letter-spacing:.1em}
+.controls span{display:block;margin:.4em 0 0;color:#5e6d61;font-size:.92rem;line-height:1.68}
+.controls [aria-pressed=true]{color:#fff8e8;background:var(--main)}
+.controls [aria-pressed=true] span{color:#ddd5bf}
+small.note,.note{font-size:.93rem;color:#5e6d61;display:block;margin-top:.8em}
+.filmstrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5em 3.6%;margin-top:2.7em}
+.filmstrip a{display:block}
+.filmstrip img{box-shadow:none}
+.filmstrip b{font:600 1.25rem/1.5 var(--song);color:var(--main)}
+.filmstrip p{font-size:.95rem;color:#56665b;margin-top:.25em}
+.filmstrip figcaption{flex-wrap:wrap;gap:.35em .9em}
+@media(max-width:770px){.filmstrip{grid-template-columns:minmax(0,1fr);gap:1.8em}.filmstrip b{font-size:1.08rem}.filmstrip p{font-size:.9rem}}
+#coverage{background:#ece5d6;padding:2em 3vw;margin-top:2.3em}
+#coverage p{max-width:72em}
+#coverage strong{color:var(--burn)}
+h3{font:600 1.35rem/1.4 var(--song);letter-spacing:.04em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.9em,4vw,4.2em)}
+.row>div{min-width:0}.row p,h3+p{margin-top:.6em}
+.accent{color:var(--burn)}
+.key{padding:1.1em 0 1em;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);justify-content:space-between;margin:1.9em 0 2.1em;gap:1.5em;flex-wrap:wrap}
+.key div{flex:auto}
+.key b{font:500 2.1rem/1.2 Georgia,var(--song);display:block;margin-bottom:.2em}
+.key span{font-size:.88em;color:#53695d}
+.table{overflow:auto;margin:.85em 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.96em;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:.57em .88em;border-bottom:1px solid #dfd5c2;font-weight:400}
+thead{background:#e7dece;color:#44564a}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:#f1ebdd}
+details{margin-top:1.3em}
+summary{cursor:pointer;color:#295b4e}
+summary::marker{color:#ab4b31}
+.figures{margin:2em 0}
+code{white-space:normal;font: .88em/1.55 Menlo,Consolas,monospace;word-break:break-all}
+dl{margin:.6em 0 1.5em}
+dt{color:#794533;font-weight:600;margin-top:.65em}
+dd{margin:.15em 0}
+.footer{justify-content:space-between;align-items:flex-start;padding:2.2em 0 2.6em;color:#d9d2bf;flex-wrap:wrap}
+.footer span{max-width:54em}
+@media(min-width:1031px){.spreads{align-items:stretch}.controls button{flex:1;padding:.34vw .94em}.controls b{font-size:clamp(1.08rem,1.55vw,1.3rem)}.controls span{font-size:clamp(.78rem,1.06vw,.92rem);line-height:1.55}}
+@media(max-width:1030px){.spreads{flex-direction:column-reverse;gap:1em}.controls{flex-direction:row;width:100%;flex-wrap:wrap;gap:.25em}.controls button{border:1px solid var(--edge);padding:.6em 1em}.controls b{font-size:1.07rem}.controls span{display:none}.stills{width:100%}.intro p{font-size:1rem}.intro small{font-size:.8rem}.top small{font-size:.88rem}.overline{font-size:.77em}}
+@media(max-width:820px){.opening{display:block}.intro{margin-bottom:1.65em}.intro p{max-width:42em}.intro small{margin-top:1em}.spool{width:100%}.row{grid-template-columns:1fr}.top{gap:.7em;flex-wrap:wrap}.top small{width:100%}.launch{gap:1.3em}.launch h3{font-size:1.06rem}.links{gap:1em}.key{display:grid;grid-template-columns:repeat(2,1fr);gap:1em}}
+@media(max-width:610px){body{font-size:15px}.wrap{width:90vw}nav{min-height:4.4em}.brand{font-size:1.04rem;letter-spacing:.08em}.links{font-size:.84rem}.links a:first-child{display:none}.opening{padding-bottom:1.6em}.launch{grid-template-columns:1fr;gap:1em;padding:1.35em 0 1.7em}.launch p{margin-top:.18em}.key b{font-size:1.72rem}.top{margin-bottom:1em}.key span{font-size:.84rem}.controls button{flex:auto;padding:.55em;text-align:center}.controls b{font-size:.97rem;letter-spacing:.04em}.controls span{display:none}#coverage{padding:1.1em;margin-top:1.6em}figcaption{flex-wrap:wrap}.overline{letter-spacing:.115em}h1{font-size:clamp(2.4rem,11vw,4rem)}.footer{font-size:.87rem}.table{font-size:.92em}}
+@media(max-width:1050px){.row .table{font-size:.87rem}.row td,.row th{padding:.55em .45em}.row thead th{white-space:normal;line-height:1.4}.row thead th:first-child{min-width:3em}}
+@media(max-width:470px){.row .table{font-size:.82rem}.row td,.row th{padding:.55em .33em}}
+@media print{.dark{color:var(--main);background:none}nav,.controls,.links,.footer,video,video+figcaption{display:none}.opening,.stills{width:100%}.intro p,.intro small,.overline,.launch p{color:var(--main)}.launch{padding:0}body{background:white}.table{overflow:visible}table{font-size:9pt}th,td{padding:.4em}.row,.stills,.launch,tr{break-inside:avoid}}
+</style>
+</head>
+<body id="start">
+<header class="dark">
+  <div class="wrap">
+    <nav aria-label="验收内容">
+      <div class="brand"><span class="stamp" aria-hidden="true">试<br>玩</span>大观园 · 入梦</div>
+      <div class="links"><a href="#play">玩法</a><a href="#test">实测</a><a href="#release">发行准备</a></div>
+    </nav>
+    <div class="opening">
+      <div class="intro">
+        <div class="overline">《红楼梦》第二十六至二十八回</div>
+        <h1>门里没听清</h1>
+        <p>“是我，还不开么？”<br>你是晴雯，刚和碧痕拌了嘴。隔着这道门，你听出了谁的声音？</p>
+        <small>离线单人　·　简体中文　·　键鼠操作<br>试玩候选版 0.1.0　／　2026 年 12 月 26 日</small>
+      </div>
+      <figure class="spool">
+        <video controls playsinline preload="metadata" src="teaser.mp4" poster="door.png" aria-label="一分钟实机预告，音乐与音效，无配音"></video>
+        <figcaption><span>60 秒实机剪辑　·　720p 预览　·　单独混音</span><a href="teaser.mp4">单独播放</a></figcaption>
+      </figure>
+    </div>
+    <div class="launch">
+      <div><h3>可以离线通关</h3><p>Mac 解压、移位、重启和中断恢复通过。自动档、手动档和收藏的机位均能读回。</p></div>
+      <div><h3>Windows 待真机验证</h3><p>x64 游戏包与验收工具已备好。两端游戏内容一致。尚无 Windows 实际运行数据。</p></div>
+      <div><h3>尚未公开发行</h3><p>已备简中商店材料和上传预览模板。待核发行权、内容调查与平台实测，未提交审核。</p></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<section class="content" id="play">
+  <div class="top"><span class="num">01</span><h2>同一扇门，两种听法</h2><small>下方含另拟情节及结章画面</small></div>
+  <div class="spreads">
+    <figure class="stills">
+      <a id="full" href="compare.png"><img id="scene" src="compare.png" width="1920" height="1080" alt="推演对照。左侧晴雯回绝，右侧开门相问。"></a>
+      <figcaption aria-live="polite"><span id="caption">合卷按 X，同一人换一句答话。用 N 看次日，T 换右边的选择。</span><a id="see" href="compare.png">查看原图</a></figcaption>
+    </figure>
+    <div class="controls" role="group" aria-label="选择场景">
+      <button data-file="compare" aria-pressed="true" data-alt="推演对照。左侧晴雯回绝，右侧开门相问。" data-line="合卷按 X，同一人换一句答话。用 N 看次日，T 换右边的选择。"><b>两路推演</b><span>把你的选择放在左边。改口以后，先开口的会是谁？</span></button>
+      <button data-file="door" aria-pressed="false" data-alt="怡红院。黛玉站在门外，晴雯举手聆听。" data-line="按 V 同步回看，拖动中缝，拨动进度条，看两人何时擦肩。"><b>一刻两面</b><span>她站在门外，听到的是拒绝。门里的人连她的声音也没认出。</span></button>
+      <button data-file="reading" aria-pressed="false" data-alt="左页保留黛玉的舞台表演，右页高亮底本中的一段原话。" data-line="按 R 留住眼前这一镜。翻回原书，把台词、引文和推想分开。"><b>原著对读</b><span>让原书挨着演出。合上书页，还在刚才犹豫的那一刻。</span></button>
+      <button data-file="ending" aria-pressed="false" data-alt="结章留笺，题名和本局选择叠在题画上。" data-line="合卷按 K，三处决定与题名写入梦笺。题画为预制插画。"><b>结章留笺</b><span>让三次选择落在同一张纸上。桌面版按 F8 另存图片。</span></button>
+      <button data-file="poem" aria-pressed="false" data-alt="隐去结局的留笺，只在题画上留诗。" data-line="在笺上按 I，收起题名与结局。此图不计入商店实机截图。"><b>只留一句诗</b><span>想给朋友看，又不想说出结局，可以只送一行诗。</span></button>
+    </div>
+  </div>
+  <div id="coverage">
+    <p><strong>三处场景，六个人物。</strong>从怡红院门前到滴翠亭，再到花冢。三次选择各有三种答法，最后可合卷或另拟次日，形成 54 条可走路径，归入 9 个题名。多条路线共享场景与结局。</p>
+    <p class="note">三回校勘本共 77 段。随书路线的 64 个节点中，59 处逐句定位，另 5 处仅定位相关段落。人物、服饰与空间按剧情设计，沿选定的路径和镜头游园。配乐与音效预先制作，无角色配音。第二十八回的底本文字含粗俗酒令和性暗示。</p>
+  </div>
+  <div class="filmstrip">
+    <figure>
+      <a href="06-heard.png"><img src="06-heard.png" width="1920" height="1080" alt="宝钗在窗外侧耳，小红与坠儿在窗里递帕"></a>
+      <figcaption><b>滴翠亭 · 窗下递帕</b><span>第二十七回</span></figcaption>
+      <p>窗里，两个人还在谈帕子。窗外，宝钗已从声音里听出了一个人的身份。</p>
+    </figure>
+    <figure>
+      <a href="10-hill.png"><img src="10-hill.png" width="1920" height="1080" alt="宝玉用衣襟兜花，隔着山坡，黛玉独吟葬花词"></a>
+      <figcaption><b>花冢 · 隔坡闻吟</b><span>第二十七至二十八回</span></figcaption>
+      <p>黛玉独自吟诗，宝玉还没走过山坡。跟到最后一句，看看他衣襟里的花。</p>
+    </figure>
+    <figure>
+      <a href="11-home.png"><img src="11-home.png" width="1920" height="1080" alt="花径上，黛玉在前，宝玉沿月洞门旁的路追上来"></a>
+      <figcaption><b>花径 · 一句话</b><span>第二十八回</span></figcaption>
+      <p>宝玉只求说一句话。镜头里一前一后走着的两个人，何时才肯停下来听对方说？</p>
+    </figure>
+    <figure>
+      <a href="12-walk.png"><img src="12-walk.png" width="1920" height="1080" alt="滴翠亭外的曲桥、红栏、柳枝、水面和可调游线"></a>
+      <figcaption><b>园中拾景 · 曲桥</b><span>游线设计</span></figcaption>
+      <p>演出过后，沿桥回到窗前。拖动转头，滚轮变焦，按 F 留景。</p>
+    </figure>
+  </div>
+</section>
+<section class="content" id="test">
+  <div class="top"><span class="num">02</span><h2>从启动到合卷</h2><small>Apple M5　／　16 GiB　／　macOS 27.3</small></div>
+  <p>在已打包的 Mac 游戏上，用五份新建测试档分别启动，再重启读档。测试窗口隐藏，操作系统文件缓存保留。题页和首景都在按钮就绪后再等两次动画回调。时间不包含下载、Steam 启动或显示器扫描。</p>
+  <div class="key">
+    <div><b>295 ms</b><span>进程到题页中位数</span></div>
+    <div><b>2157 ms</b><span>最慢一次到题页</span></div>
+    <div><b>818 ms</b><span>点击到首景中位数</span></div>
+    <div><b>9 / 9</b><span>重启后可回看的机位</span></div>
+  </div>
+  <div class="row">
+    <div>
+      <h3>启动与存读</h3>
+      <div class="table" role="region" aria-label="五次新档启动" tabindex="0"><table><thead><tr><th scope="col">新档</th><th scope="col">进程到题页</th><th scope="col">点击到首景就绪</th><th scope="col">首景再等两帧</th></tr></thead><tbody><tr><th scope="row">1</th><td>2157 ms</td><td>822 ms</td><td>837 ms</td></tr>
+<tr><th scope="row">2</th><td>279 ms</td><td>785 ms</td><td>801 ms</td></tr>
+<tr><th scope="row">3</th><td>295 ms</td><td>784 ms</td><td>800 ms</td></tr>
+<tr><th scope="row">4</th><td>295 ms</td><td>806 ms</td><td>818 ms</td></tr>
+<tr><th scope="row">5</th><td>296 ms</td><td>800 ms</td><td>818 ms</td></tr></tbody></table></div>
+      <p class="note">将 ZIP 解压至带有中文和空格的路径，走完随书路线的 64 个节点，存档记录了 91 步操作。转入滴翠亭用时 564 毫秒，转入花冢用时 210 毫秒。移动安装目录后另起进程，核对章末与手动档。</p>
+      <p class="note">另在旧包通关并复游后中断测试进程，用新包读回「隔山同悲」、手动档和九个机位。两份构建的内容摘要不同，版本号同为 0.1.0。尚未验证跨版本升级、意外断电或 Steam 补丁。</p>
+    </div>
+    <div>
+      <h3>操作与对读</h3>
+      <div class="table" role="region" aria-label="三条互补路线" tabindex="0"><table><thead><tr><th scope="col">窗口</th><th scope="col">字幕</th><th scope="col">画质</th><th scope="col">节点访问</th><th scope="col">推演画面</th></tr></thead><tbody><tr><th scope="row">1920×1080</th><td>标准</td><td>精细</td><td>69</td><td>36</td></tr>
+<tr><th scope="row">1280×720</th><td>大</td><td>精细</td><td>58</td><td>36</td></tr>
+<tr><th scope="row">900×520</th><td>大</td><td>流畅</td><td>54</td><td>36</td></tr></tbody></table></div>
+      <p class="note">浏览器与桌面包的 54 个网页文件逐项一致。三次合卷访问 181 个节点，去重后覆盖全部 116 个。每次均打开书页，检查回目、段落、引文与界面遮挡。另查 36 组推演，每组抽取三个时间点检查两侧亮度。</p>
+      <p class="note">另用 1600 × 900 窗口只靠鼠标走随书路线，查验 16 处，实际拖动 2 次，等各镜演完后合卷。自动操作用时不代表玩家首局时间。</p>
+    </div>
+  </div>
+  <div class="figures"><h3>两次一小时复游</h3><p>首轮连续 60.6 分钟，共 81 轮。短测和复测均从 ZIP 重新解压并另起新档。复测连续 60.2 分钟，共 86 轮。每轮检查三组推演再走三条游线，整次完成后重启读档。首轮长测的切景就绪中位数为 197 毫秒，最慢 1059 毫秒。复测中位数 165 毫秒，最慢 231 毫秒。</p><div class="table" role="region" aria-label="本机绘制采样" tabindex="0"><table><thead><tr><th scope="col">采样部分</th><th scope="col">画布像素</th><th scope="col">采样段数</th><th scope="col">有效间隔</th><th scope="col">最差 P95</th><th scope="col">最长间隔</th><th scope="col">超 33 毫秒</th><th scope="col">超 100 毫秒</th></tr></thead><tbody><tr><th scope="row">解压后演出</th><td>1920 × 1080</td><td>3</td><td>720</td><td>18.0 ms</td><td>18.7 ms</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">首轮九景</th><td>1856 × 1044</td><td>9</td><td>2,160</td><td>18.6 ms</td><td>18.8 ms</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">一小时长测</th><td>1856 × 1044</td><td>243</td><td>174,960</td><td>18.7 ms</td><td>316.6 ms</td><td>93</td><td>9</td></tr>
+<tr><th scope="row">解压后短测</th><td>1856 × 1044</td><td>36</td><td>25,920</td><td>17.6 ms</td><td>17.8 ms</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">一小时复测</th><td>1856 × 1044</td><td>258</td><td>185,760</td><td>18.2 ms</td><td>18.8 ms</td><td>0</td><td>0</td></tr></tbody></table></div><p class="note">只统计发出 WebGL 绘制调用的相邻动画回调。最差 P95 取各采样段第 95 百分位的最大值。计数阈值为 1000 ÷ 30 ＋ 0.1 毫秒和 100.1 毫秒。没有把切场、读盘和无绘制的时间当作连续出帧。</p><details><summary>复游期间的长帧与渲染进程内存</summary><div class="table" role="region" aria-label="每组复游轮次的内存与帧时间" tabindex="0"><table><thead><tr><th scope="col">批次</th><th scope="col">截至分钟</th><th scope="col">游线次数</th><th scope="col">超 100 毫秒</th><th scope="col">最长间隔</th><th scope="col">工作集中位</th><th scope="col">工作集最高</th><th scope="col">JS 堆最低</th></tr></thead><tbody><tr><th scope="row">长测</th><td>9.6</td><td>39</td><td>0</td><td>83.3 ms</td><td>535 MiB</td><td>612.2 MiB</td><td>84.4 MiB</td></tr>
+<tr><th scope="row">长测</th><td>19.4</td><td>42</td><td>0</td><td>18.8 ms</td><td>549.5 MiB</td><td>698.1 MiB</td><td>84.5 MiB</td></tr>
+<tr><th scope="row">长测</th><td>28.5</td><td>39</td><td>0</td><td>33.8 ms</td><td>442.1 MiB</td><td>623 MiB</td><td>84.9 MiB</td></tr>
+<tr><th scope="row">长测</th><td>38.4</td><td>42</td><td>0</td><td>33.2 ms</td><td>405.2 MiB</td><td>608.8 MiB</td><td>85.2 MiB</td></tr>
+<tr><th scope="row">长测</th><td>49.3</td><td>39</td><td>9</td><td>316.6 ms</td><td>156.4 MiB</td><td>622.7 MiB</td><td>84.9 MiB</td></tr>
+<tr><th scope="row">长测</th><td>60.6</td><td>42</td><td>0</td><td>50 ms</td><td>384.3 MiB</td><td>637.7 MiB</td><td>85.1 MiB</td></tr>
+<tr><th scope="row">复测</th><td>9.8</td><td>42</td><td>0</td><td>17.8 ms</td><td>525.2 MiB</td><td>639.2 MiB</td><td>84.2 MiB</td></tr>
+<tr><th scope="row">复测</th><td>19.6</td><td>42</td><td>0</td><td>18.7 ms</td><td>559.2 MiB</td><td>653.5 MiB</td><td>84.8 MiB</td></tr>
+<tr><th scope="row">复测</th><td>30.2</td><td>45</td><td>0</td><td>18.7 ms</td><td>541.9 MiB</td><td>666.2 MiB</td><td>84.9 MiB</td></tr>
+<tr><th scope="row">复测</th><td>39.9</td><td>42</td><td>0</td><td>17.8 ms</td><td>538.3 MiB</td><td>633.6 MiB</td><td>85.1 MiB</td></tr>
+<tr><th scope="row">复测</th><td>49.7</td><td>42</td><td>0</td><td>17.8 ms</td><td>540 MiB</td><td>669.3 MiB</td><td>85.1 MiB</td></tr>
+<tr><th scope="row">复测</th><td>60.2</td><td>45</td><td>0</td><td>18.8 ms</td><td>490.2 MiB</td><td>650 MiB</td><td>85.1 MiB</td></tr></tbody></table></div><p class="note">按轮数等分为六组。工作集采自操作系统，单列渲染进程。JS 堆为网页脚本内存的一部分。不同进程的峰值不应相加。工作集包含渲染进程中的多种占用，单靠采样看不出每次长帧的成因。</p></details></div>
+  <p class="note">首轮长测部分时段同时执行单测、浏览器演出和截图，9 次超过 100 毫秒的间隔集中在第 58 至 66 轮（约第 41 至 48 分钟）。重新解压后的短测为 8.4 分钟，共 12 轮。另一次完整复测暂停上述工作，185,760 个有效间隔中有 0 次超过 100 毫秒，最长 18.8 毫秒。把两次的第 58 至 66 轮单独拿出来，各有 19,440 个有效间隔，复测在这段里有 0 次超过 100 毫秒。两次运行耗时不同，且未限制其他应用的负载。</p>
+  <details><summary>分别查看怡红院、滴翠亭和花冢</summary><div class="table" role="region" aria-label="三处游线的长测和解压对照" tabindex="0"><table><thead><tr><th scope="col">轮次</th><th scope="col">游线</th><th scope="col">进园中位</th><th scope="col">有效间隔</th><th scope="col">最差 P95</th><th scope="col">最差 P99</th><th scope="col">最长间隔</th><th scope="col">超 100 毫秒</th><th scope="col">涉及游线次数</th></tr></thead><tbody><tr><th scope="row">长测</th><td>怡红院</td><td>216 ms</td><td>58,320</td><td>18.6 ms</td><td>49.7 ms</td><td>285.7 ms</td><td>1</td><td>1 / 81</td></tr>
+<tr><th scope="row">长测</th><td>滴翠亭</td><td>180 ms</td><td>58,320</td><td>18.6 ms</td><td>34.5 ms</td><td>316.6 ms</td><td>3</td><td>2 / 81</td></tr>
+<tr><th scope="row">长测</th><td>花冢</td><td>166 ms</td><td>58,320</td><td>18.7 ms</td><td>50.0 ms</td><td>233.3 ms</td><td>5</td><td>2 / 81</td></tr>
+<tr><th scope="row">短测</th><td>怡红院</td><td>214 ms</td><td>8,640</td><td>16.9 ms</td><td>17.6 ms</td><td>17.8 ms</td><td>0</td><td>0 / 12</td></tr>
+<tr><th scope="row">短测</th><td>滴翠亭</td><td>165 ms</td><td>8,640</td><td>17.4 ms</td><td>17.7 ms</td><td>17.8 ms</td><td>0</td><td>0 / 12</td></tr>
+<tr><th scope="row">短测</th><td>花冢</td><td>149 ms</td><td>8,640</td><td>17.6 ms</td><td>17.7 ms</td><td>17.8 ms</td><td>0</td><td>0 / 12</td></tr>
+<tr><th scope="row">复测</th><td>怡红院</td><td>215 ms</td><td>61,920</td><td>18.0 ms</td><td>18.5 ms</td><td>18.7 ms</td><td>0</td><td>0 / 86</td></tr>
+<tr><th scope="row">复测</th><td>滴翠亭</td><td>164 ms</td><td>61,920</td><td>18.2 ms</td><td>18.6 ms</td><td>18.8 ms</td><td>0</td><td>0 / 86</td></tr>
+<tr><th scope="row">复测</th><td>花冢</td><td>165 ms</td><td>61,920</td><td>18.1 ms</td><td>18.6 ms</td><td>18.7 ms</td><td>0</td><td>0 / 86</td></tr></tbody></table></div><p class="note">每轮各走一遍三处游线，每次统计 720 个间隔。最差 P99 取各段第 99 百分位的最大值。最右栏列出出现过超 100 毫秒间隔的游线次数与该地总次数。</p></details>
+  <p class="note">在这次自动化浏览器测试中，停止操作约一秒后，首场、无画布的空白页与单纯 CSS 动画均降至每秒约 10 次回调。拖动同一首场时，连续五秒各有 60 次。鼠标路线只用于验证操作和流程，不能从它推算玩家设备的帧率。</p>
+  <p class="note">另在本机独立目录重装锁定依赖，使用提交 <code>4dd48bb</code> 的源码和缓存的 Electron 运行时重建。Windows 安装目录 27 项、Mac 87 项均与交付清单一致。两份游戏 ZIP 分别比对后，仅有日期时间字段不同。未在另一台电脑上编译。</p>
+  <p class="note">14 段声音解码正常，按静音时配乐与环境音输出均归零，暂停时两路音量下降，继续后恢复。只检查游戏内部的音频信号。</p>
+  <p class="note"><a href="browser.json">浏览器记录</a>　<a href="technical.json">桌面与母版数据</a>　<a href="runs.json.gz" download>压缩实测数据</a>　<a href="verify.mjs">复核脚本</a></p>
+</section>
+<section class="content" id="release">
+  <div class="top"><span class="num">03</span><h2>发行前要补齐的证据</h2></div>
+  <div class="row">
+    <div>
+      <h3>在 Windows 上复现</h3>
+      <p>完整解压 Windows 验收包，先按说明试玩，再选快速或一小时检查。记录设备、显示缩放、画质、加载、长帧和系统提示。另需人工确认断网启动、界面与中文显示、切换窗口、取消截图、退出和更新。当前没有可以据以填写的最低配置。</p>
+      <p><a href="../../../desktop/WINDOWS-QA.txt">Windows 现场步骤</a>　<a href="../../../desktop/TESTING.md">自检范围</a></p>
+    </div>
+    <div>
+      <h3>观察第一次入梦</h3>
+      <p>计划邀请熟悉原著与不熟悉原著的玩家各六位。主持人不提前教操作，记录他们能否独自合卷、说清人物之间的误会与选择后果，以及是否主动比较另一路。尚无真实玩家结果。</p>
+      <p><a href="../../../docs/world/demo/playtest.html">打开离线记录表</a>　<a href="../../../docs/world/demo/PLAYTEST.md">主持说明</a></p>
+    </div>
+    <div>
+      <h3>核对素材、内容与署名</h3>
+      <p>商店包内有 15 张 1080p 实机截图、11 份宣传图与图标、60 秒 1080p 视频及文案。题画、留笺与预制配乐音效涉及生成式 AI。文案已列出制作方法与原著内容提示，待发行方确认权利及提交内容。</p>
+      <p><a href="../../../docs/world/demo/STORE.zh-CN.md">商店文案</a>　<a href="../../../docs/world/demo/ASSETS.md">素材依据</a>　<a href="../../../assets/demo/CREDITS.txt">随包署名</a></p>
+    </div>
+    <div>
+      <h3>通过客户端实测</h3>
+      <p>目前仅准备了 SteamPipe 预览模板。需要授权账号将试玩版关联到本体，设置 Windows 安装目录和启动项，在 Steam 测试分支实测安装、更新、回退与读档。Windows 未做发行商签名。Mac 只做了本机临时签名。</p>
+      <p><a href="../../../desktop/README.md">桌面交付说明</a>　<a href="https://partner.steamgames.com/doc/store/application/demos?l=schinese">Steam 试玩版指南</a></p>
+    </div>
+  </div>
+  <details><summary>四个交付包的大小和 SHA-256</summary><dl><dt><code>DaguanyuanDemo-darwin-arm64.zip</code>　133.1 MiB</dt><dd><code>565b394af83ea2d77c84ed9bb39137ced247220f259cbf7620d8dfbf4730e9b7</code></dd><dt><code>DaguanyuanDemo-win32-x64.zip</code>　160.0 MiB</dt><dd><code>460c26d6455c4895b2c7876bff8647dadbfbd21fbe43811c3d7e5297b5f5de05</code></dd><dt><code>DaguanyuanDemo-qa-win32-x64.zip</code>　160.0 MiB</dt><dd><code>e59c3d66a6357ce36dd6d45b97b931655fd3e55b44f87504b58f82146785db5e</code></dd><dt><code>DaguanyuanDemo-store-zh-Hans.zip</code>　178.2 MiB</dt><dd><code>c0cebc6da190d29fc24668aaad8a739adeefa52228b1540cd72513a56d94a435</code></dd></dl><p class="note">交付包保留在构建机的 <code>.deploy/steam/</code> 下。仓库只保留源文件、实机预览与验收依据。</p></details>
+</section>
+</main>
+<footer class="dark"><div class="wrap footer"><span>《大观园 · 入梦》　／　取材自曹雪芹《红楼梦》<br>校勘本与相关改写按 CC BY-SA 4.0 提供。空间与动作属于演出设计。</span><div><a href="../../../docs/world/demo/README.md">项目说明</a>　<a href="#start">回到页首 ↑</a></div></div></footer>
+<script>
+const art=document.getElementById('scene'),gallery=Array.from(document.querySelectorAll('button[data-file]'));
+function slide(b){
+  const src=b.dataset.file+'.png';
+  art.src=src;
+  art.alt=b.dataset.alt;
+  for(const link of ['full','see'])document.getElementById(link).href=src;
+  document.getElementById('caption').textContent=b.dataset.line;
+  for(const button of gallery)button.setAttribute('aria-pressed',String(button===b));
+}
+for(const [i,b] of gallery.entries()){
+  b.addEventListener('click',()=>slide(b));
+  b.addEventListener('keydown',event=>{
+    const step={ArrowUp:-1,ArrowDown:1,ArrowRight:1,ArrowLeft:-1}[event.key];
+    if(!step)return;
+    event.preventDefault();
+    const btn=gallery[(i+gallery.length+step)%gallery.length];btn.focus();slide(btn);
+  });
+}
+</script>
+</body>
+</html>

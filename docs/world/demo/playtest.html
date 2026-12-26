@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>门里没听清 · 首轮观察记录</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#233b38;background:#f6f2e9;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Microsoft YaHei',sans-serif}
+button,select,input{font:inherit;color:inherit}
+button,label,select,input[type=checkbox]{cursor:pointer}
+button,input,select{background:#fffdf7;border:1px solid #d3c9b0;border-radius:3px}
+button{padding:.5em .95em}
+button:hover{background:#eee7d5}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a54829;outline-offset:2px}
+button.primary{background:#17554f;color:white;border-color:#17554f}
+button.primary:hover{background:#0b413e}
+main{max-width:1160px;margin:auto;padding:2.8em 4vw}
+header,.tools,.summary,footer,section>h2{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+header{border-bottom:1px solid #bdb49f;padding-bottom:1em}
+h1,h2,strong{font-family:'Songti SC',SimSun,serif}
+h1{margin:0;font-size:clamp(1.6em,3vw,2.3em);font-weight:600;letter-spacing:.08em}
+.eyebrow{color:#954631;font-size:.9em;letter-spacing:.2em}
+p{margin:.6em 0;color:#52615a}
+.summary{padding:1em 0 1.4em;justify-content:flex-start}
+.summary div{flex:1;min-width:9em}
+.summary strong{font-weight:500;color:#1d4741;font-size:2.15em;display:block;line-height:1.5}
+small,output{font:400 .84rem/1.55 -apple-system,BlinkMacSystemFont,'Microsoft YaHei',sans-serif;color:#616a62;letter-spacing:0}
+#progress{font-weight:600;background:#e6eee8;padding:.76em 1em;border-left:3px solid #337059;display:block}
+h2{margin:1.4em 0 .45em;font-size:1.25em;letter-spacing:.09em}
+#notice{color:#984426;min-height:1.55em;margin-top:.55em;display:block}
+div.sheet{overflow:auto}
+table{border-collapse:collapse;background:#fffdf9;font-size:.94em;width:100%;min-width:733px}
+th,td{text-align:center;padding:.46em .6em;border-bottom:1px solid #e1dbcc;white-space:nowrap}
+thead th{font-weight:500;color:#fffaf0;background:#254a47}
+tbody th{font:normal 1.07em Georgia,serif;color:#994930}
+tbody tr:focus-within{background:#f2ecde}
+select,input[type=number]{padding:.17em .3em;max-width:12em}
+input[type=number]{width:5.7em;text-align:center}
+input[type=checkbox]{accent-color:#215550;width:1.14em;height:1.14em;vertical-align:middle}
+td label{display:block}
+footer{border-top:1px solid #cfc6b2;padding-top:1.5em;margin-top:2em}
+details{padding:.65em 0}
+summary{cursor:pointer;color:#19594c}
+a{color:#18564d}
+@media(max-width:780px){main{padding:1.5em 1em}.summary{gap:.6em}.summary div{width:45%;min-width:43%}.tools{gap:.5em}h2{font-size:1.1em}}
+@media print{.tools,#notice,details,.hint{display:none}body{background:white;font-size:10pt}main{padding:0;max-width:100%}section{break-inside:avoid}thead th{color:#27413b}table{min-width:0}input,select{border:none}th,td{padding:.18em .28em}.sheet{overflow:visible!important}}
+</style>
+<main>
+<header>
+  <div><div class="eyebrow">大观园 · 入梦　／　主持人用</div><h1>门里没听清 · 首轮观察</h1></div>
+  <div class="tools"><button id="load">打开记录</button><input id="file" type="file" accept=".json,application/json" hidden><button id="export" class="primary">导出记录</button><button id="print">打印</button></div>
+</header>
+<output id="notice" role="status">记录只在当前页面，离开前请导出。本表不上传数据。</output>
+<div class="summary">
+  <div>参与人数<strong id="n">0</strong><small>两组各 6 人</small></div>
+  <div>独立完成<strong id="finish">0</strong><small>目标 10 人</small></div>
+  <div>理解误会与后果<strong id="understand">0</strong><small>目标 9 人</small></div>
+  <div>主动重试<strong id="replay">0</strong><small>目标 6 人</small></div>
+  <div>首局中位时长<strong id="median">—</strong><small id="clock">尚无用时记录</small></div>
+</div>
+<div id="progress" role="status"></div>
+<details><summary>记录口径</summary>
+<p>只给玩家看游戏。独立走到结章计为独立完成。用自己的话说清发生了什么误会，又能指出自己一个选择的后果，才勾选理解。玩家在主持人提问前主动改变选项或比较另一路才勾选重试。</p>
+<p>分钟数取开始到首次结章的时长，排除休息。允许不填，不计未完成的时长。中位数含提示后完成者。技术故障留在样本中，单独找出失败原因。未完成者不计主动重试。未收满两组前不判定达标。</p>
+</details>
+<div id="groups"></div>
+<footer><small>匿名记录 · 每个发布包单独建表。请将导出的 JSON 保留在私人目录。<br>内部目标用于寻找问题，不能代表商店口碑、玩家规模或发行审核结果。</small><div class="tools"><button id="again">导出记录</button></div></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const outcomes=['未参加','独立完成','提示后完成','未完成'];
+const issues=['无明显卡点','操作与引导','人物辨认','因果与剧情','灯光与穿插','文字与缩放','声音','载入与帧率','卡死或黑屏','崩溃或无法启动','进度丢失','其他'];
+const titles=['熟悉原著','不熟悉原著'];
+const rowList=[];
+const notice=s=>$('notice').textContent=s;
+let dirty=false;
+function cell(tr,input){
+  const td=tr.insertCell();
+  td.append(input);
+  return input;
+}
+function control(tr,id,name,config){
+  const el=document.createElement(Array.isArray(config)?'select':'input');
+  if(Array.isArray(config))config.forEach((s,i)=>el.add(new Option(s,String(i))));
+  else if(config==='check')el.type='checkbox';
+  else Object.assign(el,{type:'number',min:'0.1',max:'1440',step:'0.1',placeholder:'—'});
+  el.setAttribute('aria-label',id+' '+name);
+  return cell(tr,el);
+}
+for(const [i,title] of titles.entries()){
+  const section=document.createElement('section');
+  section.innerHTML='<h2></h2><div class="sheet"><table><thead><tr><th>编号</th><th>首次游玩</th><th>分钟</th><th>理解</th><th>主动重试</th><th>首个卡点</th></tr></thead><tbody></tbody></table></div>';
+  const h=section.querySelector('h2');
+  h.textContent=title;
+  const output=document.createElement('output');
+  output.id='group'+i;h.append(output);
+  section.querySelector('table').setAttribute('aria-label',title);
+  for(let j=1;j<=6;j++){
+    const id='AB'[i]+j;
+    const tr=section.querySelector('tbody').insertRow();
+    const th=document.createElement('th');th.scope='row';th.textContent=id;tr.append(th);
+    const r={id,
+      result:control(tr,id,'首次游玩',outcomes),
+      minutes:control(tr,id,'分钟','time'),
+      knows:control(tr,id,'理解','check'),
+      retry:control(tr,id,'主动重试','check'),
+      issue:control(tr,id,'首个卡点',issues)};
+    rowList.push(r);
+  }
+  $('groups').append(section);
+}
+function read(){
+  return rowList.map(r=>({
+    id:r.id,result:+r.result.value,
+    minutes:!r.minutes.disabled&&r.minutes.value!==''&&r.minutes.validity.valid?Number(r.minutes.value):null,
+    knows:r.knows.checked,retry:r.retry.checked,issue:+r.issue.value
+  }));
+}
+function counts(rows){
+  const active=rows.filter(r=>r.result!==0);
+  return [active.length,active.filter(r=>r.result===1).length,active.filter(r=>r.knows).length,active.filter(r=>r.retry).length];
+}
+function update(){
+  for(const r of rowList){
+    const value=+r.result.value;
+    r.minutes.disabled=value===0||value===3;
+    if(r.minutes.disabled)r.minutes.value='';
+    r.issue.disabled=r.knows.disabled=value===0;
+    r.retry.disabled=value===0||value===3;
+    if(r.retry.disabled)r.retry.checked=false;
+    if(!value){r.knows.checked=r.retry.checked=false;r.issue.value='0';}
+  }
+  const rows=read();
+  const [n,f,k,r]=counts(rows);
+  for(const [id,value] of Object.entries({n,finish:f,understand:k,replay:r}))$(id).textContent=value;
+  const recorded=rows.map(x=>x.minutes).filter(x=>x!==null).sort((a,b)=>a-b);
+  const length=recorded.length;
+  $('median').textContent=length?Number(((recorded[Math.floor((length-1)/2)]+recorded[Math.floor(length/2)])/2).toFixed(2))+' 分':'—';
+  $('clock').textContent=length?'有时长的完成记录 '+length+' 份':'尚无用时记录';
+  titles.forEach((_,i)=>{
+    const [n,f,k,r]=counts(rows.slice(6*i,6*i+6));
+    $('group'+i).textContent='已参加 '+n+' / 6　独立完成 '+f+'　理解 '+k+'　重试 '+r;
+  });
+  const severe=rows.filter(r=>r.issue>=8&&r.issue<=10).map(r=>r.id);
+  $('progress').textContent=(n<12?'尚缺 '+(12-n)+' 位玩家。':f>=10&&k>=9&&r>=6?'三个内部体验目标均达到。':'有体验目标未达到，请分组回看。')+
+    (severe.length?'优先复核严重故障，记录 '+severe.join('、')+'。':'');
+}
+$('groups').addEventListener('input',()=>{dirty=true;update();notice('有更改尚未导出。离开前请保存到本机。');});
+window.addEventListener('beforeunload',event=>{
+  if(dirty){event.preventDefault();event.returnValue=true;}
+});
+const schema='daguanyuan-playtest-1';
+function save(){
+  for(const r of rowList)if(!r.minutes.reportValidity())return;
+  const json=JSON.stringify({schema,outcomes,issues,rows:read()},null,2);
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  link.download='大观园-匿名试玩记录-'+new Date().toISOString().replace(/[^0-9]/g,'').slice(0,14)+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  notice('已请求导出。请在离开前确认文件已保存。');
+  dirty=false;
+}
+function valid(row,i){
+  const v=row?.minutes;
+  return row?.id===rowList[i].id&&Number.isInteger(row.result)&&row.result>=0&&row.result<outcomes.length&&
+    Number.isInteger(row.issue)&&row.issue>=0&&row.issue<issues.length&&
+    typeof row.knows==='boolean'&&typeof row.retry==='boolean'&&
+    (row.result>0||(!row.knows&&!row.retry&&row.issue===0))&&
+    (row.result!==3||!row.retry)&&
+    (v===null||(row.result===1||row.result===2)&&Number.isFinite(v)&&v>=.1&&v<=1440&&Number.isInteger(v*10));
+}
+$('file').addEventListener('change',async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  e.target.value='';
+  try{
+    if(file.size>65536)throw Error();
+    const doc=JSON.parse(await file.text());
+    if(doc.schema!==schema||JSON.stringify(doc.outcomes)!==JSON.stringify(outcomes)||JSON.stringify(doc.issues)!==JSON.stringify(issues)||
+      !Array.isArray(doc.rows)||doc.rows.length!==12||!doc.rows.every(valid))throw Error();
+    if((dirty||read().some(r=>r.result!==0))&&!confirm('将用所选记录替换表格，未导出的改动会丢失。请先确认已保存。'))return;
+    doc.rows.forEach((r,i)=>{
+      const field=rowList[i];
+      field.result.value=r.result;field.minutes.value=r.minutes??'';
+      field.knows.checked=r.knows;field.retry.checked=r.retry;field.issue.value=r.issue;
+    });
+    dirty=false;update();notice('已读入本机记录。后续改动请另行导出。');
+  }catch{notice('所选文件与这份记录表不匹配，或内容不完整。原有记录已保留。');}
+});
+$('load').onclick=()=>$('file').click();
+$('export').onclick=$('again').onclick=save;
+$('print').onclick=()=>window.print();
+update();
+</script>
+</html>

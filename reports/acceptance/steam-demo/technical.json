@@ -1,0 +1,3815 @@
+{
+  "rebuild": {
+    "revision": "4dd48bb2989e9634620a4e73488c16c1c92080e0",
+    "node": "v26.8.2",
+    "platform": "darwin",
+    "arch": "arm64",
+    "results": {
+      "win32-x64": {
+        "web": {
+          "files": 54,
+          "size": 25343836,
+          "sha256": "7581347d4bf7793d86ea7f55e9513fe42f672fb0d37c2ddda66a02a17c2f8c4d"
+        },
+        "asar": "309c3e6d95de99e70a8ed4a922bdcfca201a8df2142a029d971a641f569b4f48",
+        "exeMatches": true,
+        "total": 27,
+        "changes": [],
+        "extra": [],
+        "archive": {
+          "size": 167779310,
+          "sha256": "cdf6129b00c1426992471b03021eeb24f8304891ecb1926d5c9f8326fe3c6421"
+        },
+        "sameArchive": false,
+        "withoutDosTimestamps": "54ceb7a0852e2f3866e7919c68948caa4e6bb1fccf90877fd573a03056905a4c",
+        "fileTable": "218661979cf3ee487e164af770c0159c6d4376a225953cfcdc4097b38ec212b0",
+        "symlinks": 0
+      },
+      "darwin-arm64": {
+        "web": {
+          "files": 54,
+          "size": 25343836,
+          "sha256": "7581347d4bf7793d86ea7f55e9513fe42f672fb0d37c2ddda66a02a17c2f8c4d"
+        },
+        "asar": "309c3e6d95de99e70a8ed4a922bdcfca201a8df2142a029d971a641f569b4f48",
+        "exeMatches": true,
+        "total": 87,
+        "changes": [],
+        "extra": [],
+        "archive": {
+          "size": 139574326,
+          "sha256": "5e0b7054fd5ef3cb84d81bd79d5b90b32e243b85b34d29d02b045f3a53d8f7d0"
+        },
+        "sameArchive": false,
+        "withoutDosTimestamps": "0e28bdb3a6e322c60af4e5b2493f60e99659c04e5879d70a580b1711dbbf884e",
+        "fileTable": "9fc3bbef99b4ea34954adb729f478f1755e2b67fd9e0c399c693af7451ee1978",
+        "symlinks": 14
+      }
+    },
+    "lockfiles": {
+      "package-lock.json": "bfed8fa06307cec288412be6da8eda1db197f9134359aaeb3c4b51502333e7ad",
+      "scripts/desktop/package-lock.json": "1acb3ff0d9c3d24f77de61a128020b18b723bbd3a08666659013f007d68a8c0c"
+    }
+  },
+  "date": "2026-12-26",
+  "gameCommit": "6ce5ec0e4f865b4cc45fc1477d88920d1e4c554a",
+  "product": {
+    "name": "DaguanyuanDemo",
+    "title": "大观园 · 入梦 试玩版",
+    "version": "0.1.0",
+    "id": "com.inspiralai.daguanyuan.demo"
+  },
+  "web": {
+    "files": 54,
+    "size": 25343836,
+    "sha256": "7581347d4bf7793d86ea7f55e9513fe42f672fb0d37c2ddda66a02a17c2f8c4d"
+  },
+  "asarSha256": "309c3e6d95de99e70a8ed4a922bdcfca201a8df2142a029d971a641f569b4f48",
+  "host": {
+    "chip": "Apple M5",
+    "memoryGiB": 16,
+    "os": "macOS 27.3",
+    "runtime": "Electron 45.8.2",
+    "window": "hidden",
+    "concurrent": "首次一小时复游部分时段同时执行类型检查、单测、浏览器实景复核与截图。第二次一小时复游暂停这几项工作。两次均未限制系统和用户的其他进程。"
+  },
+  "artifacts": {
+    "DaguanyuanDemo-darwin-arm64.zip": {
+      "size": 139574326,
+      "sha256": "565b394af83ea2d77c84ed9bb39137ced247220f259cbf7620d8dfbf4730e9b7"
+    },
+    "DaguanyuanDemo-win32-x64.zip": {
+      "size": 167779310,
+      "sha256": "460c26d6455c4895b2c7876bff8647dadbfbd21fbe43811c3d7e5297b5f5de05"
+    },
+    "DaguanyuanDemo-qa-win32-x64.zip": {
+      "size": 167812165,
+      "sha256": "e59c3d66a6357ce36dd6d45b97b931655fd3e55b44f87504b58f82146785db5e"
+    },
+    "DaguanyuanDemo-store-zh-Hans.zip": {
+      "size": 186827118,
+      "sha256": "c0cebc6da190d29fc24668aaad8a739adeefa52228b1540cd72513a56d94a435"
+    }
+  },
+  "windowsKit": {
+    "commit": "4dd48bb2989e9634620a4e73488c16c1c92080e0",
+    "platform": "macOS arm64",
+    "parser": "PowerShell 7.7.1",
+    "packageFiles": 6,
+    "gameFiles": 27,
+    "applicationStarted": false,
+    "readerTests": "模拟数据只用于报告解析与显示测试",
+    "shellChecks": "两份命令的语法检查、解压和文件摘要，另用 Mac 报告测试数据判断分支。没有执行 Windows 程序。"
+  },
+  "store": {
+    "illustrations": 11,
+    "screenshots": 15,
+    "movie": {
+      "path": "video/Daguanyuan-Demo-zh-Hans.mp4",
+      "bytes": 126522850,
+      "sha256": "91cd5ca74e7b34b2e4b2f04b48c1148f6f62c868f7bb4c798dee6918e6f37bbc",
+      "frames": 1800,
+      "seconds": 60,
+      "videoBps": 16602574,
+      "audioBps": 257977
+    }
+  },
+  "startup": {
+    "version": "0.1.0",
+    "target": "darwin-arm64",
+    "asarSha256": "309c3e6d95de99e70a8ed4a922bdcfca201a8df2142a029d971a641f569b4f48",
+    "profiles": 5,
+    "mode": "new-profile-hidden-window",
+    "osCache": "unchanged",
+    "samples": [
+      {
+        "launchToTitleMs": 2157,
+        "titleMs": 119,
+        "stageMs": 822,
+        "stagePaintMs": 837
+      },
+      {
+        "launchToTitleMs": 279,
+        "titleMs": 106,
+        "stageMs": 785,
+        "stagePaintMs": 801
+      },
+      {
+        "launchToTitleMs": 295,
+        "titleMs": 108,
+        "stageMs": 784,
+        "stagePaintMs": 800
+      },
+      {
+        "launchToTitleMs": 295,
+        "titleMs": 115,
+        "stageMs": 806,
+        "stagePaintMs": 818
+      },
+      {
+        "launchToTitleMs": 296,
+        "titleMs": 116,
+        "stageMs": 800,
+        "stagePaintMs": 818
+      }
+    ],
+    "range": {
+      "launchToTitleMs": {
+        "min": 279,
+        "median": 295,
+        "max": 2157
+      },
+      "titleMs": {
+        "min": 106,
+        "median": 115,
+        "max": 119
+      },
+      "stageMs": {
+        "min": 784,
+        "median": 800,
+        "max": 822
+      },
+      "stagePaintMs": {
+        "min": 800,
+        "median": 818,
+        "max": 837
+      }
+    }
+  },
+  "recovery": {
+    "target": "darwin-arm64",
+    "from": {
+      "version": "0.1.0",
+      "archiveSha256": "b845a58f36c9b2f8596414ff08a6cb548e97a348606d95ca3e746db7ffa48183",
+      "asarSha256": "7fb88bdf10e25b2af7d57e8f2346b3f5dfefa27b4cf92330e0e57ab86aed4d20"
+    },
+    "to": {
+      "version": "0.1.0",
+      "archiveSha256": "565b394af83ea2d77c84ed9bb39137ced247220f259cbf7620d8dfbf4730e9b7",
+      "asarSha256": "309c3e6d95de99e70a8ed4a922bdcfca201a8df2142a029d971a641f569b4f48"
+    },
+    "interrupted": "after-first-complete-loop",
+    "normalQuitMarker": false,
+    "saveSlots": 2,
+    "actions": 91,
+    "ending": "隔山同悲",
+    "manualBeat": "hush",
+    "recalled": 9,
+    "scenes": [
+      "gate",
+      "pavilion",
+      "peach"
+    ],
+    "contextLosses": 0,
+    "issues": []
+  },
+  "install": {
+    "reportSha256": "f6f5ee417abd4b417bb3fdd9abc31f3470d51b66955ce52da1a19ac8411d0083",
+    "target": "darwin-arm64",
+    "version": "0.1.0",
+    "asarSha256": "309c3e6d95de99e70a8ed4a922bdcfca201a8df2142a029d971a641f569b4f48",
+    "archiveSha256": "565b394af83ea2d77c84ed9bb39137ced247220f259cbf7620d8dfbf4730e9b7",
+    "relocated": true,
+    "elapsedMs": 104955,
+    "titleMs": 132,
+    "firstSceneMs": 788,
+    "launchToTitleMs": 1884,
+    "firstScenePaintMs": 801,
+    "folio": {
+      "anchor": "26-21",
+      "other": "28-1",
+      "replay": true,
+      "unchanged": true
+    },
+    "keepsake": {
+      "title": "隔山同悲",
+      "choices": 3,
+      "concealed": true,
+      "unchanged": true,
+      "picture": {
+        "width": 2560,
+        "height": 1440,
+        "bytes": 4568770
+      }
+    },
+    "story": {
+      "beats": 64,
+      "actions": 91,
+      "inspections": 16,
+      "ending": "隔山同悲",
+      "measurements": {
+        "samples": 3,
+        "resolutions": [
+          "1920x1080"
+        ],
+        "frames": 720,
+        "activeMs": 12000,
+        "fps": 60,
+        "worstSampleP50Ms": 16.7,
+        "worstSampleP95Ms": 18,
+        "worstSampleP99Ms": 18.6,
+        "worstIntervalMs": 18.7,
+        "over33Ms": 0,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "workingSetMiB": {
+          "main": {
+            "count": 3,
+            "max": 277.6
+          },
+          "renderer": {
+            "count": 3,
+            "max": 721.8
+          },
+          "gpuProcess": {
+            "count": 3,
+            "max": 227.8
+          }
+        }
+      },
+      "transitions": [
+        {
+          "from": "gate",
+          "to": "pavilion",
+          "ms": 564
+        },
+        {
+          "from": "pavilion",
+          "to": "peach",
+          "ms": 210
+        }
+      ]
+    },
+    "comparisons": 12,
+    "album": 9,
+    "recalled": 9,
+    "resumeMs": 76,
+    "manualBeat": "hush",
+    "manualMs": 580,
+    "contextLosses": 0,
+    "issues": 0,
+    "walks": {
+      "measurements": {
+        "samples": 9,
+        "resolutions": [
+          "1856x1044"
+        ],
+        "frames": 2160,
+        "activeMs": 36000,
+        "fps": 60,
+        "worstSampleP50Ms": 16.7,
+        "worstSampleP95Ms": 18.6,
+        "worstSampleP99Ms": 18.7,
+        "worstIntervalMs": 18.8,
+        "over33Ms": 0,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "workingSetMiB": {
+          "main": {
+            "count": 9,
+            "max": 222
+          },
+          "renderer": {
+            "count": 9,
+            "max": 882.6
+          },
+          "gpuProcess": {
+            "count": 9,
+            "max": 212.8
+          }
+        }
+      },
+      "ready": {
+        "n": 10,
+        "p50Ms": 156,
+        "p95Ms": 545,
+        "maxMs": 545
+      }
+    }
+  },
+  "hour": {
+    "reportSha256": "d0c82610fb6e59c116a61c4fc4f8e36bc2f2f427796077d6ca4354f50d848579",
+    "target": "darwin-arm64",
+    "version": "0.1.0",
+    "asarSha256": "309c3e6d95de99e70a8ed4a922bdcfca201a8df2142a029d971a641f569b4f48",
+    "relocated": false,
+    "elapsedMs": 3738971,
+    "titleMs": 132,
+    "firstSceneMs": 840,
+    "launchToTitleMs": 391,
+    "firstScenePaintMs": 868,
+    "folio": {
+      "anchor": "26-21",
+      "other": "28-1",
+      "replay": true,
+      "unchanged": true
+    },
+    "keepsake": {
+      "title": "隔山同悲",
+      "choices": 3,
+      "concealed": true,
+      "unchanged": true,
+      "picture": {
+        "width": 2560,
+        "height": 1440,
+        "bytes": 4568770
+      }
+    },
+    "story": {
+      "beats": 64,
+      "actions": 91,
+      "inspections": 16,
+      "ending": "隔山同悲",
+      "measurements": {
+        "samples": 3,
+        "resolutions": [
+          "1920x1080"
+        ],
+        "frames": 720,
+        "activeMs": 11998,
+        "fps": 60,
+        "worstSampleP50Ms": 16.7,
+        "worstSampleP95Ms": 17.7,
+        "worstSampleP99Ms": 18.5,
+        "worstIntervalMs": 18.7,
+        "over33Ms": 0,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "workingSetMiB": {
+          "main": {
+            "count": 3,
+            "max": 276.7
+          },
+          "renderer": {
+            "count": 3,
+            "max": 744.8
+          },
+          "gpuProcess": {
+            "count": 3,
+            "max": 230.3
+          }
+        }
+      },
+      "transitions": [
+        {
+          "from": "gate",
+          "to": "pavilion",
+          "ms": 563
+        },
+        {
+          "from": "pavilion",
+          "to": "peach",
+          "ms": 222
+        }
+      ]
+    },
+    "comparisons": 12,
+    "album": 9,
+    "recalled": 9,
+    "resumeMs": 85,
+    "manualBeat": "hush",
+    "manualMs": 586,
+    "contextLosses": 0,
+    "issues": 0,
+    "walks": {
+      "measurements": {
+        "samples": 9,
+        "resolutions": [
+          "1856x1044"
+        ],
+        "frames": 2160,
+        "activeMs": 36000,
+        "fps": 60,
+        "worstSampleP50Ms": 16.7,
+        "worstSampleP95Ms": 18.3,
+        "worstSampleP99Ms": 18.6,
+        "worstIntervalMs": 18.7,
+        "over33Ms": 0,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "workingSetMiB": {
+          "main": {
+            "count": 9,
+            "max": 187.6
+          },
+          "renderer": {
+            "count": 9,
+            "max": 650.8
+          },
+          "gpuProcess": {
+            "count": 9,
+            "max": 176.2
+          }
+        }
+      },
+      "ready": {
+        "n": 10,
+        "p50Ms": 137,
+        "p95Ms": 537,
+        "maxMs": 537
+      }
+    },
+    "repeat": {
+      "cycles": 81,
+      "elapsedMs": 3634408,
+      "comparisonScreens": 243,
+      "measurements": {
+        "samples": 243,
+        "resolutions": [
+          "1856x1044"
+        ],
+        "frames": 174960,
+        "activeMs": 2921288,
+        "fps": 59.9,
+        "worstSampleP50Ms": 16.7,
+        "worstSampleP95Ms": 18.7,
+        "worstSampleP99Ms": 50,
+        "worstIntervalMs": 316.6,
+        "over33Ms": 93,
+        "over50Ms": 34,
+        "over100Ms": 9,
+        "workingSetMiB": {
+          "main": {
+            "count": 243,
+            "max": 142.2,
+            "firstNineMean": 141.4,
+            "lastNineMean": 71
+          },
+          "renderer": {
+            "count": 243,
+            "max": 698.1,
+            "firstNineMean": 566.8,
+            "lastNineMean": 563.5
+          },
+          "gpuProcess": {
+            "count": 243,
+            "max": 184.5,
+            "firstNineMean": 163.8,
+            "lastNineMean": 167.6
+          }
+        }
+      },
+      "ready": {
+        "n": 243,
+        "p50Ms": 197,
+        "p95Ms": 441,
+        "maxMs": 1059
+      }
+    }
+  },
+  "control": {
+    "reportSha256": "8b2aab5e63e24928170d80d7fb960c2e78fc90965cb808708fae3baa1756f776",
+    "target": "darwin-arm64",
+    "version": "0.1.0",
+    "asarSha256": "309c3e6d95de99e70a8ed4a922bdcfca201a8df2142a029d971a641f569b4f48",
+    "archiveSha256": "565b394af83ea2d77c84ed9bb39137ced247220f259cbf7620d8dfbf4730e9b7",
+    "relocated": true,
+    "elapsedMs": 609316,
+    "titleMs": 129,
+    "firstSceneMs": 804,
+    "launchToTitleMs": 1894,
+    "firstScenePaintMs": 819,
+    "folio": {
+      "anchor": "26-21",
+      "other": "28-1",
+      "replay": true,
+      "unchanged": true
+    },
+    "keepsake": {
+      "title": "隔山同悲",
+      "choices": 3,
+      "concealed": true,
+      "unchanged": true,
+      "picture": {
+        "width": 2560,
+        "height": 1440,
+        "bytes": 4568770
+      }
+    },
+    "story": {
+      "beats": 64,
+      "actions": 91,
+      "inspections": 16,
+      "ending": "隔山同悲",
+      "measurements": {
+        "samples": 3,
+        "resolutions": [
+          "1920x1080"
+        ],
+        "frames": 720,
+        "activeMs": 12000,
+        "fps": 60,
+        "worstSampleP50Ms": 16.7,
+        "worstSampleP95Ms": 17.2,
+        "worstSampleP99Ms": 17.6,
+        "worstIntervalMs": 17.8,
+        "over33Ms": 0,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "workingSetMiB": {
+          "main": {
+            "count": 3,
+            "max": 220.4
+          },
+          "renderer": {
+            "count": 3,
+            "max": 566.8
+          },
+          "gpuProcess": {
+            "count": 3,
+            "max": 198.3
+          }
+        }
+      },
+      "transitions": [
+        {
+          "from": "gate",
+          "to": "pavilion",
+          "ms": 565
+        },
+        {
+          "from": "pavilion",
+          "to": "peach",
+          "ms": 216
+        }
+      ]
+    },
+    "comparisons": 12,
+    "album": 9,
+    "recalled": 9,
+    "resumeMs": 80,
+    "manualBeat": "hush",
+    "manualMs": 592,
+    "contextLosses": 0,
+    "issues": 0,
+    "walks": {
+      "measurements": {
+        "samples": 9,
+        "resolutions": [
+          "1856x1044"
+        ],
+        "frames": 2160,
+        "activeMs": 36000,
+        "fps": 60,
+        "worstSampleP50Ms": 16.7,
+        "worstSampleP95Ms": 17,
+        "worstSampleP99Ms": 17.7,
+        "worstIntervalMs": 17.8,
+        "over33Ms": 0,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "workingSetMiB": {
+          "main": {
+            "count": 9,
+            "max": 264
+          },
+          "renderer": {
+            "count": 9,
+            "max": 760
+          },
+          "gpuProcess": {
+            "count": 9,
+            "max": 187
+          }
+        }
+      },
+      "ready": {
+        "n": 10,
+        "p50Ms": 145,
+        "p95Ms": 569,
+        "maxMs": 569
+      }
+    },
+    "repeat": {
+      "cycles": 12,
+      "elapsedMs": 503998,
+      "comparisonScreens": 36,
+      "measurements": {
+        "samples": 36,
+        "resolutions": [
+          "1856x1044"
+        ],
+        "frames": 25920,
+        "activeMs": 432000,
+        "fps": 60,
+        "worstSampleP50Ms": 16.7,
+        "worstSampleP95Ms": 17.6,
+        "worstSampleP99Ms": 17.7,
+        "worstIntervalMs": 17.8,
+        "over33Ms": 0,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "workingSetMiB": {
+          "main": {
+            "count": 36,
+            "max": 141.5,
+            "firstNineMean": 140,
+            "lastNineMean": 135.7
+          },
+          "renderer": {
+            "count": 36,
+            "max": 643.9,
+            "firstNineMean": 584.1,
+            "lastNineMean": 550.7
+          },
+          "gpuProcess": {
+            "count": 36,
+            "max": 181,
+            "firstNineMean": 166.3,
+            "lastNineMean": 164.6
+          }
+        }
+      },
+      "ready": {
+        "n": 36,
+        "p50Ms": 165,
+        "p95Ms": 216,
+        "maxMs": 216
+      }
+    }
+  },
+  "solo": {
+    "reportSha256": "692f9690f5751c7524b3522fe654041d02c322729be603156b586e32b36840f9",
+    "target": "darwin-arm64",
+    "version": "0.1.0",
+    "asarSha256": "309c3e6d95de99e70a8ed4a922bdcfca201a8df2142a029d971a641f569b4f48",
+    "archiveSha256": "565b394af83ea2d77c84ed9bb39137ced247220f259cbf7620d8dfbf4730e9b7",
+    "relocated": true,
+    "elapsedMs": 3715941,
+    "titleMs": 130,
+    "firstSceneMs": 800,
+    "launchToTitleMs": 1859,
+    "firstScenePaintMs": 815,
+    "folio": {
+      "anchor": "26-21",
+      "other": "28-1",
+      "replay": true,
+      "unchanged": true
+    },
+    "keepsake": {
+      "title": "隔山同悲",
+      "choices": 3,
+      "concealed": true,
+      "unchanged": true,
+      "picture": {
+        "width": 2560,
+        "height": 1440,
+        "bytes": 4568770
+      }
+    },
+    "story": {
+      "beats": 64,
+      "actions": 91,
+      "inspections": 16,
+      "ending": "隔山同悲",
+      "measurements": {
+        "samples": 3,
+        "resolutions": [
+          "1920x1080"
+        ],
+        "frames": 720,
+        "activeMs": 12000,
+        "fps": 60,
+        "worstSampleP50Ms": 16.7,
+        "worstSampleP95Ms": 17.6,
+        "worstSampleP99Ms": 17.6,
+        "worstIntervalMs": 17.7,
+        "over33Ms": 0,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "workingSetMiB": {
+          "main": {
+            "count": 3,
+            "max": 251.3
+          },
+          "renderer": {
+            "count": 3,
+            "max": 660.1
+          },
+          "gpuProcess": {
+            "count": 3,
+            "max": 208.2
+          }
+        }
+      },
+      "transitions": [
+        {
+          "from": "gate",
+          "to": "pavilion",
+          "ms": 561
+        },
+        {
+          "from": "pavilion",
+          "to": "peach",
+          "ms": 218
+        }
+      ]
+    },
+    "comparisons": 12,
+    "album": 9,
+    "recalled": 9,
+    "resumeMs": 86,
+    "manualBeat": "hush",
+    "manualMs": 578,
+    "contextLosses": 0,
+    "issues": 0,
+    "walks": {
+      "measurements": {
+        "samples": 9,
+        "resolutions": [
+          "1856x1044"
+        ],
+        "frames": 2160,
+        "activeMs": 35999,
+        "fps": 60,
+        "worstSampleP50Ms": 16.7,
+        "worstSampleP95Ms": 17.7,
+        "worstSampleP99Ms": 17.7,
+        "worstIntervalMs": 17.8,
+        "over33Ms": 0,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "workingSetMiB": {
+          "main": {
+            "count": 9,
+            "max": 188.3
+          },
+          "renderer": {
+            "count": 9,
+            "max": 688.2
+          },
+          "gpuProcess": {
+            "count": 9,
+            "max": 163.2
+          }
+        }
+      },
+      "ready": {
+        "n": 10,
+        "p50Ms": 161,
+        "p95Ms": 525,
+        "maxMs": 525
+      }
+    },
+    "repeat": {
+      "cycles": 86,
+      "elapsedMs": 3609576,
+      "comparisonScreens": 258,
+      "measurements": {
+        "samples": 258,
+        "resolutions": [
+          "1856x1044"
+        ],
+        "frames": 185760,
+        "activeMs": 3095995,
+        "fps": 60,
+        "worstSampleP50Ms": 16.7,
+        "worstSampleP95Ms": 18.2,
+        "worstSampleP99Ms": 18.6,
+        "worstIntervalMs": 18.8,
+        "over33Ms": 0,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "workingSetMiB": {
+          "main": {
+            "count": 258,
+            "max": 127.1,
+            "firstNineMean": 118.7,
+            "lastNineMean": 84.3
+          },
+          "renderer": {
+            "count": 258,
+            "max": 669.3,
+            "firstNineMean": 423.3,
+            "lastNineMean": 480.3
+          },
+          "gpuProcess": {
+            "count": 258,
+            "max": 184.3,
+            "firstNineMean": 135.5,
+            "lastNineMean": 160.3
+          }
+        }
+      },
+      "ready": {
+        "n": 258,
+        "p50Ms": 165,
+        "p95Ms": 216,
+        "maxMs": 231
+      }
+    }
+  },
+  "intervalsByCycleRange": [
+    {
+      "endMs": 574847,
+      "visits": 39,
+      "frames": 28080,
+      "over33Ms": 20,
+      "over50Ms": 4,
+      "over100Ms": 0,
+      "worstMs": 83.3,
+      "rendererMiB": {
+        "min": 159.5,
+        "p50": 535,
+        "max": 612.2
+      },
+      "jsHeapMiB": {
+        "min": 84.4,
+        "p50": 124.3,
+        "max": 256.9
+      },
+      "readyMs": {
+        "min": 148,
+        "p50": 197,
+        "max": 422
+      }
+    },
+    {
+      "endMs": 1161415,
+      "visits": 42,
+      "frames": 30240,
+      "over33Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "worstMs": 18.8,
+      "rendererMiB": {
+        "min": 241,
+        "p50": 549.5,
+        "max": 698.1
+      },
+      "jsHeapMiB": {
+        "min": 84.5,
+        "p50": 123.9,
+        "max": 287.1
+      },
+      "readyMs": {
+        "min": 132,
+        "p50": 180,
+        "max": 216
+      }
+    },
+    {
+      "endMs": 1711446,
+      "visits": 39,
+      "frames": 28080,
+      "over33Ms": 2,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "worstMs": 33.8,
+      "rendererMiB": {
+        "min": 132.8,
+        "p50": 442.1,
+        "max": 623
+      },
+      "jsHeapMiB": {
+        "min": 84.9,
+        "p50": 126.4,
+        "max": 229.6
+      },
+      "readyMs": {
+        "min": 148,
+        "p50": 166,
+        "max": 263
+      }
+    },
+    {
+      "endMs": 2304494,
+      "visits": 42,
+      "frames": 30240,
+      "over33Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "worstMs": 33.2,
+      "rendererMiB": {
+        "min": 130.7,
+        "p50": 405.2,
+        "max": 608.8
+      },
+      "jsHeapMiB": {
+        "min": 85.2,
+        "p50": 125,
+        "max": 287.5
+      },
+      "readyMs": {
+        "min": 146,
+        "p50": 166,
+        "max": 336
+      }
+    },
+    {
+      "endMs": 2960276,
+      "visits": 39,
+      "frames": 28080,
+      "over33Ms": 69,
+      "over50Ms": 30,
+      "over100Ms": 9,
+      "worstMs": 316.6,
+      "rendererMiB": {
+        "min": 80.7,
+        "p50": 156.4,
+        "max": 622.7
+      },
+      "jsHeapMiB": {
+        "min": 84.9,
+        "p50": 129,
+        "max": 236.4
+      },
+      "readyMs": {
+        "min": 148,
+        "p50": 305,
+        "max": 1059
+      }
+    },
+    {
+      "endMs": 3634408,
+      "visits": 42,
+      "frames": 30240,
+      "over33Ms": 2,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "worstMs": 50,
+      "rendererMiB": {
+        "min": 108.8,
+        "p50": 384.3,
+        "max": 637.7
+      },
+      "jsHeapMiB": {
+        "min": 85.1,
+        "p50": 124,
+        "max": 274.3
+      },
+      "readyMs": {
+        "min": 147,
+        "p50": 215,
+        "max": 497
+      }
+    }
+  ],
+  "independentByCycleRange": [
+    {
+      "endMs": 589047,
+      "visits": 42,
+      "frames": 30240,
+      "over33Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "worstMs": 17.8,
+      "rendererMiB": {
+        "min": 176.4,
+        "p50": 525.2,
+        "max": 639.2
+      },
+      "jsHeapMiB": {
+        "min": 84.2,
+        "p50": 127,
+        "max": 252.8
+      },
+      "readyMs": {
+        "min": 132,
+        "p50": 165,
+        "max": 228
+      }
+    },
+    {
+      "endMs": 1175629,
+      "visits": 42,
+      "frames": 30240,
+      "over33Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "worstMs": 18.7,
+      "rendererMiB": {
+        "min": 340.2,
+        "p50": 559.2,
+        "max": 653.5
+      },
+      "jsHeapMiB": {
+        "min": 84.8,
+        "p50": 127.3,
+        "max": 236.3
+      },
+      "readyMs": {
+        "min": 147,
+        "p50": 165,
+        "max": 216
+      }
+    },
+    {
+      "endMs": 1809028,
+      "visits": 45,
+      "frames": 32400,
+      "over33Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "worstMs": 18.7,
+      "rendererMiB": {
+        "min": 405.7,
+        "p50": 541.9,
+        "max": 666.2
+      },
+      "jsHeapMiB": {
+        "min": 84.9,
+        "p50": 127.6,
+        "max": 272.5
+      },
+      "readyMs": {
+        "min": 132,
+        "p50": 166,
+        "max": 231
+      }
+    },
+    {
+      "endMs": 2395893,
+      "visits": 42,
+      "frames": 30240,
+      "over33Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "worstMs": 17.8,
+      "rendererMiB": {
+        "min": 144.1,
+        "p50": 538.3,
+        "max": 633.6
+      },
+      "jsHeapMiB": {
+        "min": 85.1,
+        "p50": 127.3,
+        "max": 278.2
+      },
+      "readyMs": {
+        "min": 133,
+        "p50": 165,
+        "max": 216
+      }
+    },
+    {
+      "endMs": 2982009,
+      "visits": 42,
+      "frames": 30240,
+      "over33Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "worstMs": 17.8,
+      "rendererMiB": {
+        "min": 187.1,
+        "p50": 540,
+        "max": 669.3
+      },
+      "jsHeapMiB": {
+        "min": 85.1,
+        "p50": 126.1,
+        "max": 279.3
+      },
+      "readyMs": {
+        "min": 148,
+        "p50": 180,
+        "max": 216
+      }
+    },
+    {
+      "endMs": 3609576,
+      "visits": 45,
+      "frames": 32400,
+      "over33Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "worstMs": 18.8,
+      "rendererMiB": {
+        "min": 328,
+        "p50": 490.2,
+        "max": 650
+      },
+      "jsHeapMiB": {
+        "min": 85.1,
+        "p50": 126.8,
+        "max": 228.2
+      },
+      "readyMs": {
+        "min": 131,
+        "p50": 178,
+        "max": 216
+      }
+    }
+  ],
+  "byScene": {
+    "hour": {
+      "gate": {
+        "frames": 58320,
+        "worstSampleP95Ms": 18.6,
+        "worstSampleP99Ms": 49.7,
+        "worstIntervalMs": 285.7,
+        "over33Ms": 34,
+        "over100Ms": 1,
+        "readyMs": {
+          "min": 202,
+          "p50": 216,
+          "max": 533
+        },
+        "affectedVisits": 1
+      },
+      "pavilion": {
+        "frames": 58320,
+        "worstSampleP95Ms": 18.6,
+        "worstSampleP99Ms": 34.5,
+        "worstIntervalMs": 316.6,
+        "over33Ms": 35,
+        "over100Ms": 3,
+        "readyMs": {
+          "min": 132,
+          "p50": 180,
+          "max": 1059
+        },
+        "affectedVisits": 2
+      },
+      "peach": {
+        "frames": 58320,
+        "worstSampleP95Ms": 18.7,
+        "worstSampleP99Ms": 50,
+        "worstIntervalMs": 233.3,
+        "over33Ms": 24,
+        "over100Ms": 5,
+        "readyMs": {
+          "min": 147,
+          "p50": 166,
+          "max": 674
+        },
+        "affectedVisits": 2
+      }
+    },
+    "solo": {
+      "gate": {
+        "frames": 61920,
+        "worstSampleP95Ms": 18,
+        "worstSampleP99Ms": 18.5,
+        "worstIntervalMs": 18.7,
+        "over33Ms": 0,
+        "over100Ms": 0,
+        "readyMs": {
+          "min": 199,
+          "p50": 215,
+          "max": 231
+        },
+        "affectedVisits": 0
+      },
+      "pavilion": {
+        "frames": 61920,
+        "worstSampleP95Ms": 18.2,
+        "worstSampleP99Ms": 18.6,
+        "worstIntervalMs": 18.8,
+        "over33Ms": 0,
+        "over100Ms": 0,
+        "readyMs": {
+          "min": 131,
+          "p50": 164,
+          "max": 182
+        },
+        "affectedVisits": 0
+      },
+      "peach": {
+        "frames": 61920,
+        "worstSampleP95Ms": 18.1,
+        "worstSampleP99Ms": 18.6,
+        "worstIntervalMs": 18.7,
+        "over33Ms": 0,
+        "over100Ms": 0,
+        "readyMs": {
+          "min": 148,
+          "p50": 165,
+          "max": 215
+        },
+        "affectedVisits": 0
+      }
+    },
+    "control": {
+      "gate": {
+        "frames": 8640,
+        "worstSampleP95Ms": 16.9,
+        "worstSampleP99Ms": 17.6,
+        "worstIntervalMs": 17.8,
+        "over33Ms": 0,
+        "over100Ms": 0,
+        "readyMs": {
+          "min": 205,
+          "p50": 214,
+          "max": 216
+        },
+        "affectedVisits": 0
+      },
+      "pavilion": {
+        "frames": 8640,
+        "worstSampleP95Ms": 17.4,
+        "worstSampleP99Ms": 17.7,
+        "worstIntervalMs": 17.8,
+        "over33Ms": 0,
+        "over100Ms": 0,
+        "readyMs": {
+          "min": 148,
+          "p50": 165,
+          "max": 182
+        },
+        "affectedVisits": 0
+      },
+      "peach": {
+        "frames": 8640,
+        "worstSampleP95Ms": 17.6,
+        "worstSampleP99Ms": 17.7,
+        "worstIntervalMs": 17.8,
+        "over33Ms": 0,
+        "over100Ms": 0,
+        "readyMs": {
+          "min": 132,
+          "p50": 149,
+          "max": 166
+        },
+        "affectedVisits": 0
+      }
+    }
+  },
+  "match": {
+    "from": 58,
+    "to": 66,
+    "hour": {
+      "beginMs": 2432611,
+      "endMs": 2903661,
+      "frames": 19440,
+      "worstIntervalMs": 316.6,
+      "over33Ms": 58,
+      "over100Ms": 9
+    },
+    "solo": {
+      "beginMs": 2395893,
+      "endMs": 2772459,
+      "frames": 19440,
+      "worstIntervalMs": 17.8,
+      "over33Ms": 0,
+      "over100Ms": 0
+    }
+  },
+  "systemDuringRepeat": {
+    "pageBytes": 16384,
+    "stepMs": 15000,
+    "columns": [
+      "elapsedMs",
+      "swapIn",
+      "swapOut",
+      "pageIn",
+      "pageOut",
+      "compress",
+      "decompress",
+      "reactivate"
+    ],
+    "samples": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        15010,
+        8,
+        0,
+        2611,
+        0,
+        38692,
+        20488,
+        58148
+      ],
+      [
+        30012,
+        70,
+        0,
+        3095,
+        0,
+        45667,
+        29266,
+        59981
+      ],
+      [
+        45011,
+        269,
+        0,
+        10225,
+        6,
+        304223,
+        180869,
+        326606
+      ],
+      [
+        60014,
+        423,
+        0,
+        34109,
+        67,
+        779197,
+        465810,
+        803718
+      ],
+      [
+        75015,
+        766,
+        0,
+        47964,
+        74,
+        786859,
+        566495,
+        849414
+      ],
+      [
+        90014,
+        830,
+        0,
+        59542,
+        74,
+        877136,
+        594533,
+        934650
+      ],
+      [
+        105018,
+        1124,
+        0,
+        65545,
+        74,
+        957401,
+        662566,
+        1023506
+      ],
+      [
+        120019,
+        2403,
+        0,
+        75481,
+        83,
+        1089093,
+        738542,
+        1195108
+      ],
+      [
+        135022,
+        16894,
+        11983,
+        98491,
+        86,
+        1372559,
+        874169,
+        1425105
+      ],
+      [
+        150021,
+        18549,
+        11983,
+        106032,
+        89,
+        1625336,
+        1132961,
+        1683009
+      ],
+      [
+        165025,
+        18625,
+        11983,
+        107196,
+        91,
+        1698799,
+        1230872,
+        1746044
+      ],
+      [
+        180026,
+        18625,
+        11983,
+        109016,
+        92,
+        1710058,
+        1251258,
+        1772380
+      ],
+      [
+        195025,
+        18645,
+        11983,
+        114811,
+        92,
+        1788649,
+        1268197,
+        1853773
+      ],
+      [
+        210027,
+        18657,
+        11983,
+        119878,
+        92,
+        1796129,
+        1292294,
+        1854986
+      ],
+      [
+        225029,
+        18664,
+        11983,
+        120314,
+        92,
+        1796129,
+        1300873,
+        1855005
+      ],
+      [
+        240028,
+        18668,
+        11983,
+        154950,
+        171,
+        2054073,
+        1382707,
+        2125226
+      ],
+      [
+        255030,
+        18688,
+        11983,
+        163020,
+        172,
+        2066982,
+        1455755,
+        2153023
+      ],
+      [
+        270030,
+        18764,
+        11983,
+        165449,
+        172,
+        2068035,
+        1467091,
+        2157635
+      ],
+      [
+        285032,
+        18840,
+        11983,
+        171885,
+        172,
+        2085526,
+        1481505,
+        2204352
+      ],
+      [
+        300033,
+        18840,
+        11983,
+        172032,
+        172,
+        2085526,
+        1493639,
+        2204571
+      ],
+      [
+        315035,
+        18840,
+        11983,
+        172307,
+        172,
+        2085526,
+        1498030,
+        2204587
+      ],
+      [
+        330036,
+        18840,
+        11983,
+        172518,
+        172,
+        2085526,
+        1505826,
+        2204743
+      ],
+      [
+        345037,
+        18840,
+        11983,
+        172622,
+        172,
+        2085526,
+        1506980,
+        2204758
+      ],
+      [
+        360036,
+        18840,
+        11983,
+        172843,
+        172,
+        2085526,
+        1510146,
+        2204853
+      ],
+      [
+        375042,
+        18848,
+        11983,
+        177765,
+        172,
+        2103312,
+        1540587,
+        2267537
+      ],
+      [
+        390041,
+        18880,
+        11983,
+        178075,
+        172,
+        2103312,
+        1542218,
+        2267758
+      ],
+      [
+        405039,
+        18880,
+        11983,
+        186029,
+        172,
+        2103312,
+        1544794,
+        2267782
+      ],
+      [
+        420041,
+        18880,
+        11983,
+        186297,
+        172,
+        2113875,
+        1552205,
+        2291944
+      ],
+      [
+        435043,
+        18961,
+        11983,
+        189260,
+        172,
+        2113875,
+        1553752,
+        2291962
+      ],
+      [
+        450043,
+        18961,
+        11983,
+        190835,
+        172,
+        2144216,
+        1560697,
+        2307144
+      ],
+      [
+        465047,
+        18968,
+        11983,
+        195800,
+        172,
+        2144216,
+        1569367,
+        2307184
+      ],
+      [
+        480046,
+        18980,
+        11983,
+        195907,
+        172,
+        2144216,
+        1572224,
+        2307286
+      ],
+      [
+        495050,
+        18980,
+        11983,
+        196017,
+        172,
+        2144216,
+        1573000,
+        2307306
+      ],
+      [
+        510049,
+        18999,
+        11983,
+        206125,
+        172,
+        2144216,
+        1576059,
+        2307400
+      ],
+      [
+        525050,
+        19082,
+        11983,
+        209038,
+        172,
+        2144216,
+        1577043,
+        2307420
+      ],
+      [
+        540047,
+        19082,
+        11983,
+        209051,
+        172,
+        2144216,
+        1577475,
+        2307527
+      ],
+      [
+        555047,
+        19090,
+        11983,
+        229162,
+        234,
+        2189208,
+        1595671,
+        2399916
+      ],
+      [
+        570048,
+        19090,
+        11983,
+        229441,
+        234,
+        2200124,
+        1602890,
+        2404016
+      ],
+      [
+        585053,
+        19097,
+        11983,
+        231559,
+        234,
+        2203720,
+        1618413,
+        2407107
+      ],
+      [
+        600049,
+        19121,
+        11983,
+        251461,
+        238,
+        2252681,
+        1638581,
+        2490057
+      ],
+      [
+        615051,
+        19125,
+        11983,
+        259641,
+        240,
+        2294204,
+        1657340,
+        2544530
+      ],
+      [
+        630055,
+        20001,
+        11983,
+        261789,
+        240,
+        2295771,
+        1664743,
+        2546402
+      ],
+      [
+        645056,
+        20001,
+        11983,
+        261846,
+        240,
+        2295771,
+        1667746,
+        2546425
+      ],
+      [
+        660057,
+        20005,
+        11983,
+        262786,
+        240,
+        2322256,
+        1669951,
+        2563822
+      ],
+      [
+        675056,
+        20013,
+        11983,
+        266817,
+        240,
+        2334072,
+        1681916,
+        2579883
+      ],
+      [
+        690057,
+        20017,
+        11983,
+        269315,
+        240,
+        2369882,
+        1691563,
+        2625555
+      ],
+      [
+        705058,
+        20032,
+        11983,
+        270660,
+        240,
+        2399978,
+        1702724,
+        2641042
+      ],
+      [
+        720059,
+        20040,
+        11983,
+        271247,
+        243,
+        2439787,
+        1720883,
+        2687968
+      ],
+      [
+        735060,
+        20072,
+        11983,
+        273801,
+        243,
+        2449557,
+        1733488,
+        2704948
+      ],
+      [
+        750062,
+        20112,
+        11983,
+        278739,
+        243,
+        2526568,
+        1748661,
+        2782012
+      ],
+      [
+        765065,
+        20116,
+        11983,
+        279427,
+        243,
+        2526568,
+        1754652,
+        2782047
+      ],
+      [
+        780065,
+        20116,
+        11983,
+        279571,
+        243,
+        2526568,
+        1759567,
+        2782287
+      ],
+      [
+        795071,
+        20116,
+        11983,
+        280042,
+        243,
+        2526568,
+        1763515,
+        2782297
+      ],
+      [
+        810073,
+        20116,
+        11983,
+        281984,
+        243,
+        2526568,
+        1768332,
+        2782440
+      ],
+      [
+        825071,
+        20132,
+        11983,
+        282116,
+        243,
+        2526568,
+        1782935,
+        2782444
+      ],
+      [
+        840075,
+        20132,
+        11983,
+        282266,
+        243,
+        2526568,
+        1784388,
+        2782591
+      ],
+      [
+        855075,
+        20132,
+        11983,
+        282292,
+        243,
+        2526568,
+        1787958,
+        2782595
+      ],
+      [
+        870075,
+        20132,
+        11983,
+        282524,
+        243,
+        2526568,
+        1789060,
+        2782715
+      ],
+      [
+        885077,
+        20132,
+        11983,
+        282635,
+        243,
+        2526568,
+        1789905,
+        2782715
+      ],
+      [
+        900077,
+        20132,
+        11983,
+        282658,
+        243,
+        2526568,
+        1790877,
+        2782827
+      ],
+      [
+        915080,
+        20132,
+        11983,
+        282818,
+        243,
+        2526568,
+        1791233,
+        2782829
+      ],
+      [
+        930080,
+        20140,
+        11983,
+        283066,
+        243,
+        2526568,
+        1796868,
+        2782962
+      ],
+      [
+        945081,
+        20140,
+        11983,
+        283432,
+        243,
+        2526568,
+        1799967,
+        2782962
+      ],
+      [
+        960082,
+        20144,
+        11983,
+        287152,
+        243,
+        2526568,
+        1806287,
+        2783091
+      ],
+      [
+        975084,
+        20164,
+        11983,
+        291504,
+        243,
+        2526568,
+        1812845,
+        2783091
+      ],
+      [
+        990083,
+        20176,
+        11983,
+        292020,
+        243,
+        2526568,
+        1837966,
+        2783232
+      ],
+      [
+        1005086,
+        20176,
+        11983,
+        292047,
+        243,
+        2526568,
+        1839106,
+        2783234
+      ],
+      [
+        1020088,
+        20176,
+        11983,
+        292127,
+        243,
+        2526568,
+        1839709,
+        2783347
+      ],
+      [
+        1035089,
+        20180,
+        11983,
+        292452,
+        243,
+        2526568,
+        1840878,
+        2783347
+      ],
+      [
+        1050090,
+        20192,
+        11983,
+        292815,
+        243,
+        2526568,
+        1841271,
+        2783614
+      ],
+      [
+        1065091,
+        20192,
+        11983,
+        293225,
+        243,
+        2526568,
+        1842158,
+        2783629
+      ],
+      [
+        1080091,
+        20196,
+        11983,
+        293446,
+        243,
+        2526568,
+        1843623,
+        2783731
+      ],
+      [
+        1095093,
+        20208,
+        11983,
+        304171,
+        243,
+        2526568,
+        1846610,
+        2783733
+      ],
+      [
+        1110094,
+        20224,
+        11983,
+        304277,
+        243,
+        2526568,
+        1846747,
+        2783869
+      ],
+      [
+        1125094,
+        20228,
+        11983,
+        304401,
+        243,
+        2526568,
+        1846916,
+        2783885
+      ],
+      [
+        1140096,
+        20232,
+        11983,
+        304434,
+        243,
+        2526568,
+        1847001,
+        2783996
+      ],
+      [
+        1155097,
+        20412,
+        11983,
+        318897,
+        243,
+        2526568,
+        1852375,
+        2784006
+      ],
+      [
+        1170097,
+        20424,
+        11983,
+        319840,
+        246,
+        2543798,
+        1853695,
+        2834290
+      ],
+      [
+        1185098,
+        20424,
+        11983,
+        320592,
+        246,
+        2543798,
+        1854968,
+        2834294
+      ],
+      [
+        1200099,
+        20455,
+        11983,
+        323633,
+        259,
+        2642547,
+        1930697,
+        2937567
+      ],
+      [
+        1215101,
+        20527,
+        11983,
+        356951,
+        263,
+        2681135,
+        1939859,
+        2978667
+      ],
+      [
+        1230103,
+        20527,
+        11983,
+        385185,
+        2055,
+        2771289,
+        1955533,
+        3151417
+      ],
+      [
+        1245106,
+        20527,
+        11983,
+        385476,
+        2055,
+        2771289,
+        1989615,
+        3151430
+      ],
+      [
+        1260105,
+        20527,
+        11983,
+        385625,
+        2055,
+        2771289,
+        2000273,
+        3151548
+      ],
+      [
+        1275106,
+        20531,
+        11983,
+        385675,
+        2055,
+        2771289,
+        2012399,
+        3151552
+      ],
+      [
+        1290107,
+        20531,
+        11983,
+        401647,
+        2239,
+        2904361,
+        2036289,
+        3330190
+      ],
+      [
+        1305109,
+        20531,
+        11983,
+        411548,
+        2315,
+        2917921,
+        2063436,
+        3353792
+      ],
+      [
+        1320109,
+        20531,
+        11983,
+        411754,
+        2315,
+        2918077,
+        2070141,
+        3354394
+      ],
+      [
+        1335110,
+        20535,
+        11983,
+        413179,
+        2315,
+        2939195,
+        2081977,
+        3423110
+      ],
+      [
+        1350111,
+        20535,
+        11983,
+        413907,
+        2315,
+        2939195,
+        2086081,
+        3423207
+      ],
+      [
+        1365113,
+        20575,
+        11983,
+        414088,
+        2315,
+        2939195,
+        2098687,
+        3423221
+      ],
+      [
+        1380113,
+        20575,
+        11983,
+        414391,
+        2315,
+        2970728,
+        2105304,
+        3493644
+      ],
+      [
+        1395114,
+        20575,
+        11983,
+        417485,
+        2315,
+        2970728,
+        2110462,
+        3493662
+      ],
+      [
+        1410115,
+        20575,
+        11983,
+        417998,
+        2315,
+        2992051,
+        2115073,
+        3522757
+      ],
+      [
+        1425116,
+        20575,
+        11983,
+        418551,
+        2315,
+        2992051,
+        2125065,
+        3522767
+      ],
+      [
+        1440118,
+        20579,
+        11983,
+        418937,
+        2315,
+        2992051,
+        2127711,
+        3522863
+      ],
+      [
+        1455120,
+        20651,
+        11983,
+        421017,
+        2315,
+        3008967,
+        2130704,
+        3565623
+      ],
+      [
+        1470122,
+        20659,
+        11983,
+        448418,
+        2568,
+        3162991,
+        2199776,
+        3740176
+      ],
+      [
+        1485122,
+        20663,
+        11983,
+        450103,
+        2588,
+        3162991,
+        2222399,
+        3740198
+      ],
+      [
+        1500121,
+        20663,
+        11983,
+        453084,
+        2588,
+        3206107,
+        2249877,
+        3852015
+      ],
+      [
+        1515122,
+        20667,
+        11983,
+        453445,
+        2588,
+        3206107,
+        2258137,
+        3852031
+      ],
+      [
+        1530123,
+        20667,
+        11983,
+        453794,
+        2588,
+        3206107,
+        2261542,
+        3852135
+      ],
+      [
+        1545124,
+        20667,
+        11983,
+        454446,
+        2588,
+        3206107,
+        2275046,
+        3852145
+      ],
+      [
+        1560125,
+        20695,
+        11983,
+        467521,
+        2588,
+        3221075,
+        2364190,
+        3899275
+      ],
+      [
+        1575126,
+        20711,
+        11983,
+        470238,
+        2588,
+        3221075,
+        2370674,
+        3899294
+      ],
+      [
+        1590129,
+        20711,
+        11983,
+        470404,
+        2602,
+        3231269,
+        2372943,
+        3953421
+      ],
+      [
+        1605129,
+        20711,
+        11983,
+        471170,
+        2602,
+        3231269,
+        2376159,
+        3953433
+      ],
+      [
+        1620130,
+        20715,
+        11983,
+        471817,
+        2602,
+        3231269,
+        2378258,
+        3953532
+      ],
+      [
+        1635131,
+        20715,
+        11983,
+        471912,
+        2602,
+        3231269,
+        2379692,
+        3953547
+      ],
+      [
+        1650131,
+        20719,
+        11983,
+        472138,
+        2602,
+        3231269,
+        2380218,
+        3953643
+      ],
+      [
+        1665132,
+        20719,
+        11983,
+        472202,
+        2602,
+        3240980,
+        2383062,
+        3993796
+      ],
+      [
+        1680133,
+        20723,
+        11983,
+        472709,
+        2602,
+        3257149,
+        2394674,
+        4000406
+      ],
+      [
+        1695137,
+        20731,
+        11983,
+        473890,
+        2602,
+        3257149,
+        2397132,
+        4000425
+      ],
+      [
+        1710136,
+        20731,
+        11983,
+        474080,
+        2602,
+        3257149,
+        2397428,
+        4000543
+      ],
+      [
+        1725139,
+        20751,
+        11983,
+        474559,
+        2602,
+        3257149,
+        2401881,
+        4000566
+      ],
+      [
+        1740139,
+        20751,
+        11983,
+        474722,
+        2602,
+        3257149,
+        2402313,
+        4000671
+      ],
+      [
+        1755141,
+        20751,
+        11983,
+        474767,
+        2602,
+        3257149,
+        2402600,
+        4000686
+      ],
+      [
+        1770140,
+        20751,
+        11983,
+        474823,
+        2602,
+        3257149,
+        2402794,
+        4000788
+      ],
+      [
+        1785141,
+        20751,
+        11983,
+        474841,
+        2602,
+        3257149,
+        2403339,
+        4000800
+      ],
+      [
+        1800142,
+        20751,
+        11983,
+        474877,
+        2602,
+        3257149,
+        2403855,
+        4000879
+      ],
+      [
+        1815143,
+        20795,
+        11983,
+        482911,
+        2602,
+        3257149,
+        2429462,
+        4000898
+      ],
+      [
+        1830147,
+        21459,
+        11983,
+        490248,
+        2610,
+        3257149,
+        2443695,
+        4001073
+      ],
+      [
+        1845146,
+        21459,
+        11983,
+        505511,
+        2610,
+        3257149,
+        2456262,
+        4001092
+      ],
+      [
+        1860145,
+        21491,
+        11983,
+        506820,
+        2610,
+        3259176,
+        2457420,
+        4024824
+      ],
+      [
+        1875146,
+        21690,
+        11983,
+        507799,
+        2610,
+        3260103,
+        2461037,
+        4030546
+      ],
+      [
+        1890147,
+        21690,
+        11983,
+        508101,
+        2610,
+        3265756,
+        2463537,
+        4055976
+      ],
+      [
+        1905149,
+        21694,
+        11983,
+        509434,
+        2610,
+        3265756,
+        2463870,
+        4055982
+      ],
+      [
+        1920149,
+        21738,
+        11983,
+        509714,
+        2610,
+        3294765,
+        2467557,
+        4100487
+      ],
+      [
+        1935153,
+        21742,
+        11983,
+        511777,
+        2610,
+        3294765,
+        2470260,
+        4100488
+      ],
+      [
+        1950152,
+        21742,
+        11983,
+        512023,
+        2610,
+        3294765,
+        2471651,
+        4100724
+      ],
+      [
+        1965154,
+        21742,
+        11983,
+        512489,
+        2610,
+        3294765,
+        2472139,
+        4100755
+      ],
+      [
+        1980153,
+        21742,
+        11983,
+        512746,
+        2610,
+        3294765,
+        2472522,
+        4100901
+      ],
+      [
+        1995154,
+        21765,
+        11983,
+        519447,
+        2610,
+        3300272,
+        2475904,
+        4104179
+      ],
+      [
+        2010155,
+        21800,
+        11983,
+        529552,
+        2610,
+        3420706,
+        2522998,
+        4248744
+      ],
+      [
+        2025156,
+        21816,
+        11983,
+        530277,
+        2610,
+        3420706,
+        2536372,
+        4248744
+      ],
+      [
+        2040157,
+        21816,
+        11983,
+        530379,
+        2610,
+        3420706,
+        2539981,
+        4248968
+      ],
+      [
+        2055159,
+        21816,
+        11983,
+        531321,
+        2610,
+        3420706,
+        2542462,
+        4248983
+      ],
+      [
+        2070159,
+        21816,
+        11983,
+        531421,
+        2610,
+        3420706,
+        2543195,
+        4249139
+      ],
+      [
+        2085160,
+        21816,
+        11983,
+        535612,
+        2610,
+        3424231,
+        2559189,
+        4252750
+      ],
+      [
+        2100161,
+        21816,
+        11983,
+        537202,
+        2610,
+        3429489,
+        2565790,
+        4258589
+      ],
+      [
+        2115162,
+        21836,
+        11983,
+        541007,
+        2610,
+        3432450,
+        2578785,
+        4294559
+      ],
+      [
+        2130164,
+        22060,
+        11983,
+        551162,
+        2610,
+        3574119,
+        2623975,
+        4433628
+      ],
+      [
+        2145165,
+        26832,
+        11983,
+        559265,
+        2610,
+        3729165,
+        2719685,
+        4601045
+      ],
+      [
+        2160166,
+        27997,
+        11983,
+        564815,
+        2610,
+        3867051,
+        2787246,
+        4735337
+      ],
+      [
+        2175171,
+        28452,
+        11983,
+        573337,
+        2612,
+        4053409,
+        2928330,
+        4880469
+      ],
+      [
+        2190169,
+        28460,
+        11983,
+        574046,
+        2612,
+        4053409,
+        2941539,
+        4880786
+      ],
+      [
+        2205171,
+        28462,
+        11983,
+        574147,
+        2612,
+        4053409,
+        2952383,
+        4880811
+      ],
+      [
+        2220170,
+        28462,
+        11983,
+        574232,
+        2612,
+        4053409,
+        2959068,
+        4880995
+      ],
+      [
+        2235172,
+        28462,
+        11983,
+        574265,
+        2612,
+        4053409,
+        2960906,
+        4881001
+      ],
+      [
+        2250173,
+        28462,
+        11983,
+        574355,
+        2612,
+        4053409,
+        2965239,
+        4881107
+      ],
+      [
+        2265173,
+        28522,
+        11983,
+        583775,
+        2612,
+        4077676,
+        2979051,
+        4948801
+      ],
+      [
+        2280174,
+        28522,
+        11983,
+        584016,
+        2612,
+        4077676,
+        2980916,
+        4948907
+      ],
+      [
+        2295174,
+        28534,
+        11983,
+        584830,
+        2612,
+        4077676,
+        2985908,
+        4948909
+      ],
+      [
+        2310176,
+        28546,
+        11983,
+        584952,
+        2612,
+        4077676,
+        2987976,
+        4949035
+      ],
+      [
+        2325179,
+        28554,
+        11983,
+        585199,
+        2612,
+        4077676,
+        2990080,
+        4949047
+      ],
+      [
+        2340177,
+        28566,
+        11983,
+        585804,
+        2612,
+        4078059,
+        2992838,
+        4950393
+      ],
+      [
+        2355179,
+        28566,
+        11983,
+        585938,
+        2612,
+        4078059,
+        2994044,
+        4950393
+      ],
+      [
+        2370180,
+        28566,
+        11983,
+        586269,
+        2612,
+        4078059,
+        2996599,
+        4950512
+      ],
+      [
+        2385181,
+        28654,
+        11983,
+        587262,
+        2612,
+        4078059,
+        2999554,
+        4950530
+      ],
+      [
+        2400182,
+        28674,
+        11983,
+        588206,
+        2612,
+        4103547,
+        3031517,
+        4984930
+      ],
+      [
+        2415184,
+        28794,
+        11983,
+        678405,
+        2877,
+        4283129,
+        3085705,
+        5214139
+      ],
+      [
+        2430185,
+        28802,
+        11983,
+        681681,
+        2944,
+        4313718,
+        3124143,
+        5267729
+      ],
+      [
+        2445188,
+        28806,
+        11983,
+        690744,
+        2944,
+        4313718,
+        3173694,
+        5267754
+      ],
+      [
+        2460186,
+        28810,
+        11983,
+        691907,
+        2944,
+        4313718,
+        3176588,
+        5267899
+      ],
+      [
+        2475189,
+        28818,
+        11983,
+        692651,
+        2944,
+        4313718,
+        3183929,
+        5267920
+      ],
+      [
+        2490190,
+        28818,
+        11983,
+        726122,
+        2944,
+        4313718,
+        3185584,
+        5268060
+      ],
+      [
+        2505188,
+        28842,
+        11983,
+        727871,
+        2944,
+        4313718,
+        3192146,
+        5268084
+      ],
+      [
+        2520192,
+        28846,
+        11983,
+        727922,
+        2944,
+        4313718,
+        3194859,
+        5268202
+      ],
+      [
+        2535196,
+        28846,
+        11983,
+        727972,
+        2944,
+        4313718,
+        3195705,
+        5268215
+      ],
+      [
+        2550195,
+        28846,
+        11983,
+        728206,
+        2944,
+        4313718,
+        3195812,
+        5268302
+      ],
+      [
+        2565196,
+        28850,
+        11983,
+        734311,
+        2944,
+        4313718,
+        3199823,
+        5268336
+      ],
+      [
+        2580195,
+        28912,
+        11983,
+        736342,
+        2944,
+        4313718,
+        3207009,
+        5268471
+      ],
+      [
+        2595194,
+        28959,
+        11983,
+        739091,
+        2944,
+        4313718,
+        3213030,
+        5268480
+      ],
+      [
+        2610197,
+        28991,
+        11983,
+        741932,
+        2944,
+        4313718,
+        3217103,
+        5268652
+      ],
+      [
+        2625200,
+        29139,
+        11983,
+        745881,
+        2944,
+        4313718,
+        3223937,
+        5268673
+      ],
+      [
+        2640200,
+        29262,
+        11983,
+        750841,
+        2964,
+        4313718,
+        3229740,
+        5268927
+      ],
+      [
+        2655203,
+        29285,
+        11983,
+        752723,
+        2964,
+        4313718,
+        3231467,
+        5268954
+      ],
+      [
+        2670200,
+        29305,
+        11983,
+        755723,
+        2964,
+        4384498,
+        3234587,
+        5454669
+      ],
+      [
+        2685202,
+        29309,
+        11983,
+        758504,
+        2964,
+        4384498,
+        3240300,
+        5454726
+      ],
+      [
+        2700204,
+        29325,
+        11983,
+        762000,
+        2964,
+        4395230,
+        3245711,
+        5457630
+      ],
+      [
+        2715203,
+        29348,
+        11983,
+        764034,
+        2964,
+        4460030,
+        3255061,
+        5555378
+      ],
+      [
+        2730205,
+        29368,
+        11983,
+        766771,
+        2964,
+        4460030,
+        3262191,
+        5555647
+      ],
+      [
+        2745208,
+        29372,
+        11983,
+        767142,
+        2964,
+        4460030,
+        3265885,
+        5555680
+      ],
+      [
+        2760206,
+        29380,
+        11983,
+        767429,
+        2964,
+        4460030,
+        3269212,
+        5555901
+      ],
+      [
+        2775210,
+        29396,
+        11983,
+        768443,
+        2964,
+        4460030,
+        3271884,
+        5555923
+      ],
+      [
+        2790209,
+        29400,
+        11983,
+        769216,
+        2964,
+        4460030,
+        3272126,
+        5556043
+      ],
+      [
+        2805212,
+        29400,
+        11983,
+        769560,
+        2964,
+        4460030,
+        3272732,
+        5556059
+      ],
+      [
+        2820213,
+        29400,
+        11983,
+        769931,
+        2964,
+        4460030,
+        3276101,
+        5556177
+      ],
+      [
+        2835212,
+        29404,
+        11983,
+        770529,
+        2964,
+        4460030,
+        3277875,
+        5556188
+      ],
+      [
+        2850216,
+        29422,
+        11983,
+        770621,
+        2964,
+        4460030,
+        3280790,
+        5556469
+      ],
+      [
+        2865215,
+        29570,
+        11983,
+        775496,
+        2964,
+        4460702,
+        3304161,
+        5557615
+      ],
+      [
+        2880216,
+        30098,
+        11983,
+        776887,
+        2964,
+        4462538,
+        3317397,
+        5560355
+      ],
+      [
+        2895217,
+        30381,
+        11983,
+        778039,
+        2964,
+        4464545,
+        3324233,
+        5564679
+      ],
+      [
+        2910219,
+        30564,
+        11983,
+        779968,
+        2964,
+        4464996,
+        3328654,
+        5564796
+      ],
+      [
+        2925220,
+        30564,
+        11983,
+        782501,
+        2964,
+        4494551,
+        3342305,
+        5628920
+      ],
+      [
+        2940220,
+        30572,
+        11983,
+        786804,
+        2964,
+        4512728,
+        3345266,
+        5682152
+      ],
+      [
+        2955223,
+        30584,
+        11983,
+        795167,
+        2964,
+        4657565,
+        3382111,
+        5787474
+      ],
+      [
+        2970222,
+        30612,
+        11983,
+        797175,
+        2964,
+        4705883,
+        3409467,
+        5835146
+      ],
+      [
+        2985224,
+        34458,
+        11983,
+        810185,
+        2964,
+        4761916,
+        3464136,
+        5916718
+      ],
+      [
+        3000224,
+        37447,
+        11983,
+        825743,
+        2981,
+        5010261,
+        3628555,
+        6078904
+      ],
+      [
+        3015224,
+        37908,
+        11983,
+        833632,
+        2981,
+        5010261,
+        3676774,
+        6078934
+      ],
+      [
+        3030226,
+        38168,
+        11983,
+        838944,
+        2983,
+        5034483,
+        3695578,
+        6129821
+      ],
+      [
+        3045226,
+        38196,
+        11983,
+        855706,
+        2983,
+        5210746,
+        3733412,
+        6285539
+      ],
+      [
+        3060226,
+        38196,
+        11983,
+        864273,
+        2984,
+        5387811,
+        3821595,
+        6444461
+      ],
+      [
+        3075228,
+        38204,
+        11983,
+        865310,
+        2984,
+        5387811,
+        3837523,
+        6444473
+      ],
+      [
+        3090229,
+        38208,
+        11983,
+        867062,
+        2985,
+        5401474,
+        3853567,
+        6484384
+      ],
+      [
+        3105235,
+        38216,
+        11983,
+        875553,
+        2999,
+        5471395,
+        3890011,
+        6570272
+      ],
+      [
+        3120233,
+        38224,
+        11983,
+        877440,
+        2999,
+        5471395,
+        3940758,
+        6570427
+      ],
+      [
+        3135237,
+        38228,
+        11983,
+        878811,
+        2999,
+        5471395,
+        3953298,
+        6570435
+      ],
+      [
+        3150235,
+        38228,
+        11983,
+        879678,
+        2999,
+        5471395,
+        3956389,
+        6570568
+      ],
+      [
+        3165242,
+        38232,
+        11983,
+        885263,
+        2999,
+        5471395,
+        3965366,
+        6570573
+      ],
+      [
+        3180242,
+        38247,
+        11983,
+        886312,
+        2999,
+        5471395,
+        3970002,
+        6570756
+      ],
+      [
+        3195244,
+        38311,
+        11983,
+        894287,
+        3008,
+        5522812,
+        4044074,
+        6682407
+      ],
+      [
+        3210243,
+        38375,
+        11983,
+        895400,
+        3009,
+        5542566,
+        4063510,
+        6722051
+      ],
+      [
+        3225248,
+        38399,
+        11983,
+        898596,
+        3009,
+        5546753,
+        4075843,
+        6722621
+      ],
+      [
+        3240245,
+        38406,
+        11983,
+        908632,
+        3009,
+        5661238,
+        4093619,
+        6864150
+      ],
+      [
+        3255246,
+        38917,
+        11983,
+        909356,
+        3009,
+        5661238,
+        4113657,
+        6864231
+      ],
+      [
+        3270249,
+        38917,
+        11983,
+        912914,
+        3009,
+        5761387,
+        4176658,
+        6931009
+      ],
+      [
+        3285252,
+        38917,
+        11983,
+        914301,
+        3009,
+        5763821,
+        4198144,
+        6931312
+      ],
+      [
+        3300249,
+        38917,
+        11983,
+        916142,
+        3009,
+        5794648,
+        4217803,
+        6998008
+      ],
+      [
+        3315253,
+        38917,
+        11983,
+        923261,
+        3009,
+        5887439,
+        4233411,
+        7073983
+      ],
+      [
+        3330252,
+        38939,
+        11983,
+        925955,
+        3009,
+        5887439,
+        4248710,
+        7074136
+      ],
+      [
+        3345253,
+        38959,
+        11983,
+        930651,
+        3009,
+        6067766,
+        4303804,
+        7222483
+      ],
+      [
+        3360255,
+        38971,
+        11983,
+        935477,
+        3009,
+        6069160,
+        4390810,
+        7224111
+      ],
+      [
+        3375253,
+        39422,
+        11983,
+        944879,
+        3011,
+        6227542,
+        4430738,
+        7334845
+      ],
+      [
+        3390257,
+        39458,
+        11983,
+        945546,
+        3011,
+        6227542,
+        4460694,
+        7335085
+      ],
+      [
+        3405260,
+        39466,
+        11983,
+        951711,
+        3011,
+        6227542,
+        4482995,
+        7335111
+      ],
+      [
+        3420258,
+        39494,
+        11983,
+        958711,
+        3014,
+        6229700,
+        4501621,
+        7348839
+      ],
+      [
+        3435261,
+        39494,
+        11983,
+        960801,
+        3014,
+        6242654,
+        4509899,
+        7374699
+      ],
+      [
+        3450256,
+        39494,
+        11983,
+        968083,
+        3014,
+        6341176,
+        4528355,
+        7456846
+      ],
+      [
+        3465258,
+        39494,
+        11983,
+        968639,
+        3014,
+        6342241,
+        4543578,
+        7458439
+      ],
+      [
+        3480261,
+        39533,
+        11983,
+        977169,
+        3014,
+        6356695,
+        4567270,
+        7486701
+      ],
+      [
+        3495264,
+        39545,
+        11983,
+        979926,
+        3014,
+        6371345,
+        4589823,
+        7515000
+      ],
+      [
+        3510261,
+        39573,
+        11983,
+        982353,
+        3014,
+        6425128,
+        4604862,
+        7571413
+      ],
+      [
+        3525267,
+        39573,
+        11983,
+        983083,
+        3014,
+        6425128,
+        4613251,
+        7571460
+      ],
+      [
+        3540263,
+        39573,
+        11983,
+        983680,
+        3014,
+        6425128,
+        4619970,
+        7571658
+      ],
+      [
+        3555269,
+        39577,
+        11983,
+        989700,
+        3014,
+        6425128,
+        4624828,
+        7571691
+      ],
+      [
+        3570268,
+        39581,
+        11983,
+        990789,
+        3014,
+        6425128,
+        4627597,
+        7571833
+      ],
+      [
+        3585271,
+        39585,
+        11983,
+        993355,
+        3014,
+        6425128,
+        4643153,
+        7571851
+      ],
+      [
+        3600269,
+        40091,
+        11983,
+        994788,
+        3014,
+        6425128,
+        4648727,
+        7572034
+      ],
+      [
+        3615271,
+        40205,
+        11983,
+        996079,
+        3014,
+        6425128,
+        4651122,
+        7572067
+      ],
+      [
+        3630272,
+        40205,
+        11983,
+        996658,
+        3014,
+        6425128,
+        4652641,
+        7572228
+      ],
+      [
+        3645273,
+        40209,
+        11983,
+        996986,
+        3014,
+        6425128,
+        4654174,
+        7572245
+      ],
+      [
+        3660271,
+        40213,
+        11983,
+        1006324,
+        3014,
+        6538780,
+        4668912,
+        7684937
+      ],
+      [
+        3675274,
+        40217,
+        11983,
+        1008095,
+        3019,
+        6688529,
+        4756054,
+        7807958
+      ],
+      [
+        3690278,
+        40228,
+        11983,
+        1013154,
+        3019,
+        6739510,
+        4836500,
+        7860030
+      ],
+      [
+        3705284,
+        40244,
+        11983,
+        1015697,
+        3019,
+        6825661,
+        4875367,
+        7944287
+      ],
+      [
+        3719148,
+        40244,
+        11983,
+        1052337,
+        3019,
+        6883158,
+        4905345,
+        7995168
+      ]
+    ]
+  },
+  "limits": [
+    "Windows 包只做静态核验",
+    "无实体显示器呈现计时",
+    "未验证 Steam 客户端更新和审核",
+    "无外部玩家数据",
+    "两份 0.1.0 构建间的中断恢复"
+  ],
+  "samples": "c7559f9eedf6b956c798562254a345d855f27ecece7ff5a822b74dbe25a0741b",
+  "attachments": {
+    "teaser.mp4": "ae288f81af699c233e774fbd9fb9c785efd41bef3ab09768ba688fa140d80f1d",
+    "door.png": "9aeb803cad30de627771ca7f3553827117748efd6c8ea99cb5ce36cd8014a853",
+    "compare.png": "97cf3f9ad4bc5b60d36bdab948ad5416e46bcb01e8ddb82c7b3a53ea4fa803b9",
+    "ending.png": "be0fa42d19140b65f0c21fc3935b6449fe3fbfcbeb58cffa137128a17b37936b",
+    "poem.png": "9ab33575d863aac76f285841e52a89f0e67aadbe096197cd515c45aa0f0c0382",
+    "reading.png": "44abd4301f9725a7cd4fda9fe96035ff311144fc81534dae12c59eb0b3ba7763",
+    "browser.json": "2340161ac9cfcf5b91c4a282af3d2529a2a50b9635c718467f9a9c08d23757ed",
+    "06-heard.png": "c08f642d2b987c383af77ab475e8d15130a0962b53d643034248062063eae5f0",
+    "10-hill.png": "229644f739b58b92ef0e92947c6816a6e6ea30ab67e34fa97e6e904f53e3db8b",
+    "11-home.png": "08fa427eb67b5318b29a907ac6602223bd0eb19b57ff91c34789100b6c2ee771",
+    "12-walk.png": "e8c71b6ea19cd2acdfd638b7f5618742435cb75f636bd8d5ea2f0919444ce7be"
+  }
+}
