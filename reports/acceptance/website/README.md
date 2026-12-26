@@ -2,7 +2,9 @@
 
 [打开网站](https://daguanyuan.inspiralai.com/) · [隔门听声](https://daguanyuan.inspiralai.com/#journey=threshold) · [分项记录](checks.json) · [加载实测](../../../docs/PERFORMANCE.md)
 
-2026 年 12 月 26 日。以下是 Mac 上 Chromium 兼容浏览器的网页截图。竖排和横排小屏来自视口模拟。截图分阶段采集，含第二十六、二十七、三十四、七十六回情节及虚构分支结语。之前版本 `8106867` 的加载测量见[线上记录](online-load.json)。当前网站运行 `2579829`，见[游玩流畅度和公网实测](fluency.json)与[部署核验](release.json)。
+2026 年 12 月 27 日。当前网站运行 `e18c4a8`。[项目质量评估](../../../docs/world/WEBSITE-REVIEW.md) · [实测记录](first-view.json) · [发布核验](release.json)。本轮新截图包括[首幅可操作园景](early-view.png)、[步游潇湘馆](walk-bamboo.png)、[栏上晾帕](rack.png)和[门闩行笺](door-result.png)。
+
+2026 年 12 月 26 日。以下是 Mac 上 Chromium 兼容浏览器的网页截图。竖排和横排小屏来自视口模拟。截图分阶段采集，含第二十六、二十七、三十四、七十六回情节及虚构分支结语。之前版本 `8106867` 的加载测量见[线上记录](online-load.json)。当时网站运行 `2579829`，见[游玩流畅度和公网实测](fluency.json)与[部署核验](release-2579829.json)。
 
 ![园林首页，初入此园](overview.png)
 

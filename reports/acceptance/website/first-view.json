@@ -1,0 +1,412 @@
+{
+  "date": "2026-12-27",
+  "source": "e18c4a8",
+  "previous": "2579829",
+  "zone": "Asia/Shanghai",
+  "device": "Mac M5 / Chromium (Ego), Metal",
+  "units": "ms and bytes unless noted",
+  "method": {
+    "cold": "Only this page bypassed HTTP cache and CacheStorage. Existing proxy. Server connection may be reused. No changes to stored player data. Samples in time order, not matched network conditions.",
+    "viewport": [
+      1458,
+      820,
+      1
+    ],
+    "fcp": "browser first-contentful-paint",
+    "nav": "header first observed",
+    "first": "first requestAnimationFrame observing data-first-view after drawing the interactive WebGL guide. Not a measured display presentation; may precede reported FCP.",
+    "frame": "first requestAnimationFrame observing original data-scene-ready, not the final detail layers",
+    "totalAtFrame": "sum of transferSize on completed same-origin resource entries by frame + 1 ms. Includes estimated header overhead. Excludes the main HTML and in-progress transfers.",
+    "warm": "normal visits with caches available, no artificial rate limit"
+  },
+  "public": {
+    "protocol": "h2",
+    "oldCold": [
+      {
+        "measured": "2026-12-26T15:09:31.429Z",
+        "protocol": "h2",
+        "fcp": 1768,
+        "nav": 3082,
+        "frame": 7780,
+        "totalAtFrame": 1035491
+      },
+      {
+        "measured": "2026-12-26T15:30:40.797Z",
+        "protocol": "h2",
+        "ttfb": 3443,
+        "fcp": 5708,
+        "nav": 5730,
+        "frame": 8301,
+        "totalAtFrame": 1035491
+      },
+      {
+        "measured": "2026-12-26T15:31:13.970Z",
+        "protocol": "h2",
+        "ttfb": 7762,
+        "fcp": 7848,
+        "nav": 13342,
+        "frame": 18609,
+        "totalAtFrame": 1035491
+      }
+    ],
+    "cold": [
+      {
+        "measured": "2026-12-26T16:08:40.753Z",
+        "protocol": "h2",
+        "ttfb": 745,
+        "fcp": 3420,
+        "nav": 2758,
+        "first": 3589,
+        "frame": 4891,
+        "totalAtFrame": 758747
+      },
+      {
+        "measured": "2026-12-26T16:08:49.154Z",
+        "protocol": "h2",
+        "ttfb": 1189,
+        "fcp": 2688,
+        "nav": 2050,
+        "first": 2378,
+        "frame": 3385,
+        "totalAtFrame": 758747
+      },
+      {
+        "measured": "2026-12-26T16:08:57.609Z",
+        "protocol": "h2",
+        "ttfb": 236,
+        "fcp": 1584,
+        "nav": 945,
+        "first": 1241,
+        "frame": 2369,
+        "totalAtFrame": 727605
+      },
+      {
+        "measured": "2026-12-26T16:09:07.533Z",
+        "protocol": "h2",
+        "ttfb": 1358,
+        "fcp": 3804,
+        "nav": 3166,
+        "first": 3631,
+        "frame": 5481,
+        "totalAtFrame": 758747
+      },
+      {
+        "measured": "2026-12-26T16:09:20.564Z",
+        "protocol": "h2",
+        "ttfb": 328,
+        "fcp": 2656,
+        "nav": 2021,
+        "first": 1961,
+        "frame": 4017,
+        "totalAtFrame": 758747
+      }
+    ],
+    "warm": [
+      {
+        "measured": "2026-12-26T16:09:23.625Z",
+        "protocol": "h2",
+        "ttfb": 2,
+        "fcp": 164,
+        "nav": 179,
+        "first": 67,
+        "frame": 826,
+        "totalAtFrame": 319
+      },
+      {
+        "measured": "2026-12-26T16:09:30.936Z",
+        "protocol": "h2",
+        "ttfb": 1,
+        "fcp": 152,
+        "nav": 166,
+        "first": 67,
+        "frame": 793,
+        "totalAtFrame": 319
+      }
+    ]
+  },
+  "controlled": {
+    "protocol": "http/1.1",
+    "downKiBps": 180,
+    "latency": 220,
+    "oldCold": [
+      {
+        "measured": "2026-12-26T15:17:21.930Z",
+        "protocol": "http/1.1",
+        "ttfb": 223,
+        "fcp": 2152,
+        "nav": 2147,
+        "frame": 6813,
+        "totalAtFrame": 1035172
+      },
+      {
+        "measured": "2026-12-26T15:36:03.527Z",
+        "protocol": "http/1.1",
+        "ttfb": 222,
+        "fcp": 2080,
+        "nav": 2059,
+        "frame": 6794,
+        "totalAtFrame": 1035172
+      },
+      {
+        "measured": "2026-12-26T15:46:38.431Z",
+        "protocol": "http/1.1",
+        "ttfb": 223,
+        "fcp": 2048,
+        "nav": 2037,
+        "frame": 6756,
+        "totalAtFrame": 1035172
+      }
+    ],
+    "cold": [
+      {
+        "measured": "2026-12-26T16:07:24.167Z",
+        "protocol": "http/1.1",
+        "ttfb": 222,
+        "fcp": 2272,
+        "nav": 2237,
+        "first": 3258,
+        "frame": 5068,
+        "totalAtFrame": 758428
+      },
+      {
+        "measured": "2026-12-26T16:07:35.238Z",
+        "protocol": "http/1.1",
+        "ttfb": 223,
+        "fcp": 308,
+        "nav": 2249,
+        "first": 3140,
+        "frame": 5084,
+        "totalAtFrame": 758428
+      },
+      {
+        "measured": "2026-12-26T16:07:49.427Z",
+        "protocol": "http/1.1",
+        "ttfb": 222,
+        "fcp": 2268,
+        "nav": 2225,
+        "first": 3244,
+        "frame": 5057,
+        "totalAtFrame": 758428
+      }
+    ],
+    "book": {
+      "previous": {
+        "dialog": 2427,
+        "requested3D": false
+      },
+      "current": {
+        "dialog": 2002,
+        "requested3D": false
+      }
+    },
+    "tower": {
+      "measurement": "one cold run per build. Milliseconds from selection, not from navigation. Forced graphics tier and 4g type.",
+      "high": {
+        "viewport": [
+          1458,
+          820,
+          1
+        ],
+        "downKiBps": 1600,
+        "latency": 110,
+        "previous": {
+          "tier": "high",
+          "click": 1446,
+          "core": 3853,
+          "detail": 5602
+        },
+        "current": {
+          "tier": "high",
+          "click": 1081,
+          "core": 2303,
+          "detail": 4402
+        }
+      },
+      "low": {
+        "viewport": [
+          390,
+          844,
+          1
+        ],
+        "downKiBps": 1100,
+        "latency": 130,
+        "previous": {
+          "tier": "low",
+          "click": 1761,
+          "core": 2869,
+          "detail": 6443
+        },
+        "current": {
+          "tier": "low",
+          "click": 1311,
+          "core": 1892,
+          "detail": 4821
+        }
+      }
+    }
+  },
+  "transfer": {
+    "format": "Brotli bytes in packaged dist, alternate quality tiers are not additive on a normal visit",
+    "shape": 136397,
+    "materials": 35207,
+    "originalShell": 325827,
+    "guideScript": 14632,
+    "canopy": 30842,
+    "zoneAndGardenLayers": {
+      "count": 22,
+      "original": 9174407,
+      "current": 4463947
+    },
+    "towerHighCore": [
+      3391781,
+      2143748
+    ],
+    "towerLowFinish": [
+      2146511,
+      1397573
+    ],
+    "originalDracoWasmAndWrapper": 58723
+  },
+  "local": {
+    "viewport": [
+      1470,
+      753,
+      2
+    ],
+    "network": "Local production package, 4g hint, unthrottled. One short sample per action, after loading unless labelled. Intervals p50, p95, max between animation frames. fps = frames with WebGL draws per second, not display refresh.",
+    "motion": {
+      "orbit": {
+        "elapsed": 3346,
+        "drawn": 194,
+        "fps": 58,
+        "frameIntervals": [
+          16.7,
+          20.7,
+          86.3
+        ],
+        "over50": 1,
+        "over100": 0
+      },
+      "tower": {
+        "elapsed": 3125,
+        "drawn": 186,
+        "fps": 59.5,
+        "frameIntervals": [
+          16.6,
+          24.9,
+          26.6
+        ],
+        "over50": 0,
+        "over100": 0
+      },
+      "bamboo": {
+        "elapsed": 3140,
+        "drawn": 186,
+        "fps": 59.2,
+        "frameIntervals": [
+          16.6,
+          25.1,
+          33.9
+        ],
+        "over50": 0,
+        "over100": 0
+      },
+      "walk": {
+        "elapsed": 4149,
+        "drawn": 232,
+        "fps": 55.9,
+        "frameIntervals": [
+          16.6,
+          27.7,
+          90
+        ],
+        "over50": 3,
+        "over100": 0
+      },
+      "act": {
+        "elapsed": 4782,
+        "drawn": 280,
+        "fps": 58.5,
+        "frameIntervals": [
+          16.7,
+          17.8,
+          55.2
+        ],
+        "over50": 2,
+        "over100": 0
+      },
+      "covered": {
+        "elapsed": 2001,
+        "drawn": 0,
+        "fps": 0,
+        "frameIntervals": [
+          16.7,
+          101.7,
+          198.9
+        ],
+        "over50": 8,
+        "over100": 5
+      }
+    },
+    "maxFrameDuringSwitch": {
+      "tower": 86.8,
+      "bamboo": 128.7,
+      "entryToPlay": 117.1
+    },
+    "interaction": "Held pointer across viewer startup and released on same camera. Selected 大观楼 before full view on 1458x820 and 390x844 and checked target, canvas bounds and disposal. Entered 门里门外 via 隔门听声 and 栏上晾帕 via 潇湘馆.",
+    "fallback": {
+      "shape": {
+        "frame": 786,
+        "nav": 151,
+        "glb": true,
+        "three": true,
+        "warningCount": 1
+      },
+      "finish": {
+        "frame": 729,
+        "nav": 124,
+        "glb": true,
+        "three": true,
+        "warningCount": 0
+      },
+      "guide": {
+        "frame": 789,
+        "nav": 95,
+        "glb": false,
+        "three": true,
+        "warningCount": 0
+      },
+      "canopy": {
+        "frame": 775,
+        "nav": 150,
+        "glb": false,
+        "three": true,
+        "warningCount": 0
+      },
+      "paper": {
+        "nav": 91,
+        "glb": false,
+        "three": false,
+        "warningCount": 0
+      }
+    },
+    "screenshots": [
+      {
+        "name": "early-view.png",
+        "sha256": "654270112580e0cc5df237bfe967f11f6c0d0ce3419c5926113ba50fb950bf3c"
+      },
+      {
+        "name": "walk-bamboo.png",
+        "sha256": "488937fe9a0f036c62e976d3e7d3d35edaf62d78625b886f79b7757c7ea26a4d"
+      },
+      {
+        "name": "rack.png",
+        "sha256": "043b54a5b93ce1a07ec402d765739592a62af23c14e861cb64d65177290bc8f7"
+      },
+      {
+        "name": "door-result.png",
+        "sha256": "e2b2f5b9e74a066c0c77cf070357f2842904866211fd661691fbba1ebcf5a6b3"
+      }
+    ]
+  }
+}
