@@ -1,4 +1,4 @@
-import {currentWorld} from './world';
+import {currentWorld} from './worldState';
 import type {Journal,WorldState} from './types';
 
 /** An IF world inherits its fork's chapter. The step count of a fictional

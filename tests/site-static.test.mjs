@@ -26,11 +26,13 @@ describe('garden website · read-only release',()=>{
     await mkdir(join(root,'.previous',version,'data'),{recursive:true});
     await Promise.all(Object.entries({
       'scene-manifest.json':'{"assetRevision":"web-test"}',
-      'index.html':'<html lang="zh">入园</html>',
+      'index.html':'<html lang="zh"><script id="garden-request">start()</script>入园</html>',
       'reading.html':'<html lang="zh">阅读</html>',
       'asset-index.json':JSON.stringify({entries:{'actor.glb':{sha256:version}}}),
       'asset-aliases.json':JSON.stringify({'other.glb':'actor.glb'}),
       'actor.glb.br':brotliCompressSync(glb),
+      'assets/garden-shape-928387affacfcbba1122.bin.br':brotliCompressSync('current'),
+      '.previous/assets/garden-shape-928387affacfcbba1133.bin.br':brotliCompressSync('older'),
       'assets/page.js':'const name="桃花"',
       'assets/common-X9Y8A7B1.js':'new',
       '.previous/assets/common-X9Y8A7B1.js':'old',
@@ -85,6 +87,20 @@ describe('garden website · read-only release',()=>{
       expect(encoding==='br'?brotliDecompressSync(body):encoding==='gzip'?gunzipSync(body):body).toEqual(glb);
     }
     expect(new Set(results.slice(0,3).map(x=>x.headers.etag)).size).toBe(3);
+  });
+  it('serves both generations of packed geometry and only permits the known opening script',async()=>{
+    const digest=createHash('sha256').update('start()').digest('base64');
+    const home=await read('/'),book=await read('/reading.html');
+    expect(home.headers['content-security-policy']).toContain("script-src 'self' 'sha256-"+digest+"' 'wasm-unsafe-eval';");
+    expect(book.headers['content-security-policy']).not.toContain(digest);
+    for(const [suffix,value] of [['22','current'],['33','older']])for(const encoding of ['br','gzip','identity']){
+      const path='/assets/garden-shape-928387affacfcbba11'+suffix+'.bin';
+      const {body,headers,code}=await read(path,encoding);
+      expect(code).toBe(200);
+      expect(headers['cache-control']).toContain('immutable');
+      expect(headers['content-type']).toBe('application/octet-stream');
+      expect((encoding==='br'?brotliDecompressSync(body):encoding==='gzip'?gunzipSync(body):body).toString()).toBe(value);
+    }
   });
   it('negotiates available variants including explicit exclusions and quality',async()=>{
     expect(representation('gzip;q=0, *;q=0',['br','gzip','identity'])).toBeUndefined();

@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import {rememberAccess, verifyAccess} from '../simulation/access';
 
 export function showAccess(){

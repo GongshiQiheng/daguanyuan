@@ -170,6 +170,7 @@ it('keeps a previously speculative pack when an active material has joined it be
   await vi.waitFor(()=>expect(raw).toHaveBeenCalledTimes(2));
   const image=fetch(origin+jpg(group.members[0]));
   prioritizeAsset('models/places/daoxiangcun.glb');
+  await new Promise(resolve=>setTimeout(resolve,0));
   held.release();
   expect(sha(Buffer.from(await (await image).arrayBuffer()))).toBe(group.members[0]);
   expect(raw.mock.calls[1][0].signal.aborted).toBe(false);

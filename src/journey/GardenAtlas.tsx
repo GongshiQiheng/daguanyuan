@@ -1,6 +1,6 @@
 import type {Manifest} from '../data/types';
 import {waterMapPath} from '../data/waterMapPath';
-import {atlasLabels} from '../data/atlas';
+import {atlasLabels,atlasPines} from '../data/atlas';
 
 export default function GardenAtlas({manifest:m,here,trace,point,visited}:{
   manifest:Manifest;here:string;trace:Set<string>;visited?:Set<string>;point:(key:string)=>void;
@@ -19,7 +19,7 @@ export default function GardenAtlas({manifest:m,here,trace,point,visited}:{
       <circle r="162" fill="#f2e6cb" stroke="#95744a" strokeWidth=".35"/>
       <path d="M-85-137 Q-122-97-147-67T-157 41 Q-120 130-42 155 L-95 46 Q-46-21-85-137M18-156L144-50L137 91L77 111L71-51Z" fill="#97ac81" opacity=".25"/>
       <g style={{fill:'#70875c',stroke:'#70875c',strokeWidth:.45,opacity:.54}}>
-        {m.sunwenPlanting?.filter((_,i)=>i%9===0).slice(0,310).map(({position:[x,,z]},i)=>
+        {atlasPines(m).map(([x,z],i)=>
           <use href="#atlas-pine" key={i} transform={'translate('+x+' '+z+') scale('+(i%4+4)/10+')'}/>)}
       </g>
       <use href="#atlas-lake" fill="#83aba0" stroke="#5a897b" strokeWidth="1"/>

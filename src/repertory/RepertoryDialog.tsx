@@ -14,9 +14,9 @@ import {Choices,TrialLocation,variationFor,type VariationProps} from './Variatio
 import {lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Captions, Clapperboard, Expand, Eye, Feather, Info, List, Minimize2, Pause, Play, RotateCcw, Users, X} from 'lucide-react';
 import {useGarden} from '../state/store';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import {closeReplay, type ReplayRequest} from './navigation';
-import {isSaved, placeForBeat, type StageScene} from './saved';
+import {isSaved, placeForBeat, type StageScene} from './sceneSource';
 import {fromSide,viewpoints} from './viewpoint';
 import {costume,type Lens} from './staging';
 import {type Onlooker, type RepertoryScene, type Repertory, type MotifRun,type VariationTake} from './data';

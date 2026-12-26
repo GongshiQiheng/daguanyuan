@@ -2,7 +2,7 @@ import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {ArrowRight,BookOpen,Camera,Check,Download,Play,X} from 'lucide-react';
 import {revisit} from '../repertory/navigation';
 import {useGarden} from '../state/store';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import {beginWalk} from './ramble';
 import {nextSight,useSights,type LiteraryView} from './sights';
 import type {Finder} from './useFinder';

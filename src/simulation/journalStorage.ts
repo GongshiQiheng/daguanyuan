@@ -1,4 +1,6 @@
 import type {EditionId} from '../data/editions';
+import {EDITION_KEY} from './selectedEdition';
+export {EDITION_KEY};
 import type {CanonData} from '../data/types';
 import type {Journal} from './types';
 import {createJournal, restoreJournal} from './world';
@@ -6,7 +8,6 @@ import {decodeBrowserSave, encodeBrowserSave, needsSaveCodec} from './journalEnc
 
 // Pre-80 timelines are deliberately separate. They are never replayed as new games.
 export const STORAGE_KEY = 'daguanyuan.simulation.after80.v1';
-export const EDITION_KEY = 'daguanyuan.edition.v1';
 export const editionStorageKey = (id: EditionId) => id === 'original80' ? STORAGE_KEY : STORAGE_KEY + '.' + id;
 
 type Protection = 'unreadable-backup' | 'before-migration';

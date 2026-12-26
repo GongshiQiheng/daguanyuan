@@ -11,5 +11,6 @@ export const canonFiles = {
 } as const;
 
 // Vite supplies only the verified descriptor, never the document bodies, to the entry.
-declare const __GARDEN_CANON_BUNDLE__: {path:string; bytes:number; sha256:string};
+export type GardenDocument={path:string;bytes:number;sha256:string};
+declare const __GARDEN_CANON_BUNDLE__: GardenDocument&{planting?:GardenDocument};
 export const canonBundle = typeof __GARDEN_CANON_BUNDLE__==='undefined' ? null : __GARDEN_CANON_BUNDLE__;

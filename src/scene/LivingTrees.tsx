@@ -1,5 +1,5 @@
 import {stageTextures} from './textureUpload';
-import {openingTrees} from './arrivalMaps';
+import {openingTrees,CanopyLoader} from './arrivalMaps';
 import {firstCanopy} from './groundResources';
 import {bankTrees} from './GardenBanks';
 import {memo,Suspense,useDeferredValue,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
@@ -178,17 +178,17 @@ export function treeEyeSampler(){
   return position.clone();
  };
 }
-export default function LivingTrees({manifest,streetTrees,onReady,coarse=false,suspendNear=false,season='summer'}:{manifest:Manifest;streetTrees:number[][];season?:GardenSeason;onReady?:(ready:boolean)=>void;coarse?:boolean;suspendNear?:boolean}){
+export default function LivingTrees({manifest,streetTrees,onReady,coarse=false,refine=true,suspendNear=false,season='summer'}:{manifest:Manifest;streetTrees:number[][];season?:GardenSeason;onReady?:(ready:boolean)=>void;coarse?:boolean;refine?:boolean;suspendNear?:boolean}){
  const cityCrowns=useMemo(()=>streetCrowns(streetTrees),[streetTrees]);
  const selected=useGarden(s=>s.selectedPlaceId),quality=useGarden(s=>s.qualityLevel),interior=useGarden(s=>!!s.hotspotId?.endsWith('-study')&&!s.cutaway),closeView=useGarden(s=>s.closeView),{camera,size}=useThree();
  // Keep the current atlas visible until its replacement arrives. A new
  // near-tree boundary must also use that ready atlas for its fallback; a
  // second suspended fallback would briefly hide the whole forest.
  const opened=useGarden(s=>s.loaded);
- const url=useDeferredValue(coarse?opened?firstCanopy:openingTrees:import.meta.env.BASE_URL+`textures/vegetation/canopy-atlas${quality==='low'?'-low':''}.webp`);
+ const url=useDeferredValue(coarse?opened&&refine?firstCanopy:openingTrees:import.meta.env.BASE_URL+`textures/vegetation/canopy-atlas${quality==='low'?'-low':''}.webp`);
  // Only the sRGB view should enter WebGL. useTexture also preuploads its
  // source, creating a second full atlas with a different colour space.
- const atlas=useLoader(THREE.TextureLoader,url);
+ const atlas=useLoader(CanopyLoader,url);
  const candidate=useMemo(()=>{
   const t=atlas.clone();t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;
   return t;

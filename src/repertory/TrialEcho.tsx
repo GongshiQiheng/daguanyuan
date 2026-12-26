@@ -2,7 +2,7 @@ import {useEffect} from 'react';
 import {ArrowRight} from 'lucide-react';
 import {playAtSite} from '../journey/visit';
 import {useGarden} from '../state/store';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import {useCourt} from './court';
 import {laterVisit} from './replies';
 import {create} from 'zustand';

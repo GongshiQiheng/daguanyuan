@@ -43,6 +43,16 @@ class PriorVisitTest(unittest.TestCase):
         self.assertEqual((self.current / 'data/repertory.json').read_bytes(), b'now')
         self.assertEqual((self.current / '.previous' / self.digest / 'data/repertory.json').read_bytes(), b'old')
 
+    def test_previous_geometry_only_retained_for_old_scripts(self):
+        import brotli
+        name = 'garden-shape-8ee69151673b1fc54b80.bin'
+        (self.public / 'assets' / (name + '.br')).write_bytes(brotli.compress(b'previous geometry'))
+        (self.public / 'assets' / 'private.bin').write_bytes(b'unpublished')
+        retain_visit(self.old, self.current)
+        previous = self.current / '.previous' / 'assets'
+        self.assertEqual((previous / name).read_bytes(), b'previous geometry')
+        self.assertFalse((previous / 'private.bin').exists())
+
     def test_previous_repertory_must_match_its_index(self):
         self.old_repertory.write_bytes(b'bad')
         with self.assertRaisesRegex(ValueError, 'repertory'):

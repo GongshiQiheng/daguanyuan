@@ -1,0 +1,39 @@
+/* Shared daily cast labels, garden layout and story navigation. */
+.simulation-open .workspace{position:relative;display:flex}
+.simulation-open .garden-main{width:auto;height:auto;min-height:0}
+.simulation-open .scene-heading{max-width:calc(100% - 80px)}
+.simulation-open .scene-bottom .scene-caption,.simulation-open .bottom-area,.simulation-open .atmosphere-control{display:none}
+.simulation-open .scene-heading p{max-width:260px}
+.sim-person-label{display:flex;align-items:center;gap:6px;background:var(--panel-secondary);border:1px solid var(--border);border-radius:2px;color:var(--text);font:12px/1.5 var(--serif);white-space:nowrap;padding:7px 10px;min-height:34px}
+.sim-person-label[aria-pressed=true]{background:var(--panel-hover);color:var(--text)}
+.sim-person-label small{font:10px/1.5 sans-serif}
+.sim-person-label{transform:translateY(var(--sim-label-y,0%))}
+.sim-person-label[data-nearby=true][data-agent=baoyu],.sim-person-label[data-nearby=true][data-agent=baochai]{transform:translate(-35%,var(--sim-label-y,0%))}
+.sim-person-label[data-nearby=true][data-agent=daiyu],.sim-person-label[data-nearby=true][data-agent=wangxifeng]{transform:translate(35%,var(--sim-label-y,0%))}
+@media(min-width:901px) and (max-width:1180px){.masthead nav{gap:15px}.masthead{padding-inline:18px}.header-end{gap:14px}.brand{min-width:220px}}
+@media(max-width:900px){.simulation-open .workspace{flex-direction:column}.simulation-open .garden-main{flex:1;min-height:180px}.simulation-open .scene-bottom{display:none}.simulation-open .scene-heading{top:12px;left:14px}.simulation-open .scene-heading h1{font-size:22px}.simulation-open .scene-heading p{font-size:10px;max-width:220px}.simulation-open .scene-toolbar{top:12px;right:12px;gap:2px}.simulation-open .scene-toolbar small,.simulation-open .toolbar-rule{display:none}.sim-person-label{min-height:38px}}
+@media(max-width:600px){.masthead nav button{min-width:0;flex:1;font-size:11px;gap:4px}.simulation-open.app-shell{min-height:0}.simulation-open .scene-heading>button{display:none}.simulation-open .scene-heading h1{font-size:19px}}
+
+.context-error button{min-height:44px;padding:10px 20px;border-radius:3px;background:var(--accent);color:var(--text)}
+@media(max-width:900px){.sim-person-label{--sim-label-y:-50%}}
+@media(max-width:600px){.simulation-open .workspace{margin-bottom:calc(52px + env(safe-area-inset-bottom))}}
+.simulation-open .garden-main{container:simulation-scene / size}
+.simulation-open .scene-heading,.simulation-open .scene-toolbar,.simulation-open .scene-bottom,.simulation-open .court-framing{display:none}
+.simulation-open .garden-main{flex:1}
+@media(max-width:900px){
+ .simulation-immersive .garden-main{min-height:0}.simulation-immersive .sim-stage-roster{top:61px}.simulation-immersive .sim-stage-person>button{min-height:44px}
+}
+.sim-person-label{display:flex;align-items:center;gap:5px;border-radius:4px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--border);padding:5px 9px;box-shadow:0 3px 14px #182B3330}
+.sim-person-label>i{display:block;width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sim-person-label>small:empty{display:none}
+.sim-person-label>small{margin:0!important;padding-left:4px}
+.sim-character-retry{padding:9px 12px;min-height:44px;width:155px;font-size:11px;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:4px}
+.story-nav {display:flex;align-items:center;gap:7px;min-height:44px;color:var(--text)}
+@media (max-width:1200px) {.story-nav {min-width:44px;justify-content:center;padding:0;color:var(--text)}.story-nav span {display:none}}
+.dream-entry {display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:var(--text)}
+
+.story-loading{color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:18px 24px;text-align:center;box-shadow:var(--shadow)}
+.story-loading::backdrop{background:#0c20238c}
+.story-loading p{margin:0 0 10px}
+.story-loading button{min-width:70px;min-height:44px;color:var(--text);border:1px solid var(--border);border-radius:4px}
+.story-loading button+button{margin-left:12px}

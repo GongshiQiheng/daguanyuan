@@ -2,7 +2,7 @@ import type {ReplayRequest} from './navigation';
 import {Fragment, useMemo} from 'react';
 import {shotFragment} from './address';
 import type {RepertoryScene} from './data';
-import {isSaved, type StageScene} from './saved';
+import {isSaved, type StageScene} from './sceneSource';
 
 export type PlayLine=(scene:RepertoryScene,index:number)=>void;
 type Span={scene:RepertoryScene;index:number;start:number;end:number};

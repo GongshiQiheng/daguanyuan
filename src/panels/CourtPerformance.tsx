@@ -70,9 +70,9 @@ export function useCourtPlayback(session:SiteSession,first:Performance,run?:Cour
   // Scrubbing invalidates a single frame. No second render context is mounted.
   useLayoutEffect(()=>{
     if(useCourt.getState().session===session)useCourt.setState({cast:{
-      shot,score,phase:stage,still,playing,paint:seconds,revision,report,fail:error,seek:seekFrame
+      shot,score,phase:stage,still,playing,onStage:loaded,paint:seconds,revision,report,fail:error,seek:seekFrame
     }});
-  },[shot,score,session,stage,still,playing,seconds,revision,report,error,seekFrame]);
+  },[shot,score,session,stage,still,playing,loaded,seconds,revision,report,error,seekFrame]);
   const retry=()=>{fail(null);revise(r=>r+1)};
   return {clock,shot,score,graphics,stage,revision,loaded,failed,retry,still,freeze};
 }

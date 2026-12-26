@@ -19,7 +19,9 @@ import {captureMoment} from '../dreams/moments';
 import {PlaybackTimeline} from './playback';
 import {commandDuration, prepareRoute} from './presentation';
 
-import {EDITION_KEY, editionStorageKey, readLocalJournal, SaveError, storageFailure, writeLocalJournal} from './journalStorage';
+import {registerSimulation} from './entry';
+import {savedEdition} from './selectedEdition';
+import {editionStorageKey, readLocalJournal, SaveError, storageFailure, writeLocalJournal} from './journalStorage';
 import {needsSaveCodec, prepareSaveCodec} from './journalEncoding';
 export {EDITION_KEY, STORAGE_KEY, editionStorageKey} from './journalStorage';
 export interface ComicCue {nodeId: string; serial: number; kind: 'story' | 'if'; text?: string}
@@ -39,7 +41,7 @@ interface SimulationState {
   conversationDrafts: Partial<Record<AgentId, {message: string; tone: ConversationTurn['tone']}>>;
   inspectionTarget: AgentId | null; inspectionRevision: number;
   provider: 'mock' | 'remote'; remoteLabel: string; accessToken: string; error: string; storageNotice: string; backgroundNotice: string;
-  initialize: (data: CanonData) => void; toggle: () => void; next: () => Promise<void>; advanceParticipation: () => Promise<void>;
+  initialize: (data: CanonData) => Promise<void>; toggle: () => void; next: () => Promise<void>; advanceParticipation: () => Promise<void>;
   createIf: (prompt: string) => Promise<void>; switchBranch: (id: 'main' | 'if') => void;
   restore: (index: number) => void; pause: () => void; cancel: () => void;
   focus: (id: AgentId | null) => void;
@@ -161,8 +163,7 @@ export const useSimulation = create<SimulationState>((set, get) => ({
   },
   initialize: async data => {
     if (get().journal) return;
-    let editionId: EditionId = 'original80';
-    try { editionId = editionIdSchema.safeParse(localStorage.getItem(EDITION_KEY)).data ?? 'original80'; } catch { /* In-memory mode. */ }
+    const editionId = savedEdition();
     if (needsSaveCodec(editionStorageKey(editionId))) {
       try { await prepareSaveCodec(); } catch { /* readLocalJournal safeguards the unavailable original. */ }
       if (get().journal) return;
@@ -383,6 +384,7 @@ export const useSimulation = create<SimulationState>((set, get) => ({
     commit(journal); set({automatic: false, error: ''});
   },
 }));
+registerSimulation(useSimulation);
 
 export function displayedWorld() {
   const state = useSimulation.getState();

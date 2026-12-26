@@ -19,7 +19,7 @@ function FlowerBeds({manifest,kinds}:{manifest:Manifest;kinds:string[]}){
  const {invalidate,gl}=useThree();
  const loaded=useGLTF(gardenFlowers.summer.map(name=>import.meta.env.BASE_URL+`models/vegetation/${name}.glb`));
  const dummy=useMemo(()=>new THREE.Object3D(),[]),projected=useMemo(()=>new THREE.Vector3(),[]),last=useRef(new THREE.Matrix4());
- const meshes=useMemo(()=>loaded.flatMap((model,index)=>{
+ const meshes=useMemo(()=>manifest.sunwenPlanting?.length?loaded.flatMap((model,index)=>{
   model.scene.updateMatrixWorld(true);const result:THREE.InstancedMesh[]=[];
   model.scene.traverse(object=>{
    if(!(object instanceof THREE.Mesh))return;
@@ -43,7 +43,7 @@ function FlowerBeds({manifest,kinds}:{manifest:Manifest;kinds:string[]}){
     add(petals,close,true);
    }
   });return result;
- }),[loaded,manifest]);
+ }):[],[loaded,manifest]);
  useEffect(()=>{last.current.elements.fill(0);gl.shadowMap.needsUpdate=true;invalidate()},[meshes,selected,quality,manifest,invalidate,kinds,gl]);
  useEffect(()=>()=>{for(const mesh of meshes){mesh.geometry.dispose();for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material])m.dispose();mesh.dispose()}},[meshes]);
  useFrame(({camera})=>{

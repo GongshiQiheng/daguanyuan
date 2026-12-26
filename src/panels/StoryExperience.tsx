@@ -30,9 +30,7 @@ export function EditionPicker({compact = false}: {compact?: boolean}) {
     {!compact && <p>{edition.boundary}</p>}
   </div>;
 }
-export function StoryButton() {
-  return <button className="story-nav" aria-label="剧情画卷" onClick={() => useSimulation.setState({libraryOpen:true,libraryFocus:undefined,automatic:false})}><Clapperboard size={16}/><span>剧情画卷</span></button>;
-}
+export {StoryButton} from './StoryHost';
 export function StoryEntry() {
   const s = useSimulation(), data = useGarden(g => g.data);
   const node = data?.editionCatalog?.nodes.find(n => n.id === (s.journal && currentWorld(s.journal).storyNodeId));
@@ -112,11 +110,6 @@ export function MotionComic({cue, node, painting}: {cue: ComicCue; node: StoryNo
 export default function StoryExperience() {
   const s = useSimulation(), garden = useGarden();
   const node = s.comicCue && storyNodes(garden.data?.editionCatalog, s.editionId, garden.spoilerLimit).find(n => n.id === s.comicCue!.nodeId);
-  useEffect(() => {
-    if (!garden.selectedEventId || s.open || !s.comicAutomatic) return;
-    const target = storyNodes(garden.data?.editionCatalog, s.editionId, garden.spoilerLimit).find(n => n.eventId === garden.selectedEventId);
-    if (target) useSimulation.getState().openComic(target.id);
-  }, [garden.selectedEventId]);
   if (!garden.data) return null;
   return createPortal(<>{s.libraryOpen && <StoryLibrary/>}{s.comicCue && node && <MotionComic key={`${s.comicCue.serial}:${s.comicCue.nodeId}`} cue={s.comicCue} node={node}/>}</>, document.body);
 }

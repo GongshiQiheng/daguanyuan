@@ -12,7 +12,9 @@ export default function GroundCover({manifest,onReady}:{manifest:Manifest;onRead
  const previousEye=useRef(new THREE.Vector3(Infinity,Infinity,Infinity));
  const dummy=useMemo(()=>new THREE.Object3D(),[]);
  const meshes=useMemo(()=>{
-  const result:THREE.InstancedMesh[]=[];gltf.scene.updateMatrixWorld(true);
+  const result:THREE.InstancedMesh[]=[];
+  if(!manifest.groundCover?.length)return result;
+  gltf.scene.updateMatrixWorld(true);
   gltf.scene.traverse(o=>{
    if(!(o instanceof THREE.Mesh))return;
    const geometry=o.geometry.clone().applyMatrix4(o.matrixWorld);

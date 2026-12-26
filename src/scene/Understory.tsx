@@ -23,7 +23,7 @@ export default function Understory({manifest}:{manifest:Manifest}){
   });return result;
  }),[sources,quality]);
  useEffect(()=>{last.current.set(Infinity,Infinity,Infinity);return()=>{for(const m of meshes){m.geometry.dispose();(m.material as THREE.Material).dispose();m.dispose()}}},[meshes]);
- useEffect(()=>{last.current.set(Infinity,Infinity,Infinity)},[selected]);
+ useEffect(()=>{last.current.set(Infinity,Infinity,Infinity)},[selected,manifest]);
  useFrame(({camera})=>{
   if(last.current.distanceToSquared(camera.position)<1&&lastDirection.current.angleTo(camera.quaternion)<.02)return;
   last.current.copy(camera.position);lastDirection.current.copy(camera.quaternion);const far=quality==='high'?46:29,budget=selected?(quality==='high'?512:320):(quality==='high'?64:28);

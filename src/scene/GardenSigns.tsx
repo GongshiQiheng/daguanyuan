@@ -2,7 +2,7 @@ import {useLayoutEffect,useMemo,useRef,useSyncExternalStore} from 'react';
 import {useFrame,useThree} from '@react-three/fiber';
 import {Matrix4,Vector3} from 'three';
 import {relatedPlaces,useGarden} from '../state/store';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import {useCourt} from '../repertory/court';
 import type {Manifest} from '../data/types';
 

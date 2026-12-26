@@ -11,11 +11,11 @@ const text='; charset=utf-8';
 const types={
   '.txt':'text/plain'+text,'.zip':'application/zip','.html':'text/html'+text,
   '.js':'text/javascript'+text,'.css':'text/css'+text,'.json':'application/json'+text,
-  '.glb':'model/gltf-binary','.wasm':'application/wasm','.png':'image/png',
+  '.bin':'application/octet-stream','.glb':'model/gltf-binary','.wasm':'application/wasm','.png':'image/png',
   '.jpg':'image/jpeg','.webp':'image/webp','.hdr':'application/octet-stream','.svg':'image/svg+xml',
   '.woff2':'font/woff2','.ogg':'audio/ogg','.mp3':'audio/mpeg','.avif':'image/avif',
 };
-const compressible=new Set(['.html','.js','.css','.json','.txt','.wasm','.glb']);
+const compressible=new Set(['.html','.js','.css','.json','.txt','.wasm','.glb','.bin']);
 const shared=/^textures\/(?:shared|characters-shared)\/[a-f0-9]{64}\.(?:jpg|png|webp)$/;
 const policy="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'";
 const MiB=1024*1024;
@@ -85,7 +85,7 @@ async function snapshot(root) {
     // tab. Never expose the staging directory itself, or an older HTML.
     if(path[0]!=='.previous')continue;
     const stored=path.slice(1).join('/');
-    if(/^assets\/[\w.-]+-[\w-]{8,}\.(?:js|css|json|svg|woff2|webp|png|jpg|wasm)(?:\.br|\.gz)?$/.test(stored)){
+    if(/^assets\/[\w.-]+-[\w-]{8,}\.(?:js|css|json|svg|woff2|webp|png|jpg|wasm|bin)(?:\.br|\.gz)?$/.test(stored)){
       prior.add(stored);
     }
     const version=stored.match(/^([a-f0-9]{64})\/(asset-index|data\/repertory)\.json(\.br|\.gz)?$/);
@@ -105,12 +105,18 @@ export async function createSite(root) {
     return metadata.get(path);
   };
   const json=async(path,fallback)=>files.has(path)?JSON.parse(await readFile(join(root,path),'utf8')):fallback;
-  const [aliases,index,scene,homeHash]=await Promise.all([
+  const [aliases,index,scene,homePage]=await Promise.all([
     json('asset-aliases.json',{}),json('asset-index.json',{entries:{}}),json('scene-manifest.json',{}),
     // An equal-length change to a script URL must invalidate the page even
     // when two releases were copied with the same modification time.
-    files.has('index.html')&&readFile(join(root,'index.html')).then(body=>createHash('sha256').update(body).digest('hex')),
+    files.has('index.html')&&readFile(join(root,'index.html')),
   ]);
+  const homeHash=homePage&&createHash('sha256').update(homePage).digest('hex');
+  // Hash only the trusted, read-only build artifact, once at startup. Never
+  // grant unsafe-inline or derive a script policy from a request parameter.
+  const start=homePage&&homePage.toString('utf8').match(/<script id="garden-request">([^<]+)<\/script>/)?.[1];
+  const homePolicy=start?policy.replace("script-src 'self'","script-src 'self' 'sha256-"+
+    createHash('sha256').update(start).digest('base64')+"'"):policy;
   const health=JSON.stringify({status:'ok',application:'daguanyuan-rumeng',revision:scene.assetRevision??'2',
     featureRevision:'honglou-silk-20260917-v6',simulationRevision:'personal-reasoning-20260924-v2'});
   const allowed=req=>req.method==='GET'||req.method==='HEAD';
@@ -140,7 +146,7 @@ export async function createSite(root) {
     const bundle=retained?prior:files;
     const ext=extname(resource),br=bundle.has(variant+'.br'),gz=bundle.has(variant+'.gz');
     const raw=bundle.has(variant);
-    if(!raw&&(!br||!['.glb','.js','.wasm'].includes(ext))){
+    if(!raw&&(!br||!['.glb','.js','.wasm','.bin'].includes(ext))){
       res.writeHead(404,{'Content-Type':'text/plain'+text});return res.end('未找到此资源');
     }
     const encoding=representation(req.headers['accept-encoding'],[
@@ -164,7 +170,7 @@ export async function createSite(root) {
     const headers={
       'Content-Type':types[ext]??'application/octet-stream',ETag:etag,Vary:'Accept-Encoding',
       'Cache-Control':cacheControl,
-      'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':policy,
+      'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':resource==='index.html'?homePolicy:policy,
     };
     if(encoding!=='identity')headers['Content-Encoding']=encoding;
     if(req.headers['if-none-match']?.split(',').some(v=>v.trim().replace(/^W\//,'')===etag||v.trim()==='*')){

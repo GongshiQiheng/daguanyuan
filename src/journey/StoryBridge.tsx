@@ -2,32 +2,30 @@ import {useEffect,useMemo,useState} from 'react';
 import {BookOpenText,ChevronRight,GitBranch,ScanLine,ScrollText} from 'lucide-react';
 import {storyNodes,type StoryNode} from '../data/editions';
 import {useGarden} from '../state/store';
-import {useSimulation} from '../simulation/store';
+import {requestStory,useSimulation} from '../simulation/entry';
 import {revisit} from '../repertory/navigation';
 import {stageUnavailable} from '../repertory/RenderGuard';
 import {fetchRepertory} from '../repertory/catalogue';
-import {variationFor} from '../repertory/Variations';
-import type {Repertory,Variation} from '../repertory/data';
+import {alternativeLinks,type AlternativeLink} from '../repertory/alternatives';
 import {actFor,firstAt,titleAt,visible,type Station} from './volumes';
 import {startStep,useVisit} from './visit';
 import {findOnFoot,readableSights} from './sights';
 
-// The theatre and garden already share one abortable request for the public
-// catalogue. Prompts never import or publish the other editions' texts.
+declare const __GARDEN_VARIATIONS__:AlternativeLink[];
+const links=typeof __GARDEN_VARIATIONS__==='undefined'?undefined:__GARDEN_VARIATIONS__;
+// Production gets a small verified index. Development can still use the
+// shared catalogue. The stage always checks the actual scene and anchor.
 export function useAlternatives(){
-  const [book,keep]=useState<Repertory>(),limit=useGarden(s=>s.spoilerLimit);
+  const [available,keep]=useState<AlternativeLink[]>(links??[]),limit=useGarden(s=>s.spoilerLimit);
   useEffect(()=>{
+    if(links)return;
     const subscribe=new AbortController();
-    fetchRepertory(subscribe.signal).then(b=>{if(!subscribe.signal.aborted)keep(b);}).catch(()=>{});
+    fetchRepertory(subscribe.signal).then(b=>{if(!subscribe.signal.aborted)keep(alternativeLinks(b));}).catch(()=>{});
     return ()=>subscribe.abort();
   },[]);
-  return useMemo(()=>book?.scenes.flatMap(scene=>{
-    if(limit!==null&&scene.chapter>limit)return [];
-    const fork=variationFor(book,scene);
-    return fork?[fork]:[];
-  })??[],[book,limit]);
+  return useMemo(()=>available.filter(f=>limit===null||f.chapter<=limit),[available,limit]);
 }
-export function showChoice(fork:Variation,reply=false){
+export function showChoice(fork:Pick<AlternativeLink,'sceneId'|'after'>,reply=false){
   useSimulation.setState({automatic:false});
   revisit({shot:{sceneId:fork.sceneId,beatId:fork.after},choices:true,reply});
 }
@@ -37,10 +35,13 @@ export function useReachableStories(){
   return storyNodes(data?.editionCatalog,id,limit);
 }
 export function showPreview(id:string){
-  const {data,spoilerLimit}=useGarden.getState();
-  const s=useSimulation.getState();
-  if(s.phase!=='ready'||!storyNodes(data?.editionCatalog,s.editionId,spoilerLimit).some(n=>n.id===id))return;
-  useSimulation.setState({libraryOpen:true,libraryFocus:id,automatic:false});
+  function available(){
+    const {data,spoilerLimit}=useGarden.getState(),s=useSimulation.getState();
+    return s.phase==='ready'&&storyNodes(data?.editionCatalog,s.editionId,spoilerLimit).some(n=>n.id===id);
+  }
+  if(available())requestStory(m=>{
+    if(available())m.useSimulation.setState({libraryOpen:true,libraryFocus:id,automatic:false});
+  });
 }
 // After chapter 80 the same chapter number can describe unrelated events.
 export const matchesStory=(node:StoryNode,sceneId:string,chapter:number)=>
@@ -74,10 +75,10 @@ export function StoryDoors({sceneId,chapter,pause}:{sceneId:string;chapter:numbe
 export function VolumeChoices({steps}:{steps:Station[]}){
   const possible=useAlternatives(),stories=useReachableStories();
   const limit=useGarden(s=>s.spoilerLimit);
-  const serial=(fork:Variation)=>fork.sceneId==='original80.026.closed-door'&&(limit===null||limit>=34)&&!stageUnavailable();
+  const serial=(fork:AlternativeLink)=>fork.sceneId==='original80.026.closed-door'&&(limit===null||limit>=34)&&!stageUnavailable();
   const ready=useSimulation(s=>s.phase==='ready');
   const {guessFirst,ledger}=useVisit();
-  const title=(fork:Variation)=>{
+  const title=(fork:AlternativeLink)=>{
     const step=actFor(fork.sceneId);
     return guessFirst&&step&&!ledger.solved.includes(fork.sceneId)?
       '第'+firstAt(step).chapter+'回 · '+titleAt(step,false):fork.question;

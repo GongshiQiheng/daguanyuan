@@ -1,26 +1,14 @@
 import {useState} from 'react';
 import {ArrowUpRight} from 'lucide-react';
 import {useGarden} from '../state/store';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import {playAtSite} from '../journey/visit';
 import {fictionCue} from './fictionCue';
 import {useReplay} from './navigation';
 import {stageUnavailable} from './RenderGuard';
 import {ArrowLeft,GitFork,Play} from 'lucide-react';
-import type {Repertory,Variation,VariationTake} from './data';
-import {isSaved,type StageScene} from './saved';
-
-export function variationFor(book:Pick<Repertory,'fiction'>,scene:StageScene){
-  const source=book.fiction;
-  if(isSaved(scene)||scene.editionId!=='original80'||source?.kind!=='fiction'||
-    source.reviewStatus!=='staging_checked'||source.version!==1)return;
-  const v=source.variations.find(x=>x.sceneId===scene.id&&x.chapterSha256===scene.chapterSha256);
-  if(!v)return;
-  const i=scene.beats.findIndex(b=>b.id===v.after);
-  const mark=scene.beats[i]?.highlight;
-  if(!mark||mark.paragraphId!==v.anchor.paragraphId||mark.start!==v.anchor.start||mark.end!==v.anchor.end||!scene.beats[i+1])return;
-  return v;
-}
+import type {Variation,VariationTake} from './data';
+export {variationFor} from './alternatives';
 
 export function matchesVariation(fork:Variation|undefined,query:string){
   const word=query.trim();

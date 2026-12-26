@@ -16,6 +16,7 @@ let available:boolean|undefined;
 export const stageUnavailable=()=>available===false;
 export function supportsStage(){
   if(available!==undefined)return available;
+  if(typeof window!=='undefined'&&window.gardenArrival?.canvas)return available=true;
   try{
     const ctx=document.createElement('canvas').getContext('webgl2');
     ctx?.getExtension('WEBGL_lose_context')?.loseContext();

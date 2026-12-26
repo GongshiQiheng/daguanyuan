@@ -24,25 +24,42 @@ export function finishModel(core:string){
 const priorities=new Set<string>();
 const courtyardJobs=new Map<string,AbortController>();
 const warmingCourts=new Map<string,AbortController>();
+const leavingCourts=new Map<string,ReturnType<typeof setTimeout>>();
 let clearInterruptedModel:(path:string)=>void=()=>{};
 /** The lazy scene registers the GLTF cache invalidator without importing Three in the boot bundle. */
 export function onModelInterrupted(clear:(path:string)=>void){clearInterruptedModel=clear;}
 export function prioritizeAsset(...paths:string[]){
  const old=[...priorities];
  priorities.clear();
- for(const path of paths)priorities.add(path.split('?')[0].replace(/^\.\//,''));
+ for(const url of paths){
+  const path=url.split('?')[0].replace(/^\.\//,'');
+  priorities.add(path);
+  clearTimeout(leavingCourts.get(path));
+  leavingCourts.delete(path);
+ }
  for(const path of old){
   if(priorities.has(path))continue;
-  // The building bytes may have arrived before its optional image packs.
-  // Release only our speculative reader, never an active material parser.
-  warmingCourts.get(path)?.abort();
-  warmingCourts.delete(path);
-  const controller=courtyardJobs.get(path);
-  if(!controller)continue;
-  courtyardJobs.delete(path);
-  controller.abort(new DOMException('已切换院落','AbortError'));
-  clearInterruptedModel(path);
+  const controller=courtyardJobs.get(path),warm=warmingCourts.get(path);
+  if(!controller&&!warm)continue;
+  // Three keeps callbacks by URL until its fetch rejection is processed.
+  // A→B→A in one React turn must rejoin A, not inherit that rejection.
+  // Park unstarted jobs immediately and cancel only the generation we left.
+  leavingCourts.set(path,setTimeout(()=>{
+   leavingCourts.delete(path);
+   if(warm&&warmingCourts.get(path)===warm){
+    // An actual material parser may still be reading this same pack.
+    warm.abort();
+    warmingCourts.delete(path);
+   }
+   if(controller&&courtyardJobs.get(path)===controller){
+    courtyardJobs.delete(path);
+    controller.abort(new DOMException('已切换院落','AbortError'));
+    clearInterruptedModel(path);
+   }
+   deliveryQueue?.refreshCourts();
+  },0));
  }
+ deliveryQueue?.refreshCourts();
 }
 export function versionAsset(url:string){
  if(typeof location==='undefined')return url;
@@ -54,9 +71,11 @@ export function versionAsset(url:string){
 }
 type Job={path:string;run:()=>Promise<Response>;resolve:(r:Response)=>void;reject:(e:unknown)=>void;signal?:AbortSignal;order:number;shared:boolean;leaving?:boolean;preview?:boolean};
 const stageModel=/^models\/(?:characters-stream|playhouses)\/[\w-]+\.glb$/;
+const finishLayer=/^models\/places(?:-low)?\/fast\/[\w-]+-finish\.glb$/;
+const courtDetail=(path:string)=>path.startsWith('models/sunwen-fast/')||finishLayer.test(path);
 // Supplemental models mount together the moment the first shell is ready.
 // Keep a slot for the next click, even if the visitor is still on a slow link.
-const scenery=/^(?:textures\/forest_grove\.hdr|models\/(?:overview-fast-accents|urban-context|sunwen-(?:landscape|architecture)-fast|vegetation\/[\w-]+)\.glb)$/;
+const scenery=/^(?:assets\/garden-beds-[\w-]+\.json|textures\/forest_grove\.hdr|models\/(?:overview-fast-accents|urban-context|sunwen-(?:landscape|architecture)-fast|vegetation\/[\w-]+)\.glb)$/;
 const bootstrap=/^(?:models\/overview(?:-shell)?-fast\.glb|draco\/|data\/|scene-manifest\.json$)/;
 type GardenDemand={covered?:boolean;walking?:string;performing?:boolean;conserve?:boolean};
 const trailLayers=new Set(['models/overview-fast-accents.glb','models/sunwen-architecture-fast.glb','models/sunwen-landscape-fast.glb']);
@@ -77,6 +96,7 @@ export class DownloadQueue{
   this.demand=next;
   this.pump();
  }
+ refreshCourts(){this.pump();}
  reserveModel(path:string,prefetch=false){
   if(!stageModel.test(path))return;
   this.stageUsers.set(path,(this.stageUsers.get(path)??0)+1);
@@ -126,11 +146,15 @@ export class DownloadQueue{
     reject:error=>{cleanup();reject(error);},
    };
    signal?.addEventListener('abort',cancel,{once:true});
-   this.jobs.push(job);this.pump();
+   this.jobs.push(job);
+   // React may request the bamboo or roof before mounting the cast in
+   // the same commit. Give its foreground requests the first choice.
+   if(courtDetail(path)&&!this.trail(path))queueMicrotask(()=>this.pump());
+   else this.pump();
    // Serve a verified disk hit even when every network slot is busy. If this
    // job has since started, run() owns the same lookup and response stream.
    if(cached&&this.jobs.includes(job))void cached.then(hit=>{
-    if(!hit||job.leaving||this.background(path))return;
+    if(!hit||job.leaving||(shared&&leavingCourts.has(path))||this.deferLookup(path))return;
     const i=this.jobs.indexOf(job);
     if(i<0)return;
     this.jobs.splice(i,1);
@@ -146,19 +170,26 @@ export class DownloadQueue{
  private trail(path:string){
   const {walking}=this.demand;
   return !!walking&&(trailLayers.has(path)||path==='models/sunwen-fast/'+walking+'.glb'||
+    (finishLayer.test(path)&&path.endsWith('/'+walking+'-finish.glb'))||
     (walking==='daguanyuan_gate'&&path==='models/urban-context.glb'));
  }
  private paused(path:string){
-  return !!this.demand.covered&&(scenery.test(path)||path.startsWith('models/sunwen-fast/'));
+  return !!this.demand.covered&&(scenery.test(path)||courtDetail(path));
  }
  background(path:string){
-  return this.preview(path)||this.paused(path)||(scenery.test(path)&&!this.trail(path));
+  return this.preview(path)||this.paused(path)||((scenery.test(path)||courtDetail(path))&&!this.trail(path));
+ }
+ deferLookup(path:string){
+  // Returning to a courtyard can reuse its verified finish or sector
+  // immediately even when an unrelated network transfer is slow.
+  return this.background(path)&&(!courtDetail(path)||!!this.demand.covered||!!this.demand.performing);
  }
  private rank(path:string){
   if(bootstrap.test(path))return 0;
   if(this.preview(path))return 7;
-  if(this.stageUsers.has(path)||priorities.has(path)&&!path.startsWith('models/sunwen-fast/'))return 1;
+  if(this.stageUsers.has(path)||priorities.has(path)&&!courtDetail(path))return 1;
   if(path.startsWith('textures/characters-shared/')||path.startsWith('models/characters-stream/')&&path.endsWith('-low.glb'))return 2;
+  if(finishLayer.test(path))return this.trail(path)?1:4;
   if(this.trail(path))return 3;
   if(scenery.test(path))return path==='models/overview-fast-accents.glb'?5:6;
   if(path.startsWith('textures/')||path.startsWith('assets/court-'))return 3;
@@ -187,10 +218,11 @@ export class DownloadQueue{
    const room=this.limit===1||this.active<this.limit-1;
    // A speculative transfer still occupies bandwidth after a cut changes.
    // Remember how it started, even after its last reservation is gone.
-   const pendingPreview=[...this.running].some(j=>j.preview);
-   const busy=(this.demand.conserve||this.demand.performing)&&(pendingPreview||[...this.running].some(j=>this.background(j.path)));
-   const i=this.jobs.findIndex(({path,leaving})=>{
-    if((extra&&path!==extra)||(leaving&&!this.stageUsers.has(path))||this.paused(path))return false;
+   const running=[...this.running],pendingPreview=running.some(j=>j.preview);
+   const castLoading=running.some(j=>!j.preview&&(stageModel.test(j.path)||j.path.startsWith('textures/characters-shared/')));
+   const busy=castLoading||(this.demand.conserve||this.demand.performing)&&(pendingPreview||running.some(j=>this.background(j.path)));
+   const i=this.jobs.findIndex(({path,leaving,shared})=>{
+    if((extra&&path!==extra)||(leaving&&!this.stageUsers.has(path))||(shared&&leavingCourts.has(path))||this.paused(path))return false;
     if(!this.background(path))return true;
     if(!room||busy)return false;
     return !pendingPreview||!this.preview(path);
@@ -363,6 +395,15 @@ async function readBody(response:Response,bytes:number,signal:AbortSignal,progre
   reader.releaseLock();
  }
 }
+/** Reject stale CDN bodies or HTML fallbacks before they reach a decoder. */
+export async function verifyAssetBytes(body:ArrayBuffer,entry:Entry){
+ if(body.byteLength!==entry.bytes)throw Error('Asset version/length mismatch');
+ if(globalThis.crypto?.subtle){
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',body));
+  const hash=[...digest].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hash!==entry.sha256)throw Error('Asset integrity mismatch');
+ }
+}
 export async function readAsset(request:Request,entry:Entry,fetcher:typeof fetch,cache:PublicAssetCache,timeoutMs=90000,lookup?:Promise<Response|null>,attempts=3):Promise<Response>{
  const mark=(phase:string)=>{if(import.meta.env.MODE==='test'&&typeof window!=='undefined'){const w=window as any;w.__gardenFetchPhases??={};w.__gardenFetchPhases[new URL(request.url).pathname]={phase,at:performance.now()};}};
  mark('cache');
@@ -385,9 +426,7 @@ export async function readAsset(request:Request,entry:Entry,fetcher:typeof fetch
    }
    mark('body');const body=await readBody(response,entry.bytes,controller.signal,progress);
    clearTimeout(deadline);throwIfAborted(controller.signal);mark('hash');
-   // Detect stale CDN bodies or HTML fallbacks before they poison the decoder/cache.
-   if(body.byteLength!==entry.bytes)throw Error('Asset version/length mismatch');
-   if(globalThis.crypto?.subtle){const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',body))].map(b=>b.toString(16).padStart(2,'0')).join('');if(hash!==entry.sha256)throw Error('Asset integrity mismatch');}
+   await verifyAssetBytes(body,entry);
    throwIfAborted(controller.signal);
    const headers=new Headers(response.headers);headers.delete('Content-Encoding');headers.set('Content-Length',String(body.byteLength));
    // Both streams reference the same immutable bytes. Cloning a streamed
@@ -420,6 +459,10 @@ type CourtDelivery={
  warm:(path:string,cache:PublicAssetCache,signal:AbortSignal)=>Promise<void>|void;
 };
 let courtDelivery:CourtDelivery|undefined;
+type ZoneDelivery=(path:string,request:Request,raw:typeof fetch,cache:PublicAssetCache,lookup?:Promise<Response|null>)=>Promise<Response>|undefined;
+let zoneDelivery:ZoneDelivery|undefined;
+/** Only the lazy garden imports the zone index and decoder entry point. */
+export function installZoneDelivery(read:ZoneDelivery){zoneDelivery=read;}
 /** The lazy garden chunk supplies only the checked public texture groups. */
 export function installCourtDelivery(packs:Array<Entry&{path:string}>,handler:CourtDelivery){
  for(const pack of packs)entries[pack.path]=pack;
@@ -497,12 +540,18 @@ export function installAssetDelivery(){
   if(canonBundle&&path===canonBundle.path)return readAsset(request,canonBundle,raw,cache);
   // Limit background cache reads too. A burst of cache hits can otherwise
   // dispatch every queued GLB to a parser in the same animation frame.
-  const lookup=queue.background(path)?undefined:cache.get(request.url);
+  const lookup=queue.deferLookup(path)?undefined:cache.get(request.url);
   return queue.enqueue(path,()=>{
    // Packs are optional. On failure, immediately fall back to the original
    // JPGs with the usual idle deadline and retry policy.
    const pack=path.startsWith('assets/court-');
    const job=queue.background(path)?new Request(request,{priority:'low'}):request;
+   // Keep the original model URL as the sole queue job, cancellation key
+   // and FileLoader owner. Neither packet nor fallback enqueues a second job.
+   if(zoneDelivery&&path.startsWith('models/')){
+    const zone=zoneDelivery(path,job,raw,cache,lookup);
+    if(zone)return zone;
+   }
    const result=readAsset(job,entries[path],raw,cache,pack?8000:undefined,lookup,pack?1:3);
    if(lookup&&priorities.has(path)&&!connection?.saveData&&path.startsWith('models/places')){
     void lookup.then(hit=>{if(!hit)return warmCourt(path,cache,request.signal)});

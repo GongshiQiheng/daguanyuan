@@ -1,10 +1,10 @@
 import {ArrowUpRight, MapPin} from 'lucide-react';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import {useGarden} from '../state/store';
 import type {ReadingPath} from './readingPath';
 import {atSite,enterCourt,leaveCourt,liveShot,rememberPage,resumeCourt,useCourt} from './court';
 import {closeBook,headFor} from '../journey/visit';
-import {isSaved,type StageScene} from './saved';
+import {isSaved,type StageScene} from './sceneSource';
 import {locationNames} from './reading';
 import {stageUnavailable} from './RenderGuard';
 

@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {ChevronLeft,ChevronRight,KeyRound,Play,ScrollText} from 'lucide-react';
 import {showAccess} from '../panels/AccessGate';
 import {useGarden} from '../state/store';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import {actFor,firstAt} from './volumes';
 import {useVisit} from './visit';
 import {showChoice,showPreview,useAlternatives,useReachableStories} from './StoryBridge';

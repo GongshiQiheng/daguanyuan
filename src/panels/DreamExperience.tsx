@@ -1,7 +1,8 @@
 import {useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {ArrowRight, BookOpen, Download, Heart, ImagePlus, LoaderCircle, RefreshCw, X} from 'lucide-react';
-import {useDreams, downloadDream, hasDreamAlbum} from '../dreams/store';
+import {useDreams, downloadDream} from '../dreams/store';
+import {resumeAfterArrival} from '../dreams/identity';
 import {captureMoment} from '../dreams/moments';
 import type {ArtMoment, DreamEntry} from '../dreams/types';
 import {useGarden} from '../state/store';
@@ -105,11 +106,7 @@ export default function DreamExperience() {
     if(d.initialized)return;
     const load=()=>{void useDreams.getState().initialize()};
     if(requested){load();return;}
-    if(!hasDreamAlbum())return;
-    // Let the first visible frame through. The upper bound also works for
-    // the paper garden and for a direct chapter link without a 3D canvas.
-    const timer=window.setTimeout(load,garden.loaded?800:12000);
-    return ()=>window.clearTimeout(timer);
+    return resumeAfterArrival(garden.loaded,load);
   }, [requested,garden.loaded,d.initialized]);
   useEffect(() => {useDreams.setState({accessToken: s.accessToken});}, [s.accessToken]);
   const entry = d.entries.find(e => e.job.id === d.viewing && e.image && (garden.spoilerLimit === null || e.job.moment.chapter <= garden.spoilerLimit)), baseline = garden.data?.editionCatalog?.nodes[0];

@@ -5,9 +5,8 @@ import {BookOpen, KeyRound, LockKeyholeOpen, ScrollText, Clapperboard, Compass, 
 import gardenMark from '../assets/garden-mark.svg?no-inline';
 import {editionFor, fallbackEditions, type EditionId} from '../data/editions';
 import {useGarden, type Tab} from '../state/store';
-import {useSimulation} from '../simulation/store';
-import {StoryButton} from './StoryExperience';
-import {DreamButton} from './DreamExperience';
+import {useSimulation} from '../simulation/entry';
+import {StoryButton,DreamButton} from './StoryHost';
 import {GalleryButton} from './ReferenceExperience';
 import AccessGate from './AccessGate';
 import Disclosure from './Disclosure';

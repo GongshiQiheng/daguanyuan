@@ -2,7 +2,7 @@ import {create} from 'zustand';
 import book from '../../data/canon/garden-sights.json';
 import {leaveCourt,siteShots,useCourt} from '../repertory/court';
 import {useGarden} from '../state/store';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import {closeBook} from './visit';
 import {seekGarden} from './ramble';
 import type {ReadingLimit} from './volumes';

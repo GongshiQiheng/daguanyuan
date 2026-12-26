@@ -2,7 +2,6 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import sharp from 'sharp';
-import type {Plugin} from 'vite';
 import type {Delivery} from '../src/loading/firstDelivery';
 
 const targets=[
@@ -25,16 +24,4 @@ export async function bakeArrivalMaps(root:string){
     if(info.width!==width||info.height!==width*(path.includes('canopy')?8/5:1))throw Error('Unexpected aspect for '+path);
     return {path,source:source.sha256,sha256:digest(data),width,height:info.height,quality,bytes:data.length,url:'data:image/webp;base64,'+data.toString('base64')};
   }));
-}
-
-export function arrivalMaps(root:string):Plugin{
-  return {
-    name:'garden-entry-maps', apply:'build',
-    async config(){
-      const maps=await bakeArrivalMaps(root);
-      if(maps.reduce((sum,m)=>sum+m.bytes,0)>52000)throw Error('Opening map budget exceeded');
-      // Shipped inside the lazy 3D scene. The novel and map remain independent.
-      return {define:{__GARDEN_PREVIEW__:'true',__GARDEN_ARRIVAL_MAPS__:JSON.stringify(maps.map(m=>m.url))}};
-    },
-  };
 }

@@ -1,3 +1,5 @@
+import {currentBranch,currentWorld} from './worldState';
+export {currentBranch,currentWorld};
 import {decodeBrowserSave} from './journalEncoding';
 import {validSnapshotEnsemble} from './ensemble';
 import {sceneSource} from '../../server/continuation.mjs';
@@ -70,11 +72,6 @@ export function createJournal(data: CanonData, editionId: EditionId = 'original8
   const world = createWorld(data, editionId);
   world.storyChapter=80;
   return {editionId, version: 1, layoutRevision: layoutRevision(data), active: 'main', interventionSerial: 0, directiveSerial: 0, archives: [], if: null, main: {id: 'main', uid: 'main', forkTick: 0, intervention: null, prompt: '', cursor: 0, snapshots: [{worldState: world, actions: [], summary: '第80回结束。人物站位是三维展示锚点，不代表原文地点。', provider: '初始设定'}]}};
-}
-export function currentBranch(journal: Journal): Branch { return journal[journal.active]!; }
-export function currentWorld(journal: Journal): WorldState {
-  const branch = currentBranch(journal);
-  return branch.snapshots[branch.cursor].worldState;
 }
 export function forkPoint(world: WorldState) {
   return {forkSequence: world.continuation?.sequence ?? 0, forkChapter: world.storyNodeId ? world.storyChapter : world.continuation?.playbackChapter ?? 80};

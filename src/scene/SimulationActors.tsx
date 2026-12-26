@@ -181,11 +181,10 @@ export default function SimulationActors(){
     open:s.open,journal:!!s.journal,preview:s.preview,playback:s.playback,paused:s.paused,
     focusRevision:s.focusRevision,sceneRevision:s.sceneRevision,
   })));
-  const loaded=useGarden(s=>s.loaded),gardenMotion=useGarden(s=>s.motion),invalidate=useThree(s=>s.invalidate);
+  const gardenMotion=useGarden(s=>s.motion),invalidate=useThree(s=>s.invalidate);
   const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const motion=gardenMotion&&!reduced;
   useEffect(()=>{const mq=window.matchMedia('(prefers-reduced-motion: reduce)'),change=()=>setReduced(mq.matches);mq.addEventListener('change',change);return()=>mq.removeEventListener('change',change);},[]);
-  useEffect(()=>{useSimulation.setState({sceneReady:loaded});return()=>{useSimulation.setState({sceneReady:false});};},[loaded]);
   useEffect(()=>{invalidate();},[state.preview,state.playback,state.focusRevision,state.sceneRevision,state.paused,invalidate]);
   useEffect(()=>{
     if(hidden||!state.open||state.paused)return;

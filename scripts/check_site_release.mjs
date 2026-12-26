@@ -82,7 +82,7 @@ try {
     const old=relative.startsWith('.previous/');
     const logical=relative.replace(/^\.previous\//,'');
     if(!old&&!logical.startsWith('assets/')&&!['index.html','reading.html'].includes(logical))continue;
-    if(logical.endsWith('.gz')||logical.endsWith('.br')&&!/\.(js|wasm)\.br$/.test(logical))continue;
+    if(logical.endsWith('.gz')||logical.endsWith('.br')&&!/\.(js|wasm|bin)\.br$/.test(logical))continue;
     const path=logical.replace(/\.br$/,'');
     const raw=await readFile(file);
     const bytes=logical.endsWith('.br')?brotliDecompressSync(raw):raw;

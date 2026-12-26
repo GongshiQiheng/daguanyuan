@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import type {Manifest,Vec3} from '../data/types';
+import type {Vec3} from '../data/types';
+import type {OpeningManifest} from '../data/planting';
 import type {GardenSeason} from './seasonMaterials';
 
 type Kind='peach'|'crabapple'|'osmanthus'|'plum'|'seedpod';
@@ -10,9 +11,10 @@ const distance=(a:Vec3,b:Vec3)=>Math.hypot(a[0]-b[0],a[2]-b[2]);
  * Staged additions only. Use existing planted ground or aquatic anchors
  * (including their authored elevations), never a flat y=0 scattering grid.
  */
-export function seasonalPlants(manifest:Manifest,season:GardenSeason){
+export function seasonalPlants(manifest:OpeningManifest,season:GardenSeason):SeasonalPlant[]{
  const result:SeasonalPlant[]=[];
  if(season==='summer')return result;
+ if(manifest.plantingIndex)return manifest.plantingIndex.seasons[season];
  const beds=[...(manifest.understory??[]),...(manifest.sunwenPlanting??[]).filter(p=>p.kind!=='lotus')];
  for(const [i,place] of manifest.places.entries()){
   const [x,,z]=place.position;

@@ -1,4 +1,5 @@
 import {cachedAssetAvailable,primeGarden,savesData,versionAsset} from './assetDelivery';
+import {packets,primeOverview} from '../arrival/transfer';
 import {groundResources,firstCanopy} from '../scene/groundResources';
 
 declare const __GARDEN_PREVIEW__:boolean;
@@ -27,6 +28,12 @@ function primeGardenMaps(){
 // A verified copy from the previous version is as useful as both new pieces.
 // Resolve once so a cache eviction cannot change the layer during a visit.
 export function selectOverview(){
+ if(packets){
+  // Both passes use the exact shell geometry. Only the legacy route or a
+  // failed packet needs GLTF, Draco or a copy in the model download queue.
+  void primeOverview(packets);
+  return selection??=Promise.resolve(firstGarden);
+ }
  return selection??=cachedAssetAvailable(wholeGarden).then(hit=>{
   const model=hit?wholeGarden:firstGarden;
   primeGarden(model);

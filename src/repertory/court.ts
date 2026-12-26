@@ -31,7 +31,7 @@ export type SiteSession={
   volume?:string;
 };
 export type SiteCast={
-  shot:SiteShot;score:Performance;phase:RefObject<number>;still:boolean;playing:boolean;
+  shot:SiteShot;score:Performance;phase:RefObject<number>;still:boolean;playing:boolean;onStage?:boolean;
   revision:number;paint:number;seek:(ms:number,shot:SiteShot)=>void;report:(ready:boolean)=>void;fail:(cause?:'script')=>void;
 };
 

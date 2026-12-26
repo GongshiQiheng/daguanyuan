@@ -3,7 +3,7 @@ import {Volume2,VolumeX} from 'lucide-react';
 import {create} from 'zustand';
 import {useRamble} from './ramble';
 import {useGarden} from '../state/store';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import {useCourt} from '../repertory/court';
 import {useReplay} from '../repertory/navigation';
 import eaves from '../../assets/demo/audio/eaves.ogg?url';

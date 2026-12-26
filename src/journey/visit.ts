@@ -2,7 +2,7 @@ import {create} from 'zustand';
 import {beginWalk,useRamble} from './ramble';
 import {useGarden} from '../state/store';
 import {enterCourt,leaveCourt,siteShots,useCourt,type SiteShot} from '../repertory/court';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import {closeReplay,useReplay} from '../repertory/navigation';
 import {parseShot} from '../repertory/address';
 import {actFor,bookmark,decodeLedger,enterPage,firstAt,forScene,ledgerKey,mergeLedgers,openingVolume,visible,volumeOf,volumes,

@@ -100,6 +100,39 @@
       .first-map a{padding:0 3px;font-size:clamp(12px,2.1vw,14px)}
     }
     @media(prefers-reduced-motion:no-preference){.entry p[role=status]:after{animation:welcome-glow 2s ease-in-out infinite alternate}@keyframes welcome-glow{from{opacity:.44;transform:scaleX(.63)}to{opacity:1}}}
+    /* The same canvas moves under the viewer controls when they mount. */
+    #garden-arrival{position:absolute;inset:0;z-index:3;pointer-events:none}
+    .garden-guide{position:absolute;inset:0;isolation:isolate;overflow:hidden;pointer-events:auto}
+    .garden-guide canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+    .garden-guide canvas:active{cursor:grabbing}
+    .garden-guide button,.garden-guide>span{position:absolute;z-index:1;background:#122e30e8;color:#fff0d0;border:1px solid #d6ba8066;border-radius:3px;box-shadow:0 2px 8px #0c161645;white-space:nowrap;line-height:1.45;text-shadow:0 1px 2px #0006}
+    .garden-guide button{top:0;left:0;cursor:pointer;letter-spacing:.08em;font:15px/1.5 "Songti SC","STSong",serif;padding:5px 12px;min-height:32px}
+    .garden-guide button:focus-visible,.garden-guide button:hover{color:#ffe8ac;background:#723e28}
+    .garden-guide>span{bottom:30px;left:50%;transform:translateX(-50%);font:13px/1.5 "Songti SC",serif;padding:6px 14px;letter-spacing:.1em;pointer-events:none}
+    .entry:has(:target)>.garden-guide{display:none}
+    .entry:has(>.garden-guide):not(:has(:target)){display:block;overflow:hidden}
+    .entry:not(:has(:target))>.garden-guide{top:72px;z-index:1}
+    .entry:has(>.garden-guide):not(:has(:target))>div{position:relative;z-index:2;width:100%;box-sizing:border-box;height:72px;padding:0 clamp(12px,3vw,54px);display:flex;justify-content:space-between;align-items:center;gap:12px;background:#142f31}
+    .entry:has(>.garden-guide):not(:has(:target))>div>:is(small,p,.first-pages){display:none}
+    .entry:has(>.garden-guide):not(:has(:target)) h1{font-size:29px;letter-spacing:.09em;white-space:nowrap;padding:0}
+    .entry:has(>.garden-guide):not(:has(:target)) .paths{margin:0;flex-wrap:nowrap;white-space:nowrap}
+    #garden-arrival .garden-guide>span{top:21px;bottom:auto;font:12px/1.65 sans-serif}
+    .garden-main:has(.garden-guide[data-first-view]) :is(.arrival-sky,.scene-loading[role=status]:not(.replay-loading)){visibility:hidden}
+    .garden-main:has(.context-error,.fallback) #garden-arrival,.picture-mode #garden-arrival,.on-site #garden-arrival,.simulation-open #garden-arrival,.walking #garden-arrival{display:none}
+    @media(max-width:835px){
+      .entry:has(>.garden-guide):not(:has(:target))>div>nav:last-of-type{display:none}
+      .entry:has(>.garden-guide):not(:has(:target)) h1{font-size:clamp(20px,5vw,29px)}
+      .entry:has(>.garden-guide):not(:has(:target)) .paths{gap:6px}
+      .entry:has(>.garden-guide):not(:has(:target)) .paths a{min-width:0;width:auto;font-size:14px;padding:0 10px}
+      .garden-guide button{font-size:13px;padding:6px 9px}
+      #garden-arrival .garden-guide>span{top:12px;bottom:auto;letter-spacing:0;padding:5px 10px}
+    }
+    @media(max-width:570px){
+      .entry:has(>.garden-guide):not(:has(:target)) .paths svg{display:none}
+      .entry:has(>.garden-guide):not(:has(:target)) .paths a{font-size:13px;padding:0 8px}
+      #garden-arrival .garden-guide>span{top:63px;bottom:auto;font-size:11px}
+    }
+    @media(max-width:375px){.entry:has(>.garden-guide):not(:has(:target)) h1 span{display:none}}
   </style>
 </head>
 <body>

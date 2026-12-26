@@ -1,24 +1,16 @@
+import {noteDreamActivity,owner} from './identity';
+export {hasDreamAlbum} from './identity';
 import {create} from 'zustand';
 import {dreamJobSchema, type ArtMoment, type DreamConfig, type DreamEntry, type DreamJob} from './types';
 import {savedDreams, saveDream} from './vault';
 
-const preferenceKey = 'daguanyuan.dream-settings.v1', identityKey = 'daguanyuan.dream-owner.v1';
+const preferenceKey = 'daguanyuan.dream-settings.v1';
 let initializing: Promise<void> | undefined, timer: ReturnType<typeof setTimeout> | undefined, refreshing = false;
-let identity = '', offered = '';
-// Reading and walking should never mint an album identity. A returning
-// visitor may still have a drawing in progress while the garden opens.
-export function hasDreamAlbum() {
-  try {return !!identity || /^[a-f0-9]{64}$/.test(localStorage.getItem(identityKey) || '');}
-  catch {return false;}
-}
-function owner() {
-  if (identity) return identity;
-  try {identity = localStorage.getItem(identityKey) || '';} catch { /* Memory-only capability. */ }
-  if (!/^[a-f0-9]{64}$/.test(identity)) {identity = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join(''); try {localStorage.setItem(identityKey, identity);} catch { /* Local images can still be exported. */ }}
-  return identity;
-}
+let offered = '',checkedLocal=false;
 async function api(path: string, body?: unknown) {
-  const response = await fetch('/api/dreams/' + path, {method: body === undefined ? 'GET' : 'POST', headers: {'X-Dream-Album': owner(), ...(body === undefined ? {} : {'Content-Type': 'application/json', Authorization: `Bearer ${useDreams.getState().accessToken}`})}, ...(body === undefined ? {} : {body: JSON.stringify(body)}), signal: AbortSignal.timeout(20000)});
+  const album=owner();
+  if(body!==undefined)noteDreamActivity(true);
+  const response = await fetch('/api/dreams/' + path, {method: body === undefined ? 'GET' : 'POST', headers: {'X-Dream-Album': album, ...(body === undefined ? {} : {'Content-Type': 'application/json', Authorization: `Bearer ${useDreams.getState().accessToken}`})}, ...(body === undefined ? {} : {body: JSON.stringify(body)}), signal: AbortSignal.timeout(20000)});
   if (!response.ok) {const error = await response.json().catch(() => ({})); throw new Error(error.error || '画册连接暂时中断，请稍后刷新。');}
   return response;
 }
@@ -53,7 +45,7 @@ export const useDreams = create<DreamState>((set, get) => ({
   config: null, entries: [], initialized: false, busy: false, error: '', notice: '', accessToken: '', automatic: true, candidate: null, retrying: null, workshopOpen: false, collectionOpen: false, viewing: null, arrived: null,
   initialize: () => initializing ??= (async () => {
     try {const settings = JSON.parse(localStorage.getItem(preferenceKey) || '{}'); if (typeof settings.automatic === 'boolean') set({automatic: settings.automatic});} catch { /* Default preference. */ }
-    try {const entries = await savedDreams(); set({entries: entries.map(e => ({...e, ...(e.image ? {url: URL.createObjectURL(e.image)} : {})})).sort((a, b) => b.job.createdAt.localeCompare(a.job.createdAt))});} catch {set({notice: '本机画册暂不可用，完成后请下载原图留存。'});}
+    try {const entries = await savedDreams(); checkedLocal=true; set({entries: entries.map(e => ({...e, ...(e.image ? {url: URL.createObjectURL(e.image)} : {})})).sort((a, b) => b.job.createdAt.localeCompare(a.job.createdAt))});} catch {set({notice: '本机画册暂不可用，完成后请下载原图留存。'});}
     await get().refresh(); set({initialized: true});
   })(),
   refresh: async () => {
@@ -61,6 +53,7 @@ export const useDreams = create<DreamState>((set, get) => ({
     try {
       const [config, list] = await Promise.all([fetch('/api/dreams/config', {signal: AbortSignal.timeout(15000)}).then(r => {if (!r.ok) throw new Error('无法读取生图服务状态。'); return r.json();}), api('jobs').then(r => r.json())]);
       set({config});
+      if(Array.isArray(list.jobs)&&!get().busy&&(checkedLocal||list.jobs.length))noteDreamActivity(!!(list.jobs.length||get().entries.length));
       for (const raw of list.jobs) {const job = dreamJobSchema.parse(raw), prior = get().entries.find(e => e.job.id === job.id); if (!prior || JSON.stringify(prior.job) !== JSON.stringify(job) || job.status === 'ready' && !prior.image) await keep(job);}
       for (const entry of get().entries) if (['queued', 'painting'].includes(entry.job.status) && !list.jobs.some((j: DreamJob) => j.id === entry.job.id)) await keep({...entry.job, status: 'failed', resumeAvailable: false, error: '服务器已找不到这个任务。剧情记录仍在，可以重新作画。'});
     } catch (e) {set({error: e instanceof Error ? e.message : '画册同步暂不可用，已有本机画作仍可查看。'});}

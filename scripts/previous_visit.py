@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import re
 
-HASHED = re.compile(r'[\w.-]+-[\w-]{8,}\.(?:js|css|json|svg|woff2|webp|png|jpg|wasm)', re.ASCII)
+HASHED = re.compile(r'[\w.-]+-[\w-]{8,}\.(?:js|css|json|svg|woff2|webp|png|jpg|wasm|bin)', re.ASCII)
 
 
 def retain_visit(previous: Path, output: Path) -> dict:

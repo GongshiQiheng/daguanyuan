@@ -1,7 +1,7 @@
 import {create,createStore} from 'zustand';
 import {useCourt} from '../repertory/court';
 import {useGarden} from '../state/store';
-import {useSimulation} from '../simulation/store';
+import {useSimulation} from '../simulation/entry';
 import type {WalkPoint} from '../scene/courtyardTrails';
 
 type Garden=ReturnType<typeof useGarden.getState>;

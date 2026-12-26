@@ -7,6 +7,7 @@ import {beginWalk,finishWalk,seekGarden,stopSeeking,useRamble} from './journey/r
 import {Camera,Footprints,Map as MapIcon} from 'lucide-react';
 import {leaveCourt,useCourt,type SiteSession} from './repertory/court';
 import {fetchRepertory} from './repertory/catalogue';
+import {arrival} from './arrival/transfer';
 import {selectOverview} from './loading/arrival';
 import {retryChunk} from './loading/retryChunk';
 import {CourtLinks} from './panels/CourtLinks';
@@ -19,14 +20,13 @@ import WorkspaceHeader from './panels/WorkspaceHeader';
 import Disclosure from './panels/Disclosure';
 import SceneBoundary from './panels/SceneBoundary';
 import gardenMark from './assets/garden-mark.svg?no-inline';
-import StoryExperience from './panels/StoryExperience';
-import DreamExperience from './panels/DreamExperience';
+import StoryHost from './panels/StoryHost';
 import SimulationEntry from './panels/SimulationEntry';
-import SimulationStage from './panels/SimulationStage';
-import {useSimulation,useWorldHidden} from './simulation/store';
+
+import {useSimulation,useWorldHidden} from './simulation/entry';
 import {waterMapPath} from './data/waterMapPath';
 import {AtmosphereControl,DailyControl,PlaceReference,ReferenceGallery,ViewControls} from './panels/ReferenceExperience';
-import {useEffect,useRef,useState,lazy,Suspense} from 'react';
+import {useLayoutEffect,useEffect,useRef,useState,lazy,Suspense} from 'react';
 import {BookOpen,Compass,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Search,X,Home,Play,Pause,Route as RouteIcon,PanelLeftClose,PanelLeftOpen,Eye,VolumeX,RotateCcw,Maximize,SlidersHorizontal} from 'lucide-react';
 import {useGarden,relatedPlaces} from './state/store';
 import {LocalCanonProvider} from './providers/LocalCanonProvider';
@@ -68,6 +68,7 @@ function ReadingBook(){
  const active=useVisit(s=>!!s.opened);
  return active?<VisitBook args={{}} loading={<button className="scene-loading replay-loading" onClick={closeBook}>正在铺开卷册 · 返回</button>} fallback={<div className="scene-loading replay-loading" role="alert">卷册未能打开，请检查网络。<button onClick={closeBook}>返回</button></div>}/>:null;
 }
+const SimulationStage=lazy(()=>import('./panels/SimulationStage'));
 const BookIndex=lazy(()=>import('./panels/BookIndex'));
 
 // The title screen accepts a choice even before the first module arrives.
@@ -92,14 +93,30 @@ function OpeningNotice({failed=false}:{failed?:boolean}){
    <button onClick={closeReplay}>返回园林</button>
  </div>;
 }
+// Both 3D passes share the same visible area while the place panel is open.
+function useSceneInsets(panelOpen:boolean,simulationOpen:boolean){
+ const [insets,setInsets]=useState({right:0,bottom:0});
+ useLayoutEffect(()=>{
+  if(!panelOpen||simulationOpen){setInsets({right:0,bottom:0});return;}
+  const main=document.getElementById('garden-main'),panel=document.querySelector('.detail-panel');if(!main||!panel)return;
+  const update=()=>{const m=main.getBoundingClientRect(),p=panel.getBoundingClientRect(),mobile=window.innerWidth<=600;
+   const next=mobile?{right:0,bottom:Math.min(Math.max(0,m.height-100),Math.max(0,m.bottom-p.top+6))}:{right:Math.min(Math.max(0,m.width-140),Math.max(0,m.right-p.left+6)),bottom:0};
+   setInsets(old=>old.right===next.right&&old.bottom===next.bottom?old:next);
+  };
+  const observer=new ResizeObserver(update);observer.observe(main);observer.observe(panel);window.addEventListener('resize',update);update();
+  return()=>{observer.disconnect();window.removeEventListener('resize',update);};
+ },[panelOpen,simulationOpen]);
+ return insets;
+}
+
 // A reader can stay in the book or theatre without loading the garden.
 // PaperGarden still mounts immediately to offer its text-only controls.
-function GardenEntry({manifest}:{manifest:CanonData['manifest']}){
+function GardenEntry({manifest,insets}:{manifest:CanonData['manifest'];insets:ReturnType<typeof useSceneInsets>}){
  const [defer,hold]=useState(()=>!!destination()&&supportsStage());
  useEffect(()=>{
    if(defer)return afterFirstPanel(()=>hold(false));
  },[defer]);
- return defer?null:<GardenScene manifest={manifest}/>;
+ return defer?null:<GardenScene manifest={manifest} insets={insets}/>;
 }
 
 function OpenRepertory(){
@@ -223,6 +240,32 @@ export default function App(){const trip=useRamble(t=>t.trip);const s=useGarden(
  },[trip,simOpen,s.selectedPlaceId,s.tourState.status,noView]);
  const visit=!walking&&!simOpen&&s.daily&&s.closeView&&!s.hotspotId&&s.tourState.status==='idle'&&dailyStop(s.selectedPlaceId,s.timeOfDay);
  const place=s.data?.places.find(p=>p.id===s.selectedPlaceId);const scenery=s.data?.manifest.architecturalScenes?.find(p=>p.id===s.architecturalFocusId);
+ const insets=useSceneInsets(!!s.data&&s.panelOpen&&!clean,simOpen);
+ // The guide exists outside the application until reviewed data is ready.
+ // Move it without rebuilding the buffers or discarding the visitor's orbit.
+ useLayoutEffect(()=>{
+   const view=arrival();
+   if(s.loaded||noView||error){
+     view.done=true;
+     view.detach?.();
+     view.dispose?.();
+     return;
+   }
+   if(!s.data||view.done)return;
+   const host=document.getElementById('garden-arrival');
+   view.choose=id=>useGarden.getState().choosePlace(id);
+   view.home=()=>useGarden.getState().home();
+   if(host)view.mount?.(host);
+   if(view.selected&&!location.hash&&!useGarden.getState().selectedPlaceId)view.choose(view.selected);
+   return ()=>{view.choose=view.home=undefined};
+ },[s.data,s.loaded,noView,error]);
+ useLayoutEffect(()=>{
+   if(!s.data||s.loaded)return;
+   const view=arrival(),g=useGarden.getState();
+   if(!g.selectedPlaceId&&s.tourState.revision)view.reset?.();
+   view.visitor={id:g.selectedPlaceId,labels:g.labels&&!g.planView&&!g.architecturalFocusId,close:g.closeView};
+   view.sync?.(g.selectedPlaceId,view.visitor.labels,g.closeView);
+ },[s.data,s.loaded,s.selectedPlaceId,s.labels,s.planView,s.closeView,s.tourState.revision,s.architecturalFocusId]);
  if(!s.data&&!error)return null;
  if(!s.data)return <main className="boot"><img className="brand-mark" src={gardenMark} width="64" height="64" alt=""/><h1>大观园 · 入梦</h1><p role="alert">{error}</p><button onClick={()=>setRetry(retry+1)}><RotateCcw size={16}/>重新加载资料</button><p><a href="./reading.html">网络较慢？先打开轻量阅读</a></p></main>;
  const exploring=!simOpen&&!session&&!clean&&!walking;
@@ -231,8 +274,9 @@ export default function App(){const trip=useRamble(t=>t.trip);const s=useGarden(
  return <div className={"app-shell garden-site"+(noView?' paper-site':'')+(walking?' walking':'')+(clean?' picture-mode':'')+(front?' at-entrance':'')+(!idle?' on-tour':'')+(s.indexOpen?' browsing-index':'')+(session?' on-site':'')+(simOpen?' simulation-open':'')+(simOpen&&simImmersive?' simulation-immersive':'')+(s.panelOpen&&s.selectedPlaceId&&s.tourState.status==='idle'?' reading-place':'')}><a className="skip-link" href="#garden-main">跳转到园林内容</a><WorkspaceHeader/>
  <div className="workspace">{!simOpen&&<Index/>}<main id="garden-main" className={'garden-main '+(s.panelOpen?'has-detail':'')} tabIndex={-1}>
  {front&&!noView&&!s.loaded&&<svg aria-hidden="true" className="arrival-sky" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice"><use href="#dream-gate"/></svg>}
- <SceneBoundary><Suspense fallback={<div className="scene-loading" role="status">园林正在后台展开<small>阅读与推演已可使用</small></div>}><GardenEntry manifest={s.data.manifest}/></Suspense></SceneBoundary>
- {!hidden&&<SimulationStage/>}
+ {!noView&&!s.loaded&&<div id="garden-arrival" style={insets}/>}
+ <SceneBoundary><Suspense fallback={<div className="scene-loading" role="status">园林正在后台展开<small>阅读与推演已可使用</small></div>}><GardenEntry manifest={s.data.manifest} insets={insets}/></Suspense></SceneBoundary>
+ {simOpen&&!hidden&&<RenderGuard fallback={<div className="scene-loading replay-loading" role="alert">推演画面未能打开。<button onClick={()=>useSimulation.getState().toggle()}>返回园景</button></div>}><Suspense fallback={null}><SimulationStage/></Suspense></RenderGuard>}
  {session&&<CourtEntry session={session}/>}
  {front&&!noView&&<Entrance/>}
  {walking&&trip&&<WalkPanel key={trip.id} args={{trip}} loading={<WalkStatus/>} fallback={<WalkStatus failed/>}/>}
@@ -247,8 +291,8 @@ export default function App(){const trip=useRamble(t=>t.trip);const s=useGarden(
     <button className="reopen-place" onClick={()=>useGarden.setState({panelOpen:true})}><span>{place?.name??(s.selectedCharacterId?'人物':'回目')}</span><ChevronRight size={15}/></button>}
  </div>}
  {exploring&&scenery&&!s.indexOpen&&<div className="scenery-title"><h1>{scenery.name}</h1><p>{scenery.character}</p></div>}
- <div className="garden-view-tools"><IconButton label="回到全园" onClick={()=>{s.home();useGarden.setState({indexOpen:false});}}><Home size={18}/></IconButton>{idle&&<button className="open-camera" aria-label="取景留影" title="取景留影 (H)" disabled={!s.loaded} onClick={()=>photoMode(true)}><Camera size={18}/></button>}<Disclosure label={<><SlidersHorizontal size={17}/><span>视图</span></>}><AtmosphereControl/><div className="season-control" role="group" aria-label="游园时节">{(['spring','summer','autumn','winter'] as const).map((season,i)=><button key={season} aria-pressed={s.season===season} onClick={()=>useGarden.setState({season})}>{['春','夏','秋','冬'][i]}</button>)}</div><DailyControl/><button aria-label="切换地点名签" aria-pressed={s.labels} onClick={()=>useGarden.setState({labels:!s.labels})}><MapPin size={16}/>地点名签</button><button aria-label="俯瞰全园布局" aria-pressed={s.planView} onClick={()=>{s.home();useGarden.setState({planView:true})}}><Compass size={16}/>俯瞰全园</button></Disclosure></div>
+ <div className="garden-view-tools"><IconButton label="回到全园" onClick={()=>{arrival().reset?.();s.home();useGarden.setState({indexOpen:false});}}><Home size={18}/></IconButton>{idle&&<button className="open-camera" aria-label="取景留影" title="取景留影 (H)" disabled={!s.loaded} onClick={()=>photoMode(true)}><Camera size={18}/></button>}<Disclosure label={<><SlidersHorizontal size={17}/><span>视图</span></>}><AtmosphereControl/><div className="season-control" role="group" aria-label="游园时节">{(['spring','summer','autumn','winter'] as const).map((season,i)=><button key={season} aria-pressed={s.season===season} onClick={()=>useGarden.setState({season})}>{['春','夏','秋','冬'][i]}</button>)}</div><DailyControl/><button aria-label="切换地点名签" aria-pressed={s.labels} onClick={()=>useGarden.setState({labels:!s.labels})}><MapPin size={16}/>地点名签</button><button aria-label="俯瞰全园布局" aria-pressed={s.planView} onClick={()=>{s.home();useGarden.setState({planView:true})}}><Compass size={16}/>俯瞰全园</button></Disclosure></div>
  {!noView&&<div className="scene-bottom"><MiniMap/><div className="scene-caption"><span><span className="live-dot"/>{s.qualityLevel==='high'?'精细园景':'轻量园景'}{s.spoilerLimit!==null&&` · 已读至第${s.spoilerLimit}回`}</span><p><span className="desktop-gesture">拖动旋转 · 滚轮缩放 · 右键平移</span><span className="mobile-gesture">单指旋转 · 双指缩放与平移</span></p><small>依据原著整理的文学空间再现</small></div></div>}
- {!simOpen&&!walking&&<DetailPanel/>}<Settings/><SourcePage/><ReferenceGallery/><StoryExperience/><DreamExperience/>
+ {!simOpen&&!walking&&<DetailPanel/>}<Settings/><SourcePage/><ReferenceGallery/><StoryHost/>
  </main><SimulationEntry/></div>{!noView&&<div className={'bottom-area'+(visit?' daily-active':'')}>{visit?<DailyDock/>:<TourBar/>}</div>}<ReadingBook/><OpenRepertory/></div>;
 }
