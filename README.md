@@ -2,6 +2,8 @@
 
 在三维大观园中循景读《红楼梦》。可从一回、一处院落或一位人物进入演出，回到原文看选段，也能沿故事线追看一件物品或一段关系。
 
+[Steam 产品评估与样章建议](docs/world/STEAM-REVIEW.md) · [五组实机对照](reports/acceptance/steam-review/index.html)　2026 年 12 月 26 日复核。样章是制作提案。
+
 [在线游园](https://daguanyuan.inspiralai.com/) 使用现有火山引擎服务器，部署与回退见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。以下三维演出与加载升级已在本地实现，线上版本另行记录。
 
 ![中秋夜，凸碧山庄击鼓传桂的三维实景](reports/acceptance/world/gallery/lead.webp)

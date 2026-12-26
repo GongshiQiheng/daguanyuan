@@ -1,0 +1,273 @@
+{
+  "inventory": {
+    "originalSelection": {
+      "scenes": 233,
+      "chapters": 120,
+      "shots": 371,
+      "nominalMs": 2763600
+    },
+    "singleShot": 168,
+    "above30s": 10,
+    "medianSceneMs": 9000,
+    "highlightedParagraphs": 266,
+    "locationByCertainty": {
+      "unmodeled": {
+        "scenes": 157,
+        "chapters": 96,
+        "shots": 218,
+        "nominalMs": 1713900
+      },
+      "explicit": {
+        "scenes": 51,
+        "chapters": 29,
+        "shots": 111,
+        "nominalMs": 760100
+      },
+      "display_only": {
+        "scenes": 2,
+        "chapters": 1,
+        "shots": 9,
+        "nominalMs": 59800
+      },
+      "residency_inference": {
+        "scenes": 23,
+        "chapters": 19,
+        "shots": 33,
+        "nominalMs": 229800
+      }
+    },
+    "gardenSubset": {
+      "scenes": 51,
+      "chapters": 29,
+      "shots": 111,
+      "nominalMs": 760100
+    },
+    "places": [
+      {
+        "name": "大观园入口",
+        "scenes": 1,
+        "shots": 2,
+        "roomCamera": true,
+        "study": false
+      },
+      {
+        "name": "曲径通幽",
+        "scenes": 1,
+        "shots": 1,
+        "roomCamera": false,
+        "study": false
+      },
+      {
+        "name": "潇湘馆",
+        "scenes": 16,
+        "shots": 28,
+        "roomCamera": true,
+        "study": true
+      },
+      {
+        "name": "怡红院",
+        "scenes": 8,
+        "shots": 20,
+        "roomCamera": true,
+        "study": true
+      },
+      {
+        "name": "蘅芜苑",
+        "scenes": 2,
+        "shots": 2,
+        "roomCamera": true,
+        "study": true
+      },
+      {
+        "name": "秋爽斋",
+        "scenes": 2,
+        "shots": 14,
+        "roomCamera": true,
+        "study": true
+      },
+      {
+        "name": "稻香村",
+        "scenes": 2,
+        "shots": 2,
+        "roomCamera": true,
+        "study": false
+      },
+      {
+        "name": "藕香榭",
+        "scenes": 2,
+        "shots": 2,
+        "roomCamera": true,
+        "study": false
+      },
+      {
+        "name": "滴翠亭",
+        "scenes": 2,
+        "shots": 6,
+        "roomCamera": false,
+        "study": false
+      },
+      {
+        "name": "芦雪庵",
+        "scenes": 5,
+        "shots": 7,
+        "roomCamera": true,
+        "study": false
+      },
+      {
+        "name": "凸碧山庄",
+        "scenes": 2,
+        "shots": 7,
+        "roomCamera": true,
+        "study": false
+      },
+      {
+        "name": "凹晶溪馆",
+        "scenes": 2,
+        "shots": 6,
+        "roomCamera": true,
+        "study": false
+      },
+      {
+        "name": "大观楼",
+        "scenes": 1,
+        "shots": 3,
+        "roomCamera": true,
+        "study": true
+      },
+      {
+        "name": "栊翠庵",
+        "scenes": 3,
+        "shots": 6,
+        "roomCamera": true,
+        "study": true
+      },
+      {
+        "name": "暖香坞",
+        "scenes": 2,
+        "shots": 5,
+        "roomCamera": true,
+        "study": true
+      }
+    ],
+    "interiorRoutes": [
+      "xiaoxiangguan",
+      "yihongyuan",
+      "hengwuyuan",
+      "qiushuangzhai"
+    ],
+    "characters": 112,
+    "withModel": 100,
+    "appearingInOneScene": 32,
+    "appearingInOneOrTwoScenes": 53,
+    "modelFiles": 116,
+    "poetryClubCasts": [
+      7,
+      3,
+      2,
+      4,
+      2,
+      3,
+      3,
+      4
+    ],
+    "variations": {
+      "options": 6,
+      "shots": 18,
+      "nominalMs": 102900
+    },
+    "observations": {
+      "scenes": 48,
+      "entries": 68,
+      "types": {
+        "heard": 31,
+        "seen": 14,
+        "unidentified": 8,
+        "inferred": 9,
+        "mistaken": 6
+      }
+    }
+  },
+  "fork": {
+    "chapter": 27,
+    "memories": [
+      [
+        "baoyu",
+        1
+      ],
+      [
+        "daiyu",
+        1
+      ],
+      [
+        "baochai",
+        1
+      ],
+      [
+        "wangxifeng",
+        1
+      ]
+    ]
+  },
+  "saves": [
+    {
+      "withContinuation": false,
+      "round": 63,
+      "snapshots": 30,
+      "readable": true
+    },
+    {
+      "withContinuation": false,
+      "round": 64,
+      "snapshots": 30,
+      "readable": true
+    },
+    {
+      "withContinuation": true,
+      "round": 63,
+      "snapshots": 64,
+      "readable": true
+    },
+    {
+      "withContinuation": true,
+      "round": 64,
+      "snapshots": 65,
+      "readable": false,
+      "issues": [
+        {
+          "path": [
+            "main",
+            "snapshots"
+          ],
+          "code": "too_big",
+          "maximum": 64
+        }
+      ]
+    }
+  ],
+  "modelInputs": [
+    {
+      "operation": "story-continue",
+      "through": 80,
+      "branch": "落花成冢 · 第27回",
+      "branchContext": null,
+      "memories": [
+        [
+          "baoyu",
+          0
+        ],
+        [
+          "daiyu",
+          0
+        ],
+        [
+          "baochai",
+          0
+        ],
+        [
+          "wangxifeng",
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大观园 · 入梦｜五组实机对照</title>
+<style>
+:root{color-scheme:light;--ink:#1c3636;--muted:#536564;--line:#c8c9b9;--paper:#f7f4eb;--red:#9b392a;--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,"PingFang SC",sans-serif}
+main{width:min(1540px,92vw);margin:0 auto;padding:clamp(16px,3vw,46px) 0 26px}header,nav,.tools,footer,.switch,.count{display:flex;align-items:center}
+header,footer,.tools,.count{justify-content:space-between;gap:14px}header{border-top:3px solid var(--ink);padding:15px 0 12px}h1,h2,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.3}h1{font-size:clamp(26px,2.55vw,41px);font-weight:600;letter-spacing:.035em}h2{font-size:clamp(25px,2vw,35px);font-weight:600}
+small,.meta,footer,.count{font-size:13px;color:var(--muted)}.meta{text-align:right}button,a{font:inherit;color:inherit;cursor:pointer}button{padding:0;background:none;border:none}button:focus-visible,a:focus-visible{outline:3px solid #c57629;outline-offset:2px}
+nav{border-block:1px solid var(--line);justify-content:space-between;gap:6px;flex-wrap:wrap}nav button{padding:13px 7px;border-bottom:3px solid transparent;line-height:1.55}nav span{font:14px Georgia,serif;margin-right:10px;color:var(--red)}nav button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:600}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,24%);gap:clamp(20px,2.5vw,40px);margin:26px 0 22px}
+.tools{margin-bottom:12px;flex-wrap:wrap}.switch{gap:2px;background:#e7e6da;padding:3px}.switch button{min-width:115px;padding:5px 14px;font-size:15px}.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+#large{font-size:14px;color:var(--red);border-bottom:1px solid currentColor}#frame{width:100%;display:block;overflow:hidden;cursor:zoom-in;background:#1c2d33}#frame img{display:block;width:100%;aspect-ratio:1458/775;object-fit:contain}
+#caption{padding-top:10px;font-size:14px;color:var(--muted)}aside{border-left:1px solid var(--line);padding-left:clamp(20px,2vw,34px)}.count{margin:6px 0 20px;color:var(--red);letter-spacing:.06em}aside p{margin:12px 0}aside h3{font-size:14px;color:var(--red);margin:16px 0 4px;border-top:1px solid var(--line);padding-top:14px}aside h3+p{margin:0}
+footer{border-top:1px solid var(--ink);padding-top:15px;flex-wrap:wrap}footer a{text-underline-offset:4px;color:var(--red)}
+dialog{border:0;background:#0d1b1b;padding:0;width:96vw;max-width:none;max-height:none;color:white}dialog::backdrop{background:#0d1b1bf0}dialog img{display:block;max-width:100%;max-height:calc(94vh - 58px);margin:auto}dialog form{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 18px}dialog button{flex-shrink:0;border-bottom:1px solid}
+@media(max-width:960px){section{grid-template-columns:1fr;gap:14px;margin-top:18px}aside{border-left:0;border-top:1px solid var(--line);padding:0}.count{margin:15px 0 8px}nav button{font-size:14px;padding:11px 0}nav span{margin-right:5px}}
+@media(max-width:660px){header{display:block}.meta{text-align:left;margin-top:8px}.meta br{display:none}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 3px}nav button{font-size:13px;text-align:left;padding:8px 0}.switch button{min-width:0;padding:6px 9px;font-size:14px}.tools{gap:6px}#large{font-size:13px}.count{margin-top:10px}body{font-size:15px}footer{display:grid;gap:6px}}
+@media(min-width:961px) and (max-height:850px){
+  main{padding-top:14px}header{padding:9px 0}h1{font-size:32px}nav button{padding-block:9px}
+  section{margin:17px 0}.tools{margin-bottom:9px}.count{margin:0 0 10px}
+  #frame img{max-height:calc(100vh - 243px)}.meta{line-height:1.6}
+}
+@media(max-width:660px){h1{font-size:clamp(20px,6.3vw,26px)}.meta br{display:block}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>大观园 · 入梦　实机对照</h1><div class="meta">Steam 产品评估　2026 年 12 月 26 日<br>本地交付包 25f1996　·　1458 × 775</div></header>
+<nav aria-label="选择实机对照"></nav>
+<section>
+<div>
+<div class="tools"><div class="switch" role="group" aria-label="切换同组画面"><button type="button"></button><button type="button"></button></div><button id="large">放大画面 ↗</button></div>
+<button id="frame" aria-label="放大当前画面"><img id="scene" src="court.png" alt="怡红院门前的黛玉"></button>
+<p id="caption" aria-live="polite"></p>
+</div>
+<aside aria-live="polite">
+<div class="count"><span id="num"></span><span>实机观察</span></div>
+<h2 id="title"></h2><p id="note"></p>
+<h3>下一步怎么验</h3><p id="check"></p>
+</aside>
+</section>
+<footer><p>两张图均来自当前版，可用左右方向键切换。场景与人物表演含艺术改编。</p><a href="../../../docs/world/STEAM-REVIEW.md">阅读完整评估</a><a href="baseline.json">查看计数与复现记录</a></footer>
+</main>
+<dialog aria-label="原始实机截图"><form method="dialog"><span id="detail"></span><button autofocus>关闭　×</button></form><img alt=""></dialog>
+<script>
+const cases=[
+ ['隔门与选择','门槛有了戏，选择还没走到下一场',
+  ['court','原著选演','怡红院 · 第 26 回第四镜。灯、门、花阴和黛玉的停步共同说明她被隔在门外。'],
+  ['if','虚构试演','“替她开门”第三镜。晴雯应声，黛玉没有跨过门槛。这次选择到此结束。'],
+  '门隔开了人物，也隔开了他们能知道的事。这一段最值得保留。现有试演只改变当下的三镜，玩家走到次日不会遇到记得这次开门的晴雯。',
+  '给晴雯一次问名的机会。分别走原著与虚构路线，次日听她复述来客，检查台词、目光和所知是否一致，读档后再核对。'],
+ ['人物特写','换了人，身体说的话还很像',
+  ['portrait','贾宝玉','世界推演 · 怡红院。红袍、小冠、挂玉清楚，双手交叠在身前。'],
+  ['daiyu','林黛玉','世界推演 · 潇湘馆。月洞门衬出竹影，服色有别，肩肘和双手仍接近相同待机姿态。'],
+  '换装和发式已经能辨人。两张特写里的脸朝向、收手位置和袖口轮廓相近。近景要把性格落实到呼吸、视线、指尖和衣料受力上。',
+  '同拍“闻声后回身”。隐藏姓名、统一光线，分别观察先动眼还是先转肩、手上动作何时停。再从侧面检查手腕、袖口和落脚。'],
+ ['诗社群戏','同一张书案，换镜后谁还在场',
+  ['group','第一镜','第 37 回 · 起社。编排七人，当前取景左缘截到宝玉，数人双手悬在身前。'],
+  ['group2','第二镜','第 37 回 · 分派差事。镜头编排三人，案后和两侧排位改变。'],
+  '第一镜能交代屋子、人物和物件。头三镜分别编排七、三、二人。电影可以只拍局部，允许转动镜头的场景还要交代其余人在做什么。',
+  '把人物是否在屋里与本镜谁说话分开。转到侧面并来回拖动进度，验证旁听者、座次、诗笺、香灰和执笔手没有跳变。'],
+ ['室内机位','同一个“屋内陈设”，两种结果',
+  ['rice1','稻香村','稻香村 · 已选“屋内陈设”。仍可见整座屋顶和菜畦，画面停在院外。'],
+  ['bamboo1','潇湘馆','潇湘馆 · 同样操作。机位到书案边，可辨认书册、笔砚和竹画。'],
+  '稻香村的控件切换了选中状态，镜头没有进入室内。清单里另有五处相同的相机与热点不匹配风险，尚未逐处实机验证。',
+  '逐一切换院落、室内和剖视。机位应落到对应的可观察物件上。没有适用内景的地点，提供有意义的近观动作或收起入口。'],
+ ['开场与推演','玩家第一件要做的事还不清楚',
+  ['home','初进全园','新访客首页。园图、版本、口令、四个玩法和导览同时出现。'],
+  ['world','进入推演','世界推演默认界面。右侧编辑区占去过半宽度，左侧人物在院门前。另有沉浸模式可切换。'],
+  '今日入口适合知道自己要找什么的读者。第一次来的玩家需要一个具体情境，能从看见的动作理解自己的任务和后果。',
+  '开场先听两声叩门。请没读过小说的人在不看教程时完成首次判断，再请他们说出谁没听清、自己能改变什么。']
+];
+const $=s=>document.querySelector(s),nav=$('nav'),buttons=[...document.querySelectorAll('.switch button')],dialog=$('dialog');
+let active=0,side=0;
+function show(i,j){
+ active=i;side=j;
+ const c=cases[i],view=c[2+j];
+ [...nav.children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+ buttons.forEach((b,n)=>{b.textContent=c[2+n][1];b.setAttribute('aria-pressed',String(n===j))});
+ $('#scene').src=view[0]+'.png';$('#scene').alt=view[2];$('#caption').textContent=view[2];
+ $('#num').textContent='0'+(i+1)+'　/　05';$('#title').textContent=c[1];$('#note').textContent=c[4];$('#check').textContent=c[5];
+ if(dialog.open)detail();
+}
+function detail(){
+ $('dialog img').src=$('#scene').src;$('dialog img').alt=$('#scene').alt;$('#detail').textContent=cases[active][0]+' · '+cases[active][2+side][1];
+}
+cases.forEach((c,i)=>{const b=document.createElement('button'),n=document.createElement('span');n.textContent='0'+(i+1);b.append(n,c[0]);b.onclick=()=>show(i,0);nav.append(b)});
+buttons.forEach((b,i)=>b.onclick=()=>show(active,i));
+$('#frame').onclick=$('#large').onclick=()=>{detail();dialog.showModal()};
+document.addEventListener('keydown',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(active,1-side)}});
+show(0,0);
+</script>
+</body>
+</html>
