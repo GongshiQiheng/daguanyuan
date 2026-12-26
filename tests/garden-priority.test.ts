@@ -40,6 +40,33 @@ it.each([2,3])('leaves a slot for an immediate click while ornamental GLBs are i
   expect(q.snapshot()).toEqual({active:0,running:[],pending:[]});
 });
 
+it('only borrows a third slot for the missing member of the opening trio',async()=>{
+  const q=new DownloadQueue(2),gate=deferred();
+  const wasm='draco/draco_decoder.wasm',wrapper='draco/draco_wasm_wrapper.js';
+  const paths=[shell,wasm,wrapper];
+  q.prepareOpening(paths);
+  const get=(path:string)=>q.enqueue(path,async()=>{await gate.pending;return new Response()});
+  const work=[get(shell),get(wrapper),get('data/repertory.json'),get('models/places-low/yihongyuan.glb')];
+  expect(q.snapshot().active).toBe(2);
+  work.push(get(wasm));
+  expect(q.snapshot().running).toEqual([shell,wrapper,wasm]);
+  expect(q.snapshot().pending).toHaveLength(2);
+  gate.release();await Promise.all(work);
+  expect(q.snapshot().active).toBe(0);
+  const again=paths.map(get);
+  expect(q.snapshot().active).toBe(2);
+  await Promise.all(again);
+});
+
+it('keeps two slow-link slots when a user action or another asset is running',async()=>{
+  const q=new DownloadQueue(2),gate=deferred();
+  const paths=[shell,'draco/draco_decoder.wasm','draco/draco_wasm_wrapper.js'];
+  q.prepareOpening(paths);
+  const work=['data/repertory.json',...paths].map(p=>q.enqueue(p,async()=>{await gate.pending;return new Response()}));
+  expect(q.snapshot().active).toBe(2);
+  gate.release();await Promise.all(work);
+});
+
 async function setup(saveData=false){
   const network=vi.fn(async(r:Request)=>new Response(bytes(pathOf(r))));
   vi.stubGlobal('location',{href:origin});

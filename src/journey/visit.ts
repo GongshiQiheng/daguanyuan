@@ -77,6 +77,13 @@ export function routePosition(id?:string){
 }
 
 export function openRouteFragment(fragment:string){
+  // The static title screen works before the application has arrived.
+  // Honour its selection only at the entrance, never over a live session.
+  if(fragment==='#entry-map'||fragment==='#entry-book'){
+    if(useReplay.getState().request||useCourt.getState().session||useSimulation.getState().open)return false;
+    showBook(undefined,fragment==='#entry-map'?'map':'volumes');
+    return true;
+  }
   const hit=fragment.match(/^#journey=([a-z-]+)$/);
   const v=hit&&volumes.find(x=>x.id===hit[1]);
   if(!v||!visible(v.steps[0],useGarden.getState().spoilerLimit))return false;

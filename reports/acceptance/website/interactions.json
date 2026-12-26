@@ -1,0 +1,334 @@
+{
+  "date": "2026-12-26",
+  "environment": "macOS, Chromium, local website. Small windows simulate a phone. No paid inference.",
+  "controls": {
+    "checked": [
+      "finder",
+      "card",
+      "walk",
+      "reply"
+    ],
+    "viewports": [
+      "320x568",
+      "335x629",
+      "360x640",
+      "375x667",
+      "390x844",
+      "412x915",
+      "430x932",
+      "470x700",
+      "471x710",
+      "480x850",
+      "510x440",
+      "540x720",
+      "568x320",
+      "579x710",
+      "581x720",
+      "600x450",
+      "616x642",
+      "645x704",
+      "667x375",
+      "720x480",
+      "768x1024",
+      "781x572",
+      "812x375",
+      "844x390",
+      "896x414",
+      "920x568",
+      "974x640",
+      "975x650",
+      "1024x768",
+      "1081x690",
+      "1200x694",
+      "1320x720",
+      "1321x720",
+      "1458x820",
+      "1920x1080"
+    ],
+    "overlapsOrOverflow": 0,
+    "scope": "Visible primary controls. Scrollable contents and rendered subjects were separately sampled."
+  },
+  "sightWalks": {
+    "note": "Assisted navigation with reduced motion. The first stop opens before the timer. Local HTTP and warm files. Device and network results will vary.",
+    "desktop": [
+      {
+        "placeId": "daguanyuan_gate",
+        "readyAfterSelectionMs": 3,
+        "snapshotMs": 189,
+        "cardMs": 219,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "qujingtongyou",
+        "readyAfterSelectionMs": 2839,
+        "snapshotMs": 305,
+        "cardMs": 113,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "daguanlou",
+        "readyAfterSelectionMs": 1207,
+        "snapshotMs": 303,
+        "cardMs": 7,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "longcuian",
+        "readyAfterSelectionMs": 991,
+        "snapshotMs": 305,
+        "cardMs": 7,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "xiaoxiangguan",
+        "readyAfterSelectionMs": 1546,
+        "snapshotMs": 309,
+        "cardMs": 111,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "yihongyuan",
+        "readyAfterSelectionMs": 1132,
+        "snapshotMs": 175,
+        "cardMs": 212,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "qiushuangzhai",
+        "readyAfterSelectionMs": 971,
+        "snapshotMs": 198,
+        "cardMs": 125,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "hengwuyuan",
+        "readyAfterSelectionMs": 1133,
+        "snapshotMs": 316,
+        "cardMs": 7,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "daoxiangcun",
+        "readyAfterSelectionMs": 1038,
+        "snapshotMs": 211,
+        "cardMs": 113,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "nuanxiangwu",
+        "readyAfterSelectionMs": 1326,
+        "snapshotMs": 307,
+        "cardMs": 7,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "aojingxiguan",
+        "readyAfterSelectionMs": 1312,
+        "snapshotMs": 177,
+        "cardMs": 223,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "tubishanzhuang",
+        "readyAfterSelectionMs": 981,
+        "snapshotMs": 305,
+        "cardMs": 13,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "ouxiangxie",
+        "readyAfterSelectionMs": 1220,
+        "snapshotMs": 292,
+        "cardMs": 139,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "dicuiting",
+        "readyAfterSelectionMs": 945,
+        "snapshotMs": 305,
+        "cardMs": 112,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "luxuean",
+        "readyAfterSelectionMs": 1158,
+        "snapshotMs": 180,
+        "cardMs": 125,
+        "matchingQuoteVisible": true
+      }
+    ],
+    "mobile": [
+      {
+        "placeId": "daguanyuan_gate",
+        "readyAfterSelectionMs": 5,
+        "snapshotMs": 191,
+        "cardMs": 234,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "qujingtongyou",
+        "readyAfterSelectionMs": 1973,
+        "snapshotMs": 190,
+        "cardMs": 253,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "daguanlou",
+        "readyAfterSelectionMs": 891,
+        "snapshotMs": 303,
+        "cardMs": 142,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "longcuian",
+        "readyAfterSelectionMs": 933,
+        "snapshotMs": 192,
+        "cardMs": 245,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "xiaoxiangguan",
+        "readyAfterSelectionMs": 1478,
+        "snapshotMs": 303,
+        "cardMs": 340,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "yihongyuan",
+        "readyAfterSelectionMs": 1086,
+        "snapshotMs": 193,
+        "cardMs": 225,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "qiushuangzhai",
+        "readyAfterSelectionMs": 1027,
+        "snapshotMs": 209,
+        "cardMs": 321,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "hengwuyuan",
+        "readyAfterSelectionMs": 1322,
+        "snapshotMs": 303,
+        "cardMs": 11,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "daoxiangcun",
+        "readyAfterSelectionMs": 992,
+        "snapshotMs": 283,
+        "cardMs": 219,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "nuanxiangwu",
+        "readyAfterSelectionMs": 1160,
+        "snapshotMs": 194,
+        "cardMs": 221,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "aojingxiguan",
+        "readyAfterSelectionMs": 1183,
+        "snapshotMs": 186,
+        "cardMs": 239,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "tubishanzhuang",
+        "readyAfterSelectionMs": 1055,
+        "snapshotMs": 197,
+        "cardMs": 229,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "ouxiangxie",
+        "readyAfterSelectionMs": 1182,
+        "snapshotMs": 192,
+        "cardMs": 243,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "dicuiting",
+        "readyAfterSelectionMs": 1038,
+        "snapshotMs": 194,
+        "cardMs": 237,
+        "matchingQuoteVisible": true
+      },
+      {
+        "placeId": "luxuean",
+        "readyAfterSelectionMs": 1025,
+        "snapshotMs": 194,
+        "cardMs": 113,
+        "matchingQuoteVisible": true
+      }
+    ]
+  },
+  "replies": {
+    "version": "a552aed",
+    "naturalPlayback": [
+      {
+        "size": [
+          390,
+          844
+        ],
+        "origin": "open",
+        "endings": [
+          {
+            "shot": "original80.034.revisit/if-message-last",
+            "title": "托她捎句回话",
+            "echo": "晴雯开了门，黛玉却停在门槛外。 晴雯来时带了两方帕，回去只带一句话。",
+            "done": true
+          },
+          {
+            "shot": "original80.034.revisit/if-linen-new",
+            "title": "问帕子是谁拣的",
+            "echo": "晴雯开了门，黛玉却停在门槛外。 黛玉听罢一笑，没再托晴雯捎话。",
+            "done": true
+          }
+        ],
+        "back": "original80.034.revisit/inscribe"
+      },
+      {
+        "size": [
+          1458,
+          820
+        ],
+        "origin": "ask",
+        "endings": [
+          {
+            "shot": "original80.034.revisit/if-message-last",
+            "title": "托她捎句回话",
+            "echo": "那晚门没开，晴雯隔门认了错。 那晚没听真，今儿连半句话也没漏。",
+            "done": true
+          },
+          {
+            "shot": "original80.034.revisit/if-linen-new",
+            "title": "问帕子是谁拣的",
+            "echo": "那晚门没开，晴雯隔门认了错。 隔门问了一回，今夜当面又问了一回。",
+            "done": true
+          }
+        ],
+        "back": "original80.034.revisit/inscribe"
+      }
+    ]
+  },
+  "faultInjection": [
+    {
+      "blockedChunk": "SightWildlife",
+      "shutterWhileMissing": "disabled",
+      "retryFromSameView": "ready"
+    },
+    {
+      "blockedChunk": "GardenWater",
+      "shutterWhileMissing": "disabled",
+      "retryFromSameView": "ready"
+    }
+  ],
+  "firstGuess": {
+    "correct": "original80.017.naming-path",
+    "correctReveal": "猜中了 · 题额",
+    "incorrectThenReview": "original80.026.closed-door"
+  }
+}

@@ -12,6 +12,19 @@ const start=useVisit.getState(),garden=useGarden.getState();
 afterEach(()=>{useVisit.setState(start,true);useGarden.setState(garden,true);});
 
 describe('循迹入戏 · 独立行笺',()=>{
+  it('honours a title-screen choice without exposing an unread volume or touching the ledger',()=>{
+    const ledger=useVisit.getState().ledger;
+    useGarden.setState({spoilerLimit:16});
+    expect(openRouteFragment('#entry-book')).toBe(true);
+    expect(useVisit.getState()).toMatchObject({tab:'map',opened:'map'});
+    useGarden.setState({spoilerLimit:17});
+    expect(openRouteFragment('#entry-book')).toBe(true);
+    expect(useVisit.getState()).toMatchObject({tab:'volumes',opened:'inscription'});
+    expect(openRouteFragment('#entry-map')).toBe(true);
+    expect(useVisit.getState().tab).toBe('map');
+    expect(openRouteFragment('#entry-book&chapter=80')).toBe(false);
+    expect(useVisit.getState().ledger).toBe(ledger);
+  });
   it('leads a reader starting at the end back to missed clues without crossing a reading limit',()=>{
     const [a,b]=volumes[0].steps;
     const one=enterPage({solved:[]},b,true);

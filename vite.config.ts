@@ -7,6 +7,13 @@ import {canonBundlePlugin} from './scripts/canonBundle';
 import {courtTexturesPlugin} from './scripts/courtTextures';
 import {createSimulationApi} from './server/simulation-api.mjs';
 import {createDreamApi} from './server/dream-api.mjs';
+// Keep the shared runtime independent of story and interface edits. If a
+// renderer imports its hooks from index, every copy change also expires the
+// cache for the GLTF parser, map previews and React Three Fiber.
+function stableRuntime(id:string){
+ if(/\/node_modules\/(?:react|react-dom|scheduler|zod)\//.test(id)||
+    id.includes('commonjsHelpers.js')||id.endsWith('/node_modules/zustand/esm/vanilla.mjs'))return 'framework';
+}
 // Walk static imports only: reading a point on the map should never
 // download the director, and opening the catalogue shouldn't require WebGL.
 const entryBudget=(production:boolean):Plugin=>({
@@ -38,5 +45,8 @@ export default defineConfig(({mode,command}) => {
   server.middlewares.use((req,res,next)=>{void dreams(req,res).then(handled=>handled||handler(req,res)).then(handled=>{if(!handled)next()}).catch(next)});
   server.httpServer?.once('close',()=>dreams.close());
  };
- return {base:'./',plugins:[react(),entryBudget(!!canon),canon,canon&&gardenArrival(),canon&&arrivalMaps(process.cwd()),canon&&firstVisitPlugin(process.cwd()),canon&&courtTexturesPlugin(process.cwd()),{name:'garden-simulation-api',configureServer:attach,configurePreviewServer:attach}],build:{manifest:true,chunkSizeWarningLimit:1200},server:{host:'127.0.0.1'}};
+ return {base:'./',plugins:[react(),entryBudget(!!canon),canon,canon&&gardenArrival(),canon&&arrivalMaps(process.cwd()),canon&&firstVisitPlugin(process.cwd()),canon&&courtTexturesPlugin(process.cwd()),{name:'garden-simulation-api',configureServer:attach,configurePreviewServer:attach}],
+  build:{manifest:true,chunkSizeWarningLimit:1200,
+   rollupOptions:{output:{onlyExplicitManualChunks:true,manualChunks:stableRuntime}}},
+  server:{host:'127.0.0.1'}};
 });

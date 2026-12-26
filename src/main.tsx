@@ -1,6 +1,6 @@
 import ReactDOM from 'react-dom/client';
-import {installAssetDelivery} from './loading/assetDelivery';
-import App from './App';
+import {installAssetDelivery,savesData} from './loading/assetDelivery';
+import App,{warmApproach} from './App';
 import './styles/garden.css';
 import './styles/reference-world.css';
 import './styles/brand.css';
@@ -17,6 +17,8 @@ import './styles/novel.css';
 installAssetDelivery();
 const launch=()=>ReactDOM.createRoot(document.getElementById('root')!).render(<App/>);
 const sheets=Array.from(document.querySelectorAll<HTMLLinkElement>('link[data-entry-theme]'));
+// A stalled stylesheet should not delay the independent garden transfer.
+if(sheets.length&&!savesData())warmApproach();
 if(!sheets.length)launch();
 else void Promise.all(sheets.map(link=>new Promise<void>((resolve,reject)=>{
   link.onload=()=>resolve();

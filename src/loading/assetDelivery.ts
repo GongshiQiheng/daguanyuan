@@ -57,7 +57,11 @@ export class DownloadQueue{
  private jobs:Job[]=[];private active=0;private order=0;
  private running=new Set<Job>();
  private stageUsers=new Map<string,number>();
+ private opening?:Set<string>;
  constructor(private limit=3){}
+ prepareOpening(paths:string[]){
+  if(this.limit===2&&paths.length===3)this.opening=new Set(paths);
+ }
  snapshot(){return {active:this.active,running:[...this.running].map(j=>j.path),pending:this.jobs.map(j=>j.path)};}
  reserveModel(path:string){
   if(!stageModel.test(path))return;
@@ -116,16 +120,28 @@ export class DownloadQueue{
   if(path.startsWith('textures/')||path.startsWith('assets/court-'))return 3;
   return 4;
  }
+ // On a slow connection the garden cannot appear until both halves of
+ // Draco and the overview arrive. Allow exactly this trio, not a third
+ // arbitrary transfer. A direct performance or save-data never opts in.
+ private missingPart(){
+  if(!this.opening||this.active!==2)return;
+  const pending=new Set(this.opening);
+  for(const job of this.running)if(!pending.delete(job.path))return;
+  if(pending.size===1)return pending.values().next().value;
+ }
  private pump(){
   this.jobs.sort((a,b)=>this.rank(a.path)-this.rank(b.path)||b.order-a.order);
-  while(this.active<this.limit&&this.jobs.length){
+  while(this.jobs.length){
+   const extra=this.active>=this.limit?this.missingPart():undefined;
+   if(this.active>=this.limit&&!extra)return;
    // A slot may open before the abandonment timer runs. Skip the stale
    // download without holding up other pending work.
    const room=this.limit===1||this.active<this.limit-1;
-   const i=this.jobs.findIndex(job=>(!job.leaving||this.stageUsers.has(job.path))&&(room||!scenery.test(job.path)));
+   const i=this.jobs.findIndex(job=>(!extra||job.path===extra)&&(!job.leaving||this.stageUsers.has(job.path))&&(room||!scenery.test(job.path)));
    if(i<0)return;
    const [job]=this.jobs.splice(i,1);
    if(job.signal?.aborted){job.reject(abortReason(job.signal));continue;}
+   if(extra)this.opening=undefined;
    this.active++;this.running.add(job);
    void this.run(job);
   }
@@ -356,7 +372,9 @@ export function primeGarden(model:string){
  if(!deliveryQueue||typeof window==='undefined'||typeof navigator==='undefined')return;
  if(savesData())return;
  const decoder=typeof WebAssembly==='object'?['draco/draco_decoder.wasm','draco/draco_wasm_wrapper.js']:['draco/draco_decoder.js'];
- for(const path of [model,...decoder]){
+ const paths=[model,...decoder];
+ deliveryQueue.prepareOpening(paths);
+ for(const path of paths){
   if(!entries[path]||!bootstrap.test(path))continue;
   const url=versionAsset(path);
   if(opening.has(url))continue;
