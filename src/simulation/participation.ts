@@ -1,6 +1,6 @@
 import type {CanonData} from '../data/types';
 import {agentIds, conversationReplySchema, gatheringSchema, type AgentId, type ConversationContext, type ConversationTurn, type Gathering, type Journal, type PlayerDirective, type WorldState} from './types';
-import {addMemory, clamp, clockLabel, clone, currentBranch, currentWorld, queueDirective} from './world';
+import {addMemory, clamp, clockLabel, clone, appendSnapshot, forkPoint, currentWorld, queueDirective} from './world';
 import {perceive} from './perception';
 import {courtRoutes, spotName} from './space';
 
@@ -12,12 +12,7 @@ function moment(journal: Journal) {
   return {next, world, id: `${world.worldId ?? world.branchId}:moment:${world.interactionSerial}`};
 }
 function saveMoment(journal: Journal, world: WorldState, label: string, provider = '本地规则') {
-  const branch = currentBranch(journal);
-  branch.snapshots = branch.snapshots.slice(0, branch.cursor + 1);
-  branch.snapshots.push({worldState: world, actions: [], summary: world.events.map(e => e.text).join(' '), provider, label});
-  if (branch.snapshots.length > 30) branch.snapshots.shift();
-  branch.cursor = branch.snapshots.length - 1;
-  return journal;
+  return appendSnapshot(journal, {worldState: world, actions: [], summary: world.events.map(e => e.text).join(' '), provider, label});
 }
 function effect(world: WorldState, id: AgentId, tone: ConversationTurn['tone']) {
   const actor = world.agents[id];
@@ -109,7 +104,7 @@ export function forkMoment(journal: Journal): Journal {
   world.branchId = 'if'; world.worldId = `if:${++next.interventionSerial}`;
   // Preserve completed choices across forks; changing a branch must not reset them.
   world.resolvedEncounters = (world.resolvedEncounters ?? []).map(e => ({...e, id: e.id.replace(/^(main|if:\d+):encounter:/, `${world.worldId}:encounter:`)}));
-  next.if = {id: 'if', uid: world.worldId, forkTick: world.tick, intervention: null, prompt: `从 Tick ${world.tick} 的这一刻另作选择`, cursor: 0, snapshots: [{worldState: world, actions: [], summary: '保留此刻全部状态，等待你的新选择。', provider: '用户选择', label: '从此刻分岔'}]};
+  next.if = {id: 'if', uid: world.worldId, forkTick: world.tick, ...forkPoint(world), intervention: null, prompt: `从 Tick ${world.tick} 的这一刻另作选择`, cursor: 0, snapshots: [{worldState: world, actions: [], summary: '保留此刻全部状态，等待你的新选择。', provider: '用户选择', label: '从此刻分岔'}]};
   next.active = 'if'; return next;
 }
 export function inviteGathering(journal: Journal, data: CanonData, input: Pick<Gathering, 'place' | 'kind' | 'participants'>): Journal {

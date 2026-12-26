@@ -1,3 +1,4 @@
+import {roomAt} from './interiorViews';
 import {trimGarden} from './trimGarden';
 import {applyLens, courtyardFrame, fitBox, gardenWelcomeFrame, lensFov} from './cameraFraming';
 import {overviewFrame} from './overviewFraming';
@@ -243,7 +244,7 @@ function CameraManager({manifest}:{manifest:Manifest}){
     return;
   }
   const p=manifest.places.find(p=>p.id===selected),h=p?.hotspots.find(h=>h.id===hotspot),v=manifest.architecturalScenes?.find(p=>p.id===architecturalFocus);
-  const room=h?.id.endsWith('-study')&&!cutaway?p?.interiorCamera:undefined;
+  const room=roomAt(p,hotspot,cutaway);
   applyLens(camera,size.width,size.height,room?'interior':'garden');
   if(tour.status!=='idle'&&started.current)return;
   const toWorld=(local:Vec3)=>local.map((value,i)=>value+(p?.position[i]??0)) as Vec3;
@@ -263,7 +264,7 @@ function CameraManager({manifest}:{manifest:Manifest}){
   else if(restore&&restore.id===selected&&restore.close===closeView&&restore.hotspot===hotspot)framing=restore;
   else if(visit)framing=visit;
   else if(room)framing={position:toWorld(room.position),target:toWorld(room.target)};
-  else if(h&&p)framing=courtyardFrame(p,size.width,size.height,camera.fov,true);
+  else if((h||cutaway)&&p)framing=courtyardFrame(p,size.width,size.height,camera.fov,true);
   else if(p)framing=courtyardFrame(p,size.width,size.height,camera.fov,closeView&&tour.status==='idle');
   else if(v){const half=(v.size??[14,10]).map(n=>n/2+2);framing=fitBox(new THREE.Box3(new THREE.Vector3(v.position[0]-half[0],v.position[1],v.position[2]-half[1]),new THREE.Vector3(v.position[0]+half[0],v.position[1]+v.height+2,v.position[2]+half[1])),new THREE.Vector3(...v.cameraPosition).sub(new THREE.Vector3(...v.cameraTarget)),size.width,size.height,camera.fov);}
   else framing=planView?overviewFrame(manifest,size.width,size.height,camera.fov,true):gardenWelcomeFrame(manifest,size.width,size.height,camera.fov);

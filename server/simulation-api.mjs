@@ -1,5 +1,7 @@
 import {ensembleBrief} from './ensemble.mjs';
-import {continuationInstructions, playbackInstructions, validContinuationInput, validContinuationResult} from './continuation.mjs';
+import {chapter80ReviewRule, continuationInstructions, playbackInstructions, sceneInstructions, sceneSource, validContinuationInput, validContinuationResult} from './continuation.mjs';
+import {readFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
 import {storyInstructions, validStoryInput, validStoryResult} from './openstory.mjs';
 import {continuationIssues, continuationSchema, parseModelObject, schemaIssues} from './story-format.mjs';
 import {timingSafeEqual} from 'node:crypto';
@@ -83,6 +85,17 @@ async function readBody(req) {
   for await (const chunk of req) { bytes += chunk.length; if (bytes > 256 * 1024) throw new Error('body-size'); chunks.push(chunk); }
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
+function validScene(node, payload) {
+  if (!node || node.chapter !== payload.source.through || !node.editions.includes(payload.edition.id)) return false;
+  const source = sceneSource(node);
+  if (Object.keys(payload.source).length !== Object.keys(source).length ||
+      Object.entries(source).some(([key, value]) => payload.source[key] !== value)) return false;
+  const actors = payload.stageActors;
+  return actors.length === ids.length && new Set(actors.map(a => a.id)).size === ids.length && actors.every(actor =>
+    !(node.seed.inactiveAgents?.includes(actor.id) && actor.alive) &&
+    Array.isArray(actor.memories) && actor.memories.every(memory => isObject(memory) &&
+      (memory.origin !== 'initial' || node.seed.agents.some(seed => seed.id === actor.id && seed.memory === memory.content))));
+}
 /** Same handler for Vite development, preview and the existing Node server.
  * API keys never reach browser bundles. No extra runtime dependency is needed. */
 export function createSimulationApi(env = process.env, request = fetch, {corpusRoot, guiyouRoot} = {}) {
@@ -132,9 +145,28 @@ export function createSimulationApi(env = process.env, request = fetch, {corpusR
       const narrative = Object.hasOwn(continuationInstructions, body.operation);
       const deliberative = narrative || ['action', 'conversation'].includes(body.operation) || Object.hasOwn(storyInstructions, body.operation);
       const story = ['story-continue', 'story-review'].includes(body.operation);
-      const refs = story ? body.payload.edition.id==='guiyou108'&&!body.payload.source.imported
+      const scene = story && body.payload.source.sceneId;
+      if (scene) {
+        let nodes;
+        try {
+          const path = corpusRoot ? resolve(corpusRoot, '../editionCatalog.json') : resolve('public/data/editionCatalog.json');
+          nodes = JSON.parse(await readFile(path, 'utf8')).nodes;
+          if (!Array.isArray(nodes)) throw Error();
+        } catch {
+          send(503,{error:'暂时无法核对画卷起点。本段未保存。'}); return true;
+        }
+        if (!validScene(nodes.find(n => n.id === scene), body.payload)) {
+          send(400,{error:'画卷与所选版本、时点或人物记忆不符。'}); return true;
+        }
+      } else if (story && body.payload.mode === 'creative' && !body.payload.branchContext &&
+        !body.payload.history.length && / · 第\d+回$/.test(body.payload.branchCondition)) {
+        // A cached pre-upgrade client could silently send a new scene as an 80-ending request.
+        send(409,{error:'请刷新页面后从画卷当下续演。本段未保存。'}); return true;
+      }
+      const refs = scene ? {status:'scene',excerpts:[],note:'本幕取改编时点，不补入原文回末或后续情节。'}
+        : story ? body.payload.edition.id==='guiyou108'&&!body.payload.source.imported
         ? guiyouReferences(body.payload, guiyouRoot) : continuationReferences(body.payload, corpusRoot) : null;
-      if(story&&body.payload.mode&&!body.payload.source.imported&&refs.status!=='available'){
+      if(story&&!scene&&body.payload.mode&&!body.payload.source.imported&&refs.status!=='available'){
         send(503,{error:'本版本第80回前情正文缺失或校验失败，本次未保存。'});return true;
       }
       let adaptationSource;
@@ -144,12 +176,13 @@ export function createSimulationApi(env = process.env, request = fetch, {corpusR
       }
       const modelPayload = story
         ? {...body.payload, literaryReferences: refs, adaptationSource,
-          ...(!body.payload.source.imported&&body.payload.mode?{source:{...body.payload.source,tail:refs.endpoint.map(p=>p.text).join('\n').slice(-6000)}}:{})}
+          ...(!scene&&!body.payload.source.imported&&body.payload.mode?{source:{...body.payload.source,tail:refs.endpoint.map(p=>p.text).join('\n').slice(-6000)}}:{})}
         : ['action', 'conversation'].includes(body.operation) ? {...body.payload, literaryReferences: literaryReferences(body.payload, corpusRoot)} : body.payload;
       if(story){
         const latest=body.payload.history.at(-1);
         modelPayload.currentStoryBoundary=latest
           ? {kind:'generated_end',title:latest.title,text:latest.narrative.slice(-1000),note:'当前世界已经走到这里。继承此刻，不重演之前的事件。'}
+          : scene ? {kind:'scene',chapter:body.payload.source.through,text:modelPayload.source.tail}
           : {kind:'source_end',chapter:body.payload.source.through,text:modelPayload.source.tail.slice(-1000),note:'原文资料的最后1000字。起点在这些文字全部结束之后，不是本回开头或最后一个长段的开头。'};
         if(body.operation==='story-review'&&modelPayload.draft){modelPayload.draft={...modelPayload.draft};delete modelPayload.draft.review;}
       }
@@ -160,7 +193,8 @@ export function createSimulationApi(env = process.env, request = fetch, {corpusR
       // deliberation exhausted 16k tokens on real IF tests before returning JSON.
       const thinking = body.operation==='story-review' || deliberative && !story && body.operation !== 'story-dialogue' && !adaptationSource;
       const contract = narrative ? continuationSchema(body.operation, body.payload) : null;
-      const baseMessages = [{role: 'system', content: instructions[body.operation] + (story&&body.payload.ensemble?'\n'+ensembleBrief(body.payload):'') + (adaptationSource?'\n'+playbackInstructions:'') + (deliberative && !narrative ? literaryRule : '') + (body.operation === 'action' ? actionFormat + decisionRule : body.operation === 'conversation' ? conversationGrounding : '')
+      const boundaryRule = scene ? sceneInstructions : body.operation === 'story-review' && !body.payload.source.imported && body.payload.source.through === 80 ? chapter80ReviewRule : '';
+      const baseMessages = [{role: 'system', content: instructions[body.operation] + '\n' + boundaryRule + (story&&body.payload.ensemble?'\n'+ensembleBrief(body.payload):'') + (adaptationSource?'\n'+playbackInstructions:'') + (deliberative && !narrative ? literaryRule : '') + (body.operation === 'action' ? actionFormat + decisionRule : body.operation === 'conversation' ? conversationGrounding : '')
         + (contract ? '\n输出必须符合以下JSON结构及全部长度上限；sourceChapter由服务器填写，不输出该字段。review只在审稿时必填。禁止Markdown或解释：\n'+JSON.stringify(contract) : '')}, {role: 'user', content: JSON.stringify(modelPayload)}];
       // DashScope hybrid models use enable_thinking/max_tokens rather than
       // the official DeepSeek thinking object. The independent seven-check

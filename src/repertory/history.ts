@@ -2,6 +2,7 @@ import {editionFor, type EditionId} from '../data/editions';
 import {episodeSchema, type Continuation} from '../simulation/continuationTypes';
 import type {Journal, WorldState} from '../simulation/types';
 import {branchOrigin, currentBranch} from '../simulation/world';
+import {requiredChapter} from '../simulation/readingLimit';
 
 type Episode=Continuation['episodes'][number];
 const categories=['chronology','knowledge','motivation','continuity','branch','edition','staging'] as const;
@@ -12,6 +13,14 @@ export function approvedForReplay(ep:Episode){
 }
 
 type Recorded={episode:Episode;world:WorldState;editionId:EditionId;inherited:number;uid?:string};
+
+function sceneChapter(world:WorldState) {
+ const c=world.continuation;
+ return world.branchId==='if'&&world.storyNodeId&&world.storyChapter&&(!c||
+   c.source.sceneId===world.storyNodeId&&c.source.through===world.storyChapter&&
+   c.source.sha256==='reviewed-canon'&&!c.source.imported&&!c.playbackChapter&&!c.ensemble&&!c.episodes.some(ep=>ep.sourceChapter))
+    ?world.storyChapter:undefined;
+}
 
 /** The directory and the player must agree on the original snapshot. Ignore
  * later copies in the three-episode window and repeated ticks from interactions.
@@ -29,14 +38,16 @@ function* recorded(journal:Journal,only?:number):Generator<Recorded,void>{
  if(isIf?(!uid||uid==='main'):(branch.intervention||uid!==undefined&&uid!=='main'))return;
  const matches=(world:WorldState)=>world.branchId===branch.id&&world.worldId===uid
    &&(world.editionId??'original80')===editionId&&world.tick<=cursor.tick;
+ const scene=sceneChapter(cursor);
+ if((cursor.storyNodeId||current.source.sceneId)&&!scene)return;
  if(isIf&&first.tick===branch.forkTick&&(!matches(first)||(first.continuation?.sequence??0)!==inherited||
-    (first.continuation?.playbackChapter??80)!==origin?.chapter))return;
- if(!matches(cursor)||current.source.through!==80||!Number.isSafeInteger(current.sequence))return;
+    (scene?sceneChapter(first):first.continuation?.playbackChapter??80)!==origin?.chapter))return;
+ if(!matches(cursor)||current.source.through!==(scene??80)||!Number.isSafeInteger(current.sequence))return;
  const book=!isIf&&editionId!=='original80';
  // A creative branch retains its fork's book chapter; it must not consume
  // a later chapter or pass a lower spoiler gate by changing the chapter.
  const anchor=isIf?(origin?.chapter??current.playbackChapter??80):80;
- if(!book&&((cursor.storyChapter??80)!==anchor||(current.playbackChapter??80)!==anchor))return;
+ if(!book&&((cursor.storyChapter??80)!==anchor||(scene??current.playbackChapter??80)!==anchor))return;
  if(book&&(current.source.imported||current.playbackChapter!==80+current.sequence||
     cursor.storyChapter!==current.playbackChapter||cursor.storyChapter>editionFor(editionId).chapters))return;
  const seen=new Set<number>();
@@ -46,7 +57,8 @@ function* recorded(journal:Journal,only?:number):Generator<Recorded,void>{
   const n=c.sequence;
   if(!Number.isSafeInteger(n)||n<=inherited||n>current.sequence||seen.has(n))continue;
   seen.add(n);
-  if(!matches(world)||c.source.through!==80||c.source.imported!==current.source.imported||
+  if(!matches(world)||world.storyNodeId!==cursor.storyNodeId||c.source.sceneId!==current.source.sceneId||
+     sceneChapter(world)!==scene||c.source.through!==current.source.through||c.source.imported!==current.source.imported||
      c.source.sha256!==current.source.sha256)continue;
   const original=c.episodes.filter(ep=>ep.number===n);
   if(original.length!==1)continue;
@@ -62,7 +74,7 @@ function* recorded(journal:Journal,only?:number):Generator<Recorded,void>{
    if(c.source.imported||ep.narrative.length>1800||!source?.title.trim()||source.sourceEdition!==expected||
       source.chapter!==80+n||source.chapter!==world.storyChapter||source.chapter!==c.playbackChapter||
       source.chapter>editionFor(editionId).chapters)continue;
-  }else if(ep.sourceChapter||(world.storyChapter??80)!==anchor||(c.playbackChapter??80)!==anchor)continue;
+  }else if(ep.sourceChapter||(world.storyChapter??80)!==anchor||(scene??c.playbackChapter??80)!==anchor)continue;
   yield {episode:ep,world,editionId,inherited,uid};
  }
 }
@@ -83,8 +95,8 @@ export interface PastStory{
  * rendered inline and inherited episodes have their own disclosure. */
 export function hasEarlierStories(journal:Journal,limit:number|null){
  const branch=currentBranch(journal);
- const c=branch?.snapshots[branch.cursor]?.worldState.continuation;
- if(!c||!branch.cursor||branch.id!==journal.active||limit!==null&&!(limit>=80))return false;
+ const world=branch?.snapshots[branch.cursor]?.worldState,c=world?.continuation;
+ if(!c||!branch.cursor||branch.id!==journal.active||limit!==null&&!(limit>=(sceneChapter(world)??80)))return false;
  const origin=branch.id==='if'?branchOrigin(branch):undefined;
  const fork=branch.id==='if'?origin?.sequence:0;
  if(fork===undefined||limit!==null&&limit<(origin?.chapter??80))return false;
@@ -100,7 +112,7 @@ export function earlierStories(journal:Journal,limit:number|null=null,includeRec
  const visible=new Set(recent.map(ep=>ep.number));
  const rows:PastStory[]=[];
  for(const {episode:ep,world,inherited} of recorded(journal)){
-  if(!includeRecent&&visible.has(ep.number)||limit!==null&&!(Math.max(80,world.storyChapter??80)<=limit))continue;
+  if(!includeRecent&&visible.has(ep.number)||limit!==null&&!(Math.max(sceneChapter(world)??80,requiredChapter(world))<=limit))continue;
   const label=ep.sourceChapter?'第 '+ep.sourceChapter.chapter+' 回':
    (branch.id==='if'?'IF · ':'')+'第 '+(ep.number-inherited)+' 段';
   rows.push({number:ep.number,label,title:ep.title.trim()||'未题名',narrative:ep.narrative,reviewed:!!ep.review});

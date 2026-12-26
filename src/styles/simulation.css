@@ -249,3 +249,16 @@
 .sim-stage-actions button,.sim-stage-actions button:first-child,.sim-participation .sim-branch-button{min-height:44px}
 .sim-chat-earlier .sim-chat-entry{padding:6px 0 16px;border-bottom:1px solid var(--border);margin:12px 0 18px}
 .sim-chat-feedback{margin:12px 0;font-size:12px;line-height:1.8;color:var(--text);background:var(--panel-secondary);padding:10px 12px;overflow-wrap:anywhere}.sim-chat-feedback p{margin:0 0 6px}.sim-chat-feedback button{min-height:44px;color:var(--text);text-decoration:underline;text-underline-offset:3px}
+
+/* Local recovery and explicit consent for a remote reading are separate flows. */
+.sim-save-files,.sim-source-file{min-width:0;margin:16px 0;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.sim-save-files .sim-note,.sim-source-file .sim-note{font-size:12px}
+.sim-save-files h3{margin:12px 0 4px}
+.sim-save-files label,.sim-source-file label{display:grid;gap:6px;min-width:0}
+.sim-save-files input,.sim-source-file input{box-sizing:border-box;min-width:0;width:100%;max-width:100%}
+.sim-save-confirm{padding:12px;background:var(--panel-secondary);border:1px solid var(--border);border-radius:5px}
+.sim-save-confirm p{margin:8px 0}
+.sim-file-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.sim-file-actions button{flex:1 0 auto;min-height:42px;padding:7px 10px;font-size:13px;border:1px solid var(--border);border-radius:4px;color:var(--text);background:var(--panel-secondary)}
+.sim-file-actions button:last-child{border-color:currentColor}
+.sim-file-actions button:disabled,.sim-save-files button:disabled{opacity:.55;cursor:not-allowed}

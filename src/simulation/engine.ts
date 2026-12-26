@@ -1,7 +1,7 @@
 import {runOpenStoryTick} from './openstory';
 import type {CanonData} from '../data/types';
 import {agentIds, type AgentId, type Journal, type LLMProvider, type SceneCommand, type SceneExecutor, type SemanticAction, type SimulationEvent, type WorldState} from './types';
-import {addMemory, clamp, clockLabel, clone, currentBranch, currentWorld} from './world';
+import {addMemory, clamp, clockLabel, clone, appendSnapshot, currentWorld} from './world';
 import {perceive} from './perception';
 import {validateAction} from './rules';
 import {planAgent} from './planning';
@@ -91,12 +91,7 @@ export async function runTick(journal: Journal, data: CanonData, provider: LLMPr
   try { summary = await provider.summarizeTick(world.events, signal); }
   catch { abortIfNeeded(signal); log('rule', '模型摘要暂不可用，已保留本步逐项记录。'); }
   abortIfNeeded(signal);
-  const result = clone(journal), branch = currentBranch(result);
-  branch.snapshots = branch.snapshots.slice(0, branch.cursor + 1);
-  branch.snapshots.push({worldState: world, actions, summary, provider: provider.name});
-  if (branch.snapshots.length > 30) branch.snapshots.shift();
-  branch.cursor = branch.snapshots.length - 1;
-  return result;
+  return appendSnapshot(clone(journal), {worldState: world, actions, summary, provider: provider.name});
 }
 
 type Logger = (kind: SimulationEvent['kind'], text: string, agent?: AgentId, details?: Partial<Pick<SimulationEvent, 'target' | 'location' | 'knowledgeId' | 'evidenceIds' | 'reason'>>) => SimulationEvent;

@@ -91,6 +91,7 @@ export const eventSchema = z.object({
 export type SimulationEvent = z.infer<typeof eventSchema>;
 export const worldSchema = z.object({
   editionId: editionIdSchema.optional(), storyNodeId: z.string().optional(), storyChapter: z.number().int().min(1).max(120).optional(),
+  legacySceneChapter: z.number().int().min(1).max(120).optional(),
   tick: z.number().int().nonnegative(), minutes: z.number().int().nonnegative(), branchId: z.enum(['main', 'if']),
   world: z.object({jia_family_stability: score, jia_family_finance: score}),
   agents: z.record(agentIdSchema, agentSchema), events: z.array(eventSchema),
@@ -115,22 +116,29 @@ export const snapshotSchema = z.object({
   label: z.string().max(100).optional(),
 });
 export type Snapshot = z.infer<typeof snapshotSchema>;
+export const SNAPSHOT_LIMIT = 64;
 const branchSchema = z.object({
   id: z.enum(['main', 'if']), forkTick: z.number().int().nonnegative(),
   uid: z.string().optional(),
-  forkSequence: z.number().int().nonnegative().optional(), forkChapter: z.number().int().min(80).max(120).optional(),
+  forkSequence: z.number().int().nonnegative().optional(), forkChapter: z.number().int().min(1).max(120).optional(),
   intervention: interventionSchema.nullable(), prompt: z.string(),
-  snapshots: z.array(snapshotSchema).min(1).max(64), cursor: z.number().int().nonnegative(),
+  snapshots: z.array(snapshotSchema).min(1).max(SNAPSHOT_LIMIT), cursor: z.number().int().nonnegative(),
 });
 export type Branch = z.infer<typeof branchSchema>;
-export const journalSchema = z.object({
+function journalWithBranches(branch: typeof branchSchema) { return z.object({
   editionId: editionIdSchema.optional(),
   version: z.literal(1), layoutRevision: z.string(), active: z.enum(['main', 'if']),
   interventionSerial: z.number().int().nonnegative().default(0),
-  main: branchSchema, if: branchSchema.nullable(),
-  archives: z.array(z.object({id: z.string(), name: z.string(), branch: branchSchema})).max(3).default([]),
+  main: branch, if: branch.nullable(),
+  archives: z.array(z.object({id: z.string(), name: z.string(), branch})).max(3).default([]),
   directiveSerial: z.number().int().nonnegative().default(0),
-});
+}); }
+export const journalSchema = journalWithBranches(branchSchema);
+// Older participation ticks could keep appending after the writer's 64-snapshot limit.
+// Validate those snapshots too, before reducing a recovered journal to the current limit.
+export const recoverableJournalSchema = journalWithBranches(branchSchema.extend({
+  snapshots: z.array(snapshotSchema).min(1).max(4096),
+}));
 export type Journal = z.infer<typeof journalSchema>;
 
 export interface Perception {

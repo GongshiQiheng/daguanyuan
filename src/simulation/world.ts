@@ -1,8 +1,10 @@
+import {decodeBrowserSave} from './journalEncoding';
 import {validSnapshotEnsemble} from './ensemble';
+import {sceneSource} from '../../server/continuation.mjs';
 import type {CanonData, Manifest, Vec3} from '../data/types';
 import {editionFor, type EditionId} from '../data/editions';
-import {agentIds, directiveSchema, journalSchema, type Agent, type AgentId, type Branch, type Intervention, type Journal, type Memory, type PlayerDirective, type WorldState} from './types';
-import {courtPath, courtRoutes, slotOffset} from './space';
+import {agentIds, directiveSchema, recoverableJournalSchema, SNAPSHOT_LIMIT, type Agent, type AgentId, type Branch, type Intervention, type Journal, type Memory, type PlayerDirective, type Snapshot, type WorldState} from './types';
+import {courtPath, courtRoutes, previousRoads, slotOffset} from './space';
 
 export const homes: Record<AgentId, string> = {baoyu: 'yihongyuan', daiyu: 'xiaoxiangguan', baochai: 'hengwuyuan', wangxifeng: 'daguanyuan_gate'};
 export const agentColors: Record<AgentId, string> = {baoyu: '#9c493b', daiyu: '#416b67', baochai: '#9a7435', wangxifeng: '#77506c'};
@@ -40,7 +42,8 @@ export function addMemory(agent: Agent, memory: Omit<Memory, 'id'>) {
   }
   if (agent.memories.length > 48) {
     // Preserve intervention knowledge while evicting the oldest routine memory.
-    const discard = agent.memories.findIndex(m => m.type !== 'knowledge');
+    let discard = agent.memories.findIndex(m => m.type !== 'knowledge');
+    if (discard < 0) discard = agent.memories.findIndex(m => m.origin !== 'initial');
     agent.memories.splice(discard < 0 ? 0 : discard, 1);
   }
   for (const key of Object.keys(agent.knowledgeLedger ?? {})) if (!agent.memories.some(m => m.type === 'knowledge' && m.knowledgeId === key)) delete agent.knowledgeLedger![key];
@@ -73,6 +76,37 @@ export function currentWorld(journal: Journal): WorldState {
   const branch = currentBranch(journal);
   return branch.snapshots[branch.cursor].worldState;
 }
+export function forkPoint(world: WorldState) {
+  return {forkSequence: world.continuation?.sequence ?? 0, forkChapter: world.storyNodeId ? world.storyChapter : world.continuation?.playbackChapter ?? 80};
+}
+/** Retain the selected moment, then original episode snapshots for replay and
+ * recent interactions. Older branches may already have lost their fork. */
+function limitSnapshots(branch: Branch, limit: number) {
+  const {snapshots, cursor} = branch;
+  if (snapshots.length <= limit) return;
+  if (branch.id === 'if' && snapshots[0].worldState.tick === branch.forkTick) {
+    const point = forkPoint(snapshots[0].worldState);
+    branch.forkSequence ??= point.forkSequence;
+    branch.forkChapter ??= point.forkChapter;
+  }
+  const keep = new Set([cursor]);
+  for (let i = cursor; i >= 0 && keep.size < limit; i--) {
+    const c = snapshots[i].worldState.continuation;
+    if (c?.sequence && c.sequence !== snapshots[i - 1]?.worldState.continuation?.sequence) keep.add(i);
+  }
+  for (let i = cursor - 1; i >= 0 && keep.size < limit; i--) keep.add(i);
+  for (let i = cursor + 1; i < snapshots.length && keep.size < limit; i++) keep.add(i);
+  branch.snapshots = snapshots.filter((_, i) => keep.has(i));
+  branch.cursor = branch.snapshots.indexOf(snapshots[cursor]);
+}
+/** All callers append to a private transaction, after its actions have completed. */
+export function appendSnapshot(next: Journal, snapshot: Snapshot): Journal {
+  const branch = currentBranch(next);
+  branch.snapshots.splice(branch.cursor + 1, Infinity, snapshot);
+  branch.cursor++;
+  limitSnapshots(branch, snapshot.worldState.continuation ? SNAPSHOT_LIMIT : 30);
+  return next;
+}
 export function forkWorld(journal: Journal, intervention: Intervention, prompt: string): Journal {
   const result = clone(journal), world = clone(currentWorld(journal));
   if (intervention.type !== 'world' && !world.agents[intervention.target].alive) throw new Error('不能改变已故人物的当下知情或状态。请回到更早的快照再创建分支。');
@@ -90,7 +124,7 @@ export function forkWorld(journal: Journal, intervention: Intervention, prompt: 
   } else if (intervention.type === 'mood') world.agents[intervention.target].mood[intervention.field] = intervention.value;
   else world.world[intervention.field] = intervention.value;
   world.events = [{id: `${world.worldId}:${world.tick}:intervention`, tick: world.tick, time: clockLabel(world.minutes), kind: 'intervention', text: interventionDescription(world, intervention), contentType: 'generated'}];
-  result.if = {id: 'if', uid: world.worldId, forkTick: world.tick, forkSequence:world.continuation?.sequence??0, forkChapter:world.continuation?.playbackChapter??80, intervention, prompt, cursor: 0, snapshots: [{worldState: world, actions: [], summary: '只改变起始条件；后续行为等待下一步推演。', provider: '用户设定'}]};
+  result.if = {id: 'if', uid: world.worldId, forkTick: world.tick, ...forkPoint(world), intervention, prompt, cursor: 0, snapshots: [{worldState: world, actions: [], summary: '只改变起始条件；后续行为等待下一步推演。', provider: '用户设定'}]};
   result.active = 'if';
   return result;
 }
@@ -108,7 +142,11 @@ export function restoreTick(journal: Journal, index: number): Journal {
 /** Older saves may have lost their first snapshot; never invent their origin. */
 export function branchOrigin(branch: Branch) {
   const initial=branch.snapshots[0].worldState, exact=initial.tick===branch.forkTick;
-  return {sequence:branch.forkSequence??(exact?initial.continuation?.sequence??0:undefined),chapter:branch.forkChapter??(exact?initial.continuation?.playbackChapter??80:undefined)};
+  const current=branch.snapshots[branch.cursor]?.worldState;
+  // Old branches could start in a painting and then jump to chapter 80. Keep
+  // that already-written history at 80, including its original spoiler gate.
+  const chapter=current?.storyNodeId?current.storyChapter:branch.forkChapter??(exact?initial.continuation?.playbackChapter??80:undefined);
+  return {sequence:branch.forkSequence??(exact?initial.continuation?.sequence??0:undefined),chapter};
 }
 export function resumeArchive(journal: Journal, archiveId: string): Journal {
   const next = clone(journal), index = next.archives.findIndex(a => a.id === archiveId);
@@ -131,27 +169,60 @@ export function queueDirective(journal: Journal, data: CanonData, input: Omit<Pl
   return next;
 }
 // Only validated completed snapshots may be restored from browser storage.
-export function readJournal(raw: string, data: CanonData): Journal {
-  const parsed = journalSchema.parse(JSON.parse(raw));
-  if (parsed.layoutRevision !== layoutRevision(data)) throw new Error('园林道路已更新，旧存档不能直接恢复。');
+export function restoreJournal(raw: string, data: CanonData, strictIdentity = true) {
+  const parsed = recoverableJournalSchema.parse(JSON.parse(decodeBrowserSave(raw)));
+  const revision = layoutRevision(data);
+  const old = parsed.layoutRevision === revision ? null : previousRoads(parsed.layoutRevision, data);
+  const changes = new Set<string>();
+  const edition = parsed.editionId ?? 'original80', lastChapter = editionFor(edition, data.editionCatalog).chapters;
+  const nodes = data.editionCatalog?.nodes.filter(node => node.editions.includes(edition)) ?? [];
   if (!parsed[parsed.active] || parsed.main.id !== 'main' || (parsed.if && parsed.if.id !== 'if')) throw new Error('存档分支不完整。');
-  if (new Set(parsed.archives.map(a => a.id)).size !== parsed.archives.length || parsed.archives.some(a => a.branch.id !== 'if' || a.id === parsed.if?.uid)) throw new Error('历史世界线标识不一致。');
+  if (new Set(parsed.archives.map(a => a.id)).size !== parsed.archives.length || parsed.archives.some(a => a.branch.id !== 'if' || a.id === parsed.if?.uid || a.branch.uid && a.id !== a.branch.uid)) throw new Error('历史世界线标识不一致。');
   for (const branch of [parsed.main, parsed.if, ...parsed.archives.map(a => a.branch)].filter((b): b is Branch => !!b)) {
     if (!branch.snapshots[branch.cursor]) throw new Error('存档快照索引无效。');
+    const validateIdentity = strictIdentity || !!old || branch.snapshots.length > SNAPSHOT_LIMIT;
+    if (validateIdentity && branch.uid && (branch.uid === 'main') !== (branch.id === 'main')) throw Error('存档世界线标识不符。');
+    // Before scene-specific continuation, a first step deleted the scene ID.
+    // A late painting must still require that chapter even when its written
+    // continuation was incorrectly based on the chapter-80 endpoint.
+    const initial = branch.snapshots[0].worldState;
+    const entrance = branch.id === 'if' && nodes.find(n => n.id === initial.storyNodeId ||
+      !branch.intervention && branch.prompt === n.title + ' · 第' + n.chapter + '回');
     for (const snapshot of branch.snapshots) {
-      const edition = parsed.editionId ?? 'original80', world = snapshot.worldState;
-      if ((world.editionId ?? 'original80') !== edition || (world.storyChapter ?? 23) > editionFor(edition, data.editionCatalog).chapters) throw new Error('存档文学版本或回目不一致。');
-      if (world.storyNodeId && !data.editionCatalog?.nodes.some(n => n.id === world.storyNodeId && n.editions.includes(edition) && n.chapter === world.storyChapter)) throw new Error('存档剧情起点不属于当前版本。');
+      const world = snapshot.worldState;
+      if ((world.editionId ?? 'original80') !== edition || (world.storyChapter ?? 23) > lastChapter || (world.legacySceneChapter ?? 0) > lastChapter) throw new Error('存档文学版本或回目不一致。');
+      const scene = nodes.find(n => n.id === world.storyNodeId && n.chapter === world.storyChapter);
+      if (world.storyNodeId !== undefined && (!scene || branch.id !== 'if')) throw new Error('存档剧情起点不属于当前版本。');
+      const c = world.continuation;
+      if (scene?.seed.inactiveAgents?.some(id => world.agents[id].alive)) throw Error('存档人物状态与画卷不符。');
+      if (scene && c) {
+        if (c.playbackChapter || c.ensemble || c.episodes.some(ep => ep.sourceChapter)) throw Error('存档画卷时点不符。');
+        if (c.source.sceneId === undefined && c.source.through === 80 && !c.sequence && !c.memory && !c.threads.length && !c.episodes.length) {
+          // A pending private source is never silently deleted or sent. The UI
+          // offers to archive it and start the painting again.
+          if (!c.source.imported) {
+            c.source = sceneSource(scene);
+            changes.add('未开始的画卷续演已回到本幕时点');
+          }
+        } else if (c.source.sceneId !== scene.id || c.source.through !== scene.chapter || c.source.imported) throw Error('存档画卷前情不符。');
+        else c.source = sceneSource(scene);
+      } else if (c && validateIdentity && (c.source.sceneId || c.source.through !== 80 || (c.playbackChapter ?? 80) > lastChapter ||
+        c.episodes.some(ep => ep.number > c.sequence || (ep.sourceChapter?.chapter ?? 0) > lastChapter))) throw Error('存档续演时点不属于本版本。');
+      if (entrance && !scene && c?.sequence && c.source.through === 80 && world.legacySceneChapter !== entrance.chapter) {
+        world.legacySceneChapter = entrance.chapter;
+        changes.add('旧版已写的跨回故事保留原记录，阅读需同时满足画卷和续演进度');
+      }
       if (!validSnapshotEnsemble(world,edition,data.places))throw Error('存档群像人物与当前版本、段落或人物状态不一致。');
-      if (snapshot.worldState.branchId !== branch.id) throw new Error('存档分支不一致。');
+      if (world.branchId !== branch.id || validateIdentity && branch.uid && world.worldId && world.worldId !== branch.uid) throw new Error('存档分支不一致。');
       const gathering = snapshot.worldState.gathering;
       if (gathering && (!courtRoutes[gathering.place] || gathering.createdTick > snapshot.worldState.tick)) throw new Error('存档小聚地点或时间无效。');
       if ((snapshot.worldState.conversations ?? []).some(t => t.tick > snapshot.worldState.tick) || (snapshot.worldState.resolvedEncounters ?? []).some(e => e.tick > snapshot.worldState.tick)) throw new Error('存档互动时间无效。');
       for (const id of agentIds) {
         const agent = snapshot.worldState.agents[id];
         if(agent.story?.steps.some(step=>!data.places.some(p=>p.id===step.place)||step.target===id))throw new Error('存档剧情计划含无效地点或人物。');
-        const expected = placePosition(data.manifest, agent.location, id, agent.spot ?? 'gate');
+        const expected = placePosition(old ?? data.manifest, agent.location, id, agent.spot ?? 'gate');
         if (agent.id !== id || agent.position.some((v, i) => Math.abs(v - expected[i]) > .001)) throw new Error('存档人物不在有效道路节点。');
+        if (old) agent.position = placePosition(data.manifest, agent.location, id, agent.spot ?? 'gate');
         if (Object.values(agent.knownLocations).some(place => !data.places.some(p => p.id === place))) throw new Error('存档含未知地点。');
       }
       for (const directive of snapshot.worldState.directives) {
@@ -161,6 +232,19 @@ export function readJournal(raw: string, data: CanonData): Journal {
       }
       if (new Set(snapshot.worldState.directives.map(d => d.agent)).size !== snapshot.worldState.directives.length) throw new Error('同一人物有重复待办。');
     }
+    if (branch.snapshots.length > SNAPSHOT_LIMIT) {
+      limitSnapshots(branch, SNAPSHOT_LIMIT);
+      changes.add('较长的世界线已保留当前时刻和最多 64 个快照');
+    }
   }
-  return parsed;
+  if (old) {
+    parsed.layoutRevision = revision;
+    changes.add('人物已按原地点迁到新路网');
+  }
+  return {journal: parsed, changes: [...changes]};
+}
+export function readJournal(raw: string, data: CanonData): Journal {
+  // Replay readers can inspect old records whose identity cannot be verified.
+  // Their eligibility check still rejects every unmatched scene.
+  return restoreJournal(raw, data, false).journal;
 }

@@ -1,3 +1,4 @@
+import SimulationSaves from './SimulationSaves';
 import {canContinue,readable,requiredChapter} from '../simulation/readingLimit';
 import StoryHistory from './StoryHistory';
 import SimulationStory from './SimulationStory';
@@ -81,6 +82,7 @@ export default function SimulationPanel() {
         }}>调整阅读进度</button>
         {busy&&<button type="button" className="go-replay" onClick={s.cancel}>撤销本步</button>}
         {!busy&&!s.preview&&<StoryHistory journal={s.journal} includeRecent/>}
+        <details className="sim-options"><summary>本机存档</summary><SimulationSaves key={s.editionId+limit}/></details>
       </div>
     </aside>;
   }
@@ -94,7 +96,7 @@ export default function SimulationPanel() {
       {s.storageNotice && <p className="sim-error" role="status">{s.storageNotice}</p>}
       {!s.ifComposerOpen&&isIf&&<SimulationBranch branch={branch} busy={busy}/>}
       {s.ifComposerOpen ? <div className="if-composer">
-        <div className="if-fork-map"><span>当前故事{world.continuation?.sequence?` · 第${world.continuation.sequence}段`:' · 第80回结束'}</span><GitBranch size={18}/><strong>你的新分支</strong></div>
+        <div className="if-fork-map"><span>当前故事{world.storyNodeId?' · 第'+world.storyChapter+'回画卷':world.continuation?.sequence?` · 第${world.continuation.sequence}段`:' · 第80回结束'}</span><GitBranch size={18}/><strong>你的新分支</strong></div>
         <form className="sim-if" onSubmit={e => { e.preventDefault(); void s.createIf(prompt); }}>
           <label htmlFor="sim-if-input">写下你的「如果」</label><textarea id="sim-if-input" value={prompt} maxLength={400} rows={3} disabled={busy} onChange={e => setPrompt(e.target.value)} aria-describedby="sim-if-help"/>
           <details className="sim-examples-disclosure"><summary>试试一个假设</summary><div className="sim-examples">{topics.map(topic => <button type="button" key={topic.label} disabled={busy} onClick={() => setPrompt(topic.text)}>{topic.label}</button>)}</div></details>
@@ -122,8 +124,8 @@ export default function SimulationPanel() {
         <h4>与他人的关系</h4><div className="sim-table-wrap"><table><caption>数值为推演设定，每项每步变化最多5点</caption><thead><tr><th>人物</th><th>亲近</th><th>信任</th><th>妒意</th><th>怨意</th></tr></thead><tbody>{agentIds.filter(id => id !== person).map(id => <tr key={id}><th scope="row">{world.agents[id].name}</th><td>{actor.relationships[id].affection}</td><td>{actor.relationships[id].trust}</td><td>{actor.relationships[id].jealousy}</td><td>{actor.relationships[id].resentment}</td></tr>)}</tbody></table></div>
       </section>}
       {view === 'flow' && <SimulationFlow/>}{view === 'worlds' && <SimulationWorldlines data={data}/>}
-      {view === 'history' && <section className="sim-history" aria-label="世界快照"><h3>回到一个已发生的时刻</h3><p className="sim-note">续本演绎最多保留64个快照，可回看完整后续回目；自由推演保留最近30个。恢复后继续会改写后续记录。</p><ol>{branch.snapshots.map((item, index) => !readable(item.worldState,limit)?null:<li key={index}><div><strong>{item.worldState.continuation ? (item.worldState.continuation.sequence ? `第${item.worldState.continuation.sequence}段` : '续演起点') : `Tick ${item.worldState.tick}`}</strong>{!item.worldState.continuation && <span>{clockLabel(item.worldState.minutes)}</span>}{item.label && <span>{item.label}</span>}</div><button disabled={busy || index === branch.cursor} onClick={() => s.restore(index)}>{index === branch.cursor ? '当前时刻' : <><RotateCcw size={13}/>恢复</>}</button></li>)}</ol><button className="sim-export" onClick={exportJournal}><Download size={15}/>导出所有世界与全部快照</button></section>}
-      </>}<details className="sim-options"><summary>推演设置</summary><SimulationSpeed/><SimulationAutomatic/>{configError && <p className="sim-note">暂时无法获取服务状态。<button onClick={() => setConfigAttempt(configAttempt + 1)}>重试</button></p>}{config && !config.configured && <p className="sim-error">故事服务尚未配置，无法推演剧情。</p>}<button className="sim-export" onClick={exportJournal}><Download size={15}/>导出存档</button>{hasPreviousSaves()&&<button className="sim-export" onClick={exportPreviousSaves}><Download size={15}/>导出旧版世界存档</button>}</details>
+      {view === 'history' && <section className="sim-history" aria-label="世界快照"><h3>回到一个已发生的时刻</h3><p className="sim-note">续演开始前保留最近 30 个快照。进入续演后最多保留 64 个，优先保留故事段落。恢复后继续会改写后续记录。</p><ol>{branch.snapshots.map((item, index) => !readable(item.worldState,limit)?null:<li key={index}><div><strong>{item.worldState.continuation ? (item.worldState.continuation.sequence ? `第${item.worldState.continuation.sequence}段` : '续演起点') : `Tick ${item.worldState.tick}`}</strong>{!item.worldState.continuation && <span>{clockLabel(item.worldState.minutes)}</span>}{item.label && <span>{item.label}</span>}</div><button disabled={busy || index === branch.cursor} onClick={() => s.restore(index)}>{index === branch.cursor ? '当前时刻' : <><RotateCcw size={13}/>恢复</>}</button></li>)}</ol><button className="sim-export" onClick={exportJournal}><Download size={15}/>导出所有世界与全部快照</button></section>}
+      </>}<details className="sim-options"><summary>推演设置</summary><SimulationSpeed/><SimulationAutomatic/>{configError && <p className="sim-note">暂时无法获取服务状态。<button onClick={() => setConfigAttempt(configAttempt + 1)}>重试</button></p>}{config && !config.configured && <p className="sim-error">故事服务尚未配置，无法推演剧情。</p>}<SimulationSaves key={s.editionId+limit}/>{hasPreviousSaves()&&<button className="sim-export" onClick={exportPreviousSaves}><Download size={15}/>导出旧版世界存档</button>}</details>
     </div>
   </aside>;
 }

@@ -2,7 +2,7 @@
 import type {CanonData} from '../data/types';
 import {agentIds, type AgentId, type Journal, type LLMProvider, type SceneExecutor, type SemanticAction, type WorldState} from './types';
 import {storyOutcomeSchema, storyPlanSchema, type StoryRequest} from './openstoryTypes';
-import {addMemory, clamp, clone, clockLabel, currentBranch, currentWorld} from './world';
+import {addMemory, clamp, clone, clockLabel, appendSnapshot, currentWorld} from './world';
 import {perceive} from './perception';
 import {validateAction} from './rules';
 import {planAgent} from './planning';
@@ -120,5 +120,5 @@ export async function runOpenStoryTick(journal:Journal,data:CanonData,provider:L
  world.minutes+=120;
  const records=world.storyRecords.filter(r=>r.tick===world.tick);
  const summary=records.length?records.map(r=>r.narrative).join('\n\n'):world.events.map(e=>e.text).join(' ');
- const next=clone(journal),branch=currentBranch(next);branch.snapshots=branch.snapshots.slice(0,branch.cursor+1);branch.snapshots.push({worldState:world,actions,summary,provider:`OpenStory · ${provider.name}`});if(!world.continuation&&branch.snapshots.length>30)branch.snapshots.shift();branch.cursor=branch.snapshots.length-1;return next;
+ return appendSnapshot(clone(journal), {worldState:world,actions,summary,provider:`OpenStory · ${provider.name}`});
 }

@@ -1,3 +1,4 @@
+import {viewName} from '../scene/interiorViews';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Images,Moon,Sun,X,Expand,View,BookOpen} from 'lucide-react';
 import {useGarden} from '../state/store';
@@ -31,7 +32,7 @@ export function ViewControls(){
  const stop=allowDaily(s.spoilerLimit)&&s.tourState.status==='idle'&&dailyStop(p.id,s.timeOfDay);
  const visiting=!!stop&&s.daily&&s.closeView&&!s.hotspotId;
  return <>
-  <div className="view-controls"><button aria-pressed={!s.hotspotId&&!visiting} onClick={()=>useGarden.setState({hotspotId:null,cutaway:false,closeView:false})}><View size={14}/>院落全貌</button>{p.interiorCamera&&<button aria-pressed={inside&&!s.cutaway} onClick={()=>useGarden.setState({hotspotId:p.id+'-study',cutaway:false})}><BookOpen size={14}/>{p.id==='daguanlou'?'层楼细看':'屋内陈设'}</button>}<button aria-pressed={inside&&s.cutaway} onClick={()=>useGarden.setState({hotspotId:p.id+'-study',cutaway:true})}><Expand size={14}/>剖视结构</button></div>
+  <div className="view-controls"><button aria-pressed={!s.hotspotId&&!visiting} onClick={()=>useGarden.setState({hotspotId:null,cutaway:false,closeView:false})}><View size={14}/>院落全貌</button>{p.interiorCamera&&<button aria-pressed={inside&&!s.cutaway} onClick={()=>useGarden.setState({hotspotId:p.id+'-study',cutaway:false})}><BookOpen size={14}/>{viewName(p)}</button>}{p.id!=='qujingtongyou'&&<button aria-pressed={inside&&s.cutaway} onClick={()=>useGarden.setState({hotspotId:p.id+'-study',cutaway:true})}><Expand size={14}/>剖视结构</button>}</div>
   {stop&&<div className="daily-visit">
    <button aria-pressed={visiting} onClick={()=>toggleDaily(!visiting)}><UsersRound size={15}/> {stop.activity} <span>{stop.people.map(id=>s.data?.characters.find(person=>person.id===id)?.name??dailyGuestName(id)).join('、')}</span></button>
    {visiting&&<p className="daily-hint">{stop.staging&&<>{stop.staging}<br/></>}{dailyNotice}</p>}
@@ -40,7 +41,7 @@ export function ViewControls(){
     <div className="daily-visit"><button aria-haspopup="dialog" onClick={()=>revisit({sketch:'morning'})}>
       <Clapperboard size={15}/>潇湘晨读<span>原创小景 · 三镜</span>
     </button></div>}
-  <label className="detail-point-picker"><span>院内细节</span><select value={s.hotspotId??''} onChange={event=>useGarden.setState({hotspotId:event.target.value||null,cutaway:false})}><option value="">选择一处细看</option>{p.hotspots.map((point,index)=><option key={point.id} value={point.id}>{index+1} · {point.name}</option>)}</select></label>
+  {p.hotspots.length>0&&<label className="detail-point-picker"><span>院内细节</span><select value={s.hotspotId??''} onChange={event=>useGarden.setState({hotspotId:event.target.value||null,cutaway:false})}><option value="">选择一处细看</option>{p.hotspots.map((point,index)=><option key={point.id} value={point.id}>{index+1} · {point.name}</option>)}</select></label>}
  </>;
 }
 function ReferenceImage({art}:{art:Art}){

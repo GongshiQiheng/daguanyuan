@@ -25,11 +25,25 @@ const str=(x,n,min=0)=>typeof x==='string'&&x.trim().length>=min&&x.length<=n;
 const arr=(x,n,f)=>Array.isArray(x)&&x.length<=n&&x.every(f);
 const ids=['baoyu','daiyu','baochai','wangxifeng'];
 const limits={original80:80,cheng120:120,guiyou108:108};
+// A scene can start *before* an event described by its title or summary.
+// Neither a whole-chapter summary nor the chapter ending is a safe endpoint.
+export function sceneSource(node){
+ return {sceneId:node.id,label:'剧情画卷 · 第'+node.chapter+'回',through:node.chapter,
+  summary:'从本幕改编的时刻入局，仅承接人物各自的已有记忆与本线实际经历。',
+  tail:'第'+node.chapter+'回画卷当下。人物尚待抉择，不预设本回后续。以各人的知情、目标和已发生的互动为准。',
+  characters:0,sha256:'reviewed-canon',imported:false};
+}
+export const sceneInstructions='画卷 IF 有独立时点。全部通用原文终点规则以此为准。source.through 是画卷所属回次，入局时仍在回中。当前资料限于本幕起始条件和已展开的本线情节。不可引用回末、后来章节或任何续本走向。每个人只拥有自己名下的记忆。个人心事、打算和委托不会使旁人自动知情。当前选择保持开放；未执行的动作不算已经发生。地名为表演定位，不是原文证据。复核逐人检查新增知情如何获得。';
 export function validContinuationInput(op,p){
  if(!obj(p)||!obj(p.edition)||!Object.hasOwn(limits,p.edition.id))return false;
  if(op==='story-read')return p.ensemble===undefined&&str(p.text,18000,1)&&str(p.previous,10000)&&Number.isInteger(p.part)&&p.part>=1;
  if(!validEnsembleInput(p))return false;
- if(p.mode!==undefined&&(p.source?.through!==80||!['creative','playback'].includes(p.mode)))return false;
+ if(p.source?.sceneId!==undefined||p.branchContext?.sceneId!==undefined){
+  if(p.mode!=='creative'||p.source?.imported!==false||p.source.sha256!=='reviewed-canon'||p.ensemble!==undefined||
+     !str(p.source.sceneId,80,1)||p.branchContext?.sceneId!==p.source.sceneId||
+     p.branchContext.inheritedChapter!==p.source.through||!str(p.branchCondition,800,1)||
+     !Array.isArray(p.history)||p.history.some(ep=>ep?.sourceChapter!==undefined))return false;
+ }else if(p.mode!==undefined&&(p.source?.through!==80||!['creative','playback'].includes(p.mode)))return false;
  if(p.mode==='creative'&&p.nextChapter!==undefined)return false;
  if(p.mode==='playback'&&(p.edition.id==='original80'||p.source.imported||p.branchCondition!==''||!Number.isInteger(p.nextChapter)||p.nextChapter<81||p.nextChapter>limits[p.edition.id]))return false;
  return ['story-continue','story-review'].includes(op)&&obj(p.source)&&str(p.source.summary,16000,1)&&str(p.source.tail,6000)&&str(p.source.label,160,1)&&Number.isInteger(p.source.through)&&p.source.through>=1&&p.source.through<=limits[p.edition.id]&&str(p.direction,800)&&str(p.memory,10000)&&str(p.branchCondition,800)&&arr(p.threads,8,x=>str(x,200))&&arr(p.history,3,x=>obj(x)&&str(x.title,100)&&str(x.narrative,3000))&&arr(p.stageActors,4,x=>obj(x)&&ids.includes(x.id))&&arr(p.places,100,x=>obj(x)&&str(x.id,80)&&str(x.name,80))&&(op!=='story-review'||p.draft!==undefined)&&(p.draft===undefined||validContinuationResult('story-continue',p.draft,p));
@@ -49,11 +63,13 @@ export function validContinuationResult(op,r,p){
 }
 
 const factualRule='既往细节必须有source、literaryReferences或已展开的history支持；诗题、名句、联句参与者、别名、婚配状态尤其须核对。verificationExcerpts为草稿中专名的补充原文证据。没有依据就删去该过去时断言，改写为当下的新行动，不以熟悉原著为由补记忆。已完成的旧诗可重读或修改，不能写成从未完成的旧作；人物异名不能分裂为两人。没有已发生的婚配记录，不得随口把人物写为已经出嫁。画面不要同一时间既春桃落花又深秋枯荷，除非明确跨季。每段选择一条主要矛盾，让人物作出行动、遭遇阻力并改变局势；不要只连写几段伤感、猜疑、睡不着而毫无新结果。';
-const conditionRule='branchContext.intervention.type=knowledge时，target已经确知content这条消息；第一段可描写消息生效的入口，但必须清晰传达完整内容，不能降格为只听到“金玉”二字而尚不知议婚。未知的是人物将怎样选择、如何应对，不是假设是否成立。已有续本回目的history是继承前情，IF后续改为新创，不得在title冒充原著第82回等回目。原文80回以后只有主线mode=playback才服从adaptationSource；creative IF无adaptationSource，不得宣称按下一回原文改编。';
+const conditionRule='branchContext.intervention.type=knowledge时，target已经确知content这条消息；第一段可描写消息生效的入口，但必须清晰传达完整内容，不能降格为只听到零星字句而尚不知原委。未知的是人物将怎样选择、如何应对，不是假设是否成立。已有续本回目的history是继承前情，IF后续改为新创，不得在title冒充原著第82回等回目。原文80回以后只有主线mode=playback才服从adaptationSource；creative IF无adaptationSource，不得宣称按下一回原文改编。';
 continuationInstructions['story-continue']+='\n'+factualRule+'\n'+conditionRule;
 continuationInstructions['story-review']+='\n最终编辑约束（优先于通用创作说明）：'+factualRule+'\n'+conditionRule+'\n先列出草稿的时间链和每位人物新增知情来源再核对。前段结尾已经夜间，不能在本段同日再次黄昏；同一个人回来、送药、谈话不能不加说明重复为新事件。逐句核对过去时和引用诗词，把unsupported的细节删掉；报告每项必须针对修正后的正文，不可照抄草稿的自述。若history已含无依据的旧事，不将其升级为原文依据，保留实际发生的新创事件，避免继续扩散错误回忆。正文、memory、staging以及review的说法必须相符。';
 continuationInstructions['story-continue']+='\ncurrentStoryBoundary为服务器提取的当前故事终点，尤其要读text最后一句。kind=source_end时，source最后长段里可能已概述数日、返家、再离府，这些过程全都已完成；禁止取这段开头当起点。kind=generated_end时，继承已生成段落的结尾，不从原文回目重新演一遍。';
-continuationInstructions['story-review']+='\nchronology首先检查服务器currentStoryBoundary.text的末尾，而不是source.tail开头。若第80回末已经写迎春住三日、再住两日、被孙家接走，则她的归宁与宝玉天齐庙还愿均属已完成，不能再次写她才到贾府或仍暂住紫菱洲。history已生成时，则以其最后场景作为实际时刻；不能为了修复草稿而倒退到更早的原文片段。每项review均独立重查，不能沿用草稿或旧报告中的批准结论。';
+continuationInstructions['story-review']+='\nchronology首先检查服务器currentStoryBoundary.text的末尾，而不是source.tail开头。history已生成时，则以其最后场景作为实际时刻；不能为了修复草稿而倒退到更早的原文片段。每项review均独立重查，不能沿用草稿或旧报告中的批准结论。';
+
+export const chapter80ReviewRule='若第80回末已经写迎春住三日、再住两日、被孙家接走，则她的归宁与宝玉天齐庙还愿均属已完成，不能再次写她才到贾府或仍暂住紫菱洲。';
 
 // Acceptance case: an explicit knowledge intervention must not become a rumour.
 const certainKnowledgeRule='最高优先级的IF知情约束：branchContext.intervention.type=knowledge时，target在本段开始前已经明确、完整知道content。正文第一段须自然且完整交代这项已知事实（包括关键人物和事项），从这一事实推动一次具体选择或后果。不得把它写成恍惚听到、疑似传闻、尚待确认；可以试探别人是否知情或准备怎样应对，但不能再次探听该事实是否为真来代替分支推进。复核时逐句检查叙事者是否仍把已知内容写成疑问；若有，重写正文、memory和核对依据，不能仅在branch核对项中声称已生效而正文仍在猜。其他人不会自动共享这项新增知情。';

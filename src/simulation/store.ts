@@ -10,7 +10,7 @@ import {defaultContinuationChapter, prepareContinuation, readStorySource, runCon
 import {MockProvider, RemoteProvider} from './providers';
 import {interventionSchema, type AgentId, type ConversationTurn, type Gathering, type Journal, type PlayerDirective, type SceneCommand, type WorldState} from './types';
 import {cancelGathering, chooseEncounter, conversationContext, forkMoment, inviteGathering, recordConversation} from './participation';
-import {clone, createJournal, currentBranch, currentWorld, forkWorld, queueDirective, readJournal, restoreTick, resumeArchive} from './world';
+import {clone, currentBranch, currentWorld, forkWorld, queueDirective, restoreTick, resumeArchive} from './world';
 import {evidenceReport} from './insights';
 import {editionIdSchema, type EditionId} from '../data/editions';
 import {forkStory} from './story';
@@ -19,10 +19,9 @@ import {captureMoment} from '../dreams/moments';
 import {PlaybackTimeline} from './playback';
 import {commandDuration, prepareRoute} from './presentation';
 
-// The previous v1 keys remain untouched; old 74/105/91 timelines are not replayed at 80.
-export const STORAGE_KEY = 'daguanyuan.simulation.after80.v1';
-export const EDITION_KEY = 'daguanyuan.edition.v1';
-export const editionStorageKey = (id: EditionId) => id === 'original80' ? STORAGE_KEY : `${STORAGE_KEY}.${id}`;
+import {EDITION_KEY, editionStorageKey, readLocalJournal, SaveError, storageFailure, writeLocalJournal} from './journalStorage';
+import {needsSaveCodec, prepareSaveCodec} from './journalEncoding';
+export {EDITION_KEY, STORAGE_KEY, editionStorageKey} from './journalStorage';
 export interface ComicCue {nodeId: string; serial: number; kind: 'story' | 'if'; text?: string}
 interface Playback {id: number; command: SceneCommand; progress: () => number; done: () => void}
 interface SimulationState {
@@ -54,7 +53,7 @@ interface SimulationState {
   issueDirective: (input: Omit<PlayerDirective, 'id' | 'tick'>) => boolean;
   readingProgress: string;
   setContinuation: (direction:string, through:number, focus?:string) => void;
-  importSource: (file:File,through:number) => Promise<void>;
+  importSource: (file:File,through:number,consent?:boolean) => Promise<void>;
   assignStoryTask: (id: AgentId, task: string) => boolean;
   withdrawDirective: (id: AgentId) => void;
   resumeBranch: (id: string) => void; deleteArchive: (id: string) => void;
@@ -62,18 +61,27 @@ interface SimulationState {
 let controller: AbortController | null = null;
 let playbackId = 0;
 let previousTime: 'day' | 'night' = 'day';
-const unreadableSaves = new Set<string>();
 const providerFor = () => useSimulation.getState().provider === 'remote' ? new RemoteProvider(useSimulation.getState().accessToken, useSimulation.getState().remoteLabel) : new MockProvider();
 
+/** Recheck a changed reading limit before another chunk or editorial pass.
+ * Changing a limit never grants the operation permission to advance further. */
+function beginOperation(journal: Journal, advancing = false) {
+  const active = new AbortController();
+  controller = active;
+  const unsubscribe = useGarden.subscribe((state, previous) => {
+    if (state.spoilerLimit !== previous.spoilerLimit && (hiddenWorld(journal, null, state.spoilerLimit) ||
+        advancing && !canContinue(journal, state.spoilerLimit))) active.abort();
+  });
+  return {active, finish() {
+    unsubscribe();
+    if (controller === active) controller = null;
+  }};
+}
 function persist(journal: Journal) {
   const editionId = journal.editionId ?? 'original80';
   useSimulation.setState(s => ({editionJournals: {...s.editionJournals, [editionId]: journal}}));
-  try {
-    const key = editionStorageKey(editionId);
-    if (unreadableSaves.has(key)) { const raw = localStorage.getItem(key); if (raw) localStorage.setItem(`${key}.unreadable-backup`, raw); unreadableSaves.delete(key); }
-    localStorage.setItem(key, JSON.stringify(journal)); localStorage.setItem(EDITION_KEY, editionId); useSimulation.setState({storageNotice: ''});
-  }
-  catch { useSimulation.setState({storageNotice: '浏览器空间不足或禁止存储。本次可继续推演，请导出存档以免关闭后丢失。'}); }
+  try { useSimulation.setState({storageNotice: writeLocalJournal(journal)}); }
+  catch (error) { useSimulation.setState({storageNotice: error instanceof SaveError ? error.message : storageFailure}); }
 }
 function commit(journal: Journal) {
   const state = useSimulation.getState();
@@ -132,38 +140,46 @@ export const useSimulation = create<SimulationState>((set, get) => ({
     const {journal,phase}=get(),data=useGarden.getState().data;if(!journal||!data||phase!=='ready')return;
     try{commit(prepareContinuation(journal,data,direction,through,undefined,focus));set({error:''});}catch(e){set({error:(e as Error).message});}
   },
-  importSource: async(file,through) => {
+  importSource: async(file,through,consent) => {
     const {journal,phase}=get(),data=useGarden.getState().data;if(!journal||!data||phase!=='ready')return;
-    if(through!==80||isBookPlayback(journal)){set({error:'续本演绎使用该版本已核验正文。自选前情仅用于80回后的自由创作或IF世界。'});return;}
+    if(consent!==true){set({error:'请先阅读上传说明，并确认同意发送全文。'});return;}
+    if(!canContinue(journal,useGarden.getState().spoilerLimit)){set({error:'前情超出当前阅读进度。'});return;}
+    if(through!==80||isBookPlayback(journal)||currentWorld(journal).storyNodeId){set({error:'续本演绎使用该版本已核验正文。自选前情仅用于80回后的自由创作或IF世界。'});return;}
     if(!get().accessToken.trim()){set({error:'请先在页面顶部解锁访问口令。'});return;}
     if(currentWorld(journal).continuation?.sequence){set({error:'请先在时间快照回到续演前，再更换原文。'});return;}
     if(file.size>5*1024*1024||! /\.(txt|md)$/i.test(file.name)){set({error:'请选择不超过5MB的TXT或Markdown纯文本。'});return;}
-    const active=new AbortController();controller=active;set({phase:'parsing',automatic:false,error:'',readingProgress:'正在读取原文…'});
+    const {active,finish}=beginOperation(journal,true);set({phase:'parsing',automatic:false,error:'',readingProgress:'正在读取原文…'});
     try{const bytes=await file.arrayBuffer();let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{text=new TextDecoder('gb18030',{fatal:true}).decode(bytes);}text=text.replace(/^\uFEFF/,'');const source=await readStorySource(text,file.name,through,get().editionId,new RemoteProvider(get().accessToken,get().remoteLabel),active.signal,(done,total)=>set({readingProgress:`正在整理原文 ${done}/${total}`}));throwIfAborted(active.signal);commit(prepareContinuation(journal,data,currentWorld(journal).continuation?.direction??'',through,source));}
     catch(e){set({error:active.signal.aborted?'原文读取已取消，原存档未更改。':(e as Error).message});}
-    finally{if(controller===active)controller=null;set({phase:'ready',readingProgress:''});}
+    finally{finish();set({phase:'ready',readingProgress:''});}
   },
-  initialize: data => {
+  initialize: async data => {
     if (get().journal) return;
     let editionId: EditionId = 'original80';
     try { editionId = editionIdSchema.safeParse(localStorage.getItem(EDITION_KEY)).data ?? 'original80'; } catch { /* In-memory mode. */ }
-    let journal = createJournal(data, editionId);
-    try { const raw = localStorage.getItem(editionStorageKey(editionId)); if (raw) { const saved = readJournal(raw, data); if ((saved.editionId ?? 'original80') !== editionId) throw new Error('版本不符'); journal = saved; } }
-    catch { unreadableSaves.add(editionStorageKey(editionId)); set({storageNotice: '旧存档格式或道路版本已变化，已开启新的主世界；旧内容将在下次保存前备份。'}); }
-    set({journal, editionId, editionJournals: {[editionId]: journal}});
+    if (needsSaveCodec(editionStorageKey(editionId))) {
+      try { await prepareSaveCodec(); } catch { /* readLocalJournal safeguards the unavailable original. */ }
+      if (get().journal) return;
+    }
+    const {journal, storageNotice} = readLocalJournal(data, editionId);
+    set({journal, editionId, storageNotice, editionJournals: {[editionId]: journal}});
   },
-  selectEdition: id => {
+  selectEdition: async id => {
     const data = useGarden.getState().data;
     if (!data || !editionIdSchema.safeParse(id).success || get().phase !== 'ready' || id === get().editionId) return;
-    if (get().journal) persist(get().journal!);
-    let journal = get().editionJournals[id] ?? createJournal(data, id);
-    if (!get().editionJournals[id]) {
-      try { const raw = localStorage.getItem(editionStorageKey(id)); if (raw) { const saved = readJournal(raw, data); if ((saved.editionId ?? 'original80') !== id) throw new Error('版本不符'); journal = saved; } }
-      catch { unreadableSaves.add(editionStorageKey(id)); set({storageNotice: '此版本存档未能恢复，原存档仍保留；当前使用新世界。'}); }
+    if (!get().editionJournals[id] && needsSaveCodec(editionStorageKey(id))) {
+      const initial = get().journal;
+      try { await prepareSaveCodec(); }
+      catch { set({storageNotice:'暂时无法载入存档工具，请刷新重试。原档未更改。'}); return; }
+      if (get().journal !== initial || get().phase !== 'ready') return;
     }
+    if (get().journal) persist(get().journal!);
+    const cached = get().editionJournals[id];
+    const {journal, storageNotice} = cached ? {journal: cached, storageNotice: ''} : readLocalJournal(data, id);
     set({editionId: id, journal, ifComposerOpen: get().ifComposerOpen && !journal.if, comicCue: null, preview: null, automatic: false, conversationDrafts: {}, error: '', sceneRevision: get().sceneRevision + 1, focusRevision: get().focusRevision + 1});
     useGarden.setState({selectedEventId: null, selectedChapter: null, panelOpen: false});
     persist(journal);
+    if (storageNotice && !get().storageNotice) set({storageNotice});
   },
   enterStory: (id, play = true) => {
     const data = useGarden.getState().data, garden = useGarden.getState(), journal = get().journal;
@@ -187,6 +203,7 @@ export const useSimulation = create<SimulationState>((set, get) => ({
   closeComic: () => set({comicCue: null}),
   toggle: () => {
     const open = !get().open;
+    if (open) void prepareSaveCodec().catch(() => { /* Small JSON saves still work offline. */ });
     if (open) previousTime = useGarden.getState().timeOfDay;
     useGarden.getState().exitTour();
     useGarden.setState({panelOpen: false, indexOpen: false, sourcesOpen: false, settingsOpen: false, galleryOpen: false, selectedPlaceId: null, hotspotId: null});
@@ -212,7 +229,7 @@ export const useSimulation = create<SimulationState>((set, get) => ({
       return;
     }
     if(!get().accessToken.trim()){set({error:'请先在页面顶部解锁访问口令，再推演后续故事。',automatic:false});return;}
-    const active = new AbortController(); controller = active;
+    const {active, finish} = beginOperation(journal, true);
     set({phase: 'deciding', paused: false, error: ''});
     try {
       const prepared = currentWorld(journal).continuation ? journal : prepareContinuation(journal,data,'',defaultContinuationChapter(data,get().editionId,currentWorld(journal)));
@@ -233,28 +250,30 @@ export const useSimulation = create<SimulationState>((set, get) => ({
       const cancelled = active.signal.aborted;
       set({error: cancelled ? '本步已取消，人物与状态已回到上一个完整快照。' : error instanceof Error ? error.message : '本步未完成，请重试。', automatic: false, sceneRevision: get().sceneRevision + 1});
     } finally {
-      if (controller === active) controller = null;
+      finish();
       set({phase: 'ready', actor: null, preview: null, playback: null, paused: false});
     }
   },
   advanceParticipation: async () => {
     const {journal, phase} = get(), data = useGarden.getState().data;
     if (!journal || !data || phase !== 'ready') return;
+    if (hiddenWorld(journal, null, useGarden.getState().spoilerLimit)) {set({error:'当前故事超出阅读进度。'}); return;}
     if (!get().accessToken.trim()) {set({error:'请先在页面顶部解锁访问口令。'}); return;}
-    const active = new AbortController(); controller = active;
+    const {active, finish} = beginOperation(journal);
     set({phase:'deciding',automatic:false,error:''});
     try {
       const result = await runTick(journal,data,new RemoteProvider(get().accessToken,get().remoteLabel),execute,active.signal,(world,phase,actor)=>set({preview:world,phase,actor}));
       if (!active.signal.aborted) commit(result);
     } catch(error) {set({error:active.signal.aborted?'本步已取消，未写入存档。':error instanceof Error?error.message:'互动未完成，请重试。',sceneRevision:get().sceneRevision+1});}
-    finally {if(controller===active)controller=null;set({phase:'ready',actor:null,preview:null,playback:null,paused:false});}
+    finally {finish();set({phase:'ready',actor:null,preview:null,playback:null,paused:false});}
   },
   createIf: async prompt => {
     const journal = get().journal;
     if (!journal || get().phase !== 'ready') return;
+    if (hiddenWorld(journal, null, useGarden.getState().spoilerLimit)) {set({error:'当前故事超出阅读进度。'}); return;}
     if (!prompt.trim() || prompt.length > 400) { set({error: '请写下1至400字的假设条件。'}); return; }
     if (!get().accessToken.trim()) { set({error: '请先在页面顶部填写访问口令，即可创建分支和推演故事。'}); return; }
-    const active = new AbortController(); controller = active;
+    const {active, finish} = beginOperation(journal);
     set({phase: 'parsing', error: '', automatic: false});
     try {
       const raw = await new RemoteProvider(get().accessToken,get().remoteLabel).parseIntervention(prompt, active.signal);
@@ -264,7 +283,7 @@ export const useSimulation = create<SimulationState>((set, get) => ({
       commit(forkWorld(journal, parsed.data, prompt.trim()));
       set({ifComposerOpen: false, sceneRevision: get().sceneRevision + 1, focused: parsed.data.type === 'world' ? 'wangxifeng' : parsed.data.target, focusRevision: get().focusRevision + 1});
     } catch (error) { if (!active.signal.aborted) set({error: error instanceof Error ? error.message : '条件解析失败，请调整输入。'}); }
-    finally { if (controller === active) controller = null; set({phase: 'ready'}); }
+    finally { finish(); set({phase: 'ready'}); }
   },
   switchBranch: id => {
     if (get().phase !== 'ready' || !get().journal?.[id]) return;
@@ -293,8 +312,9 @@ export const useSimulation = create<SimulationState>((set, get) => ({
   converse: async (id, message, tone) => {
     const journal = get().journal, data = useGarden.getState().data;
     if (!journal || !data || get().phase !== 'ready') return false;
+    if (hiddenWorld(journal, null, useGarden.getState().spoilerLimit)) {set({error:'当前故事超出阅读进度。'}); return false;}
     if (!get().accessToken.trim() && get().provider === 'remote') {set({error:'请先在页面顶部解锁访问口令。'});return false;}
-    const active = new AbortController(); controller = active;
+    const {active, finish} = beginOperation(journal);
     set({phase: 'conversing', actor: id, automatic: false, error: ''});
     try {
       const context = conversationContext(currentWorld(journal), id, message, tone, data), provider = providerFor();
@@ -303,7 +323,7 @@ export const useSimulation = create<SimulationState>((set, get) => ({
       commit(recordConversation(journal, context, reply, provider.name));
       return true;
     } catch (error) { if (!active.signal.aborted) set({error: error instanceof Error ? error.message : '这次交谈未保存，请重试。'}); return false; }
-    finally { if (controller === active) controller = null; set({phase: 'ready', actor: null}); }
+    finally { finish(); set({phase: 'ready', actor: null}); }
   },
   choose: (agent, encounter, choice) => {
     const journal = get().journal, data = useGarden.getState().data;
@@ -363,8 +383,11 @@ export function displayedWorld() {
 export function exportJournal() {
   const journal = useSimulation.getState().journal;
   if (!journal) return;
-  const link = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(journal, null, 2)], {type: 'application/json'}));
-  link.href = url; link.download = `大观园-${journal.editionId ?? 'original80'}-${journal.active}-Tick${currentWorld(journal).tick}.json`;
+  downloadJournal(JSON.stringify(journal), '大观园-' + (journal.editionId ?? 'original80') + '-' + journal.active + '-Tick' + currentWorld(journal).tick + '.json');
+}
+export function downloadJournal(raw: string, filename: string) {
+  const link = document.createElement('a'), url = URL.createObjectURL(new Blob([raw], {type: 'application/json'}));
+  link.href = url; link.download = filename;
   link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 const previousKeys=['daguanyuan.simulation.v1','daguanyuan.simulation.v1.cheng120','daguanyuan.simulation.v1.guiyou108'];
