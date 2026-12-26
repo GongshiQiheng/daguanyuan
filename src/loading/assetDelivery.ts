@@ -113,7 +113,7 @@ export class DownloadQueue{
   });
  }
  private rank(path:string){
-  if(bootstrap.test(path)||path===canonBundle?.path)return 0;
+  if(bootstrap.test(path))return 0;
   if(this.stageUsers.has(path)||priorities.has(path)&&!path.startsWith('models/sunwen-fast/'))return 1;
   if(path.startsWith('textures/characters-shared/')||path.startsWith('models/characters-stream/')&&path.endsWith('-low.glb'))return 2;
   if(scenery.test(path))return path==='models/overview-fast-accents.glb'?5:6;
@@ -413,6 +413,10 @@ export function installAssetDelivery(){
  deliveryQueue=queue;
  deliveryCache=cache;
  const enqueue=(path:string,request:Request,shared=false)=>{
+  // HTML already started this exact, versioned GET. Consume its preload
+  // before any pending model or decoder, even without Cache Storage. Keep
+  // the same body, SHA-256, retry and cancellation checks as other assets.
+  if(canonBundle&&path===canonBundle.path)return readAsset(request,canonBundle,raw,cache);
   const lookup=cache.get(request.url);
   return queue.enqueue(path,()=>{
    // Packs are optional. On failure, immediately fall back to the original

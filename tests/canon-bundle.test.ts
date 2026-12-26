@@ -41,7 +41,7 @@ describe('opening garden documents',()=>{
     expect(network).toHaveBeenCalledTimes(8);
   });
 
-  it('routes just one production read through the checked asset queue',async()=>{
+  it('routes just one production read through the integrity-checked loader',async()=>{
     const network=vi.fn(async(_request:Request)=>new Response(source.toString()));
     const browser={fetch:network};
     vi.stubGlobal('__GARDEN_CANON_BUNDLE__',descriptor);
@@ -60,6 +60,40 @@ describe('opening garden documents',()=>{
     controller.abort('left');
     await expect(new LocalCanonProvider().load(controller.signal)).rejects.toBe('left');
     expect(network).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['3g','4g'])('consumes the preloaded book with all decoder slots busy and no persistent cache (%s)',async effectiveType=>{
+    let unblock!:()=>void;
+    const wait=new Promise<void>(resolve=>{unblock=resolve;});
+    const network=vi.fn(async(request:Request)=>{
+      const path=new URL(request.url).pathname.slice(1);
+      if(path===descriptor.path)return new Response(source.toString());
+      await wait;
+      return new Response(new Uint8Array(readFileSync('public/'+path)));
+    });
+    const browser={fetch:network};
+    vi.stubGlobal('__GARDEN_CANON_BUNDLE__',descriptor);
+    vi.stubGlobal('window',browser);
+    vi.stubGlobal('location',new URL('https://garden.test/'));
+    vi.stubGlobal('navigator',{connection:{effectiveType}});
+    vi.stubGlobal('caches',undefined);
+    const {installAssetDelivery,primeGarden}=await import('../src/loading/assetDelivery');
+    const {LocalCanonProvider}=await import('../src/providers/LocalCanonProvider');
+    installAssetDelivery();
+    vi.stubGlobal('fetch',browser.fetch);
+    const paths=['models/overview-shell-fast.glb','draco/draco_decoder.wasm','draco/draco_wasm_wrapper.js'];
+    primeGarden(paths[0]);
+    const models=paths.map(path=>window.fetch('/'+path));
+    let opened=false;
+    const book=new LocalCanonProvider().load().then(data=>{opened=true;return data;});
+    try{
+      await vi.waitFor(()=>expect(opened).toBe(true));
+      expect(await book).toEqual(documents);
+      expect(network).toHaveBeenCalledTimes(4);
+    }finally{
+      unblock();
+      await Promise.all([...models,book]);
+    }
   });
 
   it('continues to validate the event and edition schemas after bundling',async()=>{
