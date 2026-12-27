@@ -1,0 +1,800 @@
+{
+  "date": "2026-12-27",
+  "source": "3de89d7",
+  "previous": "2e87209",
+  "website": "https://daguanyuan.inspiralai.com/#story=knock",
+  "device": "Mac M5, Chromium (Ego), 1440×846, DPR 1",
+  "units": "ms. gt100/gt250 count animation-frame callback gaps above each threshold.",
+  "method": [
+    "Local static server, production distribution, new origin, normal caches, no network throttle. One run at speed 1. All gesture prompts and choices clicked as they appeared. No skipping, manual reading or visits. Navigation and opening load are excluded.",
+    "The player UI marks ready when the scene band appears. readyMs starts at the scene step change. elapsed runs to the first decision panel. Only advancing shots are sampled for gaps. Waiting and choice times are excluded from the intervals, included in wall time. Not a GPU frame-time benchmark.",
+    "An automated screenshot on the still first ending timed out. The same page retained progress and resumed from this ending. elapsedWall includes this diagnostic stop. twoVolumesMs excludes only that stop. No animation intervals were sampled on either still ending. Isolated server verification overlapped the first minutes."
+  ],
+  "route": {
+    "volume1": [
+      "open",
+      "hail",
+      "message",
+      "borrow"
+    ],
+    "volume2": [
+      "admit",
+      "record",
+      "box",
+      "shoes",
+      "cup",
+      "saw",
+      "plead",
+      "remain"
+    ],
+    "ending": "针线有歇时"
+  },
+  "playback": {
+    "elapsedWall": 552071,
+    "firstVolume": 236471,
+    "betweenVolumesDiagnosticMs": 32842,
+    "twoVolumesMs": 519229,
+    "viewport": [
+      1440,
+      846,
+      1
+    ],
+    "hiddenSamples": 0,
+    "errors": [],
+    "httpErrors": 0,
+    "overall": {
+      "frames": 29200,
+      "median": 16.7,
+      "p95": 18.4,
+      "p99": 18.7,
+      "worst": 351.2,
+      "gt50": 50,
+      "gt100": 15,
+      "gt250": 1
+    },
+    "steps": [
+      {
+        "step": "gate",
+        "readyMs": 0,
+        "elapsed": 12383,
+        "frames": 639,
+        "median": 16.7,
+        "p95": 18.7,
+        "p99": 33.4,
+        "worst": 351.2,
+        "gt50": 4,
+        "gt100": 4,
+        "gt250": 1
+      },
+      {
+        "step": "threshold",
+        "readyMs": 52,
+        "elapsed": 18181,
+        "frames": 1064,
+        "median": 16.7,
+        "p95": 18.6,
+        "p99": 18.7,
+        "worst": 35,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "farewell",
+        "readyMs": 400,
+        "elapsed": 7017,
+        "frames": 419,
+        "median": 16.7,
+        "p95": 17.3,
+        "p99": 18.6,
+        "worst": 33.4,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "window",
+        "readyMs": 681,
+        "elapsed": 10402,
+        "frames": 602,
+        "median": 16.7,
+        "p95": 18.6,
+        "p99": 18.7,
+        "worst": 34.8,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "ripples",
+        "readyMs": 65,
+        "elapsed": 17369,
+        "frames": 1018,
+        "median": 16.7,
+        "p95": 18.6,
+        "p99": 18.7,
+        "worst": 18.8,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "burial",
+        "readyMs": 683,
+        "elapsed": 31350,
+        "frames": 1852,
+        "median": 16.7,
+        "p95": 18.6,
+        "p99": 18.7,
+        "worst": 34.1,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "hillside",
+        "readyMs": 83,
+        "elapsed": 37566,
+        "frames": 2210,
+        "median": 16.7,
+        "p95": 18.6,
+        "p99": 18.7,
+        "worst": 83.2,
+        "gt50": 1,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "linen",
+        "readyMs": 785,
+        "elapsed": 15867,
+        "frames": 892,
+        "median": 16.7,
+        "p95": 18.2,
+        "p99": 18.7,
+        "worst": 50,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "answer",
+        "readyMs": 100,
+        "elapsed": 18433,
+        "frames": 1095,
+        "median": 16.7,
+        "p95": 18.6,
+        "p99": 18.7,
+        "worst": 66.7,
+        "gt50": 1,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "ink",
+        "readyMs": 65,
+        "elapsed": 8852,
+        "frames": 482,
+        "median": 16.7,
+        "p95": 18.7,
+        "p99": 18.8,
+        "worst": 82.7,
+        "gt50": 1,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "gathering",
+        "readyMs": 765,
+        "elapsed": 36201,
+        "frames": 1887,
+        "median": 16.7,
+        "p95": 33.1,
+        "p99": 81.3,
+        "worst": 118.3,
+        "gt50": 33,
+        "gt100": 8,
+        "gt250": 0
+      },
+      {
+        "step": "verse",
+        "readyMs": 117,
+        "elapsed": 17365,
+        "frames": 1015,
+        "median": 16.7,
+        "p95": 18.6,
+        "p99": 33.3,
+        "worst": 83.4,
+        "gt50": 3,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "ending",
+        "readyMs": 0,
+        "elapsed": 0
+      },
+      {
+        "step": "winter",
+        "readyMs": 800,
+        "elapsed": 17416,
+        "frames": 879,
+        "median": 16.7,
+        "p95": 18.5,
+        "p99": 33.2,
+        "worst": 68.6,
+        "gt50": 1,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "needle",
+        "readyMs": 117,
+        "elapsed": 17998,
+        "frames": 1024,
+        "median": 16.7,
+        "p95": 18.6,
+        "p99": 18.7,
+        "worst": 51.9,
+        "gt50": 1,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "search",
+        "readyMs": 433,
+        "elapsed": 23067,
+        "frames": 1309,
+        "median": 16.7,
+        "p95": 17.7,
+        "p99": 18.6,
+        "worst": 68.4,
+        "gt50": 2,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "oath",
+        "readyMs": 350,
+        "elapsed": 32917,
+        "frames": 1940,
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 18.5,
+        "worst": 234.9,
+        "gt50": 1,
+        "gt100": 1,
+        "gt250": 0
+      },
+      {
+        "step": "witness-1",
+        "readyMs": 400,
+        "elapsed": 14783,
+        "frames": 884,
+        "median": 16.7,
+        "p95": 18.1,
+        "p99": 18.6,
+        "worst": 250,
+        "gt50": 1,
+        "gt100": 1,
+        "gt250": 0
+      },
+      {
+        "step": "witness-2",
+        "readyMs": 17,
+        "elapsed": 8333,
+        "frames": 500,
+        "median": 16.7,
+        "p95": 18,
+        "p99": 18.6,
+        "worst": 18.7,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "witness-3",
+        "readyMs": 33,
+        "elapsed": 8333,
+        "frames": 500,
+        "median": 16.7,
+        "p95": 18,
+        "p99": 18.6,
+        "worst": 18.7,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "witness-4",
+        "readyMs": 17,
+        "elapsed": 8333,
+        "frames": 500,
+        "median": 16.7,
+        "p95": 18,
+        "p99": 18.5,
+        "worst": 18.6,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "testimony",
+        "readyMs": 33,
+        "elapsed": 15317,
+        "frames": 918,
+        "median": 16.7,
+        "p95": 18.3,
+        "p99": 18.7,
+        "worst": 18.8,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "summons",
+        "readyMs": 433,
+        "elapsed": 11433,
+        "frames": 669,
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 18.3,
+        "worst": 33.3,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "ruling",
+        "readyMs": 417,
+        "elapsed": 47850,
+        "frames": 2737,
+        "median": 16.7,
+        "p95": 18.1,
+        "p99": 18.6,
+        "worst": 35.3,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "visit",
+        "readyMs": 717,
+        "elapsed": 35450,
+        "frames": 2108,
+        "median": 16.7,
+        "p95": 18.2,
+        "p99": 18.6,
+        "worst": 233.4,
+        "gt50": 1,
+        "gt100": 1,
+        "gt250": 0
+      },
+      {
+        "step": "agency",
+        "readyMs": 349,
+        "elapsed": 11801,
+        "frames": 688,
+        "median": 16.7,
+        "p95": 17.1,
+        "p99": 18.1,
+        "worst": 33.4,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "vow",
+        "readyMs": 67,
+        "elapsed": 12700,
+        "frames": 759,
+        "median": 16.7,
+        "p95": 18.1,
+        "p99": 18.6,
+        "worst": 33.4,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "spring",
+        "readyMs": 83,
+        "elapsed": 10667,
+        "frames": 610,
+        "median": 16.7,
+        "p95": 17.8,
+        "p99": 33.4,
+        "worst": 50,
+        "gt50": 0,
+        "gt100": 0,
+        "gt250": 0
+      },
+      {
+        "step": "end",
+        "readyMs": 0,
+        "elapsed": 0
+      }
+    ]
+  },
+  "comparison": {
+    "prior": "playback-2e87209.json",
+    "change": "Same decisions and playback speed. Distinct browser origins. See ../garden-streaming/yihong-arrival.json for the controlled gate comparison.",
+    "longTasks": {
+      "method": "The browser also recorded main-thread tasks of at least 50 ms during each full run. Pairs give start time from navigation and task duration in ms. Task attribution uses the current step, including loading, pauses and transitions. Frame gaps count advancing shots only. The two series do not pair one-to-one. Each revision has one run. No function-level or GPU attribution.",
+      "rows": [
+        {
+          "source": "f5040a5",
+          "gate": {
+            "gapsAbove100": 1,
+            "worstGap": 266.7,
+            "p95Gap": 18.5,
+            "tasks": 7,
+            "taskDuration": 651,
+            "longestTask": 177,
+            "startAndDuration": [
+              [
+                2581,
+                70
+              ],
+              [
+                2652,
+                104
+              ],
+              [
+                3094,
+                101
+              ],
+              [
+                3196,
+                177
+              ],
+              [
+                3375,
+                78
+              ],
+              [
+                5079,
+                69
+              ],
+              [
+                5193,
+                52
+              ]
+            ]
+          },
+          "gathering": {
+            "gapsAbove100": 1,
+            "worstGap": 116.5,
+            "p95Gap": 18,
+            "tasks": 5,
+            "taskDuration": 491,
+            "longestTask": 182,
+            "startAndDuration": [
+              [
+                183602,
+                68
+              ],
+              [
+                183670,
+                182
+              ],
+              [
+                183855,
+                61
+              ],
+              [
+                206218,
+                106
+              ],
+              [
+                207685,
+                74
+              ]
+            ]
+          }
+        },
+        {
+          "source": "2e87209",
+          "gate": {
+            "gapsAbove100": 2,
+            "worstGap": 250,
+            "p95Gap": 18,
+            "tasks": 7,
+            "taskDuration": 669,
+            "longestTask": 166,
+            "startAndDuration": [
+              [
+                2540,
+                70
+              ],
+              [
+                2610,
+                102
+              ],
+              [
+                3047,
+                100
+              ],
+              [
+                3147,
+                166
+              ],
+              [
+                3316,
+                78
+              ],
+              [
+                5083,
+                103
+              ],
+              [
+                7480,
+                50
+              ]
+            ]
+          },
+          "gathering": {
+            "gapsAbove100": 0,
+            "worstGap": 66.7,
+            "p95Gap": 17.2,
+            "tasks": 5,
+            "taskDuration": 388,
+            "longestTask": 148,
+            "startAndDuration": [
+              [
+                183775,
+                72
+              ],
+              [
+                183848,
+                148
+              ],
+              [
+                184824,
+                67
+              ],
+              [
+                185574,
+                50
+              ],
+              [
+                186362,
+                51
+              ]
+            ]
+          }
+        },
+        {
+          "source": "3de89d7",
+          "gate": {
+            "gapsAbove100": 4,
+            "worstGap": 351.2,
+            "p95Gap": 18.7,
+            "tasks": 7,
+            "taskDuration": 947,
+            "longestTask": 252,
+            "startAndDuration": [
+              [
+                2299,
+                53
+              ],
+              [
+                2382,
+                131
+              ],
+              [
+                3143,
+                111
+              ],
+              [
+                3255,
+                252
+              ],
+              [
+                3510,
+                155
+              ],
+              [
+                5060,
+                70
+              ],
+              [
+                5131,
+                175
+              ]
+            ]
+          },
+          "gathering": {
+            "gapsAbove100": 8,
+            "worstGap": 118.3,
+            "p95Gap": 33.1,
+            "tasks": 37,
+            "taskDuration": 2984,
+            "longestTask": 200,
+            "startAndDuration": [
+              [
+                184204,
+                66
+              ],
+              [
+                184271,
+                200
+              ],
+              [
+                185237,
+                55
+              ],
+              [
+                191442,
+                60
+              ],
+              [
+                191549,
+                108
+              ],
+              [
+                191657,
+                107
+              ],
+              [
+                191769,
+                103
+              ],
+              [
+                191885,
+                99
+              ],
+              [
+                192016,
+                76
+              ],
+              [
+                192092,
+                79
+              ],
+              [
+                192210,
+                71
+              ],
+              [
+                192748,
+                60
+              ],
+              [
+                193954,
+                52
+              ],
+              [
+                194007,
+                100
+              ],
+              [
+                194435,
+                74
+              ],
+              [
+                195803,
+                84
+              ],
+              [
+                195907,
+                99
+              ],
+              [
+                196022,
+                97
+              ],
+              [
+                196119,
+                59
+              ],
+              [
+                196337,
+                94
+              ],
+              [
+                196688,
+                55
+              ],
+              [
+                196753,
+                56
+              ],
+              [
+                196987,
+                81
+              ],
+              [
+                197092,
+                80
+              ],
+              [
+                197173,
+                76
+              ],
+              [
+                197278,
+                77
+              ],
+              [
+                197819,
+                56
+              ],
+              [
+                198322,
+                101
+              ],
+              [
+                198424,
+                60
+              ],
+              [
+                198528,
+                103
+              ],
+              [
+                198742,
+                102
+              ],
+              [
+                198845,
+                73
+              ],
+              [
+                200356,
+                77
+              ],
+              [
+                200463,
+                74
+              ],
+              [
+                201187,
+                51
+              ],
+              [
+                202453,
+                51
+              ],
+              [
+                203488,
+                68
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "tests": {
+    "source": "tests/garden-runtime.test.ts",
+    "decisionPaths": 4590,
+    "firstChoices": 81,
+    "firstTitles": 9,
+    "lateFates": 5,
+    "combinedShots": [
+      49,
+      71
+    ],
+    "combinedRunningTime": [
+      339768,
+      492949
+    ],
+    "independentEncoreTurns": 4,
+    "independentEncoreOutcomes": 8,
+    "decisionPathTest": "tests/garden-witness.test.ts"
+  },
+  "followUp": {
+    "source": "local production bundle on same origin",
+    "restored": "针线有歇时",
+    "gardenReturn": [
+      "daytime conversation with Qingwen",
+      "evening at Yihongyuan",
+      "resume ending"
+    ],
+    "rewind": "我的去处",
+    "newChoice": "出园，靠针线过日子",
+    "springCue": "听一声门响",
+    "newEnding": "门外春深"
+  }
+}

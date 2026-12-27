@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-27",
+  "zone": "Asia/Shanghai",
+  "website": "https://daguanyuan.inspiralai.com/",
+  "entry": "https://daguanyuan.inspiralai.com/#story=knock",
+  "source": "3de89d7",
+  "previous": "2e87209",
+  "checks": {
+    "vitest": {
+      "files": 230,
+      "tests": 2241
+    },
+    "python": {
+      "firstVisit": 4,
+      "delivery": 7
+    },
+    "integrity": 15284,
+    "typescript": true,
+    "lint": true,
+    "build": true,
+    "deliverySnapshot": true
+  },
+  "release": {
+    "revision": "5b84ecacc1a204a97bee",
+    "assets": 1050,
+    "bundles": 190,
+    "retained": 80,
+    "chapters": 120,
+    "privateChapters": 108,
+    "uploadDirectoryBytes": 243503062,
+    "files": 2042,
+    "manifestSha256": "c6d47fc85600f529a356a0dc475f24df5057cdf78f2b4a30c786bac33d52df89",
+    "homepageSha256": "855663bebca990cab8ca54a092545e28bf5c2b76e870a1a01e7cec103a6a3a2c",
+    "homeBrotliBytes": 7124,
+    "localAndIsolatedServerAgree": true,
+    "publicChecks": [
+      {
+        "route": "local proxy",
+        "files": 197,
+        "hashesMatched": true,
+        "blockedPaths404": true,
+        "transferTimeouts": 0
+      },
+      {
+        "route": "direct",
+        "files": 197,
+        "hashesMatched": true,
+        "blockedPaths404": true,
+        "transferTimeouts": 1,
+        "retry": "curl retried. One transfer reached 1,992,026 of 2,371,710 bytes in 90 seconds on its initial attempt. File path unknown."
+      }
+    ],
+    "publicAndLoopbackHomeMatched": true,
+    "container": "healthy",
+    "environmentPreserved": true,
+    "anonymousDenied": true,
+    "authenticatedAllowed": true,
+    "albums": {
+      "entries": 5,
+      "files": 10,
+      "pending": 0,
+      "sha256Unchanged": true,
+      "isolated": true
+    },
+    "imageId": "sha256:cd371b3b1c019cc1023a6ee87599b8b1a8b41f439f09fb2376accbbea72a9bb6",
+    "priorTagPreserved": true,
+    "temporaryTagRemoved": true,
+    "loopbackPort": 13001
+  },
+  "scope": {
+    "websiteOnly": true,
+    "desktopBuild": false,
+    "paidGeneration": false,
+    "fullVoice": false,
+    "physicalPhoneTest": false,
+    "firstTimePlayerStudy": false
+  },
+  "switchedAt": "2026-12-27T09:24:58+08:00"
+}
